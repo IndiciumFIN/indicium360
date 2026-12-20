@@ -1,0 +1,219 @@
+[
+  {
+    "id": "I01",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [],
+    "entrega": "Localizar fontes dos 11 arquivos com erro, incluindo uploads anteriores e cópias externas",
+    "aceite": "Registrar caminho, hash e origem por arquivo. Marcar ausências e aprovar reimplementações individualmente",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I02",
+    "prioridade": "P0",
+    "responsavel": "Arquitetura",
+    "depende": [
+      "I01"
+    ],
+    "entrega": "Recompor estrutura Flask, modelos, serviços, rotas, React e dependências",
+    "aceite": "Instalar em ambiente limpo, iniciar frontend e API, testar migração e restauração em SQLite sem dados reais",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I03",
+    "prioridade": "P0",
+    "responsavel": "Segurança",
+    "depende": [
+      "I02"
+    ],
+    "entrega": "Definir identidade, permissões, isolamento por empresa, dados pessoais, logs e segredos",
+    "aceite": "Testar acesso autorizado e negativa entre duas empresas. Remover dados pessoais dos logs e validar backup",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I04",
+    "prioridade": "P0",
+    "responsavel": "Cadastro",
+    "depende": [
+      "I03"
+    ],
+    "entrega": "Recuperar empresas, CNPJ e tratamento de indisponibilidade das consultas",
+    "aceite": "Testar cadastro válido, inválido, repetição e serviço indisponível com dados sintéticos",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I05",
+    "prioridade": "P0",
+    "responsavel": "Contabilidade",
+    "depende": [
+      "I04"
+    ],
+    "entrega": "Plano de contas versionado com cinco níveis, natureza, grupos e contas analíticas",
+    "aceite": "Rejeitar duplicidade, ciclo e lançamento sintético. Validar vigência e mapeamento sem depender de texto livre",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I06",
+    "prioridade": "P0",
+    "responsavel": "Engenharia de dados",
+    "depende": [
+      "I05"
+    ],
+    "entrega": "Importar CSV, TXT e Excel com versão, empresa e período e exportar reconciliação",
+    "aceite": "Testar até 36 versões e tentativa da 37ª, totais, saldos, conta sem vínculo, duplicação, rejeição atômica e rastreio",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I07",
+    "prioridade": "P0",
+    "responsavel": "Controladoria",
+    "depende": [
+      "I06"
+    ],
+    "entrega": "FINSys. Reconstruir BP e DRE com classificação e deduções explícitas",
+    "aceite": "Ativo igual a passivo mais PL. Conciliar receita bruta, líquida, custos, tributos e participações por versão sem dupla contagem",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I08",
+    "prioridade": "P0",
+    "responsavel": "Controladoria",
+    "depende": [
+      "I07"
+    ],
+    "entrega": "INDSys. Corrigir liquidez, classificação e denominadores",
+    "aceite": "Quatro ordens retornam 2,00. Geral 0,75 no cenário de referência. Separar ausência de grupo e denominador zero. Conferir margens, giro, dívida e retorno",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I09",
+    "prioridade": "P1",
+    "responsavel": "Contabilidade",
+    "depende": [
+      "I07"
+    ],
+    "entrega": "FINSys. DRA, mutações do PL, DVA e fluxo indireto",
+    "aceite": "Conciliar DRE, outros resultados, PL inicial e final, geração e distribuição de valor e variação de caixa com razão sintético",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I10",
+    "prioridade": "P1",
+    "responsavel": "Controladoria",
+    "depende": [
+      "I08",
+      "I09"
+    ],
+    "entrega": "ControlSys. Análise vertical, horizontal e comparativos",
+    "aceite": "Validar base zero, sinal, períodos comparáveis, mudança de plano e rastreio do relatório à conta",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I11",
+    "prioridade": "P1",
+    "responsavel": "Qualidade",
+    "depende": [
+      "I10"
+    ],
+    "entrega": "Homologar núcleo com revisão normativa por entidade e período, desempenho, acessibilidade e restauração",
+    "aceite": "Dossiê com referência vigente por regra, testes de regressão, aprovação contábil independente, restauração ensaiada e nenhum bloqueio crítico",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I12",
+    "prioridade": "P2",
+    "responsavel": "Produto",
+    "depende": [
+      "I11"
+    ],
+    "entrega": "Decidir sobre DFC direta, notas explicativas, PDF e M&A",
+    "aceite": "Escopo aprovado por item. Exigir recebimentos e pagamentos rastreáveis para o método direto e conferir exportações contra dados fonte",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I13",
+    "prioridade": "P2",
+    "responsavel": "Dados",
+    "depende": [
+      "I11"
+    ],
+    "entrega": "DataSys e DashSys. Dados de mercado e painéis",
+    "aceite": "Direitos de uso, origem, moeda e data verificáveis. KPI conciliado e atualização falha sinalizada",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I14",
+    "prioridade": "P2",
+    "responsavel": "Planejamento",
+    "depende": [
+      "I13"
+    ],
+    "entrega": "PlanSys. Cenários e orçamento",
+    "aceite": "Versões isoladas e desvios reconciliados com realizado",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I15",
+    "prioridade": "P2",
+    "responsavel": "Governança",
+    "depende": [
+      "I11"
+    ],
+    "entrega": "ComplySys e FraudSys. Políticas, tarefas, sinais de inconsistência",
+    "aceite": "Trilha de decisões, revisão humana e falsos positivos medidos em base de controle",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I16",
+    "prioridade": "P2",
+    "responsavel": "Especialistas",
+    "depende": [
+      "I15"
+    ],
+    "entrega": "LeaseSys e ImpairSys. Arrendamentos e recuperabilidade",
+    "aceite": "Memórias reproduzíveis por contrato e unidade, premissas versionadas e revisão técnica",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I17",
+    "prioridade": "P2",
+    "responsavel": "Especialistas",
+    "depende": [
+      "I13",
+      "I15"
+    ],
+    "entrega": "DerivaSys e ValuaSys. Derivativos e mensuração",
+    "aceite": "Reprecificação independente, sensibilidade e origem das curvas documentadas",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "I18",
+    "prioridade": "P2",
+    "responsavel": "Sustentabilidade",
+    "depende": [
+      "I13",
+      "I15"
+    ],
+    "entrega": "ESGSys. Coleta, métricas e relatórios",
+    "aceite": "Indicadores rastreáveis até a evidência e parâmetros de reporte aprovados",
+    "estado": "PENDENTE",
+    "evidencia": null
+  }
+]
