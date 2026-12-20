@@ -1,0 +1,385 @@
+{
+  "G": {
+    "caminho": "platform/governance",
+    "nome": "Governança e risco",
+    "servicos": [
+      "PolicyKernel",
+      "RiskRegister",
+      "ControlCatalog",
+      "AuditTrailService",
+      "SegregationRules"
+    ],
+    "referencia_ou_consumidores": "COSO, COBIT, ISO 37001 e LGPD",
+    "aceite": "Segregação, risco, aprovação e trilha imutável da plataforma com métricas por controle",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "E": {
+    "caminho": "platform/experience",
+    "nome": "Experiência",
+    "servicos": [
+      "DesignSystem",
+      "BFF",
+      "MicroFrontends"
+    ],
+    "referencia_ou_consumidores": "WCAG 2.1 AA",
+    "aceite": "Componentes por canal, teclado, foco, leitor de tela e contraste testados",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "D": {
+    "caminho": "platform/domain",
+    "nome": "Domínio",
+    "servicos": [
+      "MasterDataService",
+      "DictionaryRegistry",
+      "DataContracts",
+      "SharedBusinessServices",
+      "VersioningService"
+    ],
+    "referencia_ou_consumidores": "Pronunciamentos aplicáveis",
+    "aceite": "Resolver conta, indicador, período, empresa e norma por versão e vigência. Restaurar sem sobrescrever",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T1": {
+    "caminho": "platform/identity",
+    "nome": "Identidade",
+    "servicos": [
+      "TenantContextService",
+      "IAM",
+      "PolicyKernel",
+      "SecretsManagement"
+    ],
+    "referencia_ou_consumidores": "ISO/IEC 27001:2022 e Zero Trust",
+    "aceite": "OAuth2/OIDC, RBAC/ABAC, segredos rotativos, criptografia em trânsito e repouso, WAF, mTLS entre serviços e testes de negativa cruzada",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T2": {
+    "caminho": "platform/integration",
+    "nome": "Integração",
+    "servicos": [
+      "APIGateway",
+      "EventBus",
+      "BFF"
+    ],
+    "referencia_ou_consumidores": "Contratos de interface",
+    "aceite": "Roteamento e limites por locatário. Eventos idempotentes, reprocessamento e compatibilidade entre versões",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T3": {
+    "caminho": "platform/observability",
+    "nome": "Observabilidade",
+    "servicos": [
+      "ObservabilityStack",
+      "Tracing",
+      "Alerting",
+      "ReliabilityPatterns"
+    ],
+    "referencia_ou_consumidores": "ISO 27001 A.8.16 e ISO 9001",
+    "aceite": "Logs sem PII, métricas e traces correlacionados. SLIs, SLOs, orçamento de erro, alertas, retentativas limitadas e circuit breakers",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T4": {
+    "caminho": "platform/data-engineering",
+    "nome": "Engenharia de dados",
+    "servicos": [
+      "DataIngestion",
+      "DataCatalog",
+      "Lineage",
+      "QualityRules"
+    ],
+    "referencia_ou_consumidores": "LGPD",
+    "aceite": "Linhagem da origem à saída com transformação versionada e quarentena de carga inválida",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T5": {
+    "caminho": "platform/platform-engineering",
+    "nome": "Engenharia de plataforma",
+    "servicos": [
+      "InternalDeveloperPlatform",
+      "GitOps",
+      "CI/CD",
+      "FinOps",
+      "IaC"
+    ],
+    "referencia_ou_consumidores": "Políticas de entrega",
+    "aceite": "Modelos de projeto, validação antecipada, infraestrutura reproduzível, custos atribuídos e reversão demonstrada",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "T6": {
+    "caminho": "platform/resilience",
+    "nome": "Continuidade",
+    "servicos": [
+      "BackupRestore",
+      "DisasterRecovery"
+    ],
+    "referencia_ou_consumidores": "ISO 22301",
+    "aceite": "Medir perda e tempo de recuperação em restauração isolada e comparar com RPO e RTO aprovados",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "FINSys": {
+    "caminho": "products/finsys",
+    "nome": "Demonstrações",
+    "servicos": [
+      "StatementEngine",
+      "ReconciliationService",
+      "ImportEngine"
+    ],
+    "referencia_ou_consumidores": "CPC 26, 51, 03 e 09",
+    "aceite": "Conciliar BP, DRE, DRA, DMPL, DVA e DFC com linhas rastreáveis",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "INDSys": {
+    "caminho": "products/indsys",
+    "nome": "Indicadores",
+    "servicos": [
+      "IndicatorEngine",
+      "FormulaRegistry"
+    ],
+    "referencia_ou_consumidores": "Fórmulas canônicas",
+    "aceite": "Liquidez corrente, seca, imediata e geral, rentabilidade, dívida e atividade com revisão independente",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T3",
+      "T5"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "ControlSys": {
+    "caminho": "products/controlsys",
+    "nome": "Controles dos clientes",
+    "servicos": [
+      "ControlEngine",
+      "SegregationService",
+      "ApprovalTrailService",
+      "ControlEvidenceService",
+      "AnomalyDetector"
+    ],
+    "referencia_ou_consumidores": "COSO, ISO 31000 e normas de auditoria interna",
+    "aceite": "Testar controle preventivo, detectivo e corretivo, aprovação segregada, desvio, remediação e evidência por cliente",
+    "camadas": [
+      "G",
+      "T1",
+      "T3",
+      "T4"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "LeaseSys": {
+    "caminho": "products/leasesys",
+    "nome": "Arrendamentos",
+    "servicos": [
+      "LeaseCalculationEngine"
+    ],
+    "referencia_ou_consumidores": "CPC 06 (R2) / IFRS 16",
+    "aceite": "Conciliar direito de uso, passivo, valor presente, isenção e remensuração com memória por contrato",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "ImpairSys": {
+    "caminho": "products/impairsys",
+    "nome": "Recuperabilidade",
+    "servicos": [
+      "ImpairmentEngine"
+    ],
+    "referencia_ou_consumidores": "CPC 01 / IAS 36",
+    "aceite": "Reproduzir premissas, cenários e resultado por unidade geradora de caixa",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "DerivaSys": {
+    "caminho": "products/derivasys",
+    "nome": "Instrumentos financeiros",
+    "servicos": [
+      "ClassificationEngine"
+    ],
+    "referencia_ou_consumidores": "CPC 48 / IFRS 9",
+    "aceite": "Separar derivativos dos ativos sujeitos a SPPI e modelo de negócios. Registrar justificativa por classe",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "ValuaSys": {
+    "caminho": "products/valuasys",
+    "nome": "Valor justo",
+    "servicos": [
+      "ValuationEngine"
+    ],
+    "referencia_ou_consumidores": "CPC 46 / IFRS 13",
+    "aceite": "Reprecificação independente e sensibilidade para níveis 1 a 3",
+    "camadas": [
+      "G",
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "ComplySys": {
+    "caminho": "products/complysys",
+    "nome": "Conformidade",
+    "servicos": [
+      "PolicyDecisionService"
+    ],
+    "referencia_ou_consumidores": "ISO 37001 e LGPD",
+    "aceite": "Decisão humana registrada por política, versão e exceção",
+    "camadas": [
+      "G",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "FraudSys": {
+    "caminho": "products/fraudsys",
+    "nome": "Sinais de fraude",
+    "servicos": [
+      "AnomalyDetector"
+    ],
+    "referencia_ou_consumidores": "Revisão humana",
+    "aceite": "Medir falsos positivos com amostra rotulada e encaminhar sinais para revisão",
+    "camadas": [
+      "G",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "DataSys": {
+    "caminho": "products/datasys",
+    "nome": "Mercado",
+    "servicos": [
+      "DataIngestionService"
+    ],
+    "referencia_ou_consumidores": "Direitos de uso",
+    "aceite": "Bloquear fontes sem licença e registrar origem, moeda e data",
+    "camadas": [
+      "T2",
+      "T4"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "DashSys": {
+    "caminho": "products/dashsys",
+    "nome": "Painéis",
+    "servicos": [
+      "DashboardEngine"
+    ],
+    "referencia_ou_consumidores": "Dicionário de KPIs",
+    "aceite": "Conciliar KPIs com demonstrativos e sinalizar defasagem",
+    "camadas": [
+      "T3",
+      "T4",
+      "E"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "PlanSys": {
+    "caminho": "products/plansys",
+    "nome": "Planejamento",
+    "servicos": [
+      "PlanningEngine"
+    ],
+    "referencia_ou_consumidores": "Contratos orçamentários",
+    "aceite": "Isolar cenários e reconciliar orçamento com realizado",
+    "camadas": [
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "ESGSys": {
+    "caminho": "products/esgsys",
+    "nome": "Sustentabilidade",
+    "servicos": [
+      "ESGEngine"
+    ],
+    "referencia_ou_consumidores": "GRI / ISSB conforme demanda",
+    "aceite": "Vincular indicador ao perímetro, metodologia e fonte",
+    "camadas": [
+      "D",
+      "T1",
+      "T3"
+    ],
+    "estado": "PLANEJADO"
+  },
+  "S1": {
+    "caminho": "support/import",
+    "nome": "Carga",
+    "servicos": [
+      "ImportEngine"
+    ],
+    "referencia_ou_consumidores": "FINSys e motores",
+    "aceite": "Validar lotes e rejeitar integralmente a carga inválida",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "S2": {
+    "caminho": "support/reporting",
+    "nome": "Exportação",
+    "servicos": [
+      "Reporting"
+    ],
+    "referencia_ou_consumidores": "Todos os produtos",
+    "aceite": "Exportar PDF e dados somente com permissão e reconciliação",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "S3": {
+    "caminho": "support/workflow",
+    "nome": "Aprovação e notificação",
+    "servicos": [
+      "Workflow",
+      "Notification"
+    ],
+    "referencia_ou_consumidores": "ControlSys e ComplySys",
+    "aceite": "Impedir autoaprovação e provar entrega de alerta",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  },
+  "S4": {
+    "caminho": "support/document-store",
+    "nome": "Documentos",
+    "servicos": [
+      "DocumentStore"
+    ],
+    "referencia_ou_consumidores": "LeaseSys, ImpairSys, ValuaSys e ControlSys",
+    "aceite": "Recuperar anexos por versão, autorização e hash",
+    "camadas": [],
+    "estado": "PLANEJADO"
+  }
+}

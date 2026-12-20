@@ -1,0 +1,46 @@
+origem	tipo	git_sha	bytes	classe	destino	motivo
+INVENTARIO.tsv	file	75eae7048b8f5ee24ebb242f61464d326c629c93	4265	DESATUALIZADO	archive/INVENTARIO-original.tsv	Substituído pela etapa A
+README.md	file	ae41005dfae956a01e6046949cd78176b9f8d4d3	1378	PRESERVADO	README.md	Atualização na etapa A, original no commit
+referencias	dir	e1b4608c53aa94a74b58ba4da13a7eb804dfb290	0	PRESERVADO	referencias	Acervo da branch
+referencias/INDEX_01_Indicium360_v1.1.0.md	file	37b212dfa19417b9e971b55739a293031f3f835a	511	PRESERVADO	referencias/INDEX_01_Indicium360_v1.1.0.md	Acervo da branch
+sistema-contabil-financeiro	dir	8727d8a7e91dd01073e7805249c4fa9fbb552875	0	PRESERVADO	sistema-contabil-financeiro	Acervo da branch
+sistema-contabil-financeiro/backend	dir	8e380caa8193d7fdf46960c4d0e66da0d0a56e52	0	PRESERVADO	ver arquivos	Contêiner original
+sistema-contabil-financeiro/backend/analises.py	file	b644e50d61940ed135a130325b7f077dc8c2aa06	21275	PRESERVADO	archive/legado/backend/analises.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/balancete.py	file	cf32f3873b13abff776b0d2f7ced1a1c54081c63	2882	PRESERVADO	archive/legado/backend/balancete.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/balancete_service.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/balancete_service.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/balancetes.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/balancetes.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/balanco_patrimonial.py	file	04257b9b166ee42eb8e517dffb6a2f7c46bf25be	9434	PRESERVADO	archive/legado/backend/balanco_patrimonial.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/consulta_rfb.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/consulta_rfb.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/demonstracoes.py	file	9a1e07448ed8926241e1aa38795cc0a84c5cb578	2645	PRESERVADO	archive/legado/backend/demonstracoes.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/dfc.py	file	5da5f999dd72f0173e5d8fccaa4110305b10e8c3	19417	PRESERVADO	archive/legado/backend/dfc.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/dmpl.py	file	4d8e4dcc6b5e867b3476ea04be41a045c45347cb	11734	PRESERVADO	archive/legado/backend/dmpl.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/dra.py	file	afe4dcbf046a062c6492eeae5bc285cf3b4ec4cf	7807	PRESERVADO	archive/legado/backend/dra.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/dre.py	file	bd1197f7d6997f73c3aaceff0196eb1f3d188aa1	11406	PRESERVADO	archive/legado/backend/dre.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/dva.py	file	e6676e4ca22b3ff3b80d7b37e81b31948b246c84	21050	PRESERVADO	archive/legado/backend/dva.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/empresa.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/empresa.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/empresas.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/empresas.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/main.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/main.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/plano_contas.py	file	3819bb1c7ed3bc85b36a013d89301f0575ec2e71	2402	PRESERVADO	archive/legado/backend/plano_contas.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/backend/plano_contas_service.py	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/backend/plano_contas_service.py.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/backend/user.py	file	c8c69a091339c8a3b94c3618cf2d1f90eb19ec18	482	PRESERVADO	archive/legado/backend/user.py	Preservação sem habilitar execução
+sistema-contabil-financeiro/docs	dir	025bee29443d48b999d85d3d92d1cccc50821663	0	PRESERVADO	ver arquivos	Contêiner original
+sistema-contabil-financeiro/docs/Relatório de Implementação - Plano de Contas e Importação de Balancetes.md	file	afcd9c2067652fcfd94e7a9f759d6a729459c7a3	9005	PRESERVADO	docs/legado/Relatório de Implementação - Plano de Contas e Importação de Balancetes.md	Preservação sem habilitar execução
+sistema-contabil-financeiro/docs/Sistema de Demonstrações Financeiras.md	file	3caf4ffc64f79c5e178ec2576a92fb45d85cd5ce	3015	PRESERVADO	docs/legado/Sistema de Demonstrações Financeiras.md	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend	dir	edac364851729260678f50d61c046231675cf5dd	0	PRESERVADO	ver arquivos	Contêiner original
+sistema-contabil-financeiro/frontend/AnaliseHorizontal.jsx	file	33bd3e523005b5e6663dd0ba09c8c0f7fee53bbb	13744	PRESERVADO	archive/legado/frontend/AnaliseHorizontal.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/AnaliseVertical.jsx	file	6ee1098f407388ed7549614f354fcc0726ed74f4	12788	PRESERVADO	archive/legado/frontend/AnaliseVertical.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/App.jsx	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/frontend/App.jsx.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/frontend/BalancoPatrimonial.jsx	file	7c17ee04a012224616885b719ec4464eabb832f5	10869	PRESERVADO	archive/legado/frontend/BalancoPatrimonial.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/CadastroEmpresas.jsx	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/frontend/CadastroEmpresas.jsx.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/frontend/DFC.jsx	file	c3da202b8bc2f731296d37f33c593a059f7567e6	17141	PRESERVADO	archive/legado/frontend/DFC.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/DMPL.jsx	file	b5f1fb784f4bde9ae06aed856b048b320844556d	13373	PRESERVADO	archive/legado/frontend/DMPL.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/DRA.jsx	file	35810945b730cbf89516c4b8accb44d52ebb641c	12622	PRESERVADO	archive/legado/frontend/DRA.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/DRE.jsx	file	1c4e512c7e686d31c46449b78721acd56b3472c7	12214	PRESERVADO	archive/legado/frontend/DRE.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/DVA.jsx	file	6f32e122d48068ca96e4ab4a3e3b0d19fe386c2a	15689	PRESERVADO	archive/legado/frontend/DVA.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/DemonstracoesList.jsx	file	c643e9d443391d239853c9cbc390850c4368d334	5947	PRESERVADO	archive/legado/frontend/DemonstracoesList.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/ImportarBalancetes.jsx	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/frontend/ImportarBalancetes.jsx.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/frontend/IndicadoresFinanceiros.jsx	file	c2c59ba1d25574731704d8265b08f9707ada8332	13935	PRESERVADO	archive/legado/frontend/IndicadoresFinanceiros.jsx	Preservação sem habilitar execução
+sistema-contabil-financeiro/frontend/PlanoContas.jsx	file	9b0870c09e11da17f86fd734cc73cd859e0283da	88	ERRO_500	archive/erro-500/frontend/PlanoContas.jsx.txt	Resposta de erro no lugar da implementação
+sistema-contabil-financeiro/frontend/Relatório de Implementação - Plano de Contas e Importação de Balancetes.md	file	afcd9c2067652fcfd94e7a9f759d6a729459c7a3	9005	DUPLICATA	docs/legado/Relatório de Implementação - Plano de Contas e Importação de Balancetes.md	Mesmo blob de sistema-contabil-financeiro/docs/Relatório de Implementação - Plano de Contas e Importação de Balancetes.md
+sistema-contabil-financeiro/frontend/Sistema de Demonstrações Financeiras.md	file	3caf4ffc64f79c5e178ec2576a92fb45d85cd5ce	3015	DUPLICATA	docs/legado/Sistema de Demonstrações Financeiras.md	Mesmo blob de sistema-contabil-financeiro/docs/Sistema de Demonstrações Financeiras.md
+sistema-contabil-financeiro/frontend/index.html	file	0ee8f52b31627446cd3c308c4059ca2e03b0ac44	389	PRESERVADO	archive/legado/frontend/index.html	Preservação sem habilitar execução

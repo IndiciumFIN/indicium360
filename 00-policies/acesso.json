@@ -1,0 +1,9 @@
+{
+  "versao": "1.0.0",
+  "acoes": {
+    "consultar": ["leitor","preparador","revisor"],
+    "editar": ["preparador"],
+    "aprovar": ["revisor"]
+  },
+  "controles": ["G01","G02","G03","G04","G05","G06"]
+}
