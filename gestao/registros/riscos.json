@@ -1,0 +1,101 @@
+[
+  {
+    "ID": "ISSUE-G1-CONTEXT-002",
+    "Atalho": "SCT-XLS-WIN-002",
+    "Tipo": "CONTEXTO_F4",
+    "Risco": "MEDIO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Testar F4 em edição de fórmula e repetição de ação",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-012",
+    "Atalho": "SCT-XLS-WIN-012",
+    "Tipo": "LOCALIZACAO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-013",
+    "Atalho": "SCT-XLS-WIN-013",
+    "Tipo": "LOCALIZACAO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-016",
+    "Atalho": "SCT-XLS-WIN-016",
+    "Tipo": "LOCALIZACAO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-018",
+    "Atalho": "SCT-XLS-WIN-018",
+    "Tipo": "LOCALIZACAO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-026",
+    "Atalho": "SCT-XLS-WIN-026",
+    "Tipo": "LOCALIZACAO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-CONTEXT-063",
+    "Atalho": "SCT-XLS-WIN-063",
+    "Tipo": "CONTEXTO_F4",
+    "Risco": "MEDIO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Testar F4 em edição de fórmula e repetição de ação",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-CTRL-A-030",
+    "Atalho": "SCT-XLS-WIN-030",
+    "Tipo": "SOBREPOSICAO_CONTEXTO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Comparar selecionar tudo e abrir pasta de trabalho por versão/idioma/layout no Excel real",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-023-V04",
+    "Atalho": "SCT-XLS-WIN-023",
+    "Tipo": "NOTACAO_ACENTO_GRAVE",
+    "Risco": "MEDIO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Grafia potencialmente incorreta de acento grave no texto pt-BR, sem mapeamento físico ABNT2",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-030-V04",
+    "Atalho": "SCT-XLS-WIN-030",
+    "Tipo": "CTRL_A_CONTEXTO_PTBR",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Mesma tecla Ctrl+A aparece como abrir pasta de trabalho e selecionar tudo; demanda teste/contexto",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  },
+  {
+    "ID": "ISSUE-G1-061-V04",
+    "Atalho": "SCT-XLS-WIN-061",
+    "Tipo": "CTRL_F5_CONFLITO_INTERNO",
+    "Risco": "ALTO",
+    "Decisão": "HOLD_HUMAN",
+    "Tratamento": "Microsoft lista Ctrl+F5 tanto para atualizar dados da planilha quanto restaurar a janela; não publicar afirmação universal",
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+  }
+]
