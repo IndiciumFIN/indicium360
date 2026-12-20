@@ -1,38 +1,58 @@
-# Indicium360 | Recuperação e evolução
+# Indicium360 | Plano único de plataforma e produtos
 
-Base [d9c82fb](https://github.com/IndiciumFIN/indicium360/tree/d9c82fbb1199ea3cdd743d277d6193fa4d00f5f9) • 20/12/2026 • Homologação bloqueada
+Base financeira d9c82fb • 20/12/2026 • Homologação bloqueada
 
-O objetivo do núcleo é produzir demonstrações e indicadores rastreáveis por empresa, período, conta e versão. O sistema documentado usa Flask, SQLAlchemy, SQLite de desenvolvimento e React. O acervo financeiro contém 37 arquivos. Onze guardam o mesmo erro 500, identificados no [inventário](INVENTARIO.tsv). A especificação e o relatório de 17/08/2025 divergem sobre a conclusão do cadastro e da importação. Confirmar cada função pelo fluxo executável.
+A plataforma sustenta produtos independentes. Toda saída financeira deve ser rastreável por tenant, empresa, período, conta, versões de balancete e plano, regra, versão da fórmula e norma aplicável. Correções após fechamento produzem nova versão vinculada à anterior. O repositório público admite apenas dados sintéticos. Manter as evidências reais em ambiente controlado e registrar referências autorizadas.
 
-## Sequência proposta
+## Sequência e decisão
 
-| Marco | Entregas | Condição de saída |
+As letras identificam etapas de execução. G, E, D e T1–T6 identificam capacidades horizontais. Cada camada posterior terá PR próprio sobre a base financeira após a aceitação das dependências. O [registro de entregas](gestao/entregas.json) é a fonte de estado e o [catálogo](gestao/arquitetura.json) especifica motores, contratos, dependências principais e aceite. A árvore de diretórios delimita responsabilidades futuras.
+
+| Etapa | Entregas | Dependência e decisão |
 |---|---|---|
-| Recuperação | I01–I03 | Origem por arquivo, instalação limpa, separação entre empresas e retorno ao estado anterior demonstrados |
-| Entrada de dados | I04–I06 | Uma carga válida e uma rejeitada por formato, sem mistura de períodos nem gravação parcial |
-| Núcleo | I07–I10 | BP e DRE conciliados antes dos indicadores e demais demonstrações. I08 e I09 podem avançar juntos |
-| Decisão de uso | I11 | Aceite independente por regra e versão. Sem liberação automática |
-| Expansões | I12–I18 | Validar demanda, viabilidade e critérios de cada sistema antes de autorizar implementação |
+| H · fase 0 | H01–H07 | [Higiene e inventário](docs/etapa-A.md). Preservar origem e bloquear regressões antes de executar código novo |
+| A · governança | A01–A03 | G define controles transversais e protótipo de decisão local. A03 exige revisão independente |
+| B · fase 1 | B01–B05 | Identidade T1, G persistente, D e T3 básico. Comprovar continuidade mínima e restaurar ambiente antes dos produtos |
+| C · fase 2 | C01–C07 | FINSys e INDSys com prontidão CPC 51, dados sintéticos e homologação conjunta |
+| D · fase 3 | D01–D02 | ControlSys aplica o catálogo de G para cada cliente com execução e aceite segregados |
+| E · fase 4 | E01–E10 | Expansões por demanda. Cada produto exige aceite do núcleo, decisão de escopo e homologação própria |
+| F · fase 5 | F01–F07 | Escala com múltiplos serviços e equipes. Revisar dependências de implantação por decisão formal antes da adoção |
 
-FINSys, INDSys e ControlSys formam a primeira entrega. Os outros dez sistemas da visão histórica estão no roteiro posterior, sem presunção de código existente. Avaliar arquitetura em nuvem e idiomas por expansão. Definir capacidade e datas após inventariar as fontes em I01.
+O roteiro F pressupõe o ciclo de decisões sobre as expansões. Se parte do portfólio não for autorizada, replanejar as dependências por PR em vez de marcar desenvolvimento inexistente como concluído. Serviços básicos necessários aos produtos entram em B e C. A fase F amplia sua operação.
 
-## Evidência inicial e regressão
+## Capacidades compartilhadas
 
-Os arquivos App.jsx e CadastroEmpresas.jsx já continham o erro no [upload inicial examinado](https://github.com/IndiciumFIN/indicium360/commit/d1241d29c34ac16c877b44b95fdf809f73453590). Para cada ausência, comparar versões anteriores, anexos e backups antes de reimplementar. Manter cópias originais no histórico e distinguir recuperação de código novo.
+| Área | Contrato mínimo e evolução |
+|---|---|
+| G | COSO orienta riscos, segregação e evidências. COBIT orienta decisão, métricas e mudança. RiskRegister liga risco, controle, dono, revisão e exceção. O catálogo comum abastece ControlSys sem compartilhar dados entre clientes |
+| E | Design System com componentes, tokens, acessibilidade WCAG 2.1 AA e testes por canal. BFF adapta a resposta web ou móvel. Micro-frontends dependem de autonomia de equipes |
+| D | MDM define IDs, dicionários, vigência e contratos. Domínios respondem pelos dados e publicam versões compatíveis. Análises horizontal e vertical são serviços compartilhados expostos por INDSys |
+| T1 | SSO, MFA, IAM/CIAM, OIDC, OAuth 2.0, RBAC e ABAC com negação padrão. Avaliar tokens curtos e renovação rotativa, cofre e segredos dinâmicos, criptografia em trânsito e repouso, WAF, DDoS e bots. Em múltiplos serviços exigir mTLS e avaliar identidade de carga SPIFFE/SPIRE |
+| T2 | Gateway aplica limites, roteamento, escopo e cache isolado. Com eventos, testar outbox, idempotência, indisponibilidade, fila de falhas e replay. Avaliar service mesh ou Saga só quando houver necessidade distribuída |
+| T3 | Correlacionar logs sem PII, métricas e traces com OpenTelemetry. Definir janela, SLI, SLO e orçamento de erro por jornada. Esgotamento prioriza estabilidade. Simular falhas com timeout, retries limitados a operações seguras e circuit breaker |
+| T4 | Dados como produto com responsável por domínio, contrato, qualidade, catálogo e linhagem. Separar ingestão bruta de transformação ELT testada e versionada. Avaliar lakehouse e Data Mesh por volume, autonomia, privacidade e custo |
+| T5 | CI/CD, verificações de código, dependências e imagens, IaC, GitOps e reversão. IDP oferece modelos pré-aprovados de serviço, pipeline e produto de dados. FinOps atribui computação, rede, armazenamento e consultas por produto, alerta ociosidade e orçamento |
+| T6 | Aprovar RPO e RTO por serviço e testar restauração de dados, versões, regras e trilhas em ambiente isolado. Medir tempo e perdas antes da liberação |
 
-Execute na raiz com Python 3.10 ou superior.
+**Opções para avaliação.** Keycloak, Auth0, Okta ou Cognito para identidade. Vault ou Secrets Manager para segredos. OPA/Rego para políticas. Kong ou Apigee para gateway. Kafka ou RabbitMQ para eventos. Istio ou Linkerd para malha. Grafana, Datadog ou Dynatrace para telemetria. Airflow, Snowflake e Databricks para orquestração ou dados. Backstage, Kubernetes e Terraform para plataforma. Registrar em decisão de arquitetura o problema, alternativas, interoperabilidade, custo, operação, segurança, saída e teste comparativo antes de contratar.
 
-```sh
-python3 gestao/validar.py
-python3 tests/indicium.py sistema-contabil-financeiro/backend/analises.py
-```
+## Fluxo de referência e limites
 
-O segundo comando reproduz a classe isolada. Com ativo circulante 200, não circulante 900, passivo circulante 100 e não circulante 300, as quatro ordens produziram 3,00, 9,00, 0,67 e 2,00. O valor esperado é 2,00 nas quatro. Dentro dos 900, adotar realizável a longo prazo de 100. Liquidez geral esperada (200 + 100) / (100 + 300) = 0,75. O código obteve 11,00. [Referência de cálculo](https://www.tcm.go.gov.br/escolatcm/wp-content/uploads/2018/02/M%C3%B3dulo-7-An%C3%A1lise-das-Demonstra%C3%A7%C3%B5es-Cont%C3%A1beis-C%C3%A9lio-novo.pdf#page=41).
+1. O gateway valida sessão e contexto. A política restringe a empresa e a operação. O serviço repete a autorização na persistência.
+2. Import valida CSV, TXT ou Excel por período e versão. Rejeitar o lote inteiro diante de erro. Verificar plano de cinco níveis, contas analíticas, totalizadores, duplicatas, cargas concorrentes e limite de 36 versões.
+3. FINSys concilia BP, DRE, DRA, DMPL, DFC e DVA. INDSys resolve fórmulas por versão. Tratar grupo ausente, saldo zero e denominador indefinido separadamente. Os testes devem incluir as quatro ordens de grupos do [cenário de referência](homologacao/liquidez.json).
+4. ControlSys consome políticas comuns e registra execução de controles do cliente. Workflow impede autoaprovação e encaminha desvios. Document Store guarda memória e evidência. Reporting publica somente a versão conciliada e autorizada. Esses quatro serviços de suporte não são produtos.
+5. O fechamento vincula decisão e evidências à versão. Em falha, suspender publicação, preservar a trilha e restaurar a última versão aprovada. Sem versão aprovada, manter indisponível.
 
-Em analises.py, revisar linhas 187, 286, 294 e 301–302. Em dre.py, desfazer a simplificação da linha 34. Em dfc.py, o método direto devolve falha explícita. Na revisão contábil, documentar jurisdição, entidade, período de referência, texto oficial aplicável, regra, exceções e caso de teste. A reprodução diagnóstica não executa a aplicação completa.
+## Referências e aplicabilidade
 
-## Responsabilidade e decisão
+O registro normativo deverá identificar emissor, entidade, jurisdição, período, edição, vigência, fonte oficial, regra, aprovador e casos de teste. Estas referências orientam o projeto. A implementação e a certificação exigem evidências próprias.
 
-O [registro de entregas](gestao/entregas.json) define prioridade, responsável proposto por função, dependências, objetivo e critério verificável de cada item. P0 desbloqueia o núcleo, P1 condiciona a primeira liberação e P2 é expansão sujeita a decisão. Em cada revisão, registrar responsável efetivo, prazo acordado, impedimento e próxima ação. Usar PENDENTE, EM_CURSO, BLOQUEADO ou CONCLUIDO. Conclusão exige evidência vinculada e dependências completas. Os totais medem apenas o plano de trabalho.
+- FINSys deve manter perfis separados CPC 26 (R1)/IAS 1 e CPC 51/IFRS 18. Para companhias abertas, a [Resolução CVM 237](https://conteudo.cvm.gov.br/export/sites/cvm/legislacao/resolucoes/anexos/200/resol237.pdf) estabelece adoção para exercícios iniciados em ou após 01/01/2027. Verificar também a revisão 28 e a Resolução 238. Não aplicar a data indiscriminadamente a outras entidades. Testar períodos iniciados nos dois lados da transição, comparativos, categorias e subtotais da DRE, divulgações aplicáveis e preservação da versão anterior.
+- DFC usa CPC 03/IAS 7 e DVA usa CPC 09 conforme aplicabilidade. Validar o fluxo indireto e exigir recebimentos e pagamentos rastreados para o direto. O legado devolve falha no direto e simplifica o resultado líquido. Conferir receita bruta versus líquida, tributos e participações.
+- LeaseSys, ImpairSys, DerivaSys e ValuaSys seguem respectivamente CPC 06 (R2)/IFRS 16, CPC 01/IAS 36, CPC 48/IFRS 9 e CPC 46/IFRS 13. ComplySys, FraudSys e ControlSys exigem revisão humana dos casos. DataSys fornece dados licenciados, DashSys concilia KPIs, PlanSys mantém cenários isolados e ESGSys registra metodologia GRI/ISSB quando aplicável.
+- Referências de governança propostas incluem COSO, COBIT, ISO 31000, ISO 37001, normas de auditoria interna e LGPD. Associar ISO/IEC 27001:2022 ao SGSI e monitoramento, ISO 9001:2015 à qualidade, ISO 22301 à continuidade e WCAG 2.1 AA à experiência. Confirmar edição e aplicabilidade por controle.
 
-Executar o validador em cada PR. Vincular teste, revisão, versão e decisão aos itens alterados. Usar dados sintéticos e manter evidências identificáveis fora do repositório público. Revisar bloqueios semanalmente e a cada entrega. Se houver regressão, suspender a publicação, preservar evidências, restaurar a última versão aprovada e repetir os testes afetados. Se não houver versão aprovada, manter o produto indisponível. Para desfazer a migração ou o planejamento, reverter o commit por PR na mesma branch.
+## Operação do plano
+
+Cada PR vincula entrega, escopo, risco, teste, SHA e reversão. Revisar semanalmente bloqueios, defeitos reabertos, custo e cobertura. Atualizar o JSON com responsável efetivo, prazo acordado e evidência. Não estimar conclusão dos produtos pela quantidade de documentos ou diretórios. O CI verifica higiene e consistência. Liberação requer revisão independente por regra, entidade e período.

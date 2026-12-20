@@ -1,218 +1,544 @@
 [
   {
-    "id": "I01",
+    "id": "H01",
+    "fase": "H",
     "prioridade": "P0",
     "responsavel": "Engenharia",
     "depende": [],
-    "entrega": "Localizar fontes dos 11 arquivos com erro, incluindo uploads anteriores e cópias externas",
-    "aceite": "Registrar caminho, hash e origem por arquivo. Marcar ausências e aprovar reimplementações individualmente",
-    "estado": "PENDENTE",
-    "evidencia": null
+    "entrega": "Fixar revisões",
+    "aceite": "Identificar main, base financeira e versão anterior do PR por SHA",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h01"
   },
   {
-    "id": "I02",
+    "id": "H02",
+    "fase": "H",
     "prioridade": "P0",
-    "responsavel": "Arquitetura",
+    "responsavel": "Engenharia",
     "depende": [
-      "I01"
+      "H01"
     ],
-    "entrega": "Recompor estrutura Flask, modelos, serviços, rotas, React e dependências",
-    "aceite": "Instalar em ambiente limpo, iniciar frontend e API, testar migração e restauração em SQLite sem dados reais",
+    "entrega": "Inventariar",
+    "aceite": "Cobrir arquivos e diretórios, sem somar revisões distintas",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h02"
+  },
+  {
+    "id": "H03",
+    "fase": "H",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "H02"
+    ],
+    "entrega": "Classificar",
+    "aceite": "Classe, motivo, destino e identificador Git por item",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h03"
+  },
+  {
+    "id": "H04",
+    "fase": "H",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "H03"
+    ],
+    "entrega": "Isolar acervo alheio",
+    "aceite": "Excluir modelos clínicos e arquivos soltos da árvore financeira",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h04"
+  },
+  {
+    "id": "H05",
+    "fase": "H",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "H04"
+    ],
+    "entrega": "Conter erros",
+    "aceite": "Preservar os 11 blobs de erro como texto inerte e resolver duplicatas exatas",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h05"
+  },
+  {
+    "id": "H06",
+    "fase": "H",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "H05"
+    ],
+    "entrega": "Organizar estrutura",
+    "aceite": "Catalogar 9 horizontais, 13 produtos e 4 serviços de suporte",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h06"
+  },
+  {
+    "id": "H07",
+    "fase": "H",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "H06"
+    ],
+    "entrega": "Validar higiene",
+    "aceite": "Reproduzir inventário, bloquear regressões e validar dependências",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#h07"
+  },
+  {
+    "id": "A01",
+    "fase": "A",
+    "prioridade": "P0",
+    "responsavel": "Governança",
+    "depende": [
+      "H07"
+    ],
+    "entrega": "Definir controles COSO e gestão COBIT",
+    "aceite": "Vincular risco, proprietário, revisor, evidência e frequência",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#a01"
+  },
+  {
+    "id": "A02",
+    "fase": "A",
+    "prioridade": "P0",
+    "responsavel": "Engenharia",
+    "depende": [
+      "A01"
+    ],
+    "entrega": "Prototipar PolicyKernel em modo local",
+    "aceite": "Negar ausência de contexto, acesso cruzado, autoaprovação e alteração de fechamento",
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/etapa-A.md#a02"
+  },
+  {
+    "id": "A03",
+    "fase": "A",
+    "prioridade": "P0",
+    "responsavel": "Revisão independente",
+    "depende": [
+      "A02"
+    ],
+    "entrega": "Aceitar arquitetura e controles de A",
+    "aceite": "Registrar decisão independente por SHA, exceções e risco residual. Sem autoaprovação",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I03",
+    "id": "B01",
+    "fase": "B",
     "prioridade": "P0",
     "responsavel": "Segurança",
     "depende": [
-      "I02"
+      "A03"
     ],
-    "entrega": "Definir identidade, permissões, isolamento por empresa, dados pessoais, logs e segredos",
-    "aceite": "Testar acesso autorizado e negativa entre duas empresas. Remover dados pessoais dos logs e validar backup",
+    "entrega": "T1 IAM e contexto confiável",
+    "aceite": "Testar revogação, MFA e negativa por tenant, empresa e função em API e persistência",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I04",
+    "id": "B02",
+    "fase": "B",
     "prioridade": "P0",
+    "responsavel": "Governança",
+    "depende": [
+      "B01"
+    ],
+    "entrega": "G integrar PolicyKernel e AuditTrailService",
+    "aceite": "Demonstrar trilha de decisões durável, imutável e segregada com evidência de tentativa negada",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "B03",
+    "fase": "B",
+    "prioridade": "P0",
+    "responsavel": "Dados",
+    "depende": [
+      "B01"
+    ],
+    "entrega": "D contratos, dicionários e versões",
+    "aceite": "Resolver empresa, conta, período, indicador e norma por vigência. Reabertura gera versão nova",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "B04",
+    "fase": "B",
+    "prioridade": "P0",
+    "responsavel": "SRE",
+    "depende": [
+      "B02",
+      "B03"
+    ],
+    "entrega": "T3, T6 e fundação operacional",
+    "aceite": "Correlacionar logs sem PII, provar recuperação e limites de acesso. Preparar contrato de gateway, qualidade, CI e interface acessível",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "B05",
+    "fase": "B",
+    "prioridade": "P0",
+    "responsavel": "Arquitetura",
+    "depende": [
+      "B04"
+    ],
+    "entrega": "Reconstituir ambiente financeiro",
+    "aceite": "Resolver origem dos 11 erros ou aprovar reimplementação por item. Instalação limpa, serviços e rotas testados",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "C01",
+    "fase": "C",
+    "prioridade": "P1",
     "responsavel": "Cadastro",
     "depende": [
-      "I03"
+      "B05"
     ],
-    "entrega": "Recuperar empresas, CNPJ e tratamento de indisponibilidade das consultas",
-    "aceite": "Testar cadastro válido, inválido, repetição e serviço indisponível com dados sintéticos",
+    "entrega": "Empresas, CNPJ e plano de cinco níveis",
+    "aceite": "Duas empresas sintéticas, rejeitar ciclos, vínculos inválidos e duplicatas, versionar plano",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I05",
-    "prioridade": "P0",
-    "responsavel": "Contabilidade",
+    "id": "C02",
+    "fase": "C",
+    "prioridade": "P1",
+    "responsavel": "Dados",
     "depende": [
-      "I04"
+      "C01"
     ],
-    "entrega": "Plano de contas versionado com cinco níveis, natureza, grupos e contas analíticas",
-    "aceite": "Rejeitar duplicidade, ciclo e lançamento sintético. Validar vigência e mapeamento sem depender de texto livre",
+    "entrega": "S1 Importação e linhagem",
+    "aceite": "CSV, TXT e Excel, até 36 versões por período, rejeição integral da 37ª ou lote inválido, totais reconciliados",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I06",
-    "prioridade": "P0",
-    "responsavel": "Engenharia de dados",
-    "depende": [
-      "I05"
-    ],
-    "entrega": "Importar CSV, TXT e Excel com versão, empresa e período e exportar reconciliação",
-    "aceite": "Testar até 36 versões e tentativa da 37ª, totais, saldos, conta sem vínculo, duplicação, rejeição atômica e rastreio",
-    "estado": "PENDENTE",
-    "evidencia": null
-  },
-  {
-    "id": "I07",
-    "prioridade": "P0",
-    "responsavel": "Controladoria",
-    "depende": [
-      "I06"
-    ],
-    "entrega": "FINSys. Reconstruir BP e DRE com classificação e deduções explícitas",
-    "aceite": "Ativo igual a passivo mais PL. Conciliar receita bruta, líquida, custos, tributos e participações por versão sem dupla contagem",
-    "estado": "PENDENTE",
-    "evidencia": null
-  },
-  {
-    "id": "I08",
-    "prioridade": "P0",
-    "responsavel": "Controladoria",
-    "depende": [
-      "I07"
-    ],
-    "entrega": "INDSys. Corrigir liquidez, classificação e denominadores",
-    "aceite": "Quatro ordens retornam 2,00. Geral 0,75 no cenário de referência. Separar ausência de grupo e denominador zero. Conferir margens, giro, dívida e retorno",
-    "estado": "PENDENTE",
-    "evidencia": null
-  },
-  {
-    "id": "I09",
+    "id": "C03",
+    "fase": "C",
     "prioridade": "P1",
     "responsavel": "Contabilidade",
     "depende": [
-      "I07"
+      "C02"
     ],
-    "entrega": "FINSys. DRA, mutações do PL, DVA e fluxo indireto",
-    "aceite": "Conciliar DRE, outros resultados, PL inicial e final, geração e distribuição de valor e variação de caixa com razão sintético",
+    "entrega": "FINSys BP e DRE com transição CPC 51",
+    "aceite": "Conciliar saldos e deduções. Testar comparativos, subtotais e perfil normativo por entidade e período",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I10",
+    "id": "C04",
+    "fase": "C",
+    "prioridade": "P1",
+    "responsavel": "Contabilidade",
+    "depende": [
+      "C03"
+    ],
+    "entrega": "DRA, DMPL, DVA e DFC",
+    "aceite": "Conciliar PL, distribuição, caixa e resultado. Método direto exige pagamentos e recebimentos rastreados",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "C05",
+    "fase": "C",
     "prioridade": "P1",
     "responsavel": "Controladoria",
     "depende": [
-      "I08",
-      "I09"
+      "C03"
     ],
-    "entrega": "ControlSys. Análise vertical, horizontal e comparativos",
-    "aceite": "Validar base zero, sinal, períodos comparáveis, mudança de plano e rastreio do relatório à conta",
+    "entrega": "INDSys e análise compartilhada",
+    "aceite": "Validar quatro medidas de liquidez, margens, dívida, atividade, retornos, análise horizontal e vertical, ausência e base zero",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I11",
+    "id": "C06",
+    "fase": "C",
     "prioridade": "P1",
     "responsavel": "Qualidade",
     "depende": [
-      "I10"
+      "C04",
+      "C05"
     ],
-    "entrega": "Homologar núcleo com revisão normativa por entidade e período, desempenho, acessibilidade e restauração",
-    "aceite": "Dossiê com referência vigente por regra, testes de regressão, aprovação contábil independente, restauração ensaiada e nenhum bloqueio crítico",
+    "entrega": "S2 e S4, notas, PDF e evidências",
+    "aceite": "Reconciliar exportações com a versão fechada e testar autorização e restauração de documentos",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I12",
-    "prioridade": "P2",
-    "responsavel": "Produto",
+    "id": "C07",
+    "fase": "C",
+    "prioridade": "P1",
+    "responsavel": "Revisão independente",
     "depende": [
-      "I11"
+      "C06"
     ],
-    "entrega": "Decidir sobre DFC direta, notas explicativas, PDF e M&A",
-    "aceite": "Escopo aprovado por item. Exigir recebimentos e pagamentos rastreáveis para o método direto e conferir exportações contra dados fonte",
+    "entrega": "Homologar FINSys e INDSys",
+    "aceite": "Assinar dossiê por regra, entidade, versão e período com recuperação e regressões comprovadas",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I13",
-    "prioridade": "P2",
-    "responsavel": "Dados",
+    "id": "D01",
+    "fase": "D",
+    "prioridade": "P1",
+    "responsavel": "Governança do cliente",
     "depende": [
-      "I11"
+      "C07"
     ],
-    "entrega": "DataSys e DashSys. Dados de mercado e painéis",
-    "aceite": "Direitos de uso, origem, moeda e data verificáveis. KPI conciliado e atualização falha sinalizada",
+    "entrega": "ControlSys e S3",
+    "aceite": "Fluxos preventivo, detectivo e corretivo, segregação, alerta, desvio e evidência por cliente",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I14",
-    "prioridade": "P2",
-    "responsavel": "Planejamento",
+    "id": "D02",
+    "fase": "D",
+    "prioridade": "P1",
+    "responsavel": "Auditoria interna",
     "depende": [
-      "I13"
+      "D01"
     ],
-    "entrega": "PlanSys. Cenários e orçamento",
-    "aceite": "Versões isoladas e desvios reconciliados com realizado",
+    "entrega": "Homologar controles do cliente",
+    "aceite": "Reexecutar controles, rastrear exceções e impedir interferência entre empresas",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I15",
+    "id": "E01",
+    "fase": "E",
     "prioridade": "P2",
-    "responsavel": "Governança",
+    "responsavel": "Produto LeaseSys",
     "depende": [
-      "I11"
+      "D02"
     ],
-    "entrega": "ComplySys e FraudSys. Políticas, tarefas, sinais de inconsistência",
-    "aceite": "Trilha de decisões, revisão humana e falsos positivos medidos em base de controle",
+    "entrega": "LeaseSys sob demanda validada",
+    "aceite": "Conciliar direito de uso, passivo, valor presente, isenção e remensuração com memória por contrato",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I16",
+    "id": "E02",
+    "fase": "E",
     "prioridade": "P2",
-    "responsavel": "Especialistas",
+    "responsavel": "Produto ImpairSys",
     "depende": [
-      "I15"
+      "D02"
     ],
-    "entrega": "LeaseSys e ImpairSys. Arrendamentos e recuperabilidade",
-    "aceite": "Memórias reproduzíveis por contrato e unidade, premissas versionadas e revisão técnica",
+    "entrega": "ImpairSys sob demanda validada",
+    "aceite": "Reproduzir premissas, cenários e resultado por unidade geradora de caixa",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I17",
+    "id": "E03",
+    "fase": "E",
     "prioridade": "P2",
-    "responsavel": "Especialistas",
+    "responsavel": "Produto DerivaSys",
     "depende": [
-      "I13",
-      "I15"
+      "D02"
     ],
-    "entrega": "DerivaSys e ValuaSys. Derivativos e mensuração",
-    "aceite": "Reprecificação independente, sensibilidade e origem das curvas documentadas",
+    "entrega": "DerivaSys sob demanda validada",
+    "aceite": "Separar derivativos dos ativos sujeitos a SPPI e modelo de negócios. Registrar justificativa por classe",
     "estado": "PENDENTE",
     "evidencia": null
   },
   {
-    "id": "I18",
+    "id": "E04",
+    "fase": "E",
     "prioridade": "P2",
-    "responsavel": "Sustentabilidade",
+    "responsavel": "Produto ValuaSys",
     "depende": [
-      "I13",
-      "I15"
+      "D02"
     ],
-    "entrega": "ESGSys. Coleta, métricas e relatórios",
-    "aceite": "Indicadores rastreáveis até a evidência e parâmetros de reporte aprovados",
+    "entrega": "ValuaSys sob demanda validada",
+    "aceite": "Reprecificação independente e sensibilidade para níveis 1 a 3",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E05",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto ComplySys",
+    "depende": [
+      "D02"
+    ],
+    "entrega": "ComplySys sob demanda validada",
+    "aceite": "Decisão humana registrada por política, versão e exceção",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E06",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto FraudSys",
+    "depende": [
+      "D02"
+    ],
+    "entrega": "FraudSys sob demanda validada",
+    "aceite": "Medir falsos positivos com amostra rotulada e encaminhar sinais para revisão",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E07",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto DataSys",
+    "depende": [
+      "D02"
+    ],
+    "entrega": "DataSys sob demanda validada",
+    "aceite": "Bloquear fontes sem licença e registrar origem, moeda e data",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E08",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto DashSys",
+    "depende": [
+      "D02",
+      "E07"
+    ],
+    "entrega": "DashSys sob demanda validada",
+    "aceite": "Conciliar KPIs com demonstrativos e sinalizar defasagem",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E09",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto PlanSys",
+    "depende": [
+      "D02"
+    ],
+    "entrega": "PlanSys sob demanda validada",
+    "aceite": "Isolar cenários e reconciliar orçamento com realizado",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "E10",
+    "fase": "E",
+    "prioridade": "P2",
+    "responsavel": "Produto ESGSys",
+    "depende": [
+      "D02"
+    ],
+    "entrega": "ESGSys sob demanda validada",
+    "aceite": "Vincular indicador ao perímetro, metodologia e fonte",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F01",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10"
+    ],
+    "entrega": "T2 em escala",
+    "aceite": "Roteamento e limites por locatário. Eventos idempotentes, reprocessamento e compatibilidade entre versões",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F02",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "T3 em escala",
+    "aceite": "Logs sem PII, métricas e traces correlacionados. SLIs, SLOs, orçamento de erro, alertas, retentativas limitadas e circuit breakers",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F03",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "T4 em escala",
+    "aceite": "Linhagem da origem à saída com transformação versionada e quarentena de carga inválida",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F04",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "T5 em escala",
+    "aceite": "Modelos de projeto, validação antecipada, infraestrutura reproduzível, custos atribuídos e reversão demonstrada",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F05",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "E em escala",
+    "aceite": "Componentes por canal, teclado, foco, leitor de tela e contraste testados",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F06",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "T1 em escala",
+    "aceite": "OAuth2/OIDC, RBAC/ABAC, segredos rotativos, criptografia em trânsito e repouso, WAF, mTLS entre serviços e testes de negativa cruzada",
+    "estado": "PENDENTE",
+    "evidencia": null
+  },
+  {
+    "id": "F07",
+    "fase": "F",
+    "prioridade": "P2",
+    "responsavel": "Plataforma",
+    "depende": [
+      "F01"
+    ],
+    "entrega": "T6 em escala",
+    "aceite": "Medir perda e tempo de recuperação em restauração isolada e comparar com RPO e RTO aprovados",
     "estado": "PENDENTE",
     "evidencia": null
   }

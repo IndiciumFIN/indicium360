@@ -1,0 +1,11 @@
+{
+  "origem": "SINTETICA",
+  "empresa": "TESTE-A",
+  "periodo": "2026-12",
+  "versoes": {"plano": 1, "balancete": 1, "formula": 1},
+  "ativo_circulante": 200, "ativo_nao_circulante": 900,
+  "realizavel_incluso_no_nao_circulante": 100,
+  "passivo_circulante": 100, "passivo_nao_circulante": 300,
+  "esperado": {"corrente": 2.0, "geral": 0.75, "denominador_zero": "INDEFINIDO", "grupo_ausente": "DADO_AUSENTE"},
+  "observado_legado": {"corrente_por_ordem": [3.0,9.0,0.67,2.0], "geral": 11.0}
+}
