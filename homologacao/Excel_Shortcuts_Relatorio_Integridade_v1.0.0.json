@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-10-10",
+  "structural_status": "PASS",
+  "publication_status": "HOLD_HUMAN_LOCALE",
+  "original": {
+    "shortcuts": 73,
+    "actions": 73,
+    "source_refs": 1,
+    "source_original_sha256": {
+      "action-registry-v0.9.json": "127cc0d3eff9a02ec3f65e6133e6ec9f050970f35f81f6aa9e96093beb34f230",
+      "action.schema.json": "b234774fdba51d4357cea027862146c04f26ffeb94ec1b0347ebf8d84c44d2a0",
+      "search-test-queries-v0.9.json": "0434d5b57f801d2e5fe1dbcc2b849904e32fc61d699f46536854469938e8c3c3",
+      "search-contract-v0.9.json": "9eb5b4675a8706cb8a329dec21f3f408ae7765d823a4861ea75438c6556234b1",
+      "source-registry-v0.9.json": "536cd3e0d5b6d95e74cc8944e92efc3f3d52770e2191a0428984c62ca5883f35",
+      "README.md": "9f257c555a6c768649287f6a13b5c93152d355b050334355f4528af5ccaaf191",
+      "shortcut.schema.json": "3a37f64f090083571fa0ff2e6182889e6f3b47603af29e5561c5008a3fb50fb4",
+      "excel-shortcuts-mvp-v0.9.html": "478f5e1da7b5e34293679b79f267ce79aaa17e9c640bc0693386cd1c3b3b44eb",
+      "qa-report-v0.9.json": "de09520757f609617aca3fbc954396dd9dd873b8e6ca8d691ec877bd451d8418",
+      "shortcut-registry-v0.9.json": "588f5add49a5b65bcbf6663cedff0969d06e75a4e136307ebe1a622b54aacc85"
+    }
+  },
+  "atomic": {
+    "actions": 73,
+    "shortcuts": 73,
+    "unique_key_sequences": 74,
+    "bindings": 73,
+    "evidence_records": 73,
+    "sources": 2,
+    "localized_candidates_pt_br": 5
+  },
+  "categories": {
+    "Arquivo": 4,
+    "Automação": 2,
+    "Cálculo": 4,
+    "Dados": 8,
+    "Edição": 11,
+    "Entrada": 6,
+    "Faixa de opções": 6,
+    "Formatação": 5,
+    "Fórmulas": 6,
+    "Gráficos": 2,
+    "Interface": 2,
+    "Linhas e colunas": 4,
+    "Navegação": 6,
+    "Planilhas": 2,
+    "Revisão": 1,
+    "Seleção": 4
+  },
+  "duplicate_keyboard_sequences_explained": {
+    "f4": [
+      "SCT-XLS-WIN-002",
+      "SCT-XLS-WIN-063"
+    ]
+  },
+  "tests": {
+    "legacy_zip_crc": "PASS",
+    "legacy_schemas": "PASS",
+    "identity_uniqueness": "PASS",
+    "bidirectional_references": "PASS",
+    "lossless_atomization": "PASS",
+    "frontend_embedded_records_equal_original": "PASS",
+    "f4_context_handled": "PASS",
+    "search_ranking_regression": "PASS",
+    "javascript_syntax": "PASS",
+    "pt_br_runtime_compatibility": "HOLD_HUMAN"
+  },
+  "search_queries": {
+    "total": 20,
+    "passed": 20
+  },
+  "identified_pt_br_documentation_differences": [
+    {
+      "shortcut": "SCT-XLS-WIN-012",
+      "action": "Salvar pasta de trabalho",
+      "en_us": "Ctrl+S",
+      "pt_br_doc": "Ctrl+B",
+      "gate": "HOLD_HUMAN"
+    },
+    {
+      "shortcut": "SCT-XLS-WIN-013",
+      "action": "Abrir pasta de trabalho",
+      "en_us": "Ctrl+O",
+      "pt_br_doc": "Ctrl+A",
+      "gate": "HOLD_HUMAN"
+    },
+    {
+      "shortcut": "SCT-XLS-WIN-016",
+      "action": "Aplicar ou remover negrito",
+      "en_us": "Ctrl+B",
+      "pt_br_doc": "Ctrl+N",
+      "gate": "HOLD_HUMAN"
+    },
+    {
+      "shortcut": "SCT-XLS-WIN-018",
+      "action": "Aplicar ou remover sublinhado",
+      "en_us": "Ctrl+U",
+      "pt_br_doc": "Ctrl+S",
+      "gate": "HOLD_HUMAN"
+    },
+    {
+      "shortcut": "SCT-XLS-WIN-026",
+      "action": "Criar tabela",
+      "en_us": "Ctrl+T",
+      "pt_br_doc": "Ctrl+Alt+T",
+      "gate": "HOLD_HUMAN"
+    }
+  ],
+  "additional_context_ambiguity": [
+    {
+      "shortcut": "SCT-XLS-WIN-030",
+      "note": "A documentação brasileira também lista Ctrl+A para abrir, além de selecionar tudo conforme o contexto.",
+      "gate": "HOLD_HUMAN"
+    }
+  ],
+  "real_application_testing": "NOT_EXECUTED",
+  "source_line_by_line_validation": "PARTIAL_REVIEW_5_LOCALE_VARIANTS",
+  "issues": [],
+  "warnings": [],
+  "integrity_policy": "The original seed is preserved unchanged. Structural pass does not prove every shortcut works in every localized installation."
+}
