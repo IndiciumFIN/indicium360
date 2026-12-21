@@ -741,7 +741,9 @@
    "titulo": "Preencher when_not_to_use e limitations dos 38 itens",
    "criterio": "38/38 com when_not_to_use e limitations preenchidos; sem alterar código nem schema",
    "escopo": [
-    "products/python/finance_python_core_catalog.v1.0.0.json"
+    "products/python/finance_python_core_catalog.v1.0.0.json",
+    "SHA256SUMS",
+    "tests/python_examples.py"
    ],
    "depende": [],
    "livre": true

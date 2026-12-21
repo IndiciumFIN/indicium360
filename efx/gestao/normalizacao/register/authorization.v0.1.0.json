@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "checkpoint": "0122aa66c8ce9460b65374b92c52b67e93e17304",
-  "authority": "User-approved M01 remediation scope; not independent approval",
+  "authority": "User-approved M01 remediation scope; not independent approval. Owner authorized A-E12-01 scope extension on 2026-12-21 for SHA256SUMS and tests/python_examples.py. Editorial review remains separate.",
   "activities": {
     "AUD-R02": [
       "efx/tools/normalizacao/current_position.py",
@@ -34,6 +34,12 @@
     "AUD-R07": [
       "efx/gestao/normalizacao/register/master.v0.2.0.json",
       "efx/gestao/normalizacao/register/authorization.v0.1.0.json"
+    ],
+    "A-E12-01": [
+      "efx/products/python/finance_python_core_catalog.v1.0.0.json",
+      "efx/gestao/atividades.json",
+      "efx/SHA256SUMS",
+      "efx/tests/python_examples.py"
     ]
   }
 }

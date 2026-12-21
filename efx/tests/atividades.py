@@ -59,7 +59,7 @@ deve_falhar('autoaprovação', lambda: t.validar(d, ENTREGAS))
 d = novo(); ativ(d, 'A-E04-02').update(estado='CONCLUIDO', evidencia=['registro:G1'], executado_por='ana', aprovado_por='bruno')
 deve_passar('humana com aprovador distinto', lambda: t.validar(d, ENTREGAS))
 
-d = novo(); ativ(d, 'A-E12-01').update(estado='CONCLUIDO')
+d = novo(); ativ(d, 'A-E12-01').update(estado='CONCLUIDO', evidencia=[])
 deve_falhar('concluída sem evidência', lambda: t.validar(d, ENTREGAS))
 
 d = novo(); ativ(d, 'A-E12-01').update(estado='CONCLUIDO', evidencia=['arquivo:nao/existe.json'])
@@ -80,7 +80,7 @@ deve_passar('PR válido', lambda: t.verificar_pr(head, DADOS, corpo('A-E12-01'),
 deve_falhar('PR sem atividade', lambda: t.verificar_pr(head, DADOS, 'sem citar', [CAT]))
 deve_falhar('PR cita atividade inexistente', lambda: t.verificar_pr(head, DADOS, corpo('A-E99-01'), []))
 deve_falhar('PR fora do escopo', lambda: t.verificar_pr(head, DADOS, corpo('A-E12-01'), ['tools/build.py']))
-d = novo()
+d = novo(); ativ(d, 'A-E12-01').update(estado='PENDENTE', evidencia=[])
 deve_falhar('PR cita atividade pendente', lambda: t.verificar_pr(d, DADOS, corpo('A-E12-01'), [CAT]))
 h2 = novo(); ativ(h2, 'A-E12-01').update(estado='EM_CURSO'); ativ(h2, 'A-E08-02').update(estado='EM_CURSO')
 deve_falhar('PR altera atividade não citada', lambda: t.verificar_pr(h2, DADOS, corpo('A-E12-01'), [CAT]))
