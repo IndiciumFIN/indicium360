@@ -79,7 +79,7 @@ def compile_catalog(data):
             pt=v['keys_display'] if v else None,source=ev['source_url'],section=ev['source_section_legacy'],
             localSource=sources[v['source_ref']]['url'] if v else None,
             related=x['relationships']['related_shortcuts'],active=True,
-            warnings=[r['Tratamento'] for r in risks if r['Atalho']==sid]))
+            warnings=[r['Revisão técnica']['constatação'] for r in risks if r['Atalho']==sid]))
     active={x['id'] for x in output}
     for x in output:
         x['related']=[k for k in x['related'] if k in active]

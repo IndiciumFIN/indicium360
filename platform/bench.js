@@ -11,7 +11,7 @@ function progress(){
 function show(){
  progress();
  const r=current();
- $('info').textContent=[r['Ambiente'],r['Ação'],'Tecla documental · '+r['Referência documental'],r.Contexto,...r.Riscos].join('\n');
+ $('info').textContent=[r['Ambiente'],r['Ação'],'Tecla documental · '+r['Referência documental'],r.Contexto,...(notes[r["Atalho ID"]] || r.Riscos)].join('\n');
  $('result').value='';$('note').value='';$('file').value='';
  $('save').disabled=entries.has(r['Caso ID']);
  $('state').textContent=(entries.size+' de 329 registrados nesta sessão. ')+($('save').disabled?'Este caso já foi registrado.':'');

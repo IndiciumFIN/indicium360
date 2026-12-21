@@ -17,7 +17,7 @@ function shortcut(card,x,lang){
   for(const w of x.warnings)el('p',card,w,'risk');
   const d=el('details',card);
   d.open=$('view').value==='efx';
-  el('summary',d,'Aplicação e fontes');
+  el('summary',d,'Aplicação e fontes').setAttribute('aria-label','Aplicação e fontes · '+x.title);
   el('p',d,x.description);
   el('small',d,x.id+' · '+x.section);
   link(el('p',d),x.source,'Microsoft · EN-US');
@@ -37,7 +37,7 @@ function lesson(card,x){
   const entry=el('input',el('label',card,x.question));
   entry.inputMode='numeric';
   const reply=el('p',card);reply.setAttribute('role','status');
-  el('button',card,'Conferir resposta').onclick=()=>{
+  const check=el('button',card,'Conferir resposta');check.setAttribute('aria-label','Conferir resposta · '+x.title);check.onclick=()=>{
     reply.textContent=entry.value.trim()===x.answer?'Correto.':'Revise os critérios e tente novamente.';
   };
 }

@@ -6,7 +6,14 @@
     "Risco": "MEDIO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Testar F4 em edição de fórmula e repetição de ação",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "F4 · edição de fórmulas",
+      "constatação": "A referência selecionada muda entre formas relativas, mistas e absolutas.",
+      "ensaio": "Editar =A1 e observar quatro acionamentos de F4 com a referência marcada.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-012",
@@ -15,7 +22,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Salvar",
+      "constatação": "PT-BR aponta Ctrl+B e EN-US aponta Ctrl+S. A mesma combinação pode formatar o texto em outro idioma.",
+      "ensaio": "Alterar uma cópia descartável e confirmar persistência reabrindo o arquivo.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-013",
@@ -24,7 +38,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Abrir",
+      "constatação": "A referência local Ctrl+A coincide com seleção. Em inglês aparece Ctrl+O.",
+      "ensaio": "Comparar em célula vazia e região preenchida. Registrar se abriu diálogo, menu ou seleção.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-016",
@@ -33,7 +54,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Negrito",
+      "constatação": "A própria documentação PT-BR diverge entre Ctrl+Alt+N e Ctrl+N ou Ctrl+2. A referência EN-US usa Ctrl+B ou Ctrl+2.",
+      "ensaio": "Testar cada alternativa em células distintas, com estado inicial e final de formatação.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-018",
@@ -42,7 +70,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Sublinhado",
+      "constatação": "No PT-BR consta Ctrl+S ou Ctrl+4. Em inglês Ctrl+U ou Ctrl+4. Há sobreposição com salvar.",
+      "ensaio": "Verificar sublinhado e estado de gravação em uma cópia já salva.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-026",
@@ -51,7 +86,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Manter as variantes separadas e testar em instalações reais do Excel",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Criar tabela",
+      "constatação": "PT-BR indica Ctrl+Alt+T. Em inglês aparecem Ctrl+L e Ctrl+T.",
+      "ensaio": "Em intervalo comum com cabeçalho, identificar a caixa de criação e cancelar.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-CONTEXT-063",
@@ -60,7 +102,14 @@
     "Risco": "MEDIO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Testar F4 em edição de fórmula e repetição de ação",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "F4 · repetição",
+      "constatação": "Fora da edição, F4 pode repetir a última operação compatível.",
+      "ensaio": "Formatar uma célula e pressionar F4 em outra fora do modo de edição.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-CTRL-A-030",
@@ -69,7 +118,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Comparar selecionar tudo e abrir pasta de trabalho por versão/idioma/layout no Excel real",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Ctrl+A · região",
+      "constatação": "A seleção depende da região ativa e da repetição do comando.",
+      "ensaio": "Anotar o intervalo após o primeiro e o segundo acionamento dentro e fora da região.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-023-V04",
@@ -78,7 +134,14 @@
     "Risco": "MEDIO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Grafia potencialmente incorreta de acento grave no texto pt-BR, sem mapeamento físico ABNT2",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Mostrar fórmulas",
+      "constatação": "O texto PT-BR nomeia o acento grave mas imprime um apóstrofo. A referência inglesa usa o acento grave.",
+      "ensaio": "Registrar a tecla física, os modificadores e o efeito em ABNT2 e US. Não confundir com copiar fórmula.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-030-V04",
@@ -87,7 +150,14 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Mesma tecla Ctrl+A aparece como abrir pasta de trabalho e selecionar tudo; demanda teste/contexto",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Ctrl+A · abertura",
+      "constatação": "Abertura e seleção compartilham a notação na página PT-BR. O conflito difere do tamanho da seleção.",
+      "ensaio": "Distinguir abertura, seleção e argumentos de função nos modos de navegação e edição.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   },
   {
     "ID": "ISSUE-G1-061-V04",
@@ -96,6 +166,13 @@
     "Risco": "ALTO",
     "Decisão": "HOLD_HUMAN",
     "Tratamento": "Microsoft lista Ctrl+F5 tanto para atualizar dados da planilha quanto restaurar a janela; não publicar afirmação universal",
-    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel"
+    "Fontes": "https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel | https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel",
+    "Revisão técnica": {
+      "tema": "Ctrl+F5",
+      "constatação": "As duas páginas descrevem atualização de dados e restauração da janela para Ctrl+F5.",
+      "ensaio": "Comparar janela maximizada e restaurada usando uma consulta local sintética com mudança controlada.",
+      "data": "2026-12-20",
+      "proposta": "ENCAMINHADO_G2"
+    }
   }
 ]
