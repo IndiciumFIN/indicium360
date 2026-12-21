@@ -10,37 +10,33 @@ permissions:
 jobs:
   register-reconciliation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           fetch-depth: 0
-      - name: Test inventory reconciliation
-        run: python3 -B tests/normalizacao_inventory.py
-      - name: Test executable governance policy
-        run: python3 -B tests/normalizacao_git_policy.py
-      - name: Validate registered governance
-        run: python3 -B tools/normalizacao/validate_git_policy.py gestao/normalizacao/register/git-governance.v0.2.0.json
-      - name: Generate current inventory and compare persisted position
+      - name: Execute integrity unit tests
         run: |
-          python3 -B tools/normalizacao/current_position.py HEAD > "$RUNNER_TEMP/efx-current.json"
-          python3 - <<'PY'
-          import json, os, pathlib, sys
-          root = pathlib.Path("gestao/normalizacao/register")
-          files = sorted(root.glob("position.v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
-          if not files:
-              sys.exit("No persisted position register")
-          old = json.loads(files[-1].read_text(encoding="utf-8"))
-          current = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"efx-current.json").read_text())["positions"][0]
-          ref = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME")
-          candidates = [s for s in old["snapshots"] if s["ref"] == ref]
-          prior = {x["path"]: (x["sha"],x["mode"],x["type"]) for s in candidates for x in s["artifacts"]}
-          now = {x["path"]: (x["sha"],x["mode"],x["type"]) for x in current["entries"] if x["type"] != "tree"}
-          report = dict(commit=current["commit"], ref=ref, persisted=files[-1].name, count=len(now), missing=sorted(now.keys()-prior.keys()), removed=sorted(prior.keys()-now.keys()), changed=sorted(k for k in now.keys() & prior.keys() if now[k]!=prior[k]))
-          print(json.dumps(report,indent=2))
-          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
-              f.write("## Register reconciliation\n\n"+json.dumps(report,indent=2)+"\n")
-          if not candidates or any(report[k] for k in ("missing","removed","changed")):
-              sys.exit("Persisted register drift detected; reconciliation required")
-          PY
+          python3 -B -m unittest discover -s tests -p 'normalizacao_*.py' -v
+      - name: Execute central integrity kernel
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 -B tools/normalizacao/kernel.py | tee "$RUNNER_TEMP/efx-kernel.json"
+      - name: Publish integrity result
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '## EFX integrity kernel'
+            echo "Commit: $GITHUB_SHA"
+            if test -s "$RUNNER_TEMP/efx-kernel.json"; then
+              echo '\x60\x60\x60json' | xargs printf '%b\n'
+              cat "$RUNNER_TEMP/efx-kernel.json"
+              printf '\x60\x60\x60\n'
+            else
+              echo 'HOLD: kernel report unavailable'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
