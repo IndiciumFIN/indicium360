@@ -30,6 +30,10 @@
     "AUD-R13": [
       "efx/tests/*",
       ".github/workflows/efx-integrity.yml"
+    ],
+    "AUD-R07": [
+      "efx/gestao/normalizacao/register/master.v0.2.0.json",
+      "efx/gestao/normalizacao/register/authorization.v0.1.0.json"
     ]
   }
 }

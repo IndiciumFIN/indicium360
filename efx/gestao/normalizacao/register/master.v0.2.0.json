@@ -1,0 +1,273 @@
+{
+  "version": "0.2.0-draft",
+  "records": [
+    {
+      "id": "REG-01",
+      "name": "Planejamento",
+      "source_path": "efx/gestao/normalizacao/register/planning.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "390233b388be0b489d48c25ab65f1f7912f115ad",
+      "selector": "activities",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-02",
+      "name": "Solicitações",
+      "source_path": "efx/gestao/normalizacao/register/git-governance.v0.4.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "a0bbda07631bccdf9a1a32cc226feaa7870aa97f",
+      "selector": "issues",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-03",
+      "name": "Execuções",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "m01.evidence",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-04",
+      "name": "Commits",
+      "source_path": "efx/gestao/normalizacao/register/commits.v0.31.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "d71b4528b95ec3adc579999ae2035714829fe143",
+      "selector": "records",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-05",
+      "name": "Artefatos",
+      "source_path": "efx/gestao/normalizacao/register/baseline.v0.11.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "cc3bb9d7df4f7e3d9adb0662de9f4fd0a5ba3275",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-06",
+      "name": "Branches",
+      "source_path": "efx/gestao/normalizacao/register/git-governance.v0.4.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "a0bbda07631bccdf9a1a32cc226feaa7870aa97f",
+      "selector": "branches",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-07",
+      "name": "Pull requests",
+      "source_path": "efx/gestao/normalizacao/register/git-governance.v0.4.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "a0bbda07631bccdf9a1a32cc226feaa7870aa97f",
+      "selector": "prs",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-08",
+      "name": "Testes",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-09",
+      "name": "Erros",
+      "source_path": "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108"
+    },
+    {
+      "id": "REG-10",
+      "name": "Auditorias",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "findings",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-11",
+      "name": "Divergências",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "findings",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-12",
+      "name": "Correções",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "lots",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-13",
+      "name": "Evidências",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "m01.evidence",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-14",
+      "name": "Certificações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-15",
+      "name": "Aprovações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-16",
+      "name": "Riscos",
+      "source_path": "efx/gestao/registros/riscos.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead"
+    },
+    {
+      "id": "REG-17",
+      "name": "Decisões",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-18",
+      "name": "Releases",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-19",
+      "name": "Gates",
+      "source_path": "efx/gestao/registros/gates.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1"
+    },
+    {
+      "id": "REG-20",
+      "name": "Indicadores",
+      "source_path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "selector": "m01.evidence",
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-21",
+      "name": "Diretórios",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-22",
+      "name": "Camadas",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-23",
+      "name": "Tecnologias",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-24",
+      "name": "Packages",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-25",
+      "name": "Scripts",
+      "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-26",
+      "name": "Casos de teste",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-27",
+      "name": "Workflows",
+      "source_path": ".github/workflows/efx-integrity.yml",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-28",
+      "name": "Interfaces e contratos",
+      "source_path": "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "302ca5756b6741f6c343213abf48715ac628db78",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-29",
+      "name": "Configurações",
+      "source_path": "efx/gestao/normalizacao/register/authorization.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "f770a89d1bc9703c9c67db12ef4033f4804e426d",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
+    },
+    {
+      "id": "REG-30",
+      "name": "Licenças",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    }
+  ],
+  "policy": "Candidate source index only; no coverage or certification inferred. Git log/tree/API are live authorities; persisted versions are historical evidence.",
+  "functional_plan": "efx/gestao/atividades.json",
+  "observed_commit": "a9168064fee8b1e3c651e83a6c942c8a158570f6",
+  "previous_register": "master.v0.1.0.json"
+}
