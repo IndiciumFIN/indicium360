@@ -11,10 +11,10 @@
   },
   {
     "Gate": "G2",
-    "Objetivo": "Piloto inicial de 35 casos e dois casos adicionais de Ctrl+F5",
+    "Objetivo": "Piloto balanceado de 27 casos por ambiente",
     "Status": "PENDENTE",
     "Progresso documental": "Não aplicável",
-    "Decisão / bloqueio": "37 casos planejados. Consultar g2_casos.json e o validador.",
+    "Decisão / bloqueio": "54 casos planejados. Consultar g2_casos.json e o validador.",
     "Aprovação": null,
     "Evidência": null,
     "Situação original v0.5.0": "0/30 casos"

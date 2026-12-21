@@ -12,7 +12,7 @@ O compilador exige ação e atalho ativos. A busca filtra novamente, inclusive p
 
 ## E03
 
-A interface é PT-BR. Há quatro perfis para cruzar idioma do aplicativo e teclado. As combinações em inglês aparecem como referência US. Cinco candidatas locais permanecem sinalizadas. A consulta por F4 mantém dois contextos. Ctrl+A exige diferenciar abertura e seleção. Ctrl+F5 requer comparar janela e atualização de dados. tests/matrix.cjs consulta por combinação e título nos 329 casos. Não aciona o Excel.
+A interface é PT-BR. Há quatro perfis para cruzar idioma do aplicativo e teclado. As combinações em inglês aparecem como referência US. Cinco candidatas locais permanecem sinalizadas. A consulta por F4 mantém dois contextos. Ctrl+A exige diferenciar abertura e seleção. Ctrl+F5 requer comparar janela e atualização de dados. tests/matrix.cjs consulta por combinação e título nos 346 casos. Não aciona o Excel.
 
 ## Laboratório
 

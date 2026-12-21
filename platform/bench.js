@@ -5,7 +5,7 @@ const current=()=>batches[$('batch').value][Number($('case').value)];
 function progress(){
  const active=batches[$('batch').value];
  const pending=active.filter(x=>!entries.has(x['Caso ID'])).length;
- $('progress').textContent=(active.length-pending)+' de '+active.length+' registros no lote · '+entries.size+' de 329 no total';
+ $('progress').textContent=(active.length-pending)+' de '+active.length+' registros no lote · '+entries.size+' de 346 no total';
  $('next').disabled=pending===0;
 }
 function show(){
@@ -14,7 +14,7 @@ function show(){
  $('info').textContent=[r['Ambiente'],r['Ação'],'Tecla documental · '+r['Referência documental'],r.Contexto,...(notes[r["Atalho ID"]] || r.Riscos)].join('\n');
  $('result').value='';$('note').value='';$('file').value='';
  $('save').disabled=entries.has(r['Caso ID']);
- $('state').textContent=(entries.size+' de 329 registrados nesta sessão. ')+($('save').disabled?'Este caso já foi registrado.':'');
+ $('state').textContent=(entries.size+' de 346 registrados nesta sessão. ')+($('save').disabled?'Este caso já foi registrado.':'');
 }
 function selectBatch(){
  $('case').replaceChildren();
@@ -65,7 +65,7 @@ $('next').onclick=()=>{
 };
 const fields=['Executor','Versão/build','Resultado observado','Status funcional','Arquivo evidência','SHA256'];
 function loadSession(rows){
- if(!Array.isArray(rows)||!rows.length||rows.length>329)throw Error();
+ if(!Array.isArray(rows)||!rows.length||rows.length>346)throw Error();
  const cases=new Map(Object.values(batches).flat().map(x=>[x['Caso ID'],x]));
  const fresh=new Map();
  for(const r of rows){

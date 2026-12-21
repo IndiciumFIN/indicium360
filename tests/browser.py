@@ -41,7 +41,7 @@ for (const batch of $('batch').options){
  total+=$('case').options.length;
 }
 $('save').click();
-if(total===329 && entries.size===0 && $('state').textContent.includes('Preencha'))
+if(total===346 && entries.size===0 && $('state').textContent.includes('Preencha'))
  document.body.dataset.matrix='passed';
 """
 with tempfile.TemporaryDirectory() as d:
@@ -52,4 +52,4 @@ with tempfile.TemporaryDirectory() as d:
                      capture_output=True,timeout=40)
     if r.returncode or b'data-matrix="passed"' not in r.stdout:
         raise RuntimeError(('bench',r.stderr[-250:]))
-    print('Chrome 329 desktop cases listed, blank record rejected')
+    print('Chrome 346 desktop cases listed, blank record rejected')

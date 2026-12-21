@@ -49,13 +49,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as api:
     expect(page.locator('#save')).to_be_disabled()
     page.set_input_files('#restore',session)
     expect(page.locator('#restored')).to_contain_text('recusada')
-    expect(page.locator('#progress')).to_contain_text('6 de 329')
+    expect(page.locator('#progress')).to_contain_text('6 de 346')
     page.goto(url+'?test=atomic')
     rows[-1]['SHA256']='invalid'
     session.write_text(json.dumps(rows))
     page.set_input_files('#restore',session)
     expect(page.locator('#restored')).to_contain_text('recusada')
-    expect(page.locator('#progress')).to_contain_text('0 de 329')
+    expect(page.locator('#progress')).to_contain_text('0 de 346')
     assert not errors,errors
     browser.close()
 print('PASS Chrome: 6 synthetic sessions in one batch, export, SHA-256, restore, duplicate and invalid records')

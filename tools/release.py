@@ -11,7 +11,7 @@ def release(directory):
     evidence=Path(directory).resolve(strict=True)
     require(evidence.is_dir() and not evidence.is_relative_to(ROOT),'Usar pasta externa')
     rows=read('gestao/registros/g2_casos.json')+read('gestao/registros/ensaios.json')
-    require(len(rows)==329,'Casos incompletos')
+    require(len(rows)==346,'Casos incompletos')
     for row in rows:
         attachment(evidence,row)
     require(all(x['estado']=='CONCLUIDO' for x in read('gestao/entregas.json')

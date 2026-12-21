@@ -88,7 +88,24 @@ for env in ('E01','E02'):
 for linha in casos.values():
     if linha['Status funcional']!='PENDENTE':
         comprovar(linha)
-exigir(len(casos)==37,'Piloto')
+exigir(len(casos)==54,'Piloto')
+revisao=ler('revisao-r4')
+exigir('CTX-004' in revisao['reservados'] and 'CTX-004' not in casos,'ID reservado')
+for env in ('E01','E02'):
+    grupo={k:v for k,v in casos.items() if v['Ambiente']==env}
+    exigir(len(grupo)==27,env)
+    for numero in ('001','002','003','005','006'):
+        ref=casos['CTX-'+numero]
+        par=grupo[('CTX-' if env=='E01' else 'CTX-E02-')+numero]
+        contexto=ref['Contexto']
+        if env=='E02':
+            contexto=contexto.replace('PT-BR','EN-US').replace('ABNT2','US')
+        exigir(par['Contexto']==contexto and all(ref[k]==par[k] for k in ('Atalho ID','Teclas US')),numero)
+    for n,key in enumerate('HNAMWR',67):
+        linha=grupo[f'RIB-{env}-{n:03}']
+        sid=f'SCT-XLS-WIN-{n:03}'
+        exigir(linha['Atalho ID']==sid and linha['Teclas US']=='Alt+'+key and
+               linha['Contexto']==revisao['faixa'][sid],sid)
 ambientes={'G3':('E01','E02'),'G4':('E03','E04')}
 planos={}
 for gate, perfis in ambientes.items():
@@ -120,7 +137,7 @@ for i in range(1,5):
         if i==1:
             exigir(all(x['Decisão'] in ('RESOLVIDO','ENCAMINHADO_G2') and all(isinstance(x.get(c),str) and x[c].strip() for c in ('Parecer','Responsável','Evidência')) for x in riscos.values()),key)
         else:
-            exigir(len(linhas)==(37 if i==2 else 146) and all(
+            exigir(len(linhas)==(54 if i==2 else 146) and all(
                    x['Status funcional']=='PASSOU' for x in linhas.values()),key)
             exigir(all(g['Aprovação'].strip().casefold()!=x['Executor'].strip().casefold()
                        for x in linhas.values()),'Autoaprovação')
