@@ -23,6 +23,7 @@ print('4 independent exercise answers checked')
 
 with tempfile.TemporaryDirectory() as d:
     sandbox=Path(d)
+    shutil.copytree('docs',sandbox/'docs')
     shutil.copytree('gestao',sandbox/'gestao')
     shutil.copytree('products/shortcuts',sandbox/'products/shortcuts')
     files=sandbox/'gestao/registros'
@@ -61,6 +62,19 @@ with tempfile.TemporaryDirectory() as d:
         next(t for t in items if t['id']=='E05')[field]=value
         plan.write_text(json.dumps(items))
         exercise(error)
+    for ref, error in [('docs/ausente.md#e01','Arquivo de evidência'),
+                       ('docs/execucao.md#e09','Seção de evidência'),
+                       ('../externo.md','Arquivo de evidência')]:
+        items=json.loads(original)
+        next(t for t in items if t['id']=='E01')['evidencia']=ref
+        plan.write_text(json.dumps(items))
+        exercise(error)
     plan.write_text(original)
+    doc=sandbox/'docs/execucao.md'
+    text=doc.read_text()
+    doc.write_text(text.replace('## E01','## Removida'))
+    exercise('Seção de evidência')
+    doc.write_text(text)
     exercise()
+    print('Evidence file and section checks passed')
 print('Invalid weights and stale G2 description rejected')

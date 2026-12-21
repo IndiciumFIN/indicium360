@@ -16,6 +16,10 @@ jobs:
           persist-credentials: false
       - name: Conferir exemplos em diretórios temporários no Windows
         run: py -3.12 -B tests/python_examples.py
+      - name: Conferir os 38 exemplos originais no Windows descartável
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: py -3.12 -B tests/python_examples.py --native-windows
   offline:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
