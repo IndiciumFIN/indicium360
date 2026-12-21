@@ -10,3 +10,7 @@ Leia antes de qualquer alteração. O controle é verificado pelo CI e pela revi
 6. **Conclusão exige evidência** no formato `arquivo:`, `pr:`, `run:` ou `registro:`, e as dependências concluídas.
 7. **Antes de abrir o PR**, rode `python3 -B tools/atividades.py validar` e `python3 -B tests/atividades.py`.
 8. Dúvida sobre escopo, critério ou decisão que cabe a pessoa: pare e pergunte no PR. Não amplie o escopo para fazer a atividade caber.
+
+## Proposta de transição — autorização do proprietário
+
+DRAFT — vinculada às issues #5 e #6. A autorização expressa do proprietário para preparar esta mudança não constitui aprovação independente, aceite de gate ou evidência de teste. A implantação exige revisão dos validadores e homologação. O register versionado deverá preservar baseline, versões, hashes, destinos, resultados e evidências. A alteração de escopo e a criação de atividades devem ser formalizadas pelo proprietário antes da integração. Nenhuma regra vigente é revogada por esta proposta.
