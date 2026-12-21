@@ -10,7 +10,8 @@ with tempfile.TemporaryDirectory() as temp:
     snapshot=Path(temp)/'prior'
     snapshot.mkdir()
     tar=Path(temp)/'snapshot.tar'
-    subprocess.run(['git','archive','--output',str(tar),sha],check=True)
+    git_root=subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()
+    subprocess.run(['git','-C',git_root,'archive','--format=tar','--output',str(tar),sha],check=True)
     shutil.unpack_archive(tar,snapshot,filter='data')
     for command in [['sha256sum','-c','SHA256SUMS'],[sys.executable,'-B','tools/build.py'],
                     [sys.executable,'-B','tools/bench.py']]:
