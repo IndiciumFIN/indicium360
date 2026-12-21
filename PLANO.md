@@ -48,3 +48,9 @@ Na bancada, use **Retomar registros exportados** para selecionar um JSON exporta
 A conferência local e a pré-liberação usam o mesmo controle de arquivo. Conserve cada evidência diretamente na pasta privada com nome igual ao ID do caso e extensão opcional de 1 a 10 caracteres alfanuméricos. Limite de 20 MiB. Não use links simbólicos. Os registros públicos G3 e G4 precisam identificar Atalho ID e Ambiente pelo código curto E01, E02, E03 ou E04 conforme o roteiro. O JSON privado apresenta o idioma e layout por extenso. Não copie informações pessoais para o Git.
 
 Em G1, escolher um aprovador distinto de todos os responsáveis pelos pareceres. Registrar Decisão como RESOLVIDO ou ENCAMINHADO_G2, preencher Parecer, Responsável e Evidência por risco. Um encaminhamento só autoriza o ensaio contextual. A aprovação documental não comprova compatibilidade real.
+
+## Completude R6
+
+Execute `python3 -B gestao/validar.py` na raiz. A base são as doze entregas de gestao/entregas.json. Cada peso_pct é inteiro positivo e a soma deve ser 100. A proporção simples divide as entregas concluídas por 12. A ponderada soma os pesos das concluídas após validação do plano. Os pesos são a convenção de acompanhamento proposta na revisão de 21/12/2026, sem crédito parcial nem efeito sobre a decisão de publicação.
+
+O estado CONCLUIDO requer referência de evidência e dependências concluídas. E04 a E07 exigem ainda aprovação do respectivo gate. A conferência humana da suficiência das evidências permanece necessária. O validador verifica o piloto por ambiente e confronta a descrição de E05 com a matriz. Os ensaios preparados e as consultas simuladas não contam como execução no Excel.

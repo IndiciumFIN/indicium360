@@ -63,3 +63,9 @@ O pacote de prévia inclui apenas os dois documentos offline e o manifesto SHA25
 Em G1, o aprovador não pode ser o responsável por nenhum dos pareceres. O validador compara identificadores após remover espaços externos e normalizar maiúsculas. A confirmação da identidade continua humana. tests/review.py trabalha em cópia temporária e exercita aprovação sintética, autoaprovação, parecer vazio e falta de evidência.
 
 Os 38 exemplos Python têm verificações por identificador no catálogo fixado por hash. Elas conferem variáveis, saídas, arquivos ou propriedades de cada exemplo em Linux. O caso zip_longest demonstra alinhamento por posição e não deve ser interpretado como conciliação por chave. Os quatro gabaritos são recalculados em Python a partir de entradas sintéticas independentes. A execução nativa de SOMASES, CONT.SES e das duas consultas M continua pendente. Esta revisão não altera os HTML da R4 nem promove itens DRAFT.
+
+## R6 · portabilidade dos testes
+
+A suíte confere o hash do catálogo original. Para quatro exemplos com caminhos absolutos, troca os literais de unidade por caminhos relativos ao diretório temporário de cada processo, com separadores nativos. O fluxo inclui um trabalho Windows com Python 3.12. O resultado desse trabalho deve ser consultado por commit. Mesmo após sucesso, a execução comprova apenas os exemplos com entradas sintéticas e caminhos adaptados. Os diretórios corporativos e o Excel Desktop ficam fora do teste.
+
+[Log Linux da R5](https://github.com/IndiciumFIN/indicium360/actions/runs/50744790956/job/156588001276). A contagem de 73 desativações corresponde ao laço de tests/search.cjs sobre os registros compilados.

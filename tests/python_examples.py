@@ -3,17 +3,17 @@ import hashlib,json,sys,tempfile,subprocess,os
 from pathlib import Path
 
 catalog=Path('products/python/finance_python_core_catalog.v1.0.0.json')
-if os.name!='posix' or hashlib.sha256(catalog.read_bytes()).hexdigest()!='3de9bcc9ec25f7bc1d96311a09785ff8c6d3059897404ddceefe7d0ef7e9b4d8':
-    raise SystemExit('Requires reviewed snapshot on Linux')
-items=json.loads(catalog.read_text())['items']
+if hashlib.sha256(catalog.read_bytes()).hexdigest()!='3de9bcc9ec25f7bc1d96311a09785ff8c6d3059897404ddceefe7d0ef7e9b4d8':
+    raise SystemExit('Requires reviewed snapshot')
+items=json.loads(catalog.read_text(encoding='utf8'))['items']
 checks={
     'FIN-PY-JSON-LOAD-001': 'taxa_cambio == 5.1',
     'FIN-PY-JSON-DUMP-002': 'json.loads(Path("resultado.json").read_text()) == {"periodo":"2026-09","receita":1250000,"status":"validado"}',
-    'FIN-PY-OS-WALK-003': 'out == [r"C:\\Fechamento/sub/base.csv"]',
-    'FIN-PY-OS-GETENV-004': 'pasta_entrada == r"C:\\Finance\\Input" and ambiente == "QA"',
-    'FIN-PY-OS-MAKEDIRS-005': 'os.path.isdir(r"C:\\Finance\\Output\\2026-09\\reconciliacao")',
-    'FIN-PY-PATH-RGLOB-006': 'out == [r"C:\\Finance\\Input/mock.xlsx"]',
-    'FIN-PY-PATH-STAT-007': 'out == ["21","2023-11-14 22:13:20"]',
+    'FIN-PY-OS-WALK-003': "out == [str(_root/'Fechamento'/'sub'/'base.csv')]",
+    'FIN-PY-OS-GETENV-004': "pasta_entrada == str(_root/'Finance'/'Input') and ambiente == 'QA'",
+    'FIN-PY-OS-MAKEDIRS-005': "(_root/'Finance'/'Output'/'2026-09'/'reconciliacao').is_dir()",
+    'FIN-PY-PATH-RGLOB-006': "out == [str(_root/'Finance'/'Input'/'mock.xlsx')]",
+    'FIN-PY-PATH-STAT-007': 'out == ["21",str(datetime.fromtimestamp(1700000000))]',
     'FIN-PY-RE-FINDALL-008': 'centros == ["CC-1042","CC-1050"]',
     'FIN-PY-RE-SUB-009': 'limpa == "NF 00123 / Fornecedor-X"',
     'FIN-PY-UNICODE-010': 'out == ["sao jose servicos"] and normalizar("AÇÃO") == "acao"',
@@ -53,18 +53,28 @@ for x in items:
         root=Path(d)
         (root/'premissas.json').write_text('{"taxa_cambio":5.1}')
         (root/'relatorio.xlsx').write_bytes(b'fixture-for-stat-only')
-        (root/r'C:\Finance\Input').mkdir()
-        (root/r'C:\Finance\Input'/'mock.xlsx').touch()
-        (root/r'C:\Finance\Input'/'ignore.csv').touch()
-        (root/r'C:\Fechamento/sub').mkdir(parents=True)
-        (root/r'C:\Fechamento/sub/base.csv').touch()
+        inputs=root/'Finance'/'Input'
+        closing=root/'Fechamento'
+        output=root/'Finance'/'Output'/'2026-09'/'reconciliacao'
+        inputs.mkdir(parents=True)
+        (inputs/'mock.xlsx').touch()
+        (inputs/'ignore.csv').touch()
+        (closing/'sub').mkdir(parents=True)
+        (closing/'sub'/'base.csv').touch()
         os.utime(root/'relatorio.xlsx',(1700000000,1700000000))
         key=x['canonical_id']
-        code=("import io,sys\nsys.stdout=io.StringIO()\n"+x['python']['code_example']+
-              "\nout=sys.stdout.getvalue().splitlines()\nfrom math import isclose as close\n"+
-              "if not ("+checks[key]+"): raise AssertionError('Unexpected result')\n")
+        example=x['python']['code_example']
+        expected=checks[key]
+        for literal,target in [(r'C:\Finance\Input',inputs),(r'C:\Fechamento',closing),
+                               (r'C:\Finance\Output\2026-09\reconciliacao',output)]:
+            example=example.replace('r"'+literal+'"',repr(str(target.relative_to(root))))
+        if 'C:' in example:
+            raise ValueError('Unmapped drive path')
+        code=("import io,sys\nsys.stdout=io.StringIO()\n"+example+
+              "\nout=sys.stdout.getvalue().splitlines()\nfrom math import isclose as close\nfrom pathlib import Path\n_root=Path()\n"+
+              "if not ("+expected+"): raise AssertionError('Unexpected result')\n")
         p=subprocess.run([sys.executable,'-IS','-c',code],cwd=root,
-                         env={'FIN_ENV':'QA','TZ':'UTC'},capture_output=True,timeout=4)
+                         env={**{k:os.environ[k] for k in ('SystemRoot','WINDIR','TEMP','TMP') if k in os.environ},'FIN_ENV':'QA','TZ':'UTC'},capture_output=True,timeout=4)
         if p.returncode:
             raise RuntimeError((key,p.stderr[-300:]))
 print(len(items),'semantic checks passed with synthetic inputs')

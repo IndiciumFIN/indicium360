@@ -27,6 +27,9 @@ for p in (base, root / "homologacao"):
         exigir(f.suffix.lower() not in {".xls", ".xlsx", ".xlsb", ".xlsm", ".ods"}, str(f))
 
 itens = indexar(ler("entregas"), "id")
+exigir(set(itens)=={f"E{i:02}" for i in range(1,13)}, "Escopo E01–E12")
+exigir(all(type(t.get("peso_pct")) is int and t["peso_pct"]>0 for t in itens.values())
+       and sum(t["peso_pct"] for t in itens.values())==100, "Pesos inválidos")
 vistos = set()
 for codigo, item in itens.items():
     exigir(set(item["depende"]) <= vistos, f"Dependência ausente ou fora de ordem em {codigo}")
@@ -37,7 +40,7 @@ for codigo, item in itens.items():
         exigir(item["evidencia"] and all(itens[d]["estado"] == "CONCLUIDO"
                for d in item["depende"]), f"Conclusão sem evidência ou dependência em {codigo}")
     vistos.add(codigo)
-print("Entregas concluídas no plano:", sum(t["estado"] == "CONCLUIDO" for t in itens.values()), "/", len(itens))
+
 
 g1 = indexar(ler("registros/matriz_g1"), "Verificação")
 riscos = indexar(ler("registros/riscos"), "ID")
@@ -93,7 +96,8 @@ revisao=ler('revisao-r4')
 exigir('CTX-004' in revisao['reservados'] and 'CTX-004' not in casos,'ID reservado')
 for env in ('E01','E02'):
     grupo={k:v for k,v in casos.items() if v['Ambiente']==env}
-    exigir(len(grupo)==27,env)
+    exigir(len(grupo)==27 and sum(x["Tipo"]=="BASICO" for x in grupo.values())==15
+           and sum(x["Tipo"]=="CONTEXTO" for x in grupo.values())==12, "Composição G2 "+env)
     for numero in ('001','002','003','005','006'):
         ref=casos['CTX-'+numero]
         par=grupo[('CTX-' if env=='E01' else 'CTX-E02-')+numero]
@@ -145,3 +149,13 @@ for i in range(1,5):
                        for x in linhas.values()),'Autoaprovação')
     exigir(itens[f'E0{i+3}']['estado']!='CONCLUIDO' or g['Status']=='APROVADO',key)
     print(key,g['Status'],len(linhas) if i>2 else '')
+
+basicos=sum(x["Tipo"]=="BASICO" for x in casos.values())
+contextos=len(casos)-basicos
+exigir(f"{basicos} testes básicos e {contextos} contextuais" in itens["E05"]["entrega"]
+       and f"{len(casos)} resultados aprovados" in itens["E05"]["aceite"],"Descrição E05 divergente")
+fechadas=[t for t in itens.values() if t["estado"]=="CONCLUIDO"]
+print("Entregas concluídas no plano:",len(fechadas),"/",len(itens),f"({len(fechadas)/len(itens):.2%})")
+print("Completude ponderada:",str(sum(t["peso_pct"] for t in fechadas))+"%",
+      "·",", ".join(t["id"] for t in fechadas))
+print("G2 básicos e contextuais:",basicos,contextos)

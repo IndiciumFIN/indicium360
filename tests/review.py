@@ -50,4 +50,17 @@ with tempfile.TemporaryDirectory() as d:
     risks[0]['Parecer']='teste'
     gate['Evidência']=None
     exercise('ValueError: G1')
-print('G1 synthetic review accepted, self-review and two incomplete approvals rejected')
+    print('G1 synthetic review accepted, self-review and two incomplete approvals rejected')
+
+    gate['Status']='PENDENTE'
+    plan=sandbox/'gestao/entregas.json'
+    original=plan.read_text()
+    for field,value,error in [('peso_pct',0,'Pesos inválidos'),('peso_pct',True,'Pesos inválidos'),
+                              ('peso_pct',11,'Pesos inválidos'),('entrega','30 testes básicos e sete contextuais','Descrição E05')]:
+        items=json.loads(original)
+        next(t for t in items if t['id']=='E05')[field]=value
+        plan.write_text(json.dumps(items))
+        exercise(error)
+    plan.write_text(original)
+    exercise()
+print('Invalid weights and stale G2 description rejected')

@@ -7,7 +7,8 @@
     "entrega": "Reconciliar 73 atalhos, ações, vínculos, teclas e evidências com fonte e data",
     "aceite": "Referências resolvidas, identificadores únicos, revisão das 146 linhas e registro de divergências",
     "estado": "CONCLUIDO",
-    "evidencia": "docs/execucao.md#e01"
+    "evidencia": "docs/execucao.md#e01",
+    "peso_pct": 8
   },
   {
     "id": "E02",
@@ -17,7 +18,8 @@
     "entrega": "Excluir inativos da consulta, navegação, relacionados e atalhos diretos",
     "aceite": "Nenhum dos 73 inativos simulados aparece. Preservar 20 acertos por versão suportada e duas buscas negativas",
     "estado": "CONCLUIDO",
-    "evidencia": "docs/execucao.md#e02"
+    "evidencia": "docs/execucao.md#e02",
+    "peso_pct": 7
   },
   {
     "id": "E03",
@@ -30,7 +32,8 @@
     "entrega": "Separar idioma da interface, idioma do aplicativo, teclado e contexto",
     "aceite": "Exibir variante e aviso ou abster-se quando incerto. IA limitada a intenção, sem gerar teclas. Testar Ctrl+A, F4 e Ctrl+F5",
     "estado": "CONCLUIDO",
-    "evidencia": "docs/execucao.md#e03"
+    "evidencia": "docs/execucao.md#e03",
+    "peso_pct": 8
   },
   {
     "id": "E04",
@@ -43,7 +46,8 @@
     "aceite": "Registrar disposição, responsável e evidência de cada risco. Encaminhar ensaios contextuais ao piloto. Aprovação documental explícita",
     "estado": "EM_CURSO",
     "evidencia": null,
-    "evidencia_tecnica": "docs/execucao.md"
+    "evidencia_tecnica": "docs/execucao.md",
+    "peso_pct": 10
   },
   {
     "id": "E05",
@@ -52,10 +56,11 @@
     "depende": [
       "E04"
     ],
-    "entrega": "G2. Executar 30 testes básicos e sete contextuais no Excel Desktop",
+    "entrega": "G2. Executar 30 testes básicos e 24 contextuais no Excel Desktop",
     "aceite": "54 resultados aprovados com versão, idioma, executor, observado, arquivo e SHA-256. Resolver bloqueios e obter aprovação",
     "estado": "BLOQUEADO",
-    "evidencia": null
+    "evidencia": null,
+    "peso_pct": 10
   },
   {
     "id": "E06",
@@ -67,7 +72,8 @@
     "entrega": "G3. Executar matriz completa dos 73 atalhos nos dois ambientes nativos",
     "aceite": "146 combinações únicas aprovadas com evidência por caso e revisão independente",
     "estado": "BLOQUEADO",
-    "evidencia": null
+    "evidencia": null,
+    "peso_pct": 13
   },
   {
     "id": "E07",
@@ -79,7 +85,8 @@
     "entrega": "G4. Cruzar idiomas e teclados, validar compatibilidade",
     "aceite": "146 casos cruzados com evidência, exceções delimitadas e decisão explícita antes da liberação",
     "estado": "BLOQUEADO",
-    "evidencia": null
+    "evidencia": null,
+    "peso_pct": 12
   },
   {
     "id": "E08",
@@ -92,7 +99,8 @@
     "aceite": "Fluxo de consulta e detalhes sem mouse, sem perda de contexto. Registrar navegador, métricas, falhas e reteste",
     "estado": "EM_CURSO",
     "evidencia": null,
-    "evidencia_tecnica": "docs/execucao.md"
+    "evidencia_tecnica": "docs/execucao.md",
+    "peso_pct": 8
   },
   {
     "id": "E09",
@@ -104,7 +112,8 @@
     "entrega": "Validar privacidade, integridade, versões, dependências e empacotamento",
     "aceite": "Consulta sem dados privados, sem envio não previsto. Reproduzir pacote, conferir hashes e restaurar versão anterior",
     "estado": "CONCLUIDO",
-    "evidencia": "docs/execucao.md#e09"
+    "evidencia": "docs/execucao.md#e09",
+    "peso_pct": 7
   },
   {
     "id": "E10",
@@ -118,7 +127,8 @@
     "entrega": "Decidir liberação, monitorar buscas sem resultado e regressões",
     "aceite": "Aceite registrado, matriz de compatibilidade publicada, responsável por incidentes e teste de reversão",
     "estado": "BLOQUEADO",
-    "evidencia": null
+    "evidencia": null,
+    "peso_pct": 7
   },
   {
     "id": "E11",
@@ -132,7 +142,8 @@
     "estado": "PENDENTE",
     "evidencia": null,
     "prototipo": "LABORATORIO_SEPARADO",
-    "evidencia_tecnica": "docs/execucao.md#laboratorio"
+    "evidencia_tecnica": "docs/execucao.md#laboratorio",
+    "peso_pct": 5
   },
   {
     "id": "E12",
@@ -146,6 +157,7 @@
     "estado": "PENDENTE",
     "evidencia": null,
     "prototipo": "LABORATORIO_SEPARADO",
-    "evidencia_tecnica": "docs/execucao.md#laboratorio"
+    "evidencia_tecnica": "docs/execucao.md#laboratorio",
+    "peso_pct": 5
   }
 ]
