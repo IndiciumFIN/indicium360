@@ -1,0 +1,1072 @@
+{
+  "schema_version": "1.0.0",
+  "audit_commit": "ce11584347faaafd2d9b03a87fd6f745899ed796",
+  "source_commit": "2f903838a0b8883837bbc78022d881450c49b263",
+  "scope": "efx/",
+  "status": "HOLD",
+  "findings": [
+    {
+      "id": "AUD-001",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-002",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-003",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-004",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-005",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-006",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-007",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-008",
+      "status": "OPEN"
+    },
+    {
+      "id": "AUD-009",
+      "status": "OPEN"
+    }
+  ],
+  "lots": [
+    {
+      "id": "AUD-R01",
+      "title": "Reconcile trees",
+      "status": "EVIDENCE_RECORDED_NOT_CERTIFIED"
+    },
+    {
+      "id": "AUD-R02",
+      "title": "Namespace kernel",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R03",
+      "title": "Investigate CI",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R04",
+      "title": "Activate scoped workflows",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R05",
+      "title": "Baseline and ledger",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R06",
+      "title": "Cross-project isolation",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R07",
+      "title": "Master register",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R08",
+      "title": "Complete registers",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R09",
+      "title": "Semantic integrity",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R10",
+      "title": "Git governance",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R11",
+      "title": "Supersession",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R12",
+      "title": "Single maintainer",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R13",
+      "title": "Test coverage",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R14",
+      "title": "Catalog and licensing",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R15",
+      "title": "Functional gates",
+      "status": "PENDING"
+    },
+    {
+      "id": "AUD-R16",
+      "title": "Final audit",
+      "status": "PENDING"
+    }
+  ],
+  "baseline": {
+    "commit": "ce11584347faaafd2d9b03a87fd6f745899ed796",
+    "entries": [
+      {
+        "path": "efx/.gitattributes",
+        "sha": "b890a7f6ac534d87773281ef15f38a83f324f3ac",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/CODEOWNERS",
+        "sha": "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/ISSUE_TEMPLATE/atividade.yml",
+        "sha": "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/pull_request_template.md",
+        "sha": "20782f63bd7c86fe89b205e1822e385b73512b7e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/workflows/atividades.yml",
+        "sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/workflows/efx-register.yml",
+        "sha": "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.github/workflows/efx.yml",
+        "sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/.gitignore",
+        "sha": "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/AGENTS.md",
+        "sha": "1338f4b88529793e6f2404cbf7a0ac77df0742ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/CLAUDE.md",
+        "sha": "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/PLANO.md",
+        "sha": "fc6c7177fa71c5ef2d99f2af81eca74d29467a3b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/README.md",
+        "sha": "74e97b3ee7593f6b5788cdb747e901afcbcfbf38",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/SHA256SUMS",
+        "sha": "105e5a0025e599fa8cc80840e14e4202c35966b5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/diagnostico-legado.cjs",
+        "sha": "dda9de91c3cf58bd5851892d82f988c6cc6b3838",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/excel/Excel_Shortcuts_Atomizado_Integridade_v1.0.0.zip",
+        "sha": "43d204ae823a626716e76ae5df693f28e918721a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/excel/Excel_Shortcuts_Step1_MVP_v0.9.zip",
+        "sha": "ca66a9b522282793bd1ce23e8d2311d8bdb72b41",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/excel/Excel_Shortcuts_Visualizacao_Auditada_v1.0.0.html.txt",
+        "sha": "0b3dc76092bc003a76dc7bbd8c5fdc5a014593b9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/excel/excel-shortcuts-mvp-v0.9.html.txt",
+        "sha": "15d1c206b909d980b2570aae8fa7f4ba43934ca4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/homologacao/Excel_Shortcuts_Relatorio_Integridade_v1.0.0.json",
+        "sha": "22470ac8e748559e59b86f493e6ae9bdce3926ce",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/origem.json",
+        "sha": "91141a90673434a0bdc76832cb67f32a6c645927",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/archive/plano-anterior.md",
+        "sha": "04b1b6d0ca656cd5f095c3b1b9647eb063ce3298",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/design/Painel EFX - Guia de Duplicatas no Excel.png",
+        "sha": "00f68c0efa94e304b3115b31cde0186750d428e7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/design/Painel EFX Excel em Tons Neutros.png",
+        "sha": "aba3517a656ef99091df4968e54614b03422a49d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/docs/controle-atividades.md",
+        "sha": "dca7cd015e54fa873dbdba159261bd9ec65dc230",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/docs/execucao.md",
+        "sha": "8b9e0275bccdb14657f34608e65422a2d4c3472f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/atividades.json",
+        "sha": "a351bbfdcda1b3442e38f249d91b8c0e88877bfe",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/entregas.json",
+        "sha": "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
+        "sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.1.0.json",
+        "sha": "3a050c8783e1a53e1ab8bcaeeeecf196b2bf4dfb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.10.0.json",
+        "sha": "161fc628941d054f599649a20e60aed1797ee6ad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.11.0.json",
+        "sha": "cc3bb9d7df4f7e3d9adb0662de9f4fd0a5ba3275",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.2.0.json",
+        "sha": "4e75f6987481c43fa6f5c5837eaf34fb966b17eb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.3.0.json",
+        "sha": "9f7816e8c975af738ba5ab5519240e24b69fe2cb",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.4.0.json",
+        "sha": "1ee181b1c36e86e29f30cd2f2240a458eef4b900",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.5.0.json",
+        "sha": "52991db19f6a697e41a3e1ba8921c16d3de15054",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.6.0.json",
+        "sha": "a263b2366fbc1ac09d145f595eedee5ba1d77fde",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.7.0.json",
+        "sha": "21e70c2eb5d7da3c40523bd1dd4d2d2f3d264640",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.8.0.json",
+        "sha": "40edee7c7853b498b142d986863d9777cb5d3ac1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/baseline.v0.9.0.json",
+        "sha": "910f3d51f4a8df2e646ed5e5a202f023cd219d80",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.1.0.json",
+        "sha": "92eac5feb3a8ad07be894dbf28bb75bd2cbb0fd3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.10.0.json",
+        "sha": "58ff57ac000f159dca4bdb759d2316232dc53185",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.11.0.json",
+        "sha": "c15826bab6c574017cc89d5676ddc68320f7e8e3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.12.0.json",
+        "sha": "c040b04769a60f50626957398ef7cae8da3d5204",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.13.0.json",
+        "sha": "9c79c7edcd980edee9e04c4a81faedb97f80c809",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.14.0.json",
+        "sha": "42d250b146237d5c88f7c5f965c89df6b33126ae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.15.0.json",
+        "sha": "6af75e7410b42ed4d805ea614421156ae728da95",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.16.0.json",
+        "sha": "4ec043547f53d9d85fb9bf33266bb434fc077d53",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.17.0.json",
+        "sha": "e024edf35a84064d1fc6fee80200508af9ad56ea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.18.0.json",
+        "sha": "e315d7c03b6f6a65b9b85c86d74e7bc02d4ac64f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.19.0.json",
+        "sha": "33153c7707363d8fbd078bc2f444f3561507d6fc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.2.0.json",
+        "sha": "a30945c512458ba8098291725b6398b619b2de0d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.20.0.json",
+        "sha": "1fe84d911c79ca84044c3eef3e86d8d8fd87ebe0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.21.0.json",
+        "sha": "56bbcc7401289ee2013bf34f41aff07c87b62a57",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.22.0.json",
+        "sha": "ee30cd354430b9d80b8828f57aec7deb0a16c9e9",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.23.0.json",
+        "sha": "3d04744a57178049d8507081d79aebf7d5fcd839",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.24.0.json",
+        "sha": "f1c050411149fbdf49309276fad980b876de6624",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.25.0.json",
+        "sha": "600d7c45dc10fc6d01860e096170c010515a8600",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.26.0.json",
+        "sha": "6cc8fe0db549bbe259d203fe27ec656e2d10ba30",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.27.0.json",
+        "sha": "255b398272b56b02fc9bcbe89e937a076d7f886f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.28.0.json",
+        "sha": "f06dd6d93b210f957e53b61e28b017f03a067379",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.29.0.json",
+        "sha": "5d56a8ad9f433666b3bbc1dfe7921d49abb7eac3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.3.0.json",
+        "sha": "8a9c90dac91c3c7be32208884a7fe21c6515c66e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.30.0.json",
+        "sha": "45e27fd128dc707f3a4ad5bba9cecc3f626a33aa",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.31.0.json",
+        "sha": "d71b4528b95ec3adc579999ae2035714829fe143",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.4.0.json",
+        "sha": "0142ffcc356b2ea98e793f4de8e617eb08a2ca24",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.5.0.json",
+        "sha": "e02cf25005298068b064b7d5b938e56c34806bee",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.6.0.json",
+        "sha": "43e05f5a168aa5028b1e5538d64f4e56e94e5522",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.7.0.json",
+        "sha": "39354a04e1c0fda3904d843c042d59499535aeb7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.8.0.json",
+        "sha": "f4416b72255cad55fd74b64cb54fe3c9d8909f84",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/commits.v0.9.0.json",
+        "sha": "eca22036d78a152a2f4e87d2db7d8a0a2af170bf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/git-governance.v0.1.0.json",
+        "sha": "c967fd3aef2069b6fe3ac02f953119500e29d2ca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/git-governance.v0.2.0.json",
+        "sha": "6bcc5c279141ee27728acc9fb317b5497fd7e13b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/git-governance.v0.3.0.json",
+        "sha": "c6e9fa69cb06216241ed8046db2d08eea281d6df",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+        "sha": "e0848a3b05e24164e4ad02c834471b4277820108",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/master.v0.1.0.json",
+        "sha": "a47bd63aa029aeba691b0c2c8ad67d21403dc99b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+        "sha": "302ca5756b6741f6c343213abf48715ac628db78",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/planning.v0.1.0.json",
+        "sha": "67ebaa1c8a92977a3459b69a8705297ebbbbf67a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/planning.v0.2.0.json",
+        "sha": "0bd7ae785f1fac5d8f6b8a814d71ae1e4011928f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/planning.v0.3.0.json",
+        "sha": "390233b388be0b489d48c25ab65f1f7912f115ad",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/position.v0.1.0.json",
+        "sha": "34771a31be2d1c81053fa90e04703caee1c5f727",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/position.v0.2.0.json",
+        "sha": "c66056e99ad906f096d77e1ffff20169c7793d56",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/position.v0.3.0.json",
+        "sha": "f412b2e69d894900cf84c8f79e86e2fea75cea94",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/repository-inventory.v0.1.0.json",
+        "sha": "d5b2a2c94d3ae8a02e8f9e4c3e25d12a3ca2484c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/repository-inventory.v0.2.0.json",
+        "sha": "1c3c9e6aa6e70d19e17dddd11c894e467f19b1e5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/normalizacao/register/work-status.v0.1.0.json",
+        "sha": "d07c42f5d0eafc36268e9e02142a68d454898717",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/origem/microtarefas-v0.5.0.json",
+        "sha": "15640e8315c795a026115ac9ac39f96a4cb30f7e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/origem/v0.3.0.json",
+        "sha": "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/origem/v0.4.0.json",
+        "sha": "afe947029a468ee63d9c7bf77a80057446dca816",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/origem/v0.5.0.json",
+        "sha": "acdfade152391ea5f5a5eb214c74eef2feb12279",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/ensaios.json",
+        "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/fontes.json",
+        "sha": "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/g2_casos.json",
+        "sha": "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/g2_fontes.json",
+        "sha": "341372504421d4e77680ebd7bc3f592191e016d0",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/g3_casos.json",
+        "sha": "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/g4_casos.json",
+        "sha": "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/gates.json",
+        "sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/matriz_g1.json",
+        "sha": "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/registros/riscos.json",
+        "sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/revisao-r4.json",
+        "sha": "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/gestao/validar.py",
+        "sha": "b4a3c0896866966335fc85fd28135e4ac40864a8",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/platform/app.js",
+        "sha": "7d913dbed7f495751fc43e56420aaa5917087cc7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/platform/bench.html",
+        "sha": "c799a059563b1dedf2c64c01c85ee71942248117",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/platform/bench.js",
+        "sha": "40a8f0996bb11a9991825c41271235fde2b86901",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/platform/page.html",
+        "sha": "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/learning/lessons.json",
+        "sha": "e5b71e232fe565492011b5cb46e5b16a4b806d86",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/python/finance_python_command.schema.json",
+        "sha": "a8627df8dca6ccfb99e150ec863e57474527b035",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/python/finance_python_core_catalog.v1.0.0.json",
+        "sha": "a7a01ac9930963ac1f7d70e01874b25241295aca",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/python/finance_python_core_guide.v1.0.0.md",
+        "sha": "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/actions.json",
+        "sha": "49beb518f77c575384d1815892b20efac1146998",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/bindings.json",
+        "sha": "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/engine.js",
+        "sha": "c01fe145f740307fd4f16e61f27540016f394478",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/evidence.json",
+        "sha": "69619f054ff7790ee2516c450e57eaed633d771a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/key_sequences.json",
+        "sha": "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/localized_variants.json",
+        "sha": "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/shortcuts.json",
+        "sha": "f12a120da081b0a9396e296c3b5536a567255ecd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/products/shortcuts/sources.json",
+        "sha": "481828be7d8b7a25afe47168167eaa9cec63788c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/accessibility.py",
+        "sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/atividades.py",
+        "sha": "460a1b838f9a01424f9f57593d58134696d41904",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/browser.py",
+        "sha": "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/dom.cjs",
+        "sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/integrity.py",
+        "sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/matrix.cjs",
+        "sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/normalizacao_git_policy.py",
+        "sha": "432cafa33591dd93e00d2cc6de78bb7682a0f388",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/normalizacao_inventory.py",
+        "sha": "20b78160a5c405b70658239e04d8097177be887b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/normalizacao_lifecycle.py",
+        "sha": "b055c846bb14476bfa3f1ce89a70f9ab98b1f73c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/normalizacao_register.py",
+        "sha": "987a802762f48fb5b3ed5107951661313444cc53",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/normalizacao_regression.py",
+        "sha": "5f7b3d340eb1bb91ac55a361c339cf5ac5ebd57c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/python_examples.py",
+        "sha": "6a60adeb4365a597eb704f8f622cceeb1b69326e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/queries.json",
+        "sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/restore.py",
+        "sha": "e6f7003f4fff6158382ebf12e002ad3a8765660a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/review.py",
+        "sha": "e26bbf17aee65f9a7109638a1eb9fa844b356054",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/roundtrip.py",
+        "sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tests/search.cjs",
+        "sha": "5e950b2102e450ebba700e4447709ff3714bc6be",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/atividades.py",
+        "sha": "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/bench.py",
+        "sha": "3994391221fa56c7b3a35533f39e2236f2066808",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/build.py",
+        "sha": "012c96cffca1115091524dc3babbd2cb95ff9837",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/catalog.py",
+        "sha": "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/check.py",
+        "sha": "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/ci-requirements.txt",
+        "sha": "94f8e9e8b9c729aff584b231f063aca39aa97dd7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/evidence.py",
+        "sha": "cd0851a1ce947281458fa8fdb76dc310638591f2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/matrix.py",
+        "sha": "35a9ab5c867b3f9b831655445942d07787055c7d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/candidates.py",
+        "sha": "5637ceda9b1d9405e6508cc61001f2f5eee78632",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/check_inventory.py",
+        "sha": "688626120e58219d525b411939e0b69a6807cbcf",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/current_position.py",
+        "sha": "d212f27703d05606fbba0f73b1208215e118b0bd",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/enrich_register.py",
+        "sha": "aac091c6379cf7237b53bb16f7aa27096e877789",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/git_state.py",
+        "sha": "317cffc77573c28fbeab7119b8c463812c72e734",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/kernel.py",
+        "sha": "a7f3af12eb2828078860b36ce64dabe96b9ea63e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/lifecycle.py",
+        "sha": "6b976846588699eef5fb62c75a32996931a02b77",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/regression.py",
+        "sha": "fa95ed16b91a951ea37ebaf57b97ab3a9de84e9d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/validate_git_policy.py",
+        "sha": "eaa3d5d757db8d7ebc85619682bbb25312bc55ea",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/validate_metamodel.py",
+        "sha": "47ffc68d135443c855d54d4c533ae33b5b161d70",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/normalizacao/validate_register.py",
+        "sha": "ddfa69316ef781fb08020510b67b594a331418a2",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/package_preview.py",
+        "sha": "07a06181a5c8e763eacc5bdba16b8cd20dcb8cd7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/release.py",
+        "sha": "886945e9ab9af1219b27c2af0e40716478deb855",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/session.py",
+        "sha": "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
+        "mode": "100644",
+        "type": "blob"
+      },
+      {
+        "path": "efx/tools/verify_session.py",
+        "sha": "6cfee3f9330e19da94dcc11c1178a018c177d928",
+        "mode": "100644",
+        "type": "blob"
+      }
+    ]
+  },
+  "limitations": [
+    "Static audit; no certification",
+    "Original CI failure unresolved"
+  ]
+}
