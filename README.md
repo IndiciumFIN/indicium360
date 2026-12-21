@@ -41,5 +41,3 @@ O painel G1 do PMO v0.5.0 e as microtarefas D04, D06 e D07 são históricos. As 
 Os 73 atalhos representam ações. F4 se repete em contextos distintos. Das 72 sequências US únicas, a união com cinco variantes pt-BR ganha Ctrl+N e Ctrl+Alt+T, totalizando 74. As alternativas Ctrl+2 e Ctrl+Alt+N para negrito e Ctrl+4 para sublinhado aparecem como ressalvas. A promoção a tecla canônica depende de ensaio e revisão. Ver [decisões](gestao/revisao-r4.json).
 
 O piloto tem 27 casos por ambiente, com 15 básicos, cinco contextos de F4, Ctrl+A, Alt+= e hora atual, um Ctrl+F5 e seis guias da faixa. CTX-004 permanece reservado sem justificativa histórica disponível. Para Alt+H, N, A, M, W e R, registrar a tecla exibida, o nome local da guia e a guia efetivamente aberta em cada ambiente. G2, G3 e G4 somam 346 casos planejados. Nenhum teste automatizado concede aceite funcional.
-
-Controle de atividades por PR: [docs/controle-atividades.md](docs/controle-atividades.md) e [gestao/atividades.json](gestao/atividades.json). Agentes de IA seguem [AGENTS.md](AGENTS.md).
