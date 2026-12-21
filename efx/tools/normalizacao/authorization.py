@@ -11,3 +11,11 @@ def validate_scope(message, paths, policy):
         return ["unknown or duplicate activity"]
     allowed = [pattern for i in ids for pattern in policy["activities"][i]]
     return ["unauthorized path: "+p for p in sorted(paths) if not any(fnmatchcase(p, pattern) for pattern in allowed)]
+
+def validate_remediation(message, paths, policy, governed):
+    if message.startswith("M02: "):
+        if not governed or not re.search(r"^Activities: (?:[^\n]+, *)?AUD-R07(?:,|$)", message, re.M):
+            return ["M02 requires governed Master Register activity"]
+    elif not message.startswith(("AUD-R", "M01")):
+        return ["missing remediation activity"]
+    return validate_scope(message, paths, policy) if governed else []

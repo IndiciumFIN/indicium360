@@ -8,7 +8,7 @@ from current_position import position
 from validate_git_policy import validate as validate_policy
 from validate_metamodel import validate as validate_model
 from git_state import collect, reconcile
-from authorization import validate_scope
+from authorization import validate_remediation
 
 def latest(register, family):
     files = sorted(register.glob(family+".v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
@@ -97,11 +97,10 @@ def verify(root):
                 continue
             if paths - scoped:
                 ledger_errors.append("mixed project commit: "+sha)
-            if not (message.startswith("AUD-R") or message.startswith("M01")):
-                ledger_errors.append("missing remediation activity: "+sha)
+            errors = validate_remediation(message, paths, auth, sha in governed)
+            if errors:
+                ledger_errors.extend(sha + ": " + error for error in errors)
                 continue
-            if sha in governed:
-                ledger_errors.extend(validate_scope(message, paths, auth))
             historical = {e["path"]:e for e in position(root,sha)["entries"]}
             for path in scoped:
                 if not path.startswith(prefix):

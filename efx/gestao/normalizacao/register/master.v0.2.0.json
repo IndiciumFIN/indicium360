@@ -48,7 +48,7 @@
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
       "git_blob_sha": "cc3bb9d7df4f7e3d9adb0662de9f4fd0a5ba3275",
-      "selector": null,
+      "selector": "artifacts",
       "coverage": "PARTIAL_UNVERIFIED"
     },
     {
@@ -77,7 +77,9 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "tests",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-09",
@@ -85,7 +87,9 @@
       "source_path": "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108"
+      "git_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108",
+      "selector": "incidents",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-10",
@@ -132,14 +136,21 @@
       "name": "Certificações",
       "source_path": null,
       "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "certification": "NAO_CERTIFICADO",
+      "gap": "Nenhum registro específico de certificação identificado. Exigir certificado e evidência independente."
     },
     {
       "id": "REG-15",
       "name": "Aprovações",
-      "source_path": null,
-      "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "source_path": "efx/gestao/registros/gates.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "field": "Aprovação",
+      "identity": "Gate",
+      "note": "Campos de controle por gate. Aprovações ausentes e bloqueios não comprovam aceite.",
+      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-16",
@@ -147,21 +158,30 @@
       "source_path": "efx/gestao/registros/riscos.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead"
+      "git_blob_sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-17",
       "name": "Decisões",
-      "source_path": null,
-      "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "source_path": "efx/gestao/registros/gates.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "field": "Decisão / bloqueio",
+      "identity": "Gate",
+      "note": "Campos de controle por gate. Aprovações ausentes e bloqueios não comprovam aceite.",
+      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-18",
       "name": "Releases",
       "source_path": null,
       "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "certification": "NAO_CERTIFICADO",
+      "gap": "Consulta ao GitHub Releases sem publicações. tools/release.py é apenas pré-verificação."
     },
     {
       "id": "REG-19",
@@ -169,7 +189,9 @@
       "source_path": "efx/gestao/registros/gates.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1"
+      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-20",
@@ -187,7 +209,9 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "directories",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-22",
@@ -195,7 +219,9 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "layers",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-23",
@@ -203,7 +229,9 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "technology_packages",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-24",
@@ -211,7 +239,9 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "technology_packages",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-25",
@@ -219,14 +249,36 @@
       "source_path": "efx/gestao/normalizacao/register/architecture.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553",
+      "selector": "scripts",
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-26",
       "name": "Casos de teste",
-      "source_path": null,
-      "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "source_path": "efx/gestao/registros/g2_casos.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
+      "identity": "Caso ID",
+      "count": 54,
+      "additional_sources": [
+        {
+          "source_path": "efx/gestao/registros/g3_casos.json",
+          "git_blob_sha": "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+          "identity": "id",
+          "count": 146
+        },
+        {
+          "source_path": "efx/gestao/registros/g4_casos.json",
+          "git_blob_sha": "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
+          "identity": "id",
+          "count": 146
+        }
+      ],
+      "note": "Casos planejados por etapa, sem inferência de execução.",
+      "selector": null,
+      "coverage": "PARTIAL_UNVERIFIED"
     },
     {
       "id": "REG-27",
@@ -254,8 +306,8 @@
       "source_path": "efx/gestao/normalizacao/register/authorization.v0.1.0.json",
       "status": "FONTE_CANDIDATA",
       "certification": "NAO_CERTIFICADO",
-      "git_blob_sha": "f770a89d1bc9703c9c67db12ef4033f4804e426d",
-      "selector": null,
+      "git_blob_sha": "78155e360ce0edb7563658e1f818c826bb389c85",
+      "selector": "activities",
       "coverage": "PARTIAL_UNVERIFIED"
     },
     {
@@ -263,11 +315,12 @@
       "name": "Licenças",
       "source_path": null,
       "status": "PENDENTE",
-      "certification": "NAO_CERTIFICADO"
+      "certification": "NAO_CERTIFICADO",
+      "gap": "Nenhum registro dedicado de licenças identificado. Verificar direitos e licenças por componente."
     }
   ],
   "policy": "Candidate source index only; no coverage or certification inferred. Git log/tree/API are live authorities; persisted versions are historical evidence.",
   "functional_plan": "efx/gestao/atividades.json",
-  "observed_commit": "a9168064fee8b1e3c651e83a6c942c8a158570f6",
+  "observed_commit": "7677f49bdd3c94f685b34ed3a2d4464e0580519c",
   "previous_register": "master.v0.1.0.json"
 }
