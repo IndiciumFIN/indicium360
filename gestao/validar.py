@@ -37,7 +37,15 @@ for codigo, item in itens.items():
     exigir(item["prioridade"] in {"P0","P1","P2"} and all(item[k] for k in
             ("responsavel", "aceite", "entrega")), codigo)
     if item["estado"] == "CONCLUIDO":
-        exigir(item["evidencia"] and all(itens[d]["estado"] == "CONCLUIDO"
+        ref = item.get("evidencia")
+        exigir(isinstance(ref, str) and ref.strip(), "Evidência ausente em "+codigo)
+        nome, sep, ancora = ref.partition("#")
+        caminho = (root / nome).resolve()
+        exigir(caminho.is_relative_to(root) and caminho.is_file(), "Arquivo de evidência inválido em "+codigo)
+        if sep:
+            exigir(ancora == codigo.lower() and f"## {codigo}" in caminho.read_text(encoding="utf8").splitlines(),
+                   "Seção de evidência inválida em "+codigo)
+        exigir(all(itens[d]["estado"] == "CONCLUIDO"
                for d in item["depende"]), f"Conclusão sem evidência ou dependência em {codigo}")
     vistos.add(codigo)
 

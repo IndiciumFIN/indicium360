@@ -1,6 +1,8 @@
 """Semantic regression of the reviewed original examples with synthetic local inputs."""
 import hashlib,json,sys,tempfile,subprocess,os
 from pathlib import Path
+from contextlib import ExitStack
+import shutil
 
 catalog=Path('products/python/finance_python_core_catalog.v1.0.0.json')
 if hashlib.sha256(catalog.read_bytes()).hexdigest()!='3de9bcc9ec25f7bc1d96311a09785ff8c6d3059897404ddceefe7d0ef7e9b4d8':
@@ -13,7 +15,7 @@ checks={
     'FIN-PY-OS-GETENV-004': "pasta_entrada == str(_root/'Finance'/'Input') and ambiente == 'QA'",
     'FIN-PY-OS-MAKEDIRS-005': "(_root/'Finance'/'Output'/'2026-09'/'reconciliacao').is_dir()",
     'FIN-PY-PATH-RGLOB-006': "out == [str(_root/'Finance'/'Input'/'mock.xlsx')]",
-    'FIN-PY-PATH-STAT-007': 'out == ["21",str(datetime.fromtimestamp(1700000000))]',
+    'FIN-PY-PATH-STAT-007': 'out == ["21","2023-11-14 22:13:20"]',
     'FIN-PY-RE-FINDALL-008': 'centros == ["CC-1042","CC-1050"]',
     'FIN-PY-RE-SUB-009': 'limpa == "NF 00123 / Fornecedor-X"',
     'FIN-PY-UNICODE-010': 'out == ["sao jose servicos"] and normalizar("AÇÃO") == "acao"',
@@ -48,33 +50,64 @@ checks={
 }
 if len(checks)!=len(items) or set(checks)!={x['canonical_id'] for x in items}:
     raise ValueError("Missing semantic checks")
+native = sys.argv[1:] == ['--native-windows']
+if native and not (os.name == 'nt' and os.getenv('GITHUB_ACTIONS') == 'true'
+                   and os.getenv('RUNNER_ENVIRONMENT') == 'github-hosted'):
+    raise SystemExit('Native paths require a disposable GitHub-hosted Windows runner')
+
+timeout = 15 if os.name == 'nt' else 6
+environment = {k:os.environ[k] for k in ('SystemRoot','WINDIR','TEMP','TMP') if k in os.environ}
+environment.update(FIN_ENV='QA', TZ='UTC0')
+adapted = []
 for x in items:
-    with tempfile.TemporaryDirectory() as d:
-        root=Path(d)
+    key = x['canonical_id']
+    original = x['python']['code_example']
+    with ExitStack() as stack:
+        root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         (root/'premissas.json').write_text('{"taxa_cambio":5.1}')
-        (root/'relatorio.xlsx').write_bytes(b'fixture-for-stat-only')
-        inputs=root/'Finance'/'Input'
-        closing=root/'Fechamento'
-        output=root/'Finance'/'Output'/'2026-09'/'reconciliacao'
-        inputs.mkdir(parents=True)
-        (inputs/'mock.xlsx').touch()
-        (inputs/'ignore.csv').touch()
-        (closing/'sub').mkdir(parents=True)
-        (closing/'sub'/'base.csv').touch()
-        os.utime(root/'relatorio.xlsx',(1700000000,1700000000))
-        key=x['canonical_id']
-        example=x['python']['code_example']
-        expected=checks[key]
-        for literal,target in [(r'C:\Finance\Input',inputs),(r'C:\Fechamento',closing),
-                               (r'C:\Finance\Output\2026-09\reconciliacao',output)]:
-            example=example.replace('r"'+literal+'"',repr(str(target.relative_to(root))))
-        if 'C:' in example:
-            raise ValueError('Unmapped drive path')
-        code=("import io,sys\nsys.stdout=io.StringIO()\n"+example+
-              "\nout=sys.stdout.getvalue().splitlines()\nfrom math import isclose as close\nfrom pathlib import Path\n_root=Path()\n"+
-              "if not ("+expected+"): raise AssertionError('Unexpected result')\n")
-        p=subprocess.run([sys.executable,'-IS','-c',code],cwd=root,
-                         env={**{k:os.environ[k] for k in ('SystemRoot','WINDIR','TEMP','TMP') if k in os.environ},'FIN_ENV':'QA','TZ':'UTC'},capture_output=True,timeout=4)
-        if p.returncode:
-            raise RuntimeError((key,p.stderr[-300:]))
-print(len(items),'semantic checks passed with synthetic inputs')
+        report = root/'relatorio.xlsx'
+        report.write_bytes(b'fixture-for-stat-only')
+        os.utime(report, (1700000000,1700000000))
+        example = original
+        check_root = '.'
+        if 'C:' in original:
+            base = root
+            if native:
+                base = Path('C:/')
+                for folder in (base/'Finance',base/'Fechamento'):
+                    folder.mkdir(exist_ok=False)
+                    stack.callback(shutil.rmtree, folder)
+                check_root = str(base)
+            else:
+                adapted.append(key)
+                for literal in (r'C:\Finance\Input',r'C:\Fechamento',
+                                r'C:\Finance\Output\2026-09\reconciliacao'):
+                    relative = Path(*literal[3:].split('\\'))
+                    example = example.replace('r"'+literal+'"',repr(str(relative)))
+                if 'C:' in example:
+                    raise ValueError('Unmapped drive path')
+            inputs = base/'Finance'/'Input'
+            inputs.mkdir(parents=True)
+            (inputs/'mock.xlsx').touch()
+            (inputs/'ignore.csv').touch()
+            sub = base/'Fechamento'/'sub'
+            sub.mkdir(parents=True)
+            (sub/'base.csv').touch()
+        if native and example != original:
+            raise ValueError(key)
+        code = ("import io,sys\nsys.stdout=io.StringIO()\n"+example+
+                "\nout=sys.stdout.getvalue().splitlines()\nfrom math import isclose as close\n"
+                "from pathlib import Path\n"+f"_root=Path({check_root!r})\n"+
+                "if not ("+checks[key]+"): raise AssertionError('Unexpected result')\n")
+        try:
+            result = subprocess.run([sys.executable,'-IS','-c',code],cwd=root,
+                                    env=environment,capture_output=True,timeout=timeout)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f'{key} exceeded {timeout}s') from exc
+        if result.returncode:
+            raise RuntimeError((key,result.stderr[-300:]))
+        if 'C:' in original or key=='FIN-PY-PATH-STAT-007':
+            print(key, 'adapted' if key in adapted else 'original', 'PASS')
+if len(adapted) != (0 if native else 4):
+    raise AssertionError('Unexpected number of adapted examples')
+print(len(items),'semantic checks passed with synthetic inputs,',len(adapted),'adapted')

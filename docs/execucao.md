@@ -69,3 +69,11 @@ Os 38 exemplos Python têm verificações por identificador no catálogo fixado 
 A suíte confere o hash do catálogo original. Para quatro exemplos com caminhos absolutos, troca os literais de unidade por caminhos relativos ao diretório temporário de cada processo, com separadores nativos. O fluxo inclui um trabalho Windows com Python 3.12. O resultado desse trabalho deve ser consultado por commit. Mesmo após sucesso, a execução comprova apenas os exemplos com entradas sintéticas e caminhos adaptados. Os diretórios corporativos e o Excel Desktop ficam fora do teste.
 
 [Log Linux da R5](https://github.com/IndiciumFIN/indicium360/actions/runs/50744790956/job/156588001276). A contagem de 73 desativações corresponde ao laço de tests/search.cjs sobre os registros compilados.
+
+## Verificação complementar da R6
+
+O fluxo Windows executa primeiro o modo portátil com quatro substituições de caminho. O segundo passo usa os 38 trechos originais em uma máquina Windows descartável do GitHub. O teste reserva as pastas Finance e Fechamento na unidade C com criação exclusiva e remove somente as pastas que conseguiu criar. O catálogo permanece fixado por hash. Os dados são sintéticos e a execução não abre o Excel. A equivalência funcional de E12 continua sujeita a revisão humana.
+
+Para FIN-PY-PATH-STAT-007, o arquivo tem 21 bytes e instante Unix 1700000000. A saída esperada é fixa em UTC, 2023-11-14 22:13:20. O limite por processo é de 15 segundos no Windows e 6 no Linux. O registro de falha identifica o exemplo.
+
+O validador formal exige arquivo interno existente e verifica se a seção indicada corresponde à entrega. Ele não avalia a suficiência do conteúdo.
