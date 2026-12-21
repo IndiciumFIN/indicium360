@@ -1,0 +1,4150 @@
+{
+  "manifest": {
+    "catalog_id": "FIN-PY-CORE-CATALOG",
+    "version": "1.0.0",
+    "status": "DRAFT",
+    "generated_on": "2026-09-20",
+    "source_files": [
+      "bibliotecas_python.json",
+      "bibliotecas_python.md",
+      "regras_bibliotecas.json"
+    ],
+    "source_python_version": "3.14.5",
+    "scope": "Aplicabilidade financeira dos recursos presentes nos arquivos fornecidos.",
+    "core_modules_detected": [
+      "json",
+      "os",
+      "sys",
+      "collections",
+      "itertools",
+      "functools",
+      "re",
+      "datetime",
+      "pathlib",
+      "typing",
+      "dataclasses",
+      "enum",
+      "abc",
+      "contextlib",
+      "math",
+      "random",
+      "statistics",
+      "string",
+      "textwrap",
+      "unicodedata"
+    ],
+    "important_gap": "Este pacote não presume bibliotecas não presentes no inventário. Excel, CSV robusto, SQL, precisão monetária e dataframes devem entrar como FINANCE_EXTENSION."
+  },
+  "taxonomy": {
+    "finance_domains": [
+      "FP&A",
+      "Controladoria",
+      "Tesouraria",
+      "Contabilidade",
+      "Contas a Pagar",
+      "Conciliação",
+      "Fechamento",
+      "Risco",
+      "Reporting",
+      "Auditoria Analítica",
+      "Planejamento",
+      "Automação",
+      "Governança"
+    ],
+    "task_families": [
+      "arquivos_e_pastas",
+      "configuracao",
+      "texto_e_identificadores",
+      "datas_e_periodos",
+      "agregacao",
+      "series_e_variacoes",
+      "estatistica",
+      "cenarios",
+      "modelagem_de_dados",
+      "reporting",
+      "governanca_e_runtime"
+    ],
+    "experience_modes": [
+      "BUSCA_RAPIDA",
+      "COPIAR_CODIGO",
+      "ENTENDER",
+      "TESTAR_LOCALMENTE",
+      "VALIDAR_CONTROLE"
+    ]
+  },
+  "items": [
+    {
+      "canonical_id": "FIN-PY-JSON-LOAD-001",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Carregar parâmetros financeiros de um arquivo JSON",
+      "slug": "fin-py-json-load-001",
+      "summary": "Transforma um arquivo de configuração em dados que o Python consegue usar.",
+      "search_intent": {
+        "primary_question": "Carregar parâmetros financeiros de um arquivo JSON",
+        "alternate_questions": [],
+        "keywords": [
+          "json",
+          "premissas",
+          "budget",
+          "forecast",
+          "configuração"
+        ]
+      },
+      "python": {
+        "module": "json",
+        "symbol": "load",
+        "symbol_type": "function",
+        "import": "import json",
+        "syntax": "json.load(fp)",
+        "code_example": "import json\nfrom pathlib import Path\n\nwith Path(\"premissas.json\").open(\"r\", encoding=\"utf-8\") as f:\n    premissas = json.load(f)\n\ntaxa_cambio = premissas[\"taxa_cambio\"]",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Orçamento",
+          "Tesouraria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Reutilizar premissas sem deixá-las fixas dentro do script.",
+        "use_cases": [
+          "Ler taxas de câmbio de cenário",
+          "Carregar metas, limites e parâmetros de orçamento",
+          "Separar configuração de lógica"
+        ],
+        "business_value": [
+          "Melhora reprodutibilidade",
+          "Facilita revisão de premissas"
+        ],
+        "when_not_to_use": [
+          "Quando o volume exigir leitura incremental ou a fonte for não confiável sem limites de tamanho."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Arquivo JSON válido"
+        ],
+        "outputs": [
+          "Dicionário Python"
+        ],
+        "steps": [
+          "Abrir o arquivo",
+          "Desserializar com json.load",
+          "Validar campos obrigatórios"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Comparar contagem de registros e totais de controle antes/depois."
+        ],
+        "limitations": [
+          "Carrega o documento em memória; não valida schema nem precisão monetária automaticamente."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Transforma um arquivo de configuração em dados que o Python consegue usar.",
+        "common_mistakes": [
+          "Assumir que todas as chaves existem",
+          "Misturar segredo/senha em JSON versionado"
+        ],
+        "mini_exercise": "Crie premissas.json com receita_meta e taxa_cambio e leia os dois campos.",
+        "excel_bridge": "Equivale a separar uma aba de premissas da lógica principal."
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "json.load",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-JSON-DUMP-002",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Exportar resultado financeiro auditável em JSON",
+      "slug": "fin-py-json-dump-002",
+      "summary": "Salva um dicionário/lista em um arquivo estruturado.",
+      "search_intent": {
+        "primary_question": "Exportar resultado financeiro auditável em JSON",
+        "alternate_questions": [],
+        "keywords": [
+          "json",
+          "exportar",
+          "evidência",
+          "resultado",
+          "auditoria"
+        ]
+      },
+      "python": {
+        "module": "json",
+        "symbol": "dump",
+        "symbol_type": "function",
+        "import": "import json",
+        "syntax": "json.dump(obj, fp, indent=2, ensure_ascii=False)",
+        "code_example": "import json\nfrom pathlib import Path\n\nresultado = {\"periodo\": \"2026-09\", \"receita\": 1250000.0, \"status\": \"validado\"}\nwith Path(\"resultado.json\").open(\"w\", encoding=\"utf-8\") as f:\n    json.dump(resultado, f, indent=2, ensure_ascii=False)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Controladoria",
+          "FP&A",
+          "Auditoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Persistir uma saída estruturada para revisão ou consumo por outro processo.",
+        "use_cases": [
+          "Salvar resumo de conciliação",
+          "Registrar métricas de fechamento",
+          "Gerar artefato intermediário"
+        ],
+        "business_value": [
+          "Cria evidência legível por máquina",
+          "Reduz copy/paste"
+        ],
+        "when_not_to_use": [
+          "Quando for necessário preservar tipos financeiros exatos ou garantir gravação transacional sem controles adicionais."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Objeto Python serializável"
+        ],
+        "outputs": [
+          "Arquivo JSON"
+        ],
+        "steps": [
+          "Montar objeto",
+          "Gravar arquivo",
+          "Reler e conferir campos críticos"
+        ]
+      },
+      "assurance": {
+        "risk_level": "MEDIUM",
+        "data_sensitivity": "INTERNAL",
+        "destructive": true,
+        "controls": [
+          "Nunca sobrescrever evidência oficial sem versionamento ou backup.",
+          "Gravar em diretório de saída controlado."
+        ],
+        "validation_checks": [
+          "Reler o JSON gerado",
+          "Comparar totais com a fonte"
+        ],
+        "limitations": [
+          "Tipos como Decimal e datas exigem conversão explícita; escrita direta pode deixar arquivo parcial."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Salva um dicionário/lista em um arquivo estruturado.",
+        "common_mistakes": [
+          "Usar modo de escrita sobre o arquivo errado",
+          "Tentar serializar tipos não suportados sem tratamento"
+        ],
+        "mini_exercise": "Exporte um resumo com período, total e quantidade de linhas.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "json.dump",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-OS-WALK-003",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Inventariar arquivos do fechamento financeiro",
+      "slug": "fin-py-os-walk-003",
+      "summary": "Percorre uma pasta e todas as subpastas, devolvendo o que existe em cada nível.",
+      "search_intent": {
+        "primary_question": "Inventariar arquivos do fechamento financeiro",
+        "alternate_questions": [],
+        "keywords": [
+          "arquivos",
+          "pastas",
+          "fechamento",
+          "inventário",
+          "walk"
+        ]
+      },
+      "python": {
+        "module": "os",
+        "symbol": "walk",
+        "symbol_type": "function",
+        "import": "import os",
+        "syntax": "os.walk(top)",
+        "code_example": "import os\n\nfor pasta, subpastas, arquivos in os.walk(r\"C:\\Fechamento\"):\n    for nome in arquivos:\n        print(os.path.join(pasta, nome))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Fechamento",
+          "Controladoria",
+          "Auditoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Descobrir todos os arquivos existentes em uma árvore de pastas.",
+        "use_cases": [
+          "Inventário de suportes do fechamento",
+          "Localizar arquivos de múltiplas áreas",
+          "Checar presença de evidências"
+        ],
+        "business_value": [
+          "Reduz busca manual",
+          "Ajuda cobertura documental"
+        ],
+        "when_not_to_use": [
+          "Quando a origem for um serviço remoto ou exigir inventário transacional."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Pasta raiz"
+        ],
+        "outputs": [
+          "Lista/caminhos de arquivos"
+        ],
+        "steps": [
+          "Definir raiz",
+          "Percorrer subpastas",
+          "Filtrar ou registrar arquivos encontrados"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Usar somente leitura durante o inventário."
+        ],
+        "validation_checks": [
+          "Comparar quantidade com expectativa",
+          "Registrar raiz pesquisada"
+        ],
+        "limitations": [
+          "Permissões e alterações simultâneas podem tornar o inventário incompleto."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Percorre uma pasta e todas as subpastas, devolvendo o que existe em cada nível.",
+        "common_mistakes": [],
+        "mini_exercise": "Liste todos os arquivos de uma pasta de fechamento e conte quantos existem por extensão.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "os.walk",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-OS-GETENV-004",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Ler configuração financeira por variável de ambiente",
+      "slug": "fin-py-os-getenv-004",
+      "summary": "Busca um valor configurado no sistema sem precisar editar o script.",
+      "search_intent": {
+        "primary_question": "Ler configuração financeira por variável de ambiente",
+        "alternate_questions": [],
+        "keywords": [
+          "ambiente",
+          "configuração",
+          "path",
+          "governança"
+        ]
+      },
+      "python": {
+        "module": "os",
+        "symbol": "getenv",
+        "symbol_type": "function",
+        "import": "import os",
+        "syntax": "os.getenv(key, default=None)",
+        "code_example": "import os\n\npasta_entrada = os.getenv(\"FIN_INPUT_DIR\", r\"C:\\Finance\\Input\")\nambiente = os.getenv(\"FIN_ENV\", \"TEST\")",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "Governança",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Separar configuração do script e do código-fonte.",
+        "use_cases": [
+          "Definir pasta por ambiente",
+          "Selecionar TEST/HML/PROD",
+          "Evitar caminho fixo no código"
+        ],
+        "business_value": [
+          "Facilita implantação",
+          "Reduz alterações manuais no script"
+        ],
+        "when_not_to_use": [
+          "Para guardar segredos em código ou assumir que a variável sempre existe."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Variáveis de ambiente"
+        ],
+        "outputs": [
+          "Strings de configuração"
+        ],
+        "steps": [
+          "Definir variável no sistema",
+          "Ler com getenv",
+          "Validar valor permitido"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Verificar se variável obrigatória está preenchida",
+          "Registrar ambiente utilizado"
+        ],
+        "limitations": [
+          "Retorna texto ou valor padrão; não valida tipo, presença ou autorização."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Busca um valor configurado no sistema sem precisar editar o script.",
+        "common_mistakes": [
+          "Usar valor padrão silencioso para configuração crítica"
+        ],
+        "mini_exercise": "Configure FIN_ENV=TEST e faça o script rejeitar valores fora de TEST/HML/PROD.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "os.getenv",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-OS-MAKEDIRS-005",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Criar estrutura padronizada de saídas financeiras",
+      "slug": "fin-py-os-makedirs-005",
+      "summary": "Cria a pasta final e, se necessário, as pastas intermediárias.",
+      "search_intent": {
+        "primary_question": "Criar estrutura padronizada de saídas financeiras",
+        "alternate_questions": [],
+        "keywords": [
+          "pastas",
+          "output",
+          "fechamento",
+          "makedirs"
+        ]
+      },
+      "python": {
+        "module": "os",
+        "symbol": "makedirs",
+        "symbol_type": "function",
+        "import": "import os",
+        "syntax": "os.makedirs(name, exist_ok=True)",
+        "code_example": "import os\n\nos.makedirs(r\"C:\\Finance\\Output\\2026-09\\reconciliacao\", exist_ok=True)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "Fechamento",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Criar pastas de saída de forma repetível.",
+        "use_cases": [
+          "Separar outputs por período",
+          "Criar pasta para evidências",
+          "Preparar execução automatizada"
+        ],
+        "business_value": [
+          "Padroniza organização",
+          "Evita criação manual"
+        ],
+        "when_not_to_use": [
+          "Quando o caminho vier de entrada não confiável sem validação de destino."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Caminho alvo"
+        ],
+        "outputs": [
+          "Diretório criado"
+        ],
+        "steps": [
+          "Construir caminho",
+          "Criar com exist_ok=True",
+          "Confirmar existência"
+        ]
+      },
+      "assurance": {
+        "risk_level": "MEDIUM",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Confirmar caminho absoluto",
+          "Verificar existência após criação"
+        ],
+        "limitations": [
+          "Não garante atomicidade da estrutura inteira; permissões e colisões podem impedir criação."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Cria a pasta final e, se necessário, as pastas intermediárias.",
+        "common_mistakes": [
+          "Apontar para diretório incorreto",
+          "Misturar input e output"
+        ],
+        "mini_exercise": "Crie uma estrutura Ano-Mês/Relatórios sem falhar se ela já existir.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "os.makedirs",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-PATH-RGLOB-006",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Localizar arquivos financeiros por padrão em subpastas",
+      "slug": "fin-py-path-rglob-006",
+      "summary": "Procura arquivos inclusive dentro das subpastas usando um padrão como *.xlsx.",
+      "search_intent": {
+        "primary_question": "Localizar arquivos financeiros por padrão em subpastas",
+        "alternate_questions": [],
+        "keywords": [
+          "rglob",
+          "xlsx",
+          "arquivos",
+          "pathlib"
+        ]
+      },
+      "python": {
+        "module": "pathlib",
+        "symbol": "Path.rglob",
+        "symbol_type": "method",
+        "import": "import pathlib",
+        "syntax": "Path(root).rglob(pattern)",
+        "code_example": "from pathlib import Path\n\narquivos = list(Path(r\"C:\\Finance\\Input\").rglob(\"*.xlsx\"))\nfor arquivo in arquivos:\n    print(arquivo)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "Fechamento",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Encontrar rapidamente arquivos por extensão ou padrão.",
+        "use_cases": [
+          "Encontrar planilhas Excel",
+          "Localizar arquivos de um período",
+          "Montar fila de processamento"
+        ],
+        "business_value": [
+          "Simplifica caminhos",
+          "Melhora legibilidade do script"
+        ],
+        "when_not_to_use": [
+          "Quando a busca exigir índice remoto ou cobertura garantida de áreas sem permissão."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Diretório e padrão"
+        ],
+        "outputs": [
+          "Objetos Path encontrados"
+        ],
+        "steps": [
+          "Criar Path da raiz",
+          "Aplicar rglob",
+          "Validar quantidade"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Validar quantidade encontrada",
+          "Exibir amostra dos caminhos antes de processar"
+        ],
+        "limitations": [
+          "Resultados dependem do sistema de arquivos, padrões e tratamento de links."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Procura arquivos inclusive dentro das subpastas usando um padrão como *.xlsx.",
+        "common_mistakes": [],
+        "mini_exercise": "Encontre todos os arquivos cujo nome contém 2026-09.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "pathlib.Path.metodos.rglob",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-PATH-STAT-007",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Medir tamanho e data de modificação de arquivos de suporte",
+      "slug": "fin-py-path-stat-007",
+      "summary": "Lê metadados do arquivo sem abrir seu conteúdo.",
+      "search_intent": {
+        "primary_question": "Medir tamanho e data de modificação de arquivos de suporte",
+        "alternate_questions": [],
+        "keywords": [
+          "stat",
+          "tamanho",
+          "mtime",
+          "arquivo",
+          "auditoria"
+        ]
+      },
+      "python": {
+        "module": "pathlib",
+        "symbol": "Path.stat",
+        "symbol_type": "method",
+        "import": "import pathlib",
+        "syntax": "Path(file).stat()",
+        "code_example": "from pathlib import Path\nfrom datetime import datetime\n\np = Path(\"relatorio.xlsx\")\ninfo = p.stat()\nprint(info.st_size)\nprint(datetime.fromtimestamp(info.st_mtime))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Auditoria",
+          "Fechamento",
+          "Automação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Capturar metadados básicos de arquivos para rastreabilidade.",
+        "use_cases": [
+          "Detectar arquivo vazio",
+          "Comparar horário de atualização",
+          "Inventariar evidências"
+        ],
+        "business_value": [
+          "Ajuda a identificar anomalias",
+          "Cria metadado de auditoria"
+        ],
+        "when_not_to_use": [
+          "Como prova isolada de integridade ou autoria de documento."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Caminho de arquivo"
+        ],
+        "outputs": [
+          "Tamanho e timestamps"
+        ],
+        "steps": [
+          "Selecionar arquivo",
+          "Ler stat",
+          "Aplicar regras de validação"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Não interpretar mtime como prova de autoria",
+          "Registrar timezone quando relevante"
+        ],
+        "limitations": [
+          "Tamanho e mtime não substituem hash; metadados podem mudar."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Lê metadados do arquivo sem abrir seu conteúdo.",
+        "common_mistakes": [],
+        "mini_exercise": "Marque como suspeito todo arquivo com tamanho zero.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "pathlib.Path.metodos.stat",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-RE-FINDALL-008",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Extrair códigos financeiros de textos com expressão regular",
+      "slug": "fin-py-re-findall-008",
+      "summary": "Procura todas as ocorrências que atendem a um padrão.",
+      "search_intent": {
+        "primary_question": "Extrair códigos financeiros de textos com expressão regular",
+        "alternate_questions": [],
+        "keywords": [
+          "regex",
+          "extrair",
+          "código",
+          "centro de custo",
+          "texto"
+        ]
+      },
+      "python": {
+        "module": "re",
+        "symbol": "findall",
+        "symbol_type": "function",
+        "import": "import re",
+        "syntax": "re.findall(pattern, string)",
+        "code_example": "import re\n\ntexto = \"CC-1042 | Projeto PRJ-8821 | CC-1050\"\ncentros = re.findall(r\"CC-\\d{4}\", texto)\nprint(centros)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Controladoria",
+          "FP&A",
+          "Contabilidade"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Extrair identificadores padronizados de descrições ou nomes de arquivo.",
+        "use_cases": [
+          "Extrair centro de custo",
+          "Extrair número de projeto",
+          "Extrair identificador de lote"
+        ],
+        "business_value": [
+          "Reduz tratamento manual",
+          "Transforma texto semiestruturado em campos"
+        ],
+        "when_not_to_use": [
+          "Quando a estrutura exigir parser formal ou validação jurídica de identificadores."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Texto e padrão regex"
+        ],
+        "outputs": [
+          "Lista de correspondências"
+        ],
+        "steps": [
+          "Definir regra",
+          "Testar contra exemplos positivos/negativos",
+          "Extrair matches"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Testar falsos positivos e falsos negativos",
+          "Versionar o padrão regex"
+        ],
+        "limitations": [
+          "Correspondências dependem do padrão; grupos de captura alteram o retorno."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Procura todas as ocorrências que atendem a um padrão.",
+        "common_mistakes": [
+          "Criar regex permissiva demais",
+          "Usar regex sem amostra de exceções"
+        ],
+        "mini_exercise": "Extraia todos os códigos no formato DOC-123456 de uma lista de descrições.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "re.findall",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-RE-SUB-009",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Padronizar descrições e remover ruído textual",
+      "slug": "fin-py-re-sub-009",
+      "summary": "Substitui partes do texto que casam com um padrão.",
+      "search_intent": {
+        "primary_question": "Padronizar descrições e remover ruído textual",
+        "alternate_questions": [],
+        "keywords": [
+          "regex",
+          "limpeza",
+          "descrição",
+          "conciliação"
+        ]
+      },
+      "python": {
+        "module": "re",
+        "symbol": "sub",
+        "symbol_type": "function",
+        "import": "import re",
+        "syntax": "re.sub(pattern, repl, string)",
+        "code_example": "import re\n\ndescricao = \"NF  00123 / Fornecedor-X\"\nlimpa = re.sub(r\"\\s+\", \" \", descricao).strip()\nprint(limpa)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Contabilidade",
+          "Contas a Pagar",
+          "Conciliação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Normalizar texto antes de comparar ou agrupar.",
+        "use_cases": [
+          "Reduzir espaços duplicados",
+          "Remover caracteres padronizados",
+          "Preparar descrições para matching"
+        ],
+        "business_value": [
+          "Melhora consistência",
+          "Aumenta qualidade de conciliações"
+        ],
+        "when_not_to_use": [
+          "Quando remover caracteres puder destruir informação contábil relevante."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "String"
+        ],
+        "outputs": [
+          "String normalizada"
+        ],
+        "steps": [
+          "Definir transformação",
+          "Preservar valor original",
+          "Aplicar em cópia"
+        ]
+      },
+      "assurance": {
+        "risk_level": "MEDIUM",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Nunca descartar o valor original; gerar campo normalizado separado."
+        ],
+        "validation_checks": [
+          "Comparar amostras antes/depois",
+          "Checar se números relevantes não foram removidos"
+        ],
+        "limitations": [
+          "Substituição pode alterar significado; preservar original e validar transformação."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Substitui partes do texto que casam com um padrão.",
+        "common_mistakes": [
+          "Remover informação financeira válida"
+        ],
+        "mini_exercise": "Normalize espaços de dez descrições mantendo também a coluna original.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "re.sub",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-UNICODE-010",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Normalizar nomes de fornecedores para comparação",
+      "slug": "fin-py-unicode-010",
+      "summary": "Cria uma representação mais uniforme do texto para comparação.",
+      "search_intent": {
+        "primary_question": "Normalizar nomes de fornecedores para comparação",
+        "alternate_questions": [],
+        "keywords": [
+          "unicode",
+          "fornecedor",
+          "normalizar",
+          "acentos"
+        ]
+      },
+      "python": {
+        "module": "unicodedata",
+        "symbol": "UCD",
+        "symbol_type": "class",
+        "import": "import unicodedata",
+        "syntax": "unicodedata.normalize(form, text)",
+        "code_example": "import unicodedata\n\ndef normalizar(texto):\n    base = unicodedata.normalize(\"NFKD\", texto)\n    return \"\".join(c for c in base if not unicodedata.combining(c)).casefold()\n\nprint(normalizar(\"São José Serviços\"))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Contas a Pagar",
+          "Procurement Finance",
+          "Conciliação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Reduzir variações de acento/caixa antes de comparar nomes.",
+        "use_cases": [
+          "Comparar fornecedores",
+          "Deduplicar cadastros para análise",
+          "Normalizar chaves textuais"
+        ],
+        "business_value": [
+          "Reduz divergências superficiais",
+          "Facilita matching"
+        ],
+        "when_not_to_use": [
+          "Para concluir identidade de fornecedores sem CNPJ ou outra chave confiável."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Texto Unicode"
+        ],
+        "outputs": [
+          "Texto normalizado"
+        ],
+        "steps": [
+          "Guardar original",
+          "Normalizar cópia",
+          "Comparar resultados"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Usar normalização apenas como chave auxiliar, nunca como substituição automática de cadastro."
+        ],
+        "validation_checks": [
+          "Revisar colisões entre nomes distintos que virem a mesma chave"
+        ],
+        "limitations": [
+          "Normalização textual não prova identidade jurídica da contraparte.",
+          "Normalização pode produzir colisões entre nomes distintos."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Cria uma representação mais uniforme do texto para comparação.",
+        "common_mistakes": [],
+        "mini_exercise": "Compare 'São José' e 'SAO JOSE' usando uma chave normalizada.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "unicodedata.UCD",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-DATE-FROMISO-011",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Converter datas ISO de relatórios em objetos de data",
+      "slug": "fin-py-date-fromiso-011",
+      "summary": "Converte uma data escrita no padrão ISO em um objeto próprio para cálculos.",
+      "search_intent": {
+        "primary_question": "Converter datas ISO de relatórios em objetos de data",
+        "alternate_questions": [],
+        "keywords": [
+          "data",
+          "vencimento",
+          "iso",
+          "datetime"
+        ]
+      },
+      "python": {
+        "module": "datetime",
+        "symbol": "date.fromisoformat",
+        "symbol_type": "method",
+        "import": "import datetime",
+        "syntax": "date.fromisoformat(date_string)",
+        "code_example": "from datetime import date\n\nvencimento = date.fromisoformat(\"2026-09-30\")\nprint(vencimento.year, vencimento.month)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Tesouraria",
+          "Contas a Pagar",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Transformar texto de data padronizado em data calculável.",
+        "use_cases": [
+          "Vencimentos",
+          "Períodos de forecast",
+          "Datas de contratos"
+        ],
+        "business_value": [
+          "Permite cálculos de prazo",
+          "Reduz ambiguidade de formato"
+        ],
+        "when_not_to_use": [
+          "Para interpretar datas locais ambíguas ou calendários fiscais sem conversão explícita."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Data em YYYY-MM-DD"
+        ],
+        "outputs": [
+          "Objeto date"
+        ],
+        "steps": [
+          "Validar formato",
+          "Converter",
+          "Tratar erro de data inválida"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Rejeitar datas inválidas",
+          "Não assumir formato local diferente de ISO"
+        ],
+        "limitations": [
+          "Aceita formatos ISO suportados pela versão; não representa horário nem fuso."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Converte uma data escrita no padrão ISO em um objeto próprio para cálculos.",
+        "common_mistakes": [],
+        "mini_exercise": "Converta uma lista de vencimentos ISO e separe por mês.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "datetime.date.metodos.fromisoformat",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-DATE-DIFF-012",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular dias até o vencimento ou atraso",
+      "slug": "fin-py-date-diff-012",
+      "summary": "Subtrair duas datas devolve um intervalo; .days entrega a quantidade de dias corridos.",
+      "search_intent": {
+        "primary_question": "Calcular dias até o vencimento ou atraso",
+        "alternate_questions": [],
+        "keywords": [
+          "aging",
+          "vencimento",
+          "dias",
+          "atraso"
+        ]
+      },
+      "python": {
+        "module": "datetime",
+        "symbol": "date",
+        "symbol_type": "class",
+        "import": "import datetime",
+        "syntax": "(vencimento - referencia).days",
+        "code_example": "from datetime import date\n\nreferencia = date(2026, 9, 20)\nvencimento = date(2026, 9, 30)\ndias = (vencimento - referencia).days\nprint(dias)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Tesouraria",
+          "Contas a Pagar",
+          "Crédito"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Medir diferença em dias corridos entre duas datas.",
+        "use_cases": [
+          "Aging simples",
+          "Dias até vencimento",
+          "Dias de atraso"
+        ],
+        "business_value": [
+          "Automatiza classificação temporal",
+          "Apoia priorização operacional"
+        ],
+        "when_not_to_use": [
+          "Quando o prazo depender de dias úteis, feriados ou regras contratuais."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Duas datas"
+        ],
+        "outputs": [
+          "Inteiro em dias"
+        ],
+        "steps": [
+          "Converter datas",
+          "Subtrair",
+          "Classificar conforme regra"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Documentar data de referência",
+          "Validar timezone quando usar datetime"
+        ],
+        "limitations": [
+          "Dias corridos não equivalem a dias úteis; feriados exigem calendário próprio.",
+          "A diferença entre datas não aplica automaticamente convenções de vencimento."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Subtrair duas datas devolve um intervalo; .days entrega a quantidade de dias corridos.",
+        "common_mistakes": [],
+        "mini_exercise": "Classifique títulos em vencido, 0-7, 8-30 e acima de 30 dias.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "datetime.date",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-COUNTER-013",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Contar ocorrências por categoria financeira",
+      "slug": "fin-py-counter-013",
+      "summary": "É um dicionário especializado em contar quantas vezes cada item aparece.",
+      "search_intent": {
+        "primary_question": "Contar ocorrências por categoria financeira",
+        "alternate_questions": [],
+        "keywords": [
+          "counter",
+          "frequência",
+          "categorias",
+          "despesas"
+        ]
+      },
+      "python": {
+        "module": "collections",
+        "symbol": "Counter",
+        "symbol_type": "class",
+        "import": "import collections",
+        "syntax": "Counter(iterable)",
+        "code_example": "from collections import Counter\n\ncategorias = [\"viagem\",\"software\",\"software\",\"frete\",\"software\",\"viagem\"]\nfreq = Counter(categorias)\nprint(freq.most_common())",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Controladoria",
+          "Despesas"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Contar frequência de categorias, centros, exceções ou motivos.",
+        "use_cases": [
+          "Top categorias por ocorrência",
+          "Motivos de rejeição",
+          "Erros recorrentes"
+        ],
+        "business_value": [
+          "Identifica concentração",
+          "Gera diagnóstico rápido"
+        ],
+        "when_not_to_use": [
+          "Quando a análise exigir somar valores monetários em vez de contar ocorrências."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Sequência de categorias"
+        ],
+        "outputs": [
+          "Contagem por valor"
+        ],
+        "steps": [
+          "Preparar categorias",
+          "Construir Counter",
+          "Ordenar com most_common"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Distinguir frequência de valor financeiro; mais ocorrências não significa maior impacto monetário"
+        ],
+        "limitations": [
+          "Contagens dependem de chaves hashable e da qualidade da classificação."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "É um dicionário especializado em contar quantas vezes cada item aparece.",
+        "common_mistakes": [],
+        "mini_exercise": "Conte motivos de exceção e mostre os três mais frequentes.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "collections.Counter",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-DEFAULTDICT-014",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Agregar valores por centro de custo sem inicialização manual",
+      "slug": "fin-py-defaultdict-014",
+      "summary": "Cria automaticamente o valor inicial quando uma chave ainda não existe.",
+      "search_intent": {
+        "primary_question": "Agregar valores por centro de custo sem inicialização manual",
+        "alternate_questions": [],
+        "keywords": [
+          "agrupar",
+          "somar",
+          "centro de custo",
+          "defaultdict"
+        ]
+      },
+      "python": {
+        "module": "collections",
+        "symbol": "defaultdict",
+        "symbol_type": "class",
+        "import": "import collections",
+        "syntax": "defaultdict(default_factory)",
+        "code_example": "from collections import defaultdict\n\ntotais = defaultdict(float)\nmovimentos = [(\"CC10\", 120.0), (\"CC20\", 70.0), (\"CC10\", 30.0)]\n\nfor cc, valor in movimentos:\n    totais[cc] += valor\n\nprint(dict(totais))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Controladoria",
+          "Contabilidade"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Somar valores por chave com código simples.",
+        "use_cases": [
+          "Total por centro de custo",
+          "Total por conta",
+          "Total por unidade"
+        ],
+        "business_value": [
+          "Evita lógica repetitiva de inicialização",
+          "Facilita agregação"
+        ],
+        "when_not_to_use": [
+          "Quando uma chave ausente deva gerar erro em vez de inicialização automática."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Pares chave/valor"
+        ],
+        "outputs": [
+          "Dicionário de totais"
+        ],
+        "steps": [
+          "Criar acumulador",
+          "Percorrer registros",
+          "Somar por chave",
+          "Reconciliar total geral"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Reconciliar soma dos grupos com soma total da origem"
+        ],
+        "limitations": [
+          "Acesso a chave ausente pode criar entrada; não controla precisão monetária."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Cria automaticamente o valor inicial quando uma chave ainda não existe.",
+        "common_mistakes": [],
+        "mini_exercise": "Some despesas por centro e confirme que a soma agrupada bate com a soma original.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "collections.defaultdict",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-ACCUMULATE-015",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Construir saldo acumulado de caixa",
+      "slug": "fin-py-accumulate-015",
+      "summary": "Vai somando cada valor ao que veio antes, criando uma série acumulada.",
+      "search_intent": {
+        "primary_question": "Construir saldo acumulado de caixa",
+        "alternate_questions": [],
+        "keywords": [
+          "caixa",
+          "saldo",
+          "acumulado",
+          "cash flow"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "accumulate",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.accumulate(iterable)",
+        "code_example": "from itertools import accumulate\n\nfluxos = [100000, -25000, -12000, 45000]\nsaldos = list(accumulate(fluxos, initial=500000))\nprint(saldos)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Tesouraria",
+          "Cash Flow",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Transformar variações periódicas em uma trajetória acumulada.",
+        "use_cases": [
+          "Saldo diário projetado",
+          "Cash burn acumulado",
+          "Evolução de posição"
+        ],
+        "business_value": [
+          "Visualiza trajetória",
+          "Evita fórmula manual repetida"
+        ],
+        "when_not_to_use": [
+          "Quando registros não estiverem em ordem temporal ou houver saldos iniciais não reconciliados."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Saldo inicial e fluxos"
+        ],
+        "outputs": [
+          "Sequência acumulada"
+        ],
+        "steps": [
+          "Ordenar fluxos no tempo",
+          "Definir saldo inicial",
+          "Acumular",
+          "Validar saldo final"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Saldo final = saldo inicial + soma dos fluxos"
+        ],
+        "limitations": [
+          "A sequência acumulada depende da ordem e da operação escolhida."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Vai somando cada valor ao que veio antes, criando uma série acumulada.",
+        "common_mistakes": [],
+        "mini_exercise": "Com saldo inicial 1.000 e fluxos +100, -50, -30, calcule a trajetória.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.accumulate",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-PAIRWISE-016",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular variação entre períodos consecutivos",
+      "slug": "fin-py-pairwise-016",
+      "summary": "Cria pares sobrepostos: período 1–2, 2–3, 3–4.",
+      "search_intent": {
+        "primary_question": "Calcular variação entre períodos consecutivos",
+        "alternate_questions": [],
+        "keywords": [
+          "mom",
+          "variação",
+          "pairwise",
+          "delta"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "pairwise",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.pairwise(iterable)",
+        "code_example": "from itertools import pairwise\n\nreceitas = [100, 110, 105, 130]\nvariacoes = [(atual - anterior) for anterior, atual in pairwise(receitas)]\nprint(variacoes)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Reporting",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Comparar cada período com o período imediatamente anterior.",
+        "use_cases": [
+          "Variação mês contra mês",
+          "Mudança de saldo",
+          "Delta sequencial"
+        ],
+        "business_value": [
+          "Simplifica análise temporal",
+          "Evita índices manuais"
+        ],
+        "when_not_to_use": [
+          "Quando períodos não forem comparáveis ou estiverem fora de ordem."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Série ordenada"
+        ],
+        "outputs": [
+          "Deltas consecutivos"
+        ],
+        "steps": [
+          "Garantir ordem temporal",
+          "Gerar pares",
+          "Calcular delta ou percentual"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Garantir ordem cronológica e denominador diferente de zero para percentuais"
+        ],
+        "limitations": [
+          "Não detecta lacunas temporais nem calcula percentuais automaticamente."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Cria pares sobrepostos: período 1–2, 2–3, 3–4.",
+        "common_mistakes": [],
+        "mini_exercise": "Calcule variação absoluta e percentual de quatro meses de receita.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.pairwise",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-BATCHED-017",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Processar registros financeiros em lotes",
+      "slug": "fin-py-batched-017",
+      "summary": "Quebra uma sequência grande em grupos de tamanho definido.",
+      "search_intent": {
+        "primary_question": "Processar registros financeiros em lotes",
+        "alternate_questions": [],
+        "keywords": [
+          "batch",
+          "lote",
+          "processamento",
+          "automação"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "batched",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.batched(iterable, n)",
+        "code_example": "from itertools import batched\n\nids = list(range(1, 1001))\nfor lote in batched(ids, 100):\n    print(len(lote))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "Controladoria",
+          "Operações Financeiras"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Dividir uma fila grande em blocos controláveis.",
+        "use_cases": [
+          "Processar IDs em lotes",
+          "Gerar arquivos menores",
+          "Controlar tamanho de requisições futuras"
+        ],
+        "business_value": [
+          "Reduz picos de memória/processamento",
+          "Facilita retomada por lote"
+        ],
+        "when_not_to_use": [
+          "Quando lotes precisarem manter grupos de negócio indivisíveis."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Iterável e tamanho do lote"
+        ],
+        "outputs": [
+          "Tuplas por lote"
+        ],
+        "steps": [
+          "Escolher tamanho",
+          "Iterar lotes",
+          "Registrar sucesso/falha por lote"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Registrar quantidade total e soma das quantidades por lote"
+        ],
+        "limitations": [
+          "Último lote pode ser menor; disponibilidade e opções dependem da versão Python."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Quebra uma sequência grande em grupos de tamanho definido.",
+        "common_mistakes": [],
+        "mini_exercise": "Divida 1.025 lançamentos em lotes de 200 e conte quantos lotes são formados.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.batched",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-PRODUCT-018",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Gerar grade de cenários preço × volume × câmbio",
+      "slug": "fin-py-product-018",
+      "summary": "Combina cada valor de uma lista com todos os valores das demais.",
+      "search_intent": {
+        "primary_question": "Gerar grade de cenários preço × volume × câmbio",
+        "alternate_questions": [],
+        "keywords": [
+          "cenário",
+          "sensibilidade",
+          "product",
+          "preço",
+          "volume",
+          "câmbio"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "product",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.product(*iterables)",
+        "code_example": "from itertools import product\n\nprecos = [90, 100, 110]\nvolumes = [900, 1000, 1100]\nfx = [4.8, 5.0, 5.2]\n\ncenarios = list(product(precos, volumes, fx))\nprint(len(cenarios))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Planejamento",
+          "Tesouraria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Gerar todas as combinações de premissas discretas.",
+        "use_cases": [
+          "Sensibilidade preço-volume",
+          "Cenários de câmbio",
+          "Stress simples de premissas"
+        ],
+        "business_value": [
+          "Cobertura sistemática de combinações",
+          "Reduz montagem manual"
+        ],
+        "when_not_to_use": [
+          "Quando combinações forem inviáveis ou a explosão combinatória não estiver limitada."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Listas de premissas"
+        ],
+        "outputs": [
+          "Combinações cartesianas"
+        ],
+        "steps": [
+          "Definir eixos",
+          "Gerar produto cartesiano",
+          "Calcular KPI por cenário"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Validar número esperado de cenários pelo produto das cardinalidades"
+        ],
+        "limitations": [
+          "Não atribui probabilidades nem substitui modelo financeiro validado.",
+          "Número de combinações cresce multiplicativamente."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Combina cada valor de uma lista com todos os valores das demais.",
+        "common_mistakes": [],
+        "mini_exercise": "Gere 3 cenários de preço × 2 de volume × 3 de câmbio e confirme 18 combinações.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.product",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-GROUPBY-019",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Agrupar registros consecutivos por chave",
+      "slug": "fin-py-groupby-019",
+      "summary": "Cria grupos apenas quando valores iguais ficam juntos; por isso a ordenação é essencial.",
+      "search_intent": {
+        "primary_question": "Agrupar registros consecutivos por chave",
+        "alternate_questions": [],
+        "keywords": [
+          "groupby",
+          "agrupar",
+          "centro de custo"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "groupby",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.groupby(iterable, key=None)",
+        "code_example": "from itertools import groupby\n\ndados = sorted([(\"CC20\", 30), (\"CC10\", 10), (\"CC10\", 20)], key=lambda x: x[0])\nfor cc, grupo in groupby(dados, key=lambda x: x[0]):\n    valores = [v for _, v in grupo]\n    print(cc, sum(valores))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Controladoria",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Agrupar registros ordenados por uma chave.",
+        "use_cases": [
+          "Resumo por centro de custo",
+          "Resumo por entidade",
+          "Blocos por categoria"
+        ],
+        "business_value": [
+          "Agrupamento sem dependência externa"
+        ],
+        "when_not_to_use": [
+          "Para agregar chaves dispersas sem ordenar ou preparar a sequência."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Registros previamente ordenados"
+        ],
+        "outputs": [
+          "Grupos iteráveis"
+        ],
+        "steps": [
+          "Ordenar pela mesma chave",
+          "Aplicar groupby",
+          "Consumir cada grupo"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Ordenar explicitamente antes de agrupar",
+          "Reconciliar total"
+        ],
+        "limitations": [
+          "Agrupa apenas ocorrências consecutivas; iteradores de grupos compartilham a origem."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Cria grupos apenas quando valores iguais ficam juntos; por isso a ordenação é essencial.",
+        "common_mistakes": [
+          "Usar groupby em dados não ordenados e obter grupos quebrados"
+        ],
+        "mini_exercise": "Some registros por centro usando groupby e compare com defaultdict.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.groupby",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-MEAN-020",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular média de uma série financeira",
+      "slug": "fin-py-stats-mean-020",
+      "summary": "Calcula a soma dos valores dividida pela quantidade.",
+      "search_intent": {
+        "primary_question": "Calcular média de uma série financeira",
+        "alternate_questions": [],
+        "keywords": [
+          "média",
+          "mean",
+          "kpi",
+          "estatística"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "mean",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.mean(data)",
+        "code_example": "from statistics import mean\n\nmargens = [0.21, 0.19, 0.24, 0.22]\nprint(mean(margens))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Performance",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Resumir uma série pela média aritmética.",
+        "use_cases": [
+          "Ticket médio",
+          "Margem média",
+          "Despesa média"
+        ],
+        "business_value": [
+          "Indicador rápido de nível central"
+        ],
+        "when_not_to_use": [
+          "Quando pesos diferentes ou distribuições assimétricas exigirem outra medida."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Sequência numérica"
+        ],
+        "outputs": [
+          "Média"
+        ],
+        "steps": [
+          "Validar dados",
+          "Calcular média",
+          "Interpretar junto com dispersão"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Verificar valores ausentes/erros antes do cálculo"
+        ],
+        "limitations": [
+          "A média pode ser distorcida por outliers.",
+          "Não é média ponderada; requer dados numéricos não vazios."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Calcula a soma dos valores dividida pela quantidade.",
+        "common_mistakes": [],
+        "mini_exercise": "Compare média e mediana de uma série com um valor extremo.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.mean",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-MEDIAN-021",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular mediana para reduzir efeito de outliers",
+      "slug": "fin-py-stats-median-021",
+      "summary": "Retorna o valor central da série ordenada.",
+      "search_intent": {
+        "primary_question": "Calcular mediana para reduzir efeito de outliers",
+        "alternate_questions": [],
+        "keywords": [
+          "mediana",
+          "outlier",
+          "median",
+          "estatística"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "median",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.median(data)",
+        "code_example": "from statistics import median\n\npagamentos = [95, 100, 102, 104, 5000]\nprint(median(pagamentos))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Despesas",
+          "Crédito"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Obter uma medida central menos sensível a extremos.",
+        "use_cases": [
+          "Valor típico de pagamentos",
+          "Prazo típico",
+          "Despesa típica"
+        ],
+        "business_value": [
+          "Ajuda análise robusta de distribuições assimétricas"
+        ],
+        "when_not_to_use": [
+          "Quando a decisão depender de totais, pesos ou dispersão da distribuição."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Sequência numérica"
+        ],
+        "outputs": [
+          "Mediana"
+        ],
+        "steps": [
+          "Ordenar conceitualmente a série",
+          "Calcular mediana",
+          "Comparar com média"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Explicitar unidade e população analisada"
+        ],
+        "limitations": [
+          "Não descreve extremos nem dispersão; exige dados não vazios."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Retorna o valor central da série ordenada.",
+        "common_mistakes": [],
+        "mini_exercise": "Use uma série com um outlier e explique por que média e mediana divergem.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.median",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-STDEV-022",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Medir dispersão de resultados financeiros",
+      "slug": "fin-py-stats-stdev-022",
+      "summary": "Mostra o grau de dispersão dos valores em torno da média.",
+      "search_intent": {
+        "primary_question": "Medir dispersão de resultados financeiros",
+        "alternate_questions": [],
+        "keywords": [
+          "desvio padrão",
+          "stdev",
+          "volatilidade",
+          "risco"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "stdev",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.stdev(data)",
+        "code_example": "from statistics import stdev\n\nretornos = [0.01, -0.005, 0.015, 0.002, 0.009]\nprint(stdev(retornos))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Risco",
+          "Tesouraria",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Medir quanto os valores se afastam da média em uma amostra.",
+        "use_cases": [
+          "Volatilidade descritiva",
+          "Variação de margem",
+          "Dispersão de forecast errors"
+        ],
+        "business_value": [
+          "Quantifica variabilidade",
+          "Ajuda comparar estabilidade"
+        ],
+        "when_not_to_use": [
+          "Quando houver menos de duas observações ou a métrica exigir risco de cauda."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Amostra numérica"
+        ],
+        "outputs": [
+          "Desvio-padrão amostral"
+        ],
+        "steps": [
+          "Definir população/amostra",
+          "Calcular stdev",
+          "Interpretar na mesma unidade dos dados"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Definir se o cálculo deve ser amostral ou populacional"
+        ],
+        "limitations": [
+          "Desvio-padrão isolado não mede todos os tipos de risco.",
+          "stdev estima dispersão amostral e depende da qualidade dos dados."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Mostra o grau de dispersão dos valores em torno da média.",
+        "common_mistakes": [],
+        "mini_exercise": "Compare o desvio-padrão de duas séries de erro de previsão.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.stdev",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-QUANT-023",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular quantis para faixas de análise",
+      "slug": "fin-py-stats-quant-023",
+      "summary": "Divide a distribuição em partes com quantidades aproximadamente semelhantes de observações.",
+      "search_intent": {
+        "primary_question": "Calcular quantis para faixas de análise",
+        "alternate_questions": [],
+        "keywords": [
+          "quartil",
+          "quantil",
+          "threshold",
+          "quantiles"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "quantiles",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.quantiles(data, n=4)",
+        "code_example": "from statistics import quantiles\n\nvalores = [10, 12, 13, 15, 18, 20, 25, 30, 50]\nq1, q2, q3 = quantiles(valores, n=4)\nprint(q1, q2, q3)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Risco",
+          "Auditoria Analítica"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Separar uma distribuição em faixas por posição.",
+        "use_cases": [
+          "Quartis de despesas",
+          "Faixas de fornecedores",
+          "Threshold exploratório de anomalias"
+        ],
+        "business_value": [
+          "Ajuda segmentação",
+          "Destaca caudas da distribuição"
+        ],
+        "when_not_to_use": [
+          "Quando a amostra for insuficiente ou o método de corte não estiver definido."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Sequência numérica"
+        ],
+        "outputs": [
+          "Pontos de corte"
+        ],
+        "steps": [
+          "Escolher n",
+          "Calcular quantis",
+          "Documentar método e amostra"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Não tratar quantil como limite normativo sem regra aprovada"
+        ],
+        "limitations": [
+          "Amostras pequenas podem produzir cortes pouco estáveis.",
+          "Métodos inclusive/exclusive podem produzir resultados diferentes."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Divide a distribuição em partes com quantidades aproximadamente semelhantes de observações.",
+        "common_mistakes": [],
+        "mini_exercise": "Separe valores de despesas em quartis e marque o quartil superior.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.quantiles",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-CORR-024",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Calcular correlação entre duas séries",
+      "slug": "fin-py-stats-corr-024",
+      "summary": "Produz um número que resume o quanto duas séries variam linearmente juntas.",
+      "search_intent": {
+        "primary_question": "Calcular correlação entre duas séries",
+        "alternate_questions": [],
+        "keywords": [
+          "correlação",
+          "correlation",
+          "driver",
+          "receita"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "correlation",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.correlation(x, y)",
+        "code_example": "from statistics import correlation\n\nvolume = [100, 110, 120, 130, 140]\nreceita = [1000, 1080, 1210, 1290, 1420]\nprint(correlation(volume, receita))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Planejamento",
+          "Risco"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Medir associação linear entre duas variáveis.",
+        "use_cases": [
+          "Volume × receita",
+          "Preço × margem",
+          "Indicador operacional × custo"
+        ],
+        "business_value": [
+          "Ajuda exploração de drivers",
+          "Suporta hipóteses analíticas"
+        ],
+        "when_not_to_use": [
+          "Para inferir causalidade ou comparar séries não alinhadas."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Duas séries alinhadas"
+        ],
+        "outputs": [
+          "Coeficiente de correlação"
+        ],
+        "steps": [
+          "Alinhar períodos",
+          "Calcular",
+          "Investigar causalidade separadamente"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Garantir alinhamento temporal e mesma quantidade de observações"
+        ],
+        "limitations": [
+          "Correlação não estabelece causalidade.",
+          "Resultados podem ser dominados por outliers ou tendências comuns.",
+          "Exige pares comparáveis e variabilidade; relações não lineares podem passar despercebidas."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Produz um número que resume o quanto duas séries variam linearmente juntas.",
+        "common_mistakes": [],
+        "mini_exercise": "Calcule correlação entre volume e receita e depois crie um exemplo onde correlação não implica causalidade.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.correlation",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-STATS-REG-025",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Estimar regressão linear simples para análise exploratória",
+      "slug": "fin-py-stats-reg-025",
+      "summary": "Encontra a linha reta que melhor resume a relação entre x e y.",
+      "search_intent": {
+        "primary_question": "Estimar regressão linear simples para análise exploratória",
+        "alternate_questions": [],
+        "keywords": [
+          "regressão",
+          "linear_regression",
+          "driver",
+          "custo"
+        ]
+      },
+      "python": {
+        "module": "statistics",
+        "symbol": "linear_regression",
+        "symbol_type": "function",
+        "import": "import statistics",
+        "syntax": "statistics.linear_regression(x, y)",
+        "code_example": "from statistics import linear_regression\n\nvolume = [100, 110, 120, 130, 140]\ncusto = [500, 530, 565, 600, 640]\nmodelo = linear_regression(volume, custo)\nprint(modelo.slope, modelo.intercept)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Custos",
+          "Planejamento"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Estimar uma relação linear simples entre um driver e um resultado.",
+        "use_cases": [
+          "Custo variável exploratório",
+          "Receita por volume",
+          "Sensibilidade linear"
+        ],
+        "business_value": [
+          "Produz hipótese quantitativa inicial",
+          "É leve e sem dependências externas"
+        ],
+        "when_not_to_use": [
+          "Para previsão oficial sem diagnóstico, validação e premissas econômicas."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Duas séries numéricas"
+        ],
+        "outputs": [
+          "Inclinação e intercepto"
+        ],
+        "steps": [
+          "Alinhar dados",
+          "Ajustar regressão",
+          "Validar resíduos/adequação fora deste comando"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Não usar coeficientes para decisão material sem validação estatística e de negócio"
+        ],
+        "limitations": [
+          "É regressão linear simples; não cobre múltiplos drivers, heterocedasticidade ou diagnóstico completo.",
+          "Extrapolação pode ser inadequada; sensível a outliers e especificação."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "ADVANCED",
+        "plain_language": "Encontra a linha reta que melhor resume a relação entre x e y.",
+        "common_mistakes": [],
+        "mini_exercise": "Estime custo = intercepto + volume × inclinação para uma pequena série.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "statistics.linear_regression",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-RANDOM-TRI-026",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Simular premissa triangular para cenários exploratórios",
+      "slug": "fin-py-random-tri-026",
+      "summary": "Gera valores aleatórios concentrados em torno de um valor mais provável dentro de limites.",
+      "search_intent": {
+        "primary_question": "Simular premissa triangular para cenários exploratórios",
+        "alternate_questions": [],
+        "keywords": [
+          "simulação",
+          "triangular",
+          "monte carlo",
+          "cenário"
+        ]
+      },
+      "python": {
+        "module": "random",
+        "symbol": "Random.triangular",
+        "symbol_type": "method",
+        "import": "import random",
+        "syntax": "Random(seed).triangular(low, high, mode)",
+        "code_example": "from random import Random\n\nrng = Random(42)\namostras = [rng.triangular(90, 120, 100) for _ in range(10)]\nprint(amostras)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Planejamento",
+          "Risco"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Gerar cenários reprodutíveis quando há mínimo, máximo e valor mais provável.",
+        "use_cases": [
+          "Preço simulado",
+          "Prazo estimado",
+          "Premissa de custo"
+        ],
+        "business_value": [
+          "Permite protótipo de Monte Carlo simples",
+          "Seed dá reprodutibilidade"
+        ],
+        "when_not_to_use": [
+          "Para capital regulatório ou decisões de risco sem modelo calibrado e validado."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Mínimo, máximo, moda e seed"
+        ],
+        "outputs": [
+          "Amostras pseudoaleatórias"
+        ],
+        "steps": [
+          "Definir parâmetros",
+          "Fixar seed para teste",
+          "Gerar amostras",
+          "Analisar distribuição"
+        ]
+      },
+      "assurance": {
+        "risk_level": "MEDIUM",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Usar somente para análise exploratória até existir metodologia de risco aprovada."
+        ],
+        "validation_checks": [
+          "Registrar seed e parâmetros",
+          "Executar testes de sensibilidade"
+        ],
+        "limitations": [
+          "Pseudoaleatoriedade e distribuição escolhida não representam automaticamente o comportamento real.",
+          "Não é motor de risco validado.",
+          "Limites e moda precisam ser justificados; registrar semente para reprodução."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "ADVANCED",
+        "plain_language": "Gera valores aleatórios concentrados em torno de um valor mais provável dentro de limites.",
+        "common_mistakes": [],
+        "mini_exercise": "Simule 1.000 preços entre 90 e 120 com moda 100 e compare média simulada.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "random.Random.metodos.triangular",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-DATACLASS-027",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Modelar um registro financeiro com estrutura explícita",
+      "slug": "fin-py-dataclass-027",
+      "summary": "Cria classes focadas em armazenar dados com menos código repetitivo.",
+      "search_intent": {
+        "primary_question": "Modelar um registro financeiro com estrutura explícita",
+        "alternate_questions": [],
+        "keywords": [
+          "dataclass",
+          "modelo",
+          "registro",
+          "contrato"
+        ]
+      },
+      "python": {
+        "module": "dataclasses",
+        "symbol": "dataclass",
+        "symbol_type": "function",
+        "import": "import dataclasses",
+        "syntax": "@dataclass",
+        "code_example": "from dataclasses import dataclass\nfrom datetime import date\n\n@dataclass(frozen=True)\nclass Titulo:\n    id: str\n    vencimento: date\n    valor: float",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Engenharia Financeira",
+          "Automação",
+          "Governança"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Definir um formato claro e reutilizável para registros internos do script.",
+        "use_cases": [
+          "Objeto de título",
+          "Objeto de lançamento",
+          "Objeto de cenário"
+        ],
+        "business_value": [
+          "Reduz dicionários soltos",
+          "Melhora legibilidade e testes"
+        ],
+        "when_not_to_use": [
+          "Quando for necessária validação automática de tipos ou persistência transacional."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Definição de campos"
+        ],
+        "outputs": [
+          "Classe de dados"
+        ],
+        "steps": [
+          "Definir campos e tipos",
+          "Decidir mutabilidade",
+          "Instanciar e validar"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Não usar float para regras de precisão monetária sem política explícita"
+        ],
+        "limitations": [
+          "O material atual não inclui Decimal; precisão monetária deve ser tratada na extensão financeira.",
+          "Anotações de tipo não impõem validação em runtime por si só."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Cria classes focadas em armazenar dados com menos código repetitivo.",
+        "common_mistakes": [],
+        "mini_exercise": "Modele um lançamento com conta, centro, data e valor.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "dataclasses.dataclass",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-ASDICT-028",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Converter objeto financeiro estruturado em dicionário",
+      "slug": "fin-py-asdict-028",
+      "summary": "Transforma um objeto dataclass em um dicionário comum.",
+      "search_intent": {
+        "primary_question": "Converter objeto financeiro estruturado em dicionário",
+        "alternate_questions": [],
+        "keywords": [
+          "asdict",
+          "json",
+          "serializar",
+          "dataclass"
+        ]
+      },
+      "python": {
+        "module": "dataclasses",
+        "symbol": "asdict",
+        "symbol_type": "function",
+        "import": "import dataclasses",
+        "syntax": "dataclasses.asdict(obj)",
+        "code_example": "from dataclasses import asdict, dataclass\n\n@dataclass\nclass KPI:\n    nome: str\n    valor: float\n\nregistro = asdict(KPI(\"margem\", 0.23))\nprint(registro)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "Reporting",
+          "Governança"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Transformar dataclass em estrutura simples para serialização.",
+        "use_cases": [
+          "Preparar JSON",
+          "Criar log estruturado",
+          "Montar payload local"
+        ],
+        "business_value": [
+          "Facilita integração entre camadas"
+        ],
+        "when_not_to_use": [
+          "Quando for necessário preservar identidade de objetos ou serializar segredos seletivamente."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Instância dataclass"
+        ],
+        "outputs": [
+          "Dicionário"
+        ],
+        "steps": [
+          "Criar objeto",
+          "Converter",
+          "Serializar/validar"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Revisar campos sensíveis antes de serializar"
+        ],
+        "limitations": [
+          "Conversão recursiva pode copiar estruturas e não garante compatibilidade JSON."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Transforma um objeto dataclass em um dicionário comum.",
+        "common_mistakes": [],
+        "mini_exercise": "Converta um KPI para dicionário e depois grave-o com json.dump.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [
+          "FIN-PY-JSON-DUMP-002"
+        ],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "dataclasses.asdict",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-ENUM-029",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Padronizar status de conciliação",
+      "slug": "fin-py-enum-029",
+      "summary": "Cria uma lista controlada de valores permitidos.",
+      "search_intent": {
+        "primary_question": "Padronizar status de conciliação",
+        "alternate_questions": [],
+        "keywords": [
+          "status",
+          "enum",
+          "governança",
+          "conciliação"
+        ]
+      },
+      "python": {
+        "module": "enum",
+        "symbol": "StrEnum",
+        "symbol_type": "class",
+        "import": "import enum",
+        "syntax": "class Status(StrEnum): ...",
+        "code_example": "from enum import StrEnum\n\nclass Status(StrEnum):\n    PENDENTE = \"pendente\"\n    CONCILIADO = \"conciliado\"\n    EXCECAO = \"excecao\" ",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Conciliação",
+          "Controladoria",
+          "Governança"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Evitar múltiplas grafias para estados do processo.",
+        "use_cases": [
+          "Status de conciliação",
+          "Status de aprovação",
+          "Estado de pipeline"
+        ],
+        "business_value": [
+          "Reduz inconsistência",
+          "Facilita regras e filtros"
+        ],
+        "when_not_to_use": [
+          "Quando estados precisarem ser configuráveis dinamicamente sem alteração de código."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Lista fechada de estados"
+        ],
+        "outputs": [
+          "Enumeração"
+        ],
+        "steps": [
+          "Definir estados válidos",
+          "Usar enum no fluxo",
+          "Rejeitar estado desconhecido"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Controlar alterações na lista de estados"
+        ],
+        "limitations": [
+          "StrEnum requer Python 3.11+; não valida transições de estado."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Cria uma lista controlada de valores permitidos.",
+        "common_mistakes": [],
+        "mini_exercise": "Defina status para processamento de arquivos: RECEBIDO, VALIDADO, REJEITADO.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "enum.StrEnum",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-TYPEDDICT-030",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Definir contrato de dados para um lançamento financeiro",
+      "slug": "fin-py-typeddict-030",
+      "summary": "Descreve a forma esperada de um dicionário para reduzir ambiguidades.",
+      "search_intent": {
+        "primary_question": "Definir contrato de dados para um lançamento financeiro",
+        "alternate_questions": [],
+        "keywords": [
+          "typing",
+          "TypedDict",
+          "contrato",
+          "schema"
+        ]
+      },
+      "python": {
+        "module": "typing",
+        "symbol": "TypedDict",
+        "symbol_type": "function",
+        "import": "import typing",
+        "syntax": "class Nome(TypedDict): ...",
+        "code_example": "from typing import TypedDict\n\nclass Lancamento(TypedDict):\n    conta: str\n    centro_custo: str\n    valor: float",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Engenharia Financeira",
+          "Automação",
+          "Governança"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Documentar quais campos um dicionário financeiro deve possuir.",
+        "use_cases": [
+          "Contrato de entrada",
+          "Contrato entre funções",
+          "Revisão de estrutura"
+        ],
+        "business_value": [
+          "Melhora manutenção",
+          "Ajuda análise estática"
+        ],
+        "when_not_to_use": [
+          "Como substituto de schema ou validação de entrada em produção."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Definição de campos e tipos"
+        ],
+        "outputs": [
+          "Contrato de tipo"
+        ],
+        "steps": [
+          "Definir campos",
+          "Aplicar nas funções",
+          "Usar checker estático quando disponível"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Comparar contagem de registros e totais de controle antes/depois."
+        ],
+        "limitations": [
+          "TypedDict não valida os dados em runtime sozinho.",
+          "As garantias dependem de análise estática e da disciplina do consumidor."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Descreve a forma esperada de um dicionário para reduzir ambiguidades.",
+        "common_mistakes": [],
+        "mini_exercise": "Crie um TypedDict para forecast com período, cenário, conta e valor.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "typing.TypedDict",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-NAMEDTUPLE-031",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Criar estrutura leve para pares chave-valor financeiros",
+      "slug": "fin-py-namedtuple-031",
+      "summary": "É uma tupla com nomes para cada posição.",
+      "search_intent": {
+        "primary_question": "Criar estrutura leve para pares chave-valor financeiros",
+        "alternate_questions": [],
+        "keywords": [
+          "namedtuple",
+          "registro",
+          "saldo",
+          "kpi"
+        ]
+      },
+      "python": {
+        "module": "collections",
+        "symbol": "namedtuple",
+        "symbol_type": "function",
+        "import": "import collections",
+        "syntax": "namedtuple(typename, field_names)",
+        "code_example": "from collections import namedtuple\n\nSaldo = namedtuple(\"Saldo\", [\"conta\", \"valor\"])\nitem = Saldo(\"Caixa\", 150000.0)\nprint(item.conta, item.valor)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Tesouraria",
+          "Automação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Representar registros pequenos com nomes de campos.",
+        "use_cases": [
+          "Saldo por conta",
+          "Par período-valor",
+          "Resumo de KPI"
+        ],
+        "business_value": [
+          "Mais legível que tupla posicional"
+        ],
+        "when_not_to_use": [
+          "Quando o registro exigir mutabilidade, validação complexa ou evolução flexível."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Nomes de campos"
+        ],
+        "outputs": [
+          "Tipo de tupla nomeada"
+        ],
+        "steps": [
+          "Definir tipo",
+          "Criar instâncias",
+          "Consumir por atributo"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Comparar contagem de registros e totais de controle antes/depois."
+        ],
+        "limitations": [
+          "Campos são posicionais e a imutabilidade não se estende a objetos internos."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "É uma tupla com nomes para cada posição.",
+        "common_mistakes": [],
+        "mini_exercise": "Crie uma estrutura PeriodoValor e use-a para quatro meses.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "collections.namedtuple",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-TEMPLATE-032",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Gerar resumo financeiro textual a partir de template",
+      "slug": "fin-py-template-032",
+      "summary": "Substitui marcadores nomeados por valores.",
+      "search_intent": {
+        "primary_question": "Gerar resumo financeiro textual a partir de template",
+        "alternate_questions": [],
+        "keywords": [
+          "template",
+          "report",
+          "texto",
+          "resumo"
+        ]
+      },
+      "python": {
+        "module": "string",
+        "symbol": "Template",
+        "symbol_type": "class",
+        "import": "import string",
+        "syntax": "Template(text).substitute(mapping)",
+        "code_example": "from string import Template\n\nmodelo = Template(\"Período: $periodo | Receita: $receita | EBITDA: $ebitda\")\ntexto = modelo.substitute(periodo=\"2026-09\", receita=\"1.250.000\", ebitda=\"210.000\")\nprint(texto)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Reporting",
+          "FP&A",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Gerar texto repetível sem concatenar strings manualmente.",
+        "use_cases": [
+          "Resumo de fechamento",
+          "Linha de console",
+          "Mensagem interna padronizada"
+        ],
+        "business_value": [
+          "Padroniza comunicação",
+          "Reduz erro de montagem"
+        ],
+        "when_not_to_use": [
+          "Para gerar SQL, HTML ou comandos de shell sem escape específico."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Template e valores"
+        ],
+        "outputs": [
+          "Texto renderizado"
+        ],
+        "steps": [
+          "Definir placeholders",
+          "Fornecer valores",
+          "Renderizar",
+          "Revisar"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Escapar/revisar conteúdo quando o texto for para canal externo"
+        ],
+        "limitations": [
+          "Substituição textual não valida valores nem aplica escaping contextual."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Substitui marcadores nomeados por valores.",
+        "common_mistakes": [],
+        "mini_exercise": "Monte um resumo com período, receita, OPEX e variação.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "string.Template",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-TEXTWRAP-033",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Formatar explicações financeiras longas no terminal",
+      "slug": "fin-py-textwrap-033",
+      "summary": "Quebra um texto longo em linhas de largura controlada.",
+      "search_intent": {
+        "primary_question": "Formatar explicações financeiras longas no terminal",
+        "alternate_questions": [],
+        "keywords": [
+          "texto",
+          "terminal",
+          "log",
+          "wrap"
+        ]
+      },
+      "python": {
+        "module": "textwrap",
+        "symbol": "fill",
+        "symbol_type": "function",
+        "import": "import textwrap",
+        "syntax": "textwrap.fill(text, width=...)",
+        "code_example": "from textwrap import fill\n\ntexto = \"A variação do OPEX decorre principalmente de software, viagens e serviços profissionais.\"\nprint(fill(texto, width=60))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Reporting",
+          "Automação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Tornar saídas de terminal e logs mais legíveis.",
+        "use_cases": [
+          "Resumo de exceção",
+          "Explicação de variação",
+          "Mensagens de validação"
+        ],
+        "business_value": [
+          "Melhora leitura operacional"
+        ],
+        "when_not_to_use": [
+          "Quando a quebra de linha puder alterar arquivo de largura fixa ou identificador."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Texto"
+        ],
+        "outputs": [
+          "Texto quebrado em largura definida"
+        ],
+        "steps": [
+          "Montar mensagem",
+          "Aplicar fill",
+          "Registrar no log/console"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Comparar contagem de registros e totais de controle antes/depois."
+        ],
+        "limitations": [
+          "Largura textual não equivale necessariamente à largura visual Unicode."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Quebra um texto longo em linhas de largura controlada.",
+        "common_mistakes": [],
+        "mini_exercise": "Formate uma explicação de variação com largura de 50 caracteres.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "textwrap.fill",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-SYS-EXEC-034",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Registrar qual interpretador Python executou o processo",
+      "slug": "fin-py-sys-exec-034",
+      "summary": "Mostra qual Python está realmente executando o script.",
+      "search_intent": {
+        "primary_question": "Registrar qual interpretador Python executou o processo",
+        "alternate_questions": [],
+        "keywords": [
+          "python",
+          "versão",
+          "runtime",
+          "auditoria"
+        ]
+      },
+      "python": {
+        "module": "sys",
+        "symbol": "executable",
+        "symbol_type": "constant",
+        "import": "import sys",
+        "syntax": "sys.executable",
+        "code_example": "import sys\nprint(sys.executable)\nprint(sys.version)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Governança",
+          "Auditoria",
+          "Automação"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Registrar o ambiente de execução para reproduzir um processamento.",
+        "use_cases": [
+          "Evidência de runtime",
+          "Diagnóstico de divergência entre máquinas",
+          "Cabeçalho de log"
+        ],
+        "business_value": [
+          "Melhora rastreabilidade",
+          "Ajuda suporte"
+        ],
+        "when_not_to_use": [
+          "Como evidência única da versão ou integridade do ambiente de execução."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Runtime Python"
+        ],
+        "outputs": [
+          "Caminho e versão"
+        ],
+        "steps": [
+          "Capturar executable/version",
+          "Salvar no log",
+          "Comparar com baseline"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Registrar também versão do script e parâmetros"
+        ],
+        "limitations": [
+          "O caminho do interpretador não comprova versão, dependências ou hash do ambiente."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "BEGINNER",
+        "plain_language": "Mostra qual Python está realmente executando o script.",
+        "common_mistakes": [],
+        "mini_exercise": "Registre executable e version no início de um processo de fechamento.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "sys.executable",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-CONTEXT-035",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Criar contexto controlado para uma etapa financeira",
+      "slug": "fin-py-context-035",
+      "summary": "Permite envolver um bloco de código com ações garantidas antes e depois.",
+      "search_intent": {
+        "primary_question": "Criar contexto controlado para uma etapa financeira",
+        "alternate_questions": [],
+        "keywords": [
+          "contextmanager",
+          "auditoria",
+          "etapa",
+          "log"
+        ]
+      },
+      "python": {
+        "module": "contextlib",
+        "symbol": "contextmanager",
+        "symbol_type": "function",
+        "import": "import contextlib",
+        "syntax": "@contextmanager",
+        "code_example": "from contextlib import contextmanager\nfrom datetime import datetime\n\n@contextmanager\ndef etapa(nome):\n    inicio = datetime.now()\n    print(\"INICIO\", nome, inicio.isoformat())\n    try:\n        yield\n    finally:\n        print(\"FIM\", nome, datetime.now().isoformat())\n\nwith etapa(\"conciliacao\"):\n    total = sum([10, 20, 30])",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Governança",
+          "Automação",
+          "Controladoria"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Garantir ações de início/fim mesmo quando há erro.",
+        "use_cases": [
+          "Marcar etapas de execução",
+          "Controlar recursos",
+          "Gerar trilha básica"
+        ],
+        "business_value": [
+          "Ajuda observabilidade",
+          "Reduz esquecimento de finalização"
+        ],
+        "when_not_to_use": [
+          "Quando a operação exigir transação de banco ou rollback que não foi implementado."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Função geradora"
+        ],
+        "outputs": [
+          "Context manager"
+        ],
+        "steps": [
+          "Definir setup",
+          "yield",
+          "Definir cleanup em finally"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Não suprimir exceções financeiras silenciosamente"
+        ],
+        "limitations": [
+          "O gerenciador precisa implementar limpeza e tratamento de exceções corretamente."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "ADVANCED",
+        "plain_language": "Permite envolver um bloco de código com ações garantidas antes e depois.",
+        "common_mistakes": [],
+        "mini_exercise": "Crie um contexto que registre INÍCIO/FIM de uma reconciliação.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "contextlib.contextmanager",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-CACHE-036",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Evitar recomputar regra determinística repetida",
+      "slug": "fin-py-cache-036",
+      "summary": "Guarda resultados anteriores para reutilizar quando a mesma entrada aparecer novamente.",
+      "search_intent": {
+        "primary_question": "Evitar recomputar regra determinística repetida",
+        "alternate_questions": [],
+        "keywords": [
+          "cache",
+          "performance",
+          "função",
+          "classificação"
+        ]
+      },
+      "python": {
+        "module": "functools",
+        "symbol": "lru_cache",
+        "symbol_type": "function",
+        "import": "import functools",
+        "syntax": "@lru_cache(maxsize=...)",
+        "code_example": "from functools import lru_cache\n\n@lru_cache(maxsize=256)\ndef regra_classificacao(codigo):\n    return codigo[:2]\n\nprint(regra_classificacao(\"AB1234\"))",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Automação",
+          "FP&A"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Reutilizar resultado de função pura chamada muitas vezes.",
+        "use_cases": [
+          "Mapeamento repetido",
+          "Classificação determinística",
+          "Cálculo auxiliar caro"
+        ],
+        "business_value": [
+          "Pode melhorar desempenho",
+          "Evita repetição desnecessária"
+        ],
+        "when_not_to_use": [
+          "Quando resultados dependerem de dados externos mutáveis sem invalidação."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Argumentos hashable"
+        ],
+        "outputs": [
+          "Resultado em cache"
+        ],
+        "steps": [
+          "Confirmar que função é pura",
+          "Aplicar cache",
+          "Medir impacto"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Invalidar/reiniciar cache quando regras ou referências mudarem"
+        ],
+        "limitations": [
+          "Não usar para dados mutáveis ou dependentes de fonte externa sem estratégia de invalidação.",
+          "Argumentos precisam ser hashable; cache consome memória e pode reter resultados obsoletos."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "ADVANCED",
+        "plain_language": "Guarda resultados anteriores para reutilizar quando a mesma entrada aparecer novamente.",
+        "common_mistakes": [],
+        "mini_exercise": "Crie uma função de classificação e compare cache_info antes/depois de entradas repetidas.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "functools.lru_cache",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-CHAINMAP-037",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Combinar camadas de premissas sem copiar dicionários",
+      "slug": "fin-py-chainmap-037",
+      "summary": "Procura primeiro no dicionário de maior prioridade e depois nos demais.",
+      "search_intent": {
+        "primary_question": "Combinar camadas de premissas sem copiar dicionários",
+        "alternate_questions": [],
+        "keywords": [
+          "premissas",
+          "scenario",
+          "override",
+          "ChainMap"
+        ]
+      },
+      "python": {
+        "module": "collections",
+        "symbol": "ChainMap",
+        "symbol_type": "class",
+        "import": "import collections",
+        "syntax": "ChainMap(*maps)",
+        "code_example": "from collections import ChainMap\n\npadrao = {\"fx\": 5.0, \"inflacao\": 0.04}\ncenario = {\"fx\": 5.2}\npremissas = ChainMap(cenario, padrao)\n\nprint(premissas[\"fx\"], premissas[\"inflacao\"])",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "FP&A",
+          "Planejamento"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Aplicar sobrescritas de cenário sobre premissas padrão.",
+        "use_cases": [
+          "Base + cenário",
+          "Configuração local + padrão",
+          "Override temporário"
+        ],
+        "business_value": [
+          "Explicita precedência",
+          "Evita duplicar todos os parâmetros"
+        ],
+        "when_not_to_use": [
+          "Quando for necessário mesclar profundamente configurações ou produzir snapshot imutável."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Dicionários em ordem de prioridade"
+        ],
+        "outputs": [
+          "Visão combinada"
+        ],
+        "steps": [
+          "Definir defaults",
+          "Definir overrides",
+          "Construir ChainMap",
+          "Registrar origem da premissa"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Executar sobre cópia ou conjunto de teste antes de aplicar ao processo oficial."
+        ],
+        "validation_checks": [
+          "Documentar ordem de precedência"
+        ],
+        "limitations": [
+          "Busca segue precedência; alterações normalmente atingem o primeiro mapa."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Procura primeiro no dicionário de maior prioridade e depois nos demais.",
+        "common_mistakes": [],
+        "mini_exercise": "Crie BASE, OTIMISTA e CONSERVADOR alterando apenas as premissas que mudam.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "collections.ChainMap",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    },
+    {
+      "canonical_id": "FIN-PY-ZIPLONGEST-038",
+      "object_type": "FIN_PY_COMMAND",
+      "status": "DRAFT",
+      "source_layer": "CORE_EXTRACTED",
+      "title": "Alinhar listas financeiras de comprimentos diferentes para inspeção",
+      "slug": "fin-py-ziplongest-038",
+      "summary": "Pareia posições e continua até terminar a lista mais longa.",
+      "search_intent": {
+        "primary_question": "Alinhar listas financeiras de comprimentos diferentes para inspeção",
+        "alternate_questions": [],
+        "keywords": [
+          "reconciliação",
+          "zip_longest",
+          "listas",
+          "ausente"
+        ]
+      },
+      "python": {
+        "module": "itertools",
+        "symbol": "zip_longest",
+        "symbol_type": "class",
+        "import": "import itertools",
+        "syntax": "itertools.zip_longest(*iterables, fillvalue=None)",
+        "code_example": "from itertools import zip_longest\n\nerp = [\"A100\", \"A200\", \"A300\"]\nbanco = [\"A100\", \"A300\"]\n\nfor a, b in zip_longest(erp, banco, fillvalue=\"<ausente>\"):\n    print(a, b)",
+        "minimum_basis": "Presente no material bibliotecas_python.json / bibliotecas_python.md fornecido pelo usuário.",
+        "runtime_note": "Base extraída em ambiente Python 3.14.5; validar compatibilidade no ambiente local antes de padronizar."
+      },
+      "finance": {
+        "domains": [
+          "Conciliação",
+          "Auditoria Analítica"
+        ],
+        "personas": [
+          "Analista Financeiro",
+          "FP&A",
+          "Controladoria"
+        ],
+        "job_to_be_done": "Inspecionar duas sequências sem perder itens da mais longa.",
+        "use_cases": [
+          "Comparação posicional exploratória",
+          "Detectar sobra ao final",
+          "Checar listas já ordenadas e alinhadas"
+        ],
+        "business_value": [
+          "Evita truncamento silencioso do zip normal"
+        ],
+        "when_not_to_use": [
+          "Para conciliar documentos por chave ou assumir equivalência entre posições."
+        ]
+      },
+      "execution": {
+        "inputs": [
+          "Duas ou mais sequências"
+        ],
+        "outputs": [
+          "Tuplas alinhadas"
+        ],
+        "steps": [
+          "Garantir critério de ordenação",
+          "Aplicar zip_longest",
+          "Investigar ausências"
+        ]
+      },
+      "assurance": {
+        "risk_level": "LOW",
+        "data_sensitivity": "INTERNAL",
+        "destructive": false,
+        "controls": [
+          "Não usar como reconciliação por chave quando a ordem não for garantida."
+        ],
+        "validation_checks": [
+          "Comparar contagem de registros e totais de controle antes/depois."
+        ],
+        "limitations": [
+          "Alinhamento posicional não substitui join por identificador.",
+          "Preenchimento pode ocultar ausências se não houver marcador inequívoco e validação."
+        ],
+        "audit_evidence": [
+          "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
+        ]
+      },
+      "education": {
+        "level": "INTERMEDIATE",
+        "plain_language": "Pareia posições e continua até terminar a lista mais longa.",
+        "common_mistakes": [],
+        "mini_exercise": "Compare duas listas de IDs e observe o comportamento quando uma tem mais itens.",
+        "excel_bridge": ""
+      },
+      "relations": {
+        "related_commands": [],
+        "prerequisites": [],
+        "next_steps": []
+      },
+      "governance": {
+        "source_file": "bibliotecas_python.json",
+        "source_locator": "itertools.zip_longest",
+        "source_version": "Python 3.14.5 extraction",
+        "content_version": "1.0.0",
+        "review_required": true,
+        "notes": "Aplicabilidade financeira é camada editorial criada sobre o inventário técnico extraído."
+      }
+    }
+  ],
+  "finance_extension_backlog": [
+    {
+      "priority": "P0",
+      "capability": "CSV tabular robusto",
+      "recommended_modules": [
+        "csv"
+      ],
+      "reason": "Importação/exportação estruturada é central ao trabalho financeiro."
+    },
+    {
+      "priority": "P0",
+      "capability": "Precisão monetária",
+      "recommended_modules": [
+        "decimal"
+      ],
+      "reason": "Evitar depender de float em regras monetárias materiais."
+    },
+    {
+      "priority": "P0",
+      "capability": "Excel",
+      "recommended_modules": [
+        "openpyxl",
+        "xlsxwriter"
+      ],
+      "reason": "Planilhas são uma interface operacional dominante em finanças."
+    },
+    {
+      "priority": "P0",
+      "capability": "Dataframes",
+      "recommended_modules": [
+        "pandas",
+        "polars"
+      ],
+      "reason": "Join, groupby, pivot, limpeza e reconciliação tabular."
+    },
+    {
+      "priority": "P0",
+      "capability": "SQL local/analítico",
+      "recommended_modules": [
+        "sqlite3",
+        "duckdb"
+      ],
+      "reason": "Joins e consultas reprodutíveis sobre volumes maiores."
+    },
+    {
+      "priority": "P1",
+      "capability": "Arquivos e integridade",
+      "recommended_modules": [
+        "csv",
+        "hashlib",
+        "shutil",
+        "zipfile",
+        "logging",
+        "subprocess"
+      ],
+      "reason": "Pipelines locais precisam checksum, cópia segura, compactação, logs e execução controlada."
+    },
+    {
+      "priority": "P1",
+      "capability": "Colunar e interoperabilidade",
+      "recommended_modules": [
+        "pyarrow"
+      ],
+      "reason": "Parquet/Arrow melhoram performance e troca de dados."
+    },
+    {
+      "priority": "P1",
+      "capability": "Validação de contratos",
+      "recommended_modules": [
+        "pydantic"
+      ],
+      "reason": "Schemas executáveis e mensagens de validação melhores."
+    }
+  ]
+}

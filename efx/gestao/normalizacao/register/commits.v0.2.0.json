@@ -1,0 +1,332 @@
+{
+  "version": "0.2.0-draft",
+  "verification": "Mapeamento retrospectivo candidato; contagens de branches verificadas, SHA abreviado e escopo individual pendentes de reconciliação integral.",
+  "records": [
+    {
+      "sha": "5ec93fd",
+      "activity_id": "A-E12-01",
+      "requested_task": "Completar catálogo Python",
+      "executed_task": "Limitações",
+      "artifacts": [
+        "products/python/finance_python_core_catalog.v1.0.0.json"
+      ],
+      "branch": "auto/efx/a-e12-01-limitacoes",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "e639534",
+      "activity_id": "A-E12-01",
+      "requested_task": "Completar catálogo Python",
+      "executed_task": "Estado e evidência",
+      "artifacts": [
+        "gestao/atividades.json"
+      ],
+      "branch": "auto/efx/a-e12-01-limitacoes",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "49df6a2",
+      "activity_id": "A-E12-01",
+      "requested_task": "Completar catálogo Python",
+      "executed_task": "Restaurar formatação",
+      "artifacts": [
+        "gestao/atividades.json"
+      ],
+      "branch": "auto/efx/a-e12-01-limitacoes",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "eb329bd",
+      "activity_id": "AUT-02.01",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Proposta governança",
+      "artifacts": [
+        "AGENTS.md"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "32a716d",
+      "activity_id": "AUT-04.01",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Inventário",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.1.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "356917d",
+      "activity_id": "AUT-07.02",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Classificação",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.2.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "882c7a5",
+      "activity_id": "AUT-05.04",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Referências",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.3.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "053f43d",
+      "activity_id": "AUT-06.02",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Redundâncias",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.4.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "8470735",
+      "activity_id": "AUT-08.02",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Consumidores",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.5.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "e6a3329",
+      "activity_id": "AUT-06.05",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Reconstrução",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.6.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "dc9991e",
+      "activity_id": "AUT-10.01",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Validador",
+      "artifacts": [
+        "tools/normalizacao/validate_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "9062eed",
+      "activity_id": "AUT-13.01",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Testes",
+      "artifacts": [
+        "tests/normalizacao_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "6ffe58d",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Versionamento",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.7.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "3f28307",
+      "activity_id": "AUT-14.05",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Árvore Git",
+      "artifacts": [
+        "tools/normalizacao/validate_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "786aa90",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Versionamento",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.8.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "d5fb79b",
+      "activity_id": "AUT-14.04",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "SHA256 e certificação",
+      "artifacts": [
+        "tools/normalizacao/validate_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "54bacc3",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Versionamento",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.9.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "6498aea",
+      "activity_id": "AUT-14.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Cadeia histórica",
+      "artifacts": [
+        "tools/normalizacao/validate_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "63b2916",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Versionamento",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.10.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "db6a6d0",
+      "activity_id": "AUT-04.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Utilitário SHA256",
+      "artifacts": [
+        "tools/normalizacao/enrich_register.py"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "8d85b8b",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Executar planejamento e versionar register",
+      "executed_task": "Versionamento",
+      "artifacts": [
+        "gestao/normalizacao/register/baseline.v0.11.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "6ec198be372dc3f24bc8de64526d21c950867059",
+      "activity_id": "AUT-11.01",
+      "requested_task": "Consolidar registers operacionais e arquitetura",
+      "executed_task": "Registrar planejamento",
+      "artifacts": [
+        "gestao/normalizacao/register/planning.v0.1.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "ab747f26629d5890715b7ccf0018a419956aaced",
+      "activity_id": "AUT-05.03",
+      "requested_task": "Consolidar registers operacionais e arquitetura",
+      "executed_task": "Registrar commits",
+      "artifacts": [
+        "gestao/normalizacao/register/commits.v0.1.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "c71aa1064de9f7f49a47fe554f93910dc46b7d8b",
+      "activity_id": "AUT-17.01",
+      "requested_task": "Consolidar registers operacionais e arquitetura",
+      "executed_task": "Registrar erros e auditorias",
+      "artifacts": [
+        "gestao/normalizacao/register/incidents-audits.v0.1.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    },
+    {
+      "sha": "a9f2b79da228bc3cb727e2c2fe5cf9274210f8ee",
+      "activity_id": "AUT-03.01",
+      "requested_task": "Consolidar registers operacionais e arquitetura",
+      "executed_task": "Registrar arquitetura",
+      "artifacts": [
+        "gestao/normalizacao/register/architecture.v0.1.0.json"
+      ],
+      "branch": "auto/efx/governanca-register",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_NAO_INTEGRADO"
+    }
+  ],
+  "previous_register": "gestao/normalizacao/register/commits.v0.1.0.json"
+}

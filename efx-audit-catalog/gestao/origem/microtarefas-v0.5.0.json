@@ -1,0 +1,74 @@
+[
+  {
+    "ID": "D01",
+    "Tarefa": "Conferir corpus e política de gates",
+    "Status": "CONCLUIDO",
+    "Evidência": "73 atalhos canônicos; 4 gates PENDENTE"
+  },
+  {
+    "ID": "D02",
+    "Tarefa": "Verificar fontes oficiais Windows en-US/pt-BR",
+    "Status": "CONCLUIDO",
+    "Evidência": "Duas páginas Microsoft; aviso de layout US identificado"
+  },
+  {
+    "ID": "D03",
+    "Tarefa": "Revisar lote de 15 atalhos em dois idiomas",
+    "Status": "CONCLUIDO",
+    "Evidência": "30 verificações documentais rastreadas, com URL e localização"
+  },
+  {
+    "ID": "D04",
+    "Tarefa": "Registrar diferenças e ambiguidades",
+    "Status": "CONCLUIDO",
+    "Evidência": "5 diferenças documentais, 8 apontamentos de risco/contexto"
+  },
+  {
+    "ID": "D05",
+    "Tarefa": "Preservar F4 contextual e não sobrescrever atalhos",
+    "Status": "CONCLUIDO",
+    "Evidência": "Duas ações canônicas preservadas"
+  },
+  {
+    "ID": "D06",
+    "Tarefa": "Gerar matriz de 146 verificações",
+    "Status": "CONCLUIDO",
+    "Evidência": "116 verificações ainda pendentes"
+  },
+  {
+    "ID": "D07",
+    "Tarefa": "Integrar painel de progresso documental",
+    "Status": "CONCLUIDO",
+    "Evidência": "G1 20,5%; gates homologados 0%"
+  },
+  {
+    "ID": "D08",
+    "Tarefa": "Executar verificação de regressão e bloqueio de release",
+    "Status": "CONCLUIDO",
+    "Evidência": "8/8 testes unitários; 20/20 regressões browser/API; release bloqueado (exit code 3)"
+  },
+  {
+    "ID": "D09",
+    "Tarefa": "Revisar documentalmente os 58 atalhos restantes",
+    "Status": "CONCLUIDO",
+    "Evidência": "58 atalhos × 2 idiomas documentados: 116 novos registros; 146/146 agora revisados documentalmente; todos continuam sem teste funcional"
+  },
+  {
+    "ID": "D10",
+    "Tarefa": "Ensaios funcionais de layouts e versões do Excel",
+    "Status": "PENDENTE",
+    "Evidência": "Testes físicos PT-BR/ABNT2, en-US/US e cruzados = 0; G2–G4 PENDENTE"
+  },
+  {
+    "ID": "D11",
+    "Tarefa": "Confirmar evidências documentais dos 146 registros e integrar ao site/PMO",
+    "Status": "CONCLUIDO",
+    "Evidência": "URLs oficiais por registro, linhas localizadoras, 3 novos conflitos/ressalvas e versão v0.4.0"
+  },
+  {
+    "ID": "D12",
+    "Tarefa": "Decisão humana sobre conflitos e aceite formal do gate G1",
+    "Status": "PENDENTE",
+    "Evidência": "HOLD_HUMAN; 0 gates aprovados; apenas revisão documental completa"
+  }
+]

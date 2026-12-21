@@ -1,0 +1,88 @@
+"""EFX integrity kernel: read-only, fail closed, no self-referential hashes."""
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from current_position import position
+from validate_git_policy import validate as validate_policy
+from validate_metamodel import validate as validate_model
+
+def latest(register, family):
+    files = sorted(register.glob(family+".v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
+    if not files:
+        raise ValueError("Missing register: "+family)
+    return files[-1]
+
+def verify(root):
+    current = position(root, "HEAD")
+    entries = {e["path"]: e for e in current["entries"] if e["type"] != "tree"}
+    register = root / "gestao/normalizacao/register"
+    persisted = json.loads(latest(register, "position").read_text(encoding="utf-8"))
+    snapshots = persisted["snapshots"]
+    # Select a single baseline; never union unrelated branch versions.
+    ref = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME")
+    if not ref:
+        ref = subprocess.check_output(["git","-C",str(root),"branch","--show-current"],text=True).strip()
+    candidates = [s for s in snapshots if s["ref"] == ref]
+    if len(candidates) != 1:
+        raise ValueError("Missing or ambiguous candidate baseline")
+    known = {a["path"]: a for a in candidates[0]["artifacts"]}
+    # Register documents are dynamically inventoried, not required to contain their own hash.
+    derived = {p for p in entries if p.startswith("gestao/normalizacao/register/") and p.endswith(".json")}
+    invalid = []
+    for p in sorted(derived):
+        try:
+            json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:"+p]))
+        except (ValueError, subprocess.CalledProcessError):
+            invalid.append(p)
+    # Only explicitly registered additions may extend the immutable snapshot.
+    ledger = json.loads(latest(register, "commits").read_text(encoding="utf-8"))
+    baseline = candidates[0]["commit"]
+    actual_baseline = {e["path"]: e for e in position(root, baseline)["entries"] if e["type"] != "tree"}
+    identity = lambda e: tuple(e.get(k) for k in ("sha","mode","type"))
+    baseline_errors = [] if {p:identity(e) for p,e in known.items()} == {p:identity(e) for p,e in actual_baseline.items()} else ["snapshot differs from Git baseline"]
+    def git(*args):
+        return subprocess.check_output(["git","-C",str(root),*args])
+    if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",baseline,"HEAD"]) != 0:
+        baseline_errors.append("baseline not ancestor of HEAD")
+    declared = set()
+    ledger_errors = []
+    for row in ledger["records"]:
+        sha = row.get("sha","")
+        try:
+            full = git("rev-parse","--verify",sha+"^{commit}").decode().strip()
+            if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",full,"HEAD"]) != 0:
+                continue
+            if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",full,baseline]) == 0:
+                continue
+            paths = set(git("diff-tree","--root","--no-commit-id","--name-only","-r","-z",full).decode().split("\\0"))
+            for p in row.get("artifacts",[]):
+                if p not in paths:
+                    ledger_errors.append("path not changed by declared commit: "+p)
+                    continue
+                if p in entries and git("rev-parse",full+":"+p).decode().strip() == entries[p]["sha"]:
+                    declared.add(p)
+        except (ValueError, subprocess.CalledProcessError):
+            ledger_errors.append("unresolved commit: "+sha)
+    # The current ledger cannot contain its own commit SHA.
+    self_path = latest(register, "commits").relative_to(root).as_posix()
+    missing = sorted(set(entries)-set(known)-declared-{self_path})
+    removed = sorted(set(known)-set(entries))
+    changed = sorted(p for p in set(known) & set(entries) if identity(known[p]) != identity(entries[p]) and p not in declared)
+    checks = {"baseline":baseline_errors,"ledger":ledger_errors}
+    for name, filename, validator in (
+        ("governance", latest(register, "git-governance").name, lambda data: validate_policy(data)),
+        ("metamodel", latest(register, "metamodel").name, lambda data: validate_model(root, data)),
+    ):
+        try:
+            data = json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:gestao/normalizacao/register/"+filename]))
+            checks[name] = validator(data)
+        except Exception as exc:
+            checks[name] = [type(exc).__name__ + ": " + str(exc)]
+    return {"checks":checks,"commit":current["commit"],"inventory":current,"unregistered":missing,"removed":removed,"changed":changed,"invalid_register_json":invalid,"parsed_registers":sorted(derived),"status":"HOLD" if missing or invalid or removed or changed or any(checks.values()) else "PASS_IMPLEMENTED_CHECKS","certification":"NOT_INFERRED"}
+
+if __name__ == "__main__":
+    report = verify(Path(__file__).resolve().parents[2])
+    print(json.dumps(report,indent=2))
+    sys.exit(report["status"] != "PASS_IMPLEMENTED_CHECKS")

@@ -1,0 +1,11 @@
+{
+  "purpose": "Independent audit snapshot; not production integration or certification",
+  "main_parent": "22190d57795faf75f683691d0d8b9de2c531bc93",
+  "source_governance": "2f903838a0b8883837bbc78022d881450c49b263",
+  "source_catalog": "49df6a2a6a7d6e3df6ad711efe61009508528a80",
+  "ci": "FAILURE run 50779554010",
+  "pr": 7,
+  "source_files": 156,
+  "catalog_files": 81,
+  "notes": "Complete governance tree under efx; separate complete catalog candidate under efx-audit-catalog; workflows nested, not activated. No source branch deleted."
+}

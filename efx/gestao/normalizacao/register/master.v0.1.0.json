@@ -1,0 +1,230 @@
+{
+  "version": "0.1.0-draft",
+  "records": [
+    {
+      "id": "REG-01",
+      "name": "Planejamento",
+      "source_path": "gestao/normalizacao/register/planning.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "67ebaa1c8a92977a3459b69a8705297ebbbbf67a"
+    },
+    {
+      "id": "REG-02",
+      "name": "Solicitações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-03",
+      "name": "Execuções",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-04",
+      "name": "Commits",
+      "source_path": "gestao/normalizacao/register/commits.v0.2.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "a30945c512458ba8098291725b6398b619b2de0d"
+    },
+    {
+      "id": "REG-05",
+      "name": "Artefatos",
+      "source_path": "gestao/normalizacao/register/baseline.v0.11.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "cc3bb9d7df4f7e3d9adb0662de9f4fd0a5ba3275"
+    },
+    {
+      "id": "REG-06",
+      "name": "Branches",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-07",
+      "name": "Pull requests",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-08",
+      "name": "Testes",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-09",
+      "name": "Erros",
+      "source_path": "gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108"
+    },
+    {
+      "id": "REG-10",
+      "name": "Auditorias",
+      "source_path": "gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108"
+    },
+    {
+      "id": "REG-11",
+      "name": "Divergências",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-12",
+      "name": "Correções",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-13",
+      "name": "Evidências",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-14",
+      "name": "Certificações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-15",
+      "name": "Aprovações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-16",
+      "name": "Riscos",
+      "source_path": "gestao/registros/riscos.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead"
+    },
+    {
+      "id": "REG-17",
+      "name": "Decisões",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-18",
+      "name": "Releases",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-19",
+      "name": "Gates",
+      "source_path": "gestao/registros/gates.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1"
+    },
+    {
+      "id": "REG-20",
+      "name": "Indicadores",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-21",
+      "name": "Diretórios",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-22",
+      "name": "Camadas",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-23",
+      "name": "Tecnologias",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-24",
+      "name": "Packages",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-25",
+      "name": "Scripts",
+      "source_path": "gestao/normalizacao/register/architecture.v0.1.0.json",
+      "status": "FONTE_CANDIDATA",
+      "certification": "NAO_CERTIFICADO",
+      "git_blob_sha": "01848c33f2c0000240ebf4f806cf0ddebfbd8553"
+    },
+    {
+      "id": "REG-26",
+      "name": "Casos de teste",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-27",
+      "name": "Workflows",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-28",
+      "name": "Interfaces e contratos",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-29",
+      "name": "Configurações",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "REG-30",
+      "name": "Licenças",
+      "source_path": null,
+      "status": "PENDENTE",
+      "certification": "NAO_CERTIFICADO"
+    }
+  ],
+  "policy": "Reuse existing sources; shared source paths are intentional; no certification inferred.",
+  "functional_plan": "gestao/atividades.json"
+}
