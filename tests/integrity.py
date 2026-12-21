@@ -1,0 +1,41 @@
+import json,sys,subprocess,tempfile,shutil,copy,hashlib,base64
+from pathlib import Path
+sys.path.insert(0,'tools')
+from catalog import compile_catalog,load,read,ROOT,archive,require
+archive()
+data=load()
+for table in ('shortcuts','actions'):
+    for row in data[table]:
+        state=row['governance'].pop('status')
+        rows=compile_catalog(data)
+        require(len(rows)==72 and all(row['id'] not in [x['id'],x['action'],*x['related']] for x in rows),row['id'])
+        row['governance']['status']=state
+for table,key in [('bindings','action_ref'),('bindings','evidence_ref'),('bindings','key_sequence_ref'),
+                  ('localized_variants','keys_display'),('sources','url')]:
+    bad=copy.deepcopy(data)
+    bad[table][0][key]='invalid'
+    try:
+        compile_catalog(bad)
+    except (ValueError,KeyError):
+        continue
+    raise ValueError(table)
+print('146 status omissions and 5 broken contracts rejected')
+page=Path('dist/index.html').read_text()
+script=page.split('<script>')[1].split('</script>')[0]
+require(base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() in page, 'CSP')
+for fragment in ['innerHTML','eval(','fetch(','localStorage','XMLHttpRequest','sendBeacon','document.cookie']:
+    require(fragment not in script,fragment)
+for f in ['g2_casos','g3_casos','g4_casos','gates','matriz_g1']:
+    with tempfile.TemporaryDirectory() as d:
+        for folder in ['gestao','products']:
+            shutil.copytree(folder,Path(d)/folder)
+        p=Path(d)/'gestao/registros'/(f+'.json')
+        a=json.loads(p.read_text())
+        if f=='gates':
+            a[0].update({'Status':'APROVADO','Aprovação':'teste','Evidência':'teste'})
+        else:
+            a.pop()
+        p.write_text(json.dumps(a))
+        r=subprocess.run([sys.executable,'gestao/validar.py'],cwd=d,capture_output=True)
+        require(r.returncode!=0 and b'ValueError' in r.stderr,f)
+print('5 invalid control changes rejected')

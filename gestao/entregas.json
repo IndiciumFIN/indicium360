@@ -6,8 +6,8 @@
     "depende": [],
     "entrega": "Reconciliar 73 atalhos, ações, vínculos, teclas e evidências com fonte e data",
     "aceite": "Referências resolvidas, identificadores únicos, revisão das 146 linhas e registro de divergências",
-    "estado": "PENDENTE",
-    "evidencia": null
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/execucao.md#e01"
   },
   {
     "id": "E02",
@@ -16,8 +16,8 @@
     "depende": [],
     "entrega": "Excluir inativos da consulta, navegação, relacionados e atalhos diretos",
     "aceite": "Nenhum dos 73 inativos simulados aparece. Preservar 20 acertos por versão suportada e duas buscas negativas",
-    "estado": "PENDENTE",
-    "evidencia": null
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/execucao.md#e02"
   },
   {
     "id": "E03",
@@ -29,8 +29,8 @@
     ],
     "entrega": "Separar idioma da interface, idioma do aplicativo, teclado e contexto",
     "aceite": "Exibir variante e aviso ou abster-se quando incerto. IA limitada a intenção, sem gerar teclas. Testar Ctrl+A, F4 e Ctrl+F5",
-    "estado": "PENDENTE",
-    "evidencia": null
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/execucao.md#e03"
   },
   {
     "id": "E04",
@@ -41,7 +41,7 @@
     ],
     "entrega": "G1. Revisar os 11 apontamentos e fontes PT-BR e EN-US",
     "aceite": "Registrar disposição, responsável e evidência de cada risco. Encaminhar ensaios contextuais ao piloto. Aprovação documental explícita",
-    "estado": "PENDENTE",
+    "estado": "EM_CURSO",
     "evidencia": null
   },
   {
@@ -53,7 +53,7 @@
     ],
     "entrega": "G2. Executar 30 testes básicos e sete contextuais no Excel Desktop",
     "aceite": "37 resultados aprovados com versão, idioma, executor, observado, arquivo e SHA-256. Resolver bloqueios e obter aprovação",
-    "estado": "PENDENTE",
+    "estado": "BLOQUEADO",
     "evidencia": null
   },
   {
@@ -65,7 +65,7 @@
     ],
     "entrega": "G3. Executar matriz completa dos 73 atalhos nos dois ambientes nativos",
     "aceite": "146 combinações únicas aprovadas com evidência por caso e revisão independente",
-    "estado": "PENDENTE",
+    "estado": "BLOQUEADO",
     "evidencia": null
   },
   {
@@ -77,7 +77,7 @@
     ],
     "entrega": "G4. Cruzar idiomas e teclados, validar compatibilidade",
     "aceite": "146 casos cruzados com evidência, exceções delimitadas e decisão explícita antes da liberação",
-    "estado": "PENDENTE",
+    "estado": "BLOQUEADO",
     "evidencia": null
   },
   {
@@ -89,7 +89,7 @@
     ],
     "entrega": "Avaliar navegação por teclado, foco, leitor de tela, contraste, telas móveis e desempenho",
     "aceite": "Fluxo de consulta e detalhes sem mouse, sem perda de contexto. Registrar navegador, métricas, falhas e reteste",
-    "estado": "PENDENTE",
+    "estado": "EM_CURSO",
     "evidencia": null
   },
   {
@@ -101,7 +101,7 @@
     ],
     "entrega": "Validar privacidade, integridade, versões, dependências e empacotamento",
     "aceite": "Consulta sem dados privados, sem envio não previsto. Reproduzir pacote, conferir hashes e restaurar versão anterior",
-    "estado": "PENDENTE",
+    "estado": "EM_CURSO",
     "evidencia": null
   },
   {
@@ -115,7 +115,7 @@
     ],
     "entrega": "Decidir liberação, monitorar buscas sem resultado e regressões",
     "aceite": "Aceite registrado, matriz de compatibilidade publicada, responsável por incidentes e teste de reversão",
-    "estado": "PENDENTE",
+    "estado": "BLOQUEADO",
     "evidencia": null
   },
   {
@@ -128,7 +128,9 @@
     "entrega": "Avaliar fórmulas, Power Query, exercícios e cursos em entregas separadas",
     "aceite": "Validar demanda, direitos, exemplos e testes por objeto antes de incluir cada coleção",
     "estado": "PENDENTE",
-    "evidencia": null
+    "evidencia": null,
+    "prototipo": "LABORATORIO_SEPARADO",
+    "evidencia_tecnica": "docs/execucao.md#laboratorio"
   },
   {
     "id": "E12",
@@ -140,6 +142,8 @@
     "entrega": "Revisar catálogo Python v1.0.0 em rascunho e navegação SMART, EFX e FAMILIAR",
     "aceite": "Validar schema, executar exemplos isolados, separar extensões de recursos originais e confirmar fonte única entre projeções",
     "estado": "PENDENTE",
-    "evidencia": null
+    "evidencia": null,
+    "prototipo": "LABORATORIO_SEPARADO",
+    "evidencia_tecnica": "docs/execucao.md#laboratorio"
   }
 ]

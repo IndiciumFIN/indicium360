@@ -1,48 +1,36 @@
-# Efetuar Excel | Plano de homologação e evolução
+# EFX · execução e aceite por etapa
 
-Base [0a49564](https://github.com/IndiciumFIN/indicium360/tree/0a49564364ad25583c36a22abfc2edcc78b0c7df) • 20/12/2026 • Publicação bloqueada
+[Entregas E01 a E12](gestao/entregas.json) · [Plano histórico](archive/plano-anterior.md) · [Gates](gestao/registros/gates.json)
 
-O MVP localiza atalhos ativos do Excel Desktop para Windows. A intenção ajuda a pesquisa e o cadastro fornece a combinação. Os pacotes de conhecimento, protótipos, exemplos e fontes originais continuam preservados. Python, fórmulas, cursos e Power Query ficam fora do aceite do MVP.
-
-## Sequência proposta
-
-| Marco | Entregas | Saída |
+| Etapa | Resultado técnico | Condição ainda necessária |
 |---|---|---|
-| Cadastro e busca | E01–E03 | Conferir fontes e corrigir inativos em paralelo antes de revisar o contexto |
-| G1 e G2 | E04–E05 | Decisão documental e piloto de 37 casos reais |
-| G3 e G4 | E06–E07 | 146 casos nativos e 146 cruzados com aprovação separada |
-| Experiência e empacotamento | E08–E09 | Em paralelo com os testes após E03 |
-| Publicação | E10 | Aprovação após G4, acessibilidade e recuperação |
-| Expansão | E11–E12 | Decisões de produto separadas após o MVP |
+| E01 | Cadastro, referências e matriz bilíngue conciliados | Revisão humana das divergências em G1 |
+| E02 | Exclusão de inativos na compilação e consulta | Regressão a cada alteração |
+| E03 | Idioma, perfil, variantes e alerta de conflito | Verificar combinação local e contexto no Excel |
+| E04 | 11 apontamentos de 10 atalhos, incluindo dois para 030 | Parecer por risco, responsável, destino, evidência e aprovação G1 |
+| E05 | G2 preparado com 37 casos | Executar 21 em E01 e 16 em E02 |
+| E06 | G3 preparado com 146 casos | 73 por ambiente nativo |
+| E07 | G4 preparado com 146 casos | 73 por ambiente cruzado |
+| E08 | Interface responsiva, semântica e controle de foco | Medir contraste, zoom, teclado e leitor de tela com avaliadores |
+| E09 | CSP, hashes, compilação determinística e restauração ensaiada | Revisar dependências e recuperar a versão aprovada em máquina independente |
+| E10 | Pré-validação de liberação com bloqueio por padrão | Decisão humana, versão, aprovador, canal, prazo e plano de retirada |
+| E11–E12 | Laboratório de quatro exercícios e 38 exemplos | Direitos, demanda, revisão editorial, resultados semânticos e escopo de entrega separados |
 
-Reservar os dois ambientes e definir datas antes do piloto. E01 usa interface PT-BR e teclado ABNT2. E02 usa EN-US e US. Para G4, inverter os teclados. Identificar separadamente versão do Excel, layout, idioma da aplicação, estado da célula, tecla, resultado e ambiente. O Excel permanece o alvo de homologação.
+## Execução em Windows
 
-## Registros ativos
-
-A pasta [registros](gestao/registros) contém a matriz documental, fontes, microtarefas, apontamentos, casos e decisões. Registrar mudanças por PR. Os 11 apontamentos abrangem dez IDs. O 030 tem duas ocorrências. Os seis casos do relatório de integridade já estão representados. Resolver divergências entre fontes e comportamento observado sem apagar a fonte. A lista G2 cresceu de 30 casos básicos e cinco contextuais para 37 com dois ensaios Ctrl+F5 (061). Comparar atualização de consulta e restauração da janela. Nenhum ensaio real foi declarado executado.
-
-Atualizar Status funcional com PENDENTE, PASSOU, FALHOU ou BLOQUEADO. Resultados exigem executor, versão, observação, referência de evidência e SHA-256. Conferir o arquivo e o hash na revisão. Para G3 e G4 gerar matrizes distintas a partir dos 73 IDs por ambiente antes da execução e anexar relatórios ao registro do gate. Aprovação exige decisão explícita do revisor responsável. O validador verifica campos e sequência, sem substituir a revisão de conteúdo.
-
-## Migração
-
-Em [origem](gestao/origem), três retratos JSON preservam as grades, nomes de abas, valores e fórmulas como texto, com hash da planilha original. As 20 abas continham 6.543 células preenchidas (2.190, 1.984 e 2.369 por versão). Não representam controles ativos. Estilos e formatação condicional ficam nos arquivos do commit de origem. Os painéis históricos permanecem congelados. Consultar contagens atuais pelo comando abaixo.
+Usar arquivo sintético descartável e versão autorizada do Excel. Registrar sistema, build, idioma, layout e estado da seleção. E01 é PT-BR com ABNT2, E02 inglês com US, E03 PT-BR com US e E04 inglês com ABNT2. A matriz é um plano de ensaio. Gerar o roteiro JSONL em local privado com um comando por ambiente.
 
 ```sh
-python3 gestao/validar.py
-sha256sum -c SHA256SUMS
+python3 -B tools/session.py G2 E01
+python3 -B tools/session.py G2 E02
+python3 -B tools/session.py G3 E01
+python3 -B tools/session.py G3 E02
+python3 -B tools/session.py G4 E03
+python3 -B tools/session.py G4 E04
 ```
 
-Para reproduzir as buscas, extrair o ZIP do MVP em mvp e o atomizado em atom fora da árvore versionada. Na raiz, com Node.js, ajustar os caminhos ao diretório temporário.
+Para G1, registrar decisão e Parecer em riscos.json após verificar a fonte. Para G2, atualizar observações em g2_casos.json. Para G3 e G4, usar ensaios.json com Caso ID, Status funcional, Executor, Versão/build, Resultado observado, Arquivo evidência e SHA256. Usar identificadores sem nomes pessoais. Conservar anexos fora do repositório, com caminhos relativos. Status aceitos incluem PENDENTE para casos ainda não submetidos no piloto e PASSOU, FALHOU ou BLOQUEADO para observações. Preservar tentativas anteriores no histórico.
 
-```sh
-node tests/efx.cjs mvp/excel-shortcuts-mvp-v0.9.html mvp/search-test-queries-v0.9.json
-node tests/efx.cjs atom/site/excel-shortcuts-audit-v1.0.0.html mvp/search-test-queries-v0.9.json
-```
+Gates são sequenciais. A aprovação no registro exige revisor diferente dos executores funcionais. O responsável independente confirma identidade, evidência e conflitos no PR. Não há assinatura digital embutida. Reexecutar caso após correção. Antes de liberar, usar python3 -B tools/release.py DIRETORIO_PRIVADO para conferir os hashes dos 329 anexos e os estados. O comando não faz deploy.
 
-Na base, as 20 consultas passaram por versão e os dois termos negativos retornaram zero cartões. As 73 simulações de inatividade falharam em ambas as versões. O script imprime o diagnóstico com elementos simulados. O navegador e o Excel Desktop exigem testes separados.
-
-## Responsabilidade e decisão
-
-O [registro de entregas](gestao/entregas.json) define prioridade, responsável proposto por função, dependências, objetivo e critério verificável de cada item. P0 desbloqueia o núcleo, P1 condiciona a primeira liberação e P2 é expansão sujeita a decisão. Em cada revisão, registrar responsável efetivo, prazo acordado, impedimento e próxima ação. Usar PENDENTE, EM_CURSO, BLOQUEADO ou CONCLUIDO. Conclusão exige evidência vinculada e dependências completas. Os totais medem apenas o plano de trabalho.
-
-Executar o validador em cada PR. Vincular teste, revisão, versão e decisão aos itens alterados. Usar dados sintéticos e manter evidências identificáveis fora do repositório público. Revisar bloqueios semanalmente e a cada entrega. Se houver regressão, suspender a publicação, preservar evidências, restaurar a última versão aprovada e repetir os testes afetados. Se não houver versão aprovada, manter o produto indisponível. Para desfazer a migração ou o planejamento, reverter o commit por PR na mesma branch.
+Em incidente, suspender distribuição, identificar o build por SHA-256, recuperar a última revisão aprovada em diretório isolado, confirmar SHA256SUMS, reconstruir e repetir a bateria. Sem versão aprovada, manter indisponível. Não usar os protótipos antigos como versão de produção.

@@ -61,12 +61,54 @@ for codigo, x in casos.items():
 aprovados = sum(x["Status funcional"] == "PASSOU" for x in casos.values())
 print("G2 registrados:", sum(x["Status funcional"] != "PENDENTE" for x in casos.values()),
       "aprovados:", aprovados, "total:", len(casos), "riscos:", len(riscos))
+catalogo=indexar(json.loads((root/'products/shortcuts/shortcuts.json').read_text()),'id')
+exigir(set(catalogo)==ids,'Catálogo divergente')
+for doc in g1.values():
+    x=catalogo[doc['ID atalho']]
+    exigir(doc['Tecla US']==x['keys_display'] and doc['Ação']==x['title_pt_br'],doc['Verificação'])
+    exigir(doc['Fonte oficial Microsoft'].startswith('https://support.microsoft.com/'),doc['Verificação'])
+
+def comprovar(linha):
+    for k in ('Executor','Versão/build','Resultado observado','Arquivo evidência'):
+        exigir(isinstance(linha.get(k),str) and linha[k].strip(),k)
+    exigir(re.fullmatch(r'[a-fA-F0-9]{64}',linha['SHA256'] or ''),'Hash inválido')
+
+for linha in casos.values():
+    if linha['Status funcional']!='PENDENTE':
+        comprovar(linha)
+exigir(len(casos)==37,'Piloto')
+ambientes={'G3':('E01','E02'),'G4':('E03','E04')}
+planos={}
+for gate, perfis in ambientes.items():
+    plano=indexar(ler('registros/'+gate.lower()+'_casos'),'id')
+    exigir(len(plano)==146 and {(c['atalho'],c['ambiente']) for c in plano.values()}
+           == {(i,p) for i in ids for p in perfis},gate)
+    for chave,c in plano.items():
+        idioma='pt-BR' if c['ambiente'] in ('E01','E03') else 'en-US'
+        exigir(chave==gate+'-'+c['ambiente']+'-'+c['atalho'][-3:],chave)
+        doc=g1[c['documento']]
+        exigir(doc['ID atalho']==c['atalho'] and doc['Idioma']==idioma,chave)
+    planos[gate]=plano
+resultados={}
+for linha in ler('registros/ensaios'):
+    k=linha['Caso ID']
+    exigir(k in planos.get(k[:2],{}) and k not in resultados,k)
+    exigir(linha['Status funcional'] in {'PASSOU','FALHOU','BLOQUEADO'},k)
+    comprovar(linha)
+    resultados[k]=linha
 for i in range(1,5):
-    g = gates[f"G{i}"]
-    exigir(g["Status"] in {"PENDENTE","BLOQUEADO","APROVADO"}, g["Gate"])
-    if g["Status"] == "APROVADO":
-        exigir(g["Aprovação"] and g["Evidência"] and (i == 1 or gates[f"G{i-1}"]["Status"] == "APROVADO"), g["Gate"])
-        if i == 2:
-            exigir(aprovados == len(casos), "Piloto incompleto")
-    exigir(itens[f"E0{i+3}"]["estado"] != "CONCLUIDO" or g["Status"] == "APROVADO", g["Gate"])
-    print(g["Gate"], g["Status"])
+    key=f'G{i}'
+    g=gates[key]
+    exigir(g['Status'] in {'PENDENTE','BLOQUEADO','APROVADO'},key)
+    linhas=casos if i==2 else {k:v for k,v in resultados.items() if k.startswith(key+'-')}
+    if g['Status']=='APROVADO':
+        exigir(g['Aprovação'] and g['Evidência'] and (i==1 or gates[f'G{i-1}']['Status']=='APROVADO'),key)
+        if i==1:
+            exigir(all(x['Decisão']!='HOLD_HUMAN' and x.get('Parecer') for x in riscos.values()),key)
+        else:
+            exigir(len(linhas)==(37 if i==2 else 146) and all(
+                   x['Status funcional']=='PASSOU' for x in linhas.values()),key)
+            exigir(all(g['Aprovação'].strip().casefold()!=x['Executor'].strip().casefold()
+                       for x in linhas.values()),'Autoaprovação')
+    exigir(itens[f'E0{i+3}']['estado']!='CONCLUIDO' or g['Status']=='APROVADO',key)
+    print(key,g['Status'],len(linhas) if i>2 else '')
