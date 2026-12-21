@@ -42,7 +42,8 @@
     "entrega": "G1. Revisar os 11 apontamentos e fontes PT-BR e EN-US",
     "aceite": "Registrar disposição, responsável e evidência de cada risco. Encaminhar ensaios contextuais ao piloto. Aprovação documental explícita",
     "estado": "EM_CURSO",
-    "evidencia": null
+    "evidencia": null,
+    "evidencia_tecnica": "docs/execucao.md"
   },
   {
     "id": "E05",
@@ -90,7 +91,8 @@
     "entrega": "Avaliar navegação por teclado, foco, leitor de tela, contraste, telas móveis e desempenho",
     "aceite": "Fluxo de consulta e detalhes sem mouse, sem perda de contexto. Registrar navegador, métricas, falhas e reteste",
     "estado": "EM_CURSO",
-    "evidencia": null
+    "evidencia": null,
+    "evidencia_tecnica": "docs/execucao.md"
   },
   {
     "id": "E09",
@@ -101,8 +103,8 @@
     ],
     "entrega": "Validar privacidade, integridade, versões, dependências e empacotamento",
     "aceite": "Consulta sem dados privados, sem envio não previsto. Reproduzir pacote, conferir hashes e restaurar versão anterior",
-    "estado": "EM_CURSO",
-    "evidencia": null
+    "estado": "CONCLUIDO",
+    "evidencia": "docs/execucao.md#e09"
   },
   {
     "id": "E10",

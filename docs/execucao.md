@@ -39,3 +39,21 @@ A bateria de testes é executável em tools/check.py. Resultado de CI não é ac
 ## Fluxo de evidências
 
 O ensaio tests/roundtrip.py requer Chrome e Playwright para Python 1.51.0. Ele interage com a página gerada sem modificar o HTML, anexa um arquivo fictício por lote, baixa uma sessão, compara seis hashes, retoma os registros e testa a rejeição de duplicata e importação inválida. Os fixtures temporários não entram nos registros operacionais.
+
+## Revisão documental G1 · 20/12/2026
+
+As onze análises técnicas em gestao/registros/riscos.json apontam a ação observável e o ensaio sugerido para cada risco. As seções do Excel para Windows nas referências [pt-BR](https://support.microsoft.com/pt-br/accessibility/excel/keyboard-shortcuts-in-excel) e [en-US](https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel) foram confrontadas por função. A proposta ENCAMINHADO_G2 não é aprovação. Decisão permanece HOLD_HUMAN até revisão independente.
+
+A seção de atalhos frequentes e a seção de formatação apresentam alternativas divergentes para negrito em português. A biblioteca preserva a variante original, sinaliza a divergência e orienta a conferência de cada alternativa. Ctrl+A exige verificar separadamente abertura e extensão da seleção. F4 depende de edição de fórmula ou repetição da última ação. Ctrl+F5 requer observar o estado da janela e a atualização dos dados. Distinguir o acento grave de apóstrofo durante o ensaio físico. Os roteiros privados antigos permanecem reconhecíveis porque os novos avisos são apresentados sem alterar as chaves de importação.
+
+## Experiência e recuperação
+
+O teste tests/accessibility.py executa com Chrome, Playwright e axe-core 4.10.3. Confere quatro larguras, percurso pelo teclado, comportamento do foco, ausência de requisições HTTP externas durante o fluxo e regras automatizadas WCAG 2.0 e 2.1 A/AA. O navegador não substitui avaliação com leitor de tela e usuários. O tempo do evento load é uma amostra de laboratório e não uma garantia de desempenho.
+
+O teste tests/restore.py extrai o commit 8efe6532 em diretório temporário, confere os arquivos preservados e compara os dois HTML reconstruídos aos hashes anteriores. É necessário dispor do objeto Git dessa revisão. Manter a revisão acessível para futura recuperação. Restaurar uma prévia não autoriza a distribuição.
+
+## E09
+
+[Execução de referência](https://github.com/IndiciumFIN/indicium360/actions/runs/50711040166) no commit 648224c7. A reconstrução em diretório limpo recuperou os dois HTML do commit 8efe6532, com hashes idênticos. A navegação não gerou requisições externas no percurso testado. Os tempos indicativos do evento load foram 72,8 ms na biblioteca e 32,6 ms na bancada. O axe não apontou violações automáticas nos seis estados avaliados. A avaliação assistiva manual permanece em E08.
+
+O pacote de prévia inclui apenas os dois documentos offline e o manifesto SHA256SUMS. As dependências Python do CI são fixadas em tools/ci-requirements.txt e verificadas com pip check. Isso testa consistência das versões instaladas. Não representa varredura de vulnerabilidades ou certificação. O pacote funciona sem essas dependências. Em cada revisão comparar os hashes do CI com o build local antes de distribuir para teste.

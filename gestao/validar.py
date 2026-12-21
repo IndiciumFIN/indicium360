@@ -41,6 +41,11 @@ print("Entregas concluídas no plano:", sum(t["estado"] == "CONCLUIDO" for t in 
 
 g1 = indexar(ler("registros/matriz_g1"), "Verificação")
 riscos = indexar(ler("registros/riscos"), "ID")
+for risk in riscos.values():
+    review=risk.get('Revisão técnica',{})
+    exigir(all(isinstance(review.get(k),str) and review[k].strip()
+               for k in ('tema','constatação','ensaio','data','proposta')),risk['ID'])
+    exigir(review['proposta']=='ENCAMINHADO_G2' and 'support.microsoft.com' in risk['Fontes'],risk['ID'])
 casos = indexar(ler("registros/g2_casos"), "Caso ID")
 gates = indexar(ler("registros/gates"), "Gate")
 ids = {f"SCT-XLS-WIN-{i:03d}" for i in range(1,74)}

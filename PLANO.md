@@ -12,7 +12,7 @@
 | E06 | G3 preparado com 146 casos | 73 por ambiente nativo |
 | E07 | G4 preparado com 146 casos | 73 por ambiente cruzado |
 | E08 | Interface responsiva, semântica e controle de foco | Medir contraste, zoom, teclado e leitor de tela com avaliadores |
-| E09 | CSP, hashes, compilação determinística e restauração ensaiada | Revisar dependências e recuperar a versão aprovada em máquina independente |
+| E09 | CSP, hashes, compilação determinística e restauração ensaiada | Repetir o controle em cada revisão. Prévia anterior restaurada no CI, sem autorização produtiva |
 | E10 | Pré-validação de liberação com bloqueio por padrão | Decisão humana, versão, aprovador, canal, prazo e plano de retirada |
 | E11–E12 | Laboratório de quatro exercícios e 38 exemplos | Direitos, demanda, revisão editorial, resultados semânticos e escopo de entrega separados |
 
