@@ -74,7 +74,11 @@ class EditorialTests(unittest.TestCase):
         manifest = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
         self.assertEqual([line for line in manifest if line.endswith("  " + CAT)],
                          [digest + "  " + CAT])
+        archive = json.loads((ROOT / "archive/origem.json").read_bytes())
+        self.assertEqual({v["path"]: k for k, v in archive.items()},
+                         {line[66:]: line[:64] for line in manifest if line})
         if digest != DIGEST:
+            self.assertEqual(archive[digest]["original_sha256"], DIGEST)
             check(json.loads(raw))
 
 
