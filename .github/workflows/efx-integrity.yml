@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
+  issues: read
 jobs:
   integrity:
     runs-on: ubuntu-24.04
@@ -20,6 +22,8 @@ jobs:
         working-directory: efx
         run: python3 -B -m unittest discover -s tests -p 'normalizacao_*.py' -v
       - name: Kernel report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         if: always()
         working-directory: efx
         shell: bash

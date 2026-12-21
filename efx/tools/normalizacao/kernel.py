@@ -7,6 +7,7 @@ from pathlib import Path
 from current_position import position
 from validate_git_policy import validate as validate_policy
 from validate_metamodel import validate as validate_model
+from git_state import collect, reconcile
 
 def latest(register, family):
     files = sorted(register.glob(family+".v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
@@ -112,6 +113,8 @@ def verify(root):
     ):
         try:
             data = json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:"+prefix+"gestao/normalizacao/register/"+filename]))
+            if name == "governance" and os.environ.get("GITHUB_ACTIONS") == "true":
+                data = reconcile(data, collect(os.environ["GITHUB_REPOSITORY"], os.environ["GITHUB_TOKEN"]))
             checks[name] = validator(data)
         except Exception as exc:
             checks[name] = [type(exc).__name__ + ": " + str(exc)]
