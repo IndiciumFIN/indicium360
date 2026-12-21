@@ -35,10 +35,28 @@ def verify_git_baseline(data, root):
     expected = {r["original_path"]: (r["git_mode"], r["git_blob_sha"]) for r in data["artifacts"]}
     return [] if actual == expected else ["Git baseline tree mismatch"]
 
+
+def verify_content(data, root):
+    import hashlib
+    import subprocess
+    errors = []
+    for row in data["artifacts"]:
+        blob = subprocess.check_output(["git", "-C", str(root), "cat-file", "blob", row["git_blob_sha"]])
+        digest = hashlib.sha256(blob).hexdigest()
+        if row.get("sha256") and row["sha256"] != digest:
+            errors.append("SHA256 mismatch: " + row["original_path"])
+        if row.get("certification_status") == "CERTIFICADO":
+            current = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD:" + row["original_path"]], capture_output=True, text=True)
+            if current.returncode or current.stdout.strip() != row["git_blob_sha"]:
+                errors.append("stale certification: " + row["original_path"])
+    return errors
+
 if __name__ == "__main__":
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     errors = validate(data)
     if not errors and "--git" in sys.argv[2:]:
         errors += verify_git_baseline(data, Path(__file__).resolve().parents[2])
+        if not errors:
+            errors += verify_content(data, Path(__file__).resolve().parents[2])
     print("\n".join(errors) if errors else "PASS: structural checks")
     sys.exit(bool(errors))
