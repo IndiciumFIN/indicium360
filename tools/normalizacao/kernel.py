@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 from current_position import position
+from validate_git_policy import validate as validate_policy
+from validate_metamodel import validate as validate_model
 
 def verify(root):
     current = position(root, "HEAD")
@@ -30,9 +32,19 @@ def verify(root):
     missing = sorted(set(entries)-set(known)-derived)
     removed = sorted(set(known)-set(entries))
     changed = sorted(p for p in set(known) & set(entries) - derived if any(known[p].get(k) != entries[p].get(k) for k in ("sha","mode","type")))
-    return {"commit":current["commit"],"inventory":current,"unregistered":missing,"removed":removed,"changed":changed,"invalid_register_json":invalid,"derived_registers":sorted(derived),"status":"HOLD" if missing or invalid or removed or changed else "PASS_INVENTORY_ONLY","certification":"NOT_INFERRED"}
+    checks = {}
+    for name, filename, validator in (
+        ("governance", "git-governance.v0.2.0.json", lambda data: validate_policy(data)),
+        ("metamodel", "metamodel.v0.1.0.json", lambda data: validate_model(root, data)),
+    ):
+        try:
+            data = json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:gestao/normalizacao/register/"+filename]))
+            checks[name] = validator(data)
+        except Exception as exc:
+            checks[name] = [type(exc).__name__ + ": " + str(exc)]
+    return {"checks":checks,"commit":current["commit"],"inventory":current,"unregistered":missing,"removed":removed,"changed":changed,"invalid_register_json":invalid,"derived_registers":sorted(derived),"status":"HOLD" if missing or invalid or removed or changed or any(checks.values()) else "PASS_IMPLEMENTED_CHECKS","certification":"NOT_INFERRED"}
 
 if __name__ == "__main__":
     report = verify(Path(__file__).resolve().parents[2])
     print(json.dumps(report,indent=2))
-    sys.exit(report["status"] != "PASS_INVENTORY_ONLY")
+    sys.exit(report["status"] != "PASS_IMPLEMENTED_CHECKS")
