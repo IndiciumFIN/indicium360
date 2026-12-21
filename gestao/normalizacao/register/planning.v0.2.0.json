@@ -1,0 +1,1486 @@
+{
+  "version": "0.2.0-draft",
+  "source_issue": 5,
+  "functional_plan": "gestao/atividades.json",
+  "activities": [
+    {
+      "id": "AUT-01.01",
+      "title": "Inventariar arquitetura",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-01.02",
+      "title": "reconciliar branches e commits",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-01.03",
+      "title": "identificar controles",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-01.04",
+      "title": "mapear lacunas e riscos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-01.05",
+      "title": "congelar baseline",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-02.01",
+      "title": "Formalizar mantenedor único",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "eb329bd"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-02.02",
+      "title": "matriz de autoridade",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-02.03",
+      "title": "limites de autonomia",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-02.04",
+      "title": "política de alterações",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-02.05",
+      "title": "critérios de aceite",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-03.01",
+      "title": "Componentes",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "a9f2b79da228bc3cb727e2c2fe5cf9274210f8ee"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-03.02",
+      "title": "interfaces",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-03.03",
+      "title": "contratos de dados",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-03.04",
+      "title": "nomenclatura",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-03.05",
+      "title": "compatibilidade",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-04.01",
+      "title": "Arquivos versionados",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "32a716d"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-04.02",
+      "title": "diretórios e tipos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-04.03",
+      "title": "hashes e tamanhos",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "db6a6d0"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-04.04",
+      "title": "arquivos especiais",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-04.05",
+      "title": "reconciliação do universo",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "968f915ddc4e444bd1fdf7baa209b9c6115ed5bd",
+        "934faa000f66a802e88fad509482937493bc03e9",
+        "3df960dba38b90aca5acfa002813418b02a5e750",
+        "141b698d6226a97ab5a090b690ffd64f85d9ed32",
+        "2d6375b0554cd900d7edeb9587eba2b972668c26"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-05.01",
+      "title": "Entidades e chaves",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "66a6d7ba31915f7f815214741db71cf81c8b5ffd",
+        "35f3e8393d91ec0ff918f2bedcaa4fc3238ed9b6"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-05.02",
+      "title": "metadados obrigatórios",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-05.03",
+      "title": "versionamento",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "6ffe58d",
+        "786aa90",
+        "54bacc3",
+        "63b2916",
+        "8d85b8b",
+        "ab747f26629d5890715b7ccf0018a419956aaced",
+        "fe1e719d33574c4e453a699fd03d09964bda12aa",
+        "69ea49caf94400961dafd3e8a0f676949cb1945a",
+        "ca4e680e1ae5b51e01f652ffecc4323ed5ef64dd"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-05.04",
+      "title": "integridade referencial",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "882c7a5"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-05.05",
+      "title": "registro inicial",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-06.01",
+      "title": "1FN",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-06.02",
+      "title": "2FN/3FN",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "053f43d"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-06.03",
+      "title": "BCNF",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-06.04",
+      "title": "4FN/5FN",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-06.05",
+      "title": "decomposição sem perda e preservação de dependências",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "e6a3329"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-07.01",
+      "title": "Taxonomia",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-07.02",
+      "title": "classificação",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "356917d"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-07.03",
+      "title": "responsabilidades",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-07.04",
+      "title": "duplicidades",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-07.05",
+      "title": "ambiguidades",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-08.01",
+      "title": "Produtores",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-08.02",
+      "title": "consumidores",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "8470735"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-08.03",
+      "title": "grafo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-08.04",
+      "title": "ciclos e referências quebradas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-08.05",
+      "title": "cobertura",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-09.01",
+      "title": "Caminhos canônicos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-09.02",
+      "title": "tratamentos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-09.03",
+      "title": "colisões",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-09.04",
+      "title": "simulação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-09.05",
+      "title": "reconciliação origem/destino",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-10.01",
+      "title": "CLI",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "dc9991e"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-10.02",
+      "title": "dry-run",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-10.03",
+      "title": "aplicação controlada",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-10.04",
+      "title": "checkpoints",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-10.05",
+      "title": "idempotência",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "883854720393a94fa71f11b0193c443d5947079e"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-11.01",
+      "title": "Backlog",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "6ec198be372dc3f24bc8de64526d21c950867059"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-11.02",
+      "title": "máquina de estados",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-11.03",
+      "title": "dependências",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-11.04",
+      "title": "seleção elegível",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-11.05",
+      "title": "encadeamento",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-12.01",
+      "title": "Interface provedores",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-12.02",
+      "title": "adaptador",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-12.03",
+      "title": "escopo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-12.04",
+      "title": "validação de propostas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-12.05",
+      "title": "orçamento",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-13.01",
+      "title": "Unitários",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "9062eed",
+        "36137e87da8730ed0a354f51eee0064b7f173763"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-13.02",
+      "title": "negativos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-13.03",
+      "title": "integração",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "a9829d54ba79714c47b7e5f34114809cdaab0455",
+        "280ab706691bed21ef5de956c8ef2295b0199825"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-13.04",
+      "title": "regressão",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-13.05",
+      "title": "Windows/Linux",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-14.01",
+      "title": "Critérios por categoria",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-14.02",
+      "title": "resultados individuais",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-14.03",
+      "title": "evidências e versões",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "6498aea"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-14.04",
+      "title": "invalidação",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "d5fb79b"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-14.05",
+      "title": "reconciliação",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "3f28307"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-15.01",
+      "title": "Ameaças",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-15.02",
+      "title": "privilégio mínimo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-15.03",
+      "title": "credenciais",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-15.04",
+      "title": "proteção políticas/workflows",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-15.05",
+      "title": "testes adversariais",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-16.01",
+      "title": "Falhas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-16.02",
+      "title": "retentativas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-16.03",
+      "title": "recuperação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-16.04",
+      "title": "rollback",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-16.05",
+      "title": "interrupções",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-17.01",
+      "title": "Logs",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "c71aa1064de9f7f49a47fe554f93910dc46b7d8b"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-17.02",
+      "title": "métricas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-17.03",
+      "title": "custos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-17.04",
+      "title": "alertas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-17.05",
+      "title": "progresso",
+      "issue": 5,
+      "pr": null,
+      "status": "CANDIDATO_COM_COMMIT",
+      "commit_refs": [
+        "eaf069ab553413ac3d91b1c8b4420d0f2431f547",
+        "17c30920375d9de197efe354f76ce4205063fe62"
+      ],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-18.01",
+      "title": "Workflows",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-18.02",
+      "title": "gatilhos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-18.03",
+      "title": "concorrência",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-18.04",
+      "title": "permissões/checks",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-18.05",
+      "title": "homologação isolada",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-19.01",
+      "title": "Ponta a ponta",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-19.02",
+      "title": "reexecução",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-19.03",
+      "title": "falhas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-19.04",
+      "title": "reconciliação final",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-19.05",
+      "title": "GO/NO-GO",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-20.01",
+      "title": "Publicação homologada",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-20.02",
+      "title": "ativação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-20.03",
+      "title": "documentação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-20.04",
+      "title": "manutenção",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-20.05",
+      "title": "encerramento",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.01",
+      "title": "Inventário",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.02",
+      "title": "classificação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.03",
+      "title": "criação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.04",
+      "title": "escopo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.05",
+      "title": "integração",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.06",
+      "title": "pós-merge",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.07",
+      "title": "registro",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.08",
+      "title": "exclusão",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.09",
+      "title": "órfãs",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-21.10",
+      "title": "homologação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.01",
+      "title": "Grafo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.02",
+      "title": "registro de pilhas",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.03",
+      "title": "paralelismo",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.04",
+      "title": "criação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.05",
+      "title": "atualização bases",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.06",
+      "title": "revalidação descendentes",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.07",
+      "title": "integração topológica",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.08",
+      "title": "conflitos",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.09",
+      "title": "encerramento",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    },
+    {
+      "id": "AUT-22.10",
+      "title": "homologação",
+      "issue": 5,
+      "pr": null,
+      "status": "PENDENTE_RECONCILIACAO",
+      "commit_refs": [],
+      "pr_refs": [],
+      "validation": "NAO_CERTIFICADO"
+    }
+  ],
+  "previous_register": "gestao/normalizacao/register/planning.v0.1.0.json",
+  "functional_snapshot": [
+    {
+      "id": "A-E01-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E01-02",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E02-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E02-02",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E03-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E03-02",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E04-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E04-02",
+      "status": "EM_CURSO",
+      "pr": null
+    },
+    {
+      "id": "A-E04-03",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E04-04",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E05-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E05-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E05-03",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E05-04",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E05-05",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E06-01",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E06-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E06-03",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E07-01",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E07-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E07-03",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E07-04",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E08-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E08-02",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E08-03",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E08-04",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E09-01",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E09-02",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E09-03",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E09-04",
+      "status": "CONCLUIDO",
+      "pr": null
+    },
+    {
+      "id": "A-E10-01",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E10-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E10-03",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E10-04",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E10-05",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E11-01",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E11-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E12-01",
+      "status": "PENDENTE",
+      "pr": null
+    },
+    {
+      "id": "A-E12-02",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E12-03",
+      "status": "BLOQUEADO",
+      "pr": null
+    },
+    {
+      "id": "A-E12-04",
+      "status": "BLOQUEADO",
+      "pr": null
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 2,
+      "head": "plano/indicium360-recuperacao",
+      "base": "indicium360",
+      "state": "open",
+      "draft": false,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/2"
+    }
+  ],
+  "evidence_limit": "Commit association is not proof of completion. PR association by branch only. Prior claimed local tests not independently evidenced."
+}

@@ -1,0 +1,164 @@
+{
+  "version": "0.1.0-draft",
+  "authority": "main",
+  "policy": {
+    "ahead": "CANDIDATE_ONLY",
+    "branch_requires": [
+      "activity",
+      "issue",
+      "pull_request"
+    ],
+    "integration": [
+      "diff against main",
+      "regression tests",
+      "scope validation",
+      "required checks",
+      "merge",
+      "post-merge validation",
+      "register reconciliation",
+      "branch deletion"
+    ],
+    "main_register_tracks_all_candidate_lifecycle": true,
+    "stacked_prs": "Temporary dependency allowed; final integration into main after revalidation",
+    "certification": "No inference from commit or ahead count"
+  },
+  "branches": [
+    {
+      "name": "auto/efx/a-e12-01-limitacoes",
+      "sha": "49df6a2a6a7d6e3df6ad711efe61009508528a80",
+      "protected": false,
+      "prs": []
+    },
+    {
+      "name": "auto/efx/governanca-register",
+      "sha": "2698cc0a666673481d7b05f27b7dc59e755d087f",
+      "protected": false,
+      "prs": []
+    },
+    {
+      "name": "efx",
+      "sha": "b96cf86c88fc708ff604fca3e6808ad4fc1133ca",
+      "protected": false,
+      "prs": []
+    },
+    {
+      "name": "indicium360",
+      "sha": "d9c82fbb1199ea3cdd743d277d6193fa4d00f5f9",
+      "protected": false,
+      "prs": []
+    },
+    {
+      "name": "main",
+      "sha": "22190d57795faf75f683691d0d8b9de2c531bc93",
+      "protected": false,
+      "prs": []
+    },
+    {
+      "name": "plano/efx-controle-atividades-r7",
+      "sha": "05f6702001221a282083aa06323060611c207f2e",
+      "protected": false,
+      "prs": [
+        3
+      ]
+    },
+    {
+      "name": "plano/efx-homologacao",
+      "sha": "51770c9822edc39f90c3911108b32f18b57207f6",
+      "protected": false,
+      "prs": [
+        1
+      ]
+    },
+    {
+      "name": "plano/efx-testes-nativos",
+      "sha": "ed8b1ad5999f89cd7416934e9bb1a0901cd0e5d8",
+      "protected": false,
+      "prs": [
+        4
+      ]
+    },
+    {
+      "name": "plano/indicium360-recuperacao",
+      "sha": "df3496935e357856d544136fea0fe4bcd8343d5d",
+      "protected": false,
+      "prs": [
+        2
+      ]
+    },
+    {
+      "name": "revert-3-plano/efx-controle-atividades-r7",
+      "sha": "a19a243d5ac961da6d83b08216cf0b8da5b58d7e",
+      "protected": false,
+      "prs": []
+    }
+  ],
+  "prs": [
+    {
+      "number": 4,
+      "title": "EFX · conferir os exemplos originais no Windows e validar referências de evidência",
+      "state": "closed",
+      "draft": false,
+      "head": "plano/efx-testes-nativos",
+      "head_sha": "ed8b1ad5999f89cd7416934e9bb1a0901cd0e5d8",
+      "base": "efx",
+      "base_sha": "a7804b7e9c77b5af919059debebc9756d1e48e6a",
+      "merged_at": "2026-12-21T07:22:53Z",
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/4"
+    },
+    {
+      "number": 3,
+      "title": "EFX R7 · instalar controle de 41 atividades em 12 entregas",
+      "state": "closed",
+      "draft": false,
+      "head": "plano/efx-controle-atividades-r7",
+      "head_sha": "05f6702001221a282083aa06323060611c207f2e",
+      "base": "efx",
+      "base_sha": "a7804b7e9c77b5af919059debebc9756d1e48e6a",
+      "merged_at": "2026-12-21T07:28:56Z",
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/3"
+    },
+    {
+      "number": 2,
+      "title": "Indicium360 · A — Governança COSO/COBIT, higiene H01–H07 e plano de execução",
+      "state": "open",
+      "draft": false,
+      "head": "plano/indicium360-recuperacao",
+      "head_sha": "df3496935e357856d544136fea0fe4bcd8343d5d",
+      "base": "indicium360",
+      "base_sha": "d9c82fbb1199ea3cdd743d277d6193fa4d00f5f9",
+      "merged_at": null,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/2"
+    },
+    {
+      "number": 1,
+      "title": "EFX 1.1 R5 · revisão independente em G1, testes de resultados e 346 ensaios planejados",
+      "state": "closed",
+      "draft": false,
+      "head": "plano/efx-homologacao",
+      "head_sha": "51770c9822edc39f90c3911108b32f18b57207f6",
+      "base": "efx",
+      "base_sha": "0a49564364ad25583c36a22abfc2edcc78b0c7df",
+      "merged_at": "2026-12-21T06:42:46Z",
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/1"
+    }
+  ],
+  "issues": [
+    {
+      "number": 6,
+      "title": "[EFX][AUT-04/05/14] Register versionado de artefatos — autorização de escopo",
+      "state": "open",
+      "url": "https://github.com/IndiciumFIN/indicium360/issues/6"
+    },
+    {
+      "number": 5,
+      "title": "[EFX][EPIC] Plano diretor de automação autônoma — AUT-01 a AUT-22",
+      "state": "open",
+      "url": "https://github.com/IndiciumFIN/indicium360/issues/5"
+    }
+  ],
+  "limitations": [
+    "First API page only; completeness not certified",
+    "Candidate register not yet integrated into main",
+    "Ahead and regression assessment pending"
+  ]
+}

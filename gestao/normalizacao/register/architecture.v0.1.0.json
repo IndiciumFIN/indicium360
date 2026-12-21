@@ -1,0 +1,576 @@
+{
+  "version": "0.1.0-draft",
+  "baseline_commit": "b96cf86c88fc708ff604fca3e6808ad4fc1133ca",
+  "directories": [
+    {
+      "path": ".",
+      "artifact_ids": [
+        "EFX-ART-0001",
+        "EFX-ART-0002",
+        "EFX-ART-0003",
+        "EFX-ART-0004",
+        "EFX-ART-0005",
+        "EFX-ART-0006",
+        "EFX-ART-0007",
+        "EFX-ART-0008",
+        "EFX-ART-0009",
+        "EFX-ART-0010",
+        "EFX-ART-0011",
+        "EFX-ART-0012",
+        "EFX-ART-0013",
+        "EFX-ART-0014",
+        "EFX-ART-0015",
+        "EFX-ART-0016",
+        "EFX-ART-0017",
+        "EFX-ART-0018",
+        "EFX-ART-0019",
+        "EFX-ART-0020",
+        "EFX-ART-0021",
+        "EFX-ART-0022",
+        "EFX-ART-0023",
+        "EFX-ART-0024",
+        "EFX-ART-0025",
+        "EFX-ART-0026",
+        "EFX-ART-0027",
+        "EFX-ART-0028",
+        "EFX-ART-0029",
+        "EFX-ART-0030",
+        "EFX-ART-0031",
+        "EFX-ART-0032",
+        "EFX-ART-0033",
+        "EFX-ART-0034",
+        "EFX-ART-0035",
+        "EFX-ART-0036",
+        "EFX-ART-0037",
+        "EFX-ART-0038",
+        "EFX-ART-0039",
+        "EFX-ART-0040",
+        "EFX-ART-0041",
+        "EFX-ART-0042",
+        "EFX-ART-0043",
+        "EFX-ART-0044",
+        "EFX-ART-0045",
+        "EFX-ART-0046",
+        "EFX-ART-0047",
+        "EFX-ART-0048",
+        "EFX-ART-0049",
+        "EFX-ART-0050",
+        "EFX-ART-0051",
+        "EFX-ART-0052",
+        "EFX-ART-0053",
+        "EFX-ART-0054",
+        "EFX-ART-0055",
+        "EFX-ART-0056",
+        "EFX-ART-0057",
+        "EFX-ART-0058",
+        "EFX-ART-0059",
+        "EFX-ART-0060",
+        "EFX-ART-0061",
+        "EFX-ART-0062",
+        "EFX-ART-0063",
+        "EFX-ART-0064",
+        "EFX-ART-0065",
+        "EFX-ART-0066",
+        "EFX-ART-0067",
+        "EFX-ART-0068",
+        "EFX-ART-0069",
+        "EFX-ART-0070",
+        "EFX-ART-0071",
+        "EFX-ART-0072",
+        "EFX-ART-0073",
+        "EFX-ART-0074",
+        "EFX-ART-0075",
+        "EFX-ART-0076",
+        "EFX-ART-0077",
+        "EFX-ART-0078",
+        "EFX-ART-0079",
+        "EFX-ART-0080",
+        "EFX-ART-0081"
+      ],
+      "descendant_count": 81,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": ".github",
+      "artifact_ids": [
+        "EFX-ART-0002",
+        "EFX-ART-0003",
+        "EFX-ART-0004",
+        "EFX-ART-0005",
+        "EFX-ART-0006"
+      ],
+      "descendant_count": 5,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE",
+      "artifact_ids": [
+        "EFX-ART-0003"
+      ],
+      "descendant_count": 1,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": ".github/workflows",
+      "artifact_ids": [
+        "EFX-ART-0005",
+        "EFX-ART-0006"
+      ],
+      "descendant_count": 2,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "archive",
+      "artifact_ids": [
+        "EFX-ART-0013",
+        "EFX-ART-0014",
+        "EFX-ART-0015",
+        "EFX-ART-0016",
+        "EFX-ART-0017",
+        "EFX-ART-0018",
+        "EFX-ART-0019",
+        "EFX-ART-0020"
+      ],
+      "descendant_count": 8,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "archive/excel",
+      "artifact_ids": [
+        "EFX-ART-0014",
+        "EFX-ART-0015",
+        "EFX-ART-0016",
+        "EFX-ART-0017"
+      ],
+      "descendant_count": 4,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "archive/homologacao",
+      "artifact_ids": [
+        "EFX-ART-0018"
+      ],
+      "descendant_count": 1,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "design",
+      "artifact_ids": [
+        "EFX-ART-0021",
+        "EFX-ART-0022"
+      ],
+      "descendant_count": 2,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "docs",
+      "artifact_ids": [
+        "EFX-ART-0023",
+        "EFX-ART-0024"
+      ],
+      "descendant_count": 2,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "gestao",
+      "artifact_ids": [
+        "EFX-ART-0025",
+        "EFX-ART-0026",
+        "EFX-ART-0027",
+        "EFX-ART-0028",
+        "EFX-ART-0029",
+        "EFX-ART-0030",
+        "EFX-ART-0031",
+        "EFX-ART-0032",
+        "EFX-ART-0033",
+        "EFX-ART-0034",
+        "EFX-ART-0035",
+        "EFX-ART-0036",
+        "EFX-ART-0037",
+        "EFX-ART-0038",
+        "EFX-ART-0039",
+        "EFX-ART-0040",
+        "EFX-ART-0041"
+      ],
+      "descendant_count": 17,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "gestao/origem",
+      "artifact_ids": [
+        "EFX-ART-0027",
+        "EFX-ART-0028",
+        "EFX-ART-0029",
+        "EFX-ART-0030"
+      ],
+      "descendant_count": 4,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "gestao/registros",
+      "artifact_ids": [
+        "EFX-ART-0031",
+        "EFX-ART-0032",
+        "EFX-ART-0033",
+        "EFX-ART-0034",
+        "EFX-ART-0035",
+        "EFX-ART-0036",
+        "EFX-ART-0037",
+        "EFX-ART-0038",
+        "EFX-ART-0039"
+      ],
+      "descendant_count": 9,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "platform",
+      "artifact_ids": [
+        "EFX-ART-0042",
+        "EFX-ART-0043",
+        "EFX-ART-0044",
+        "EFX-ART-0045"
+      ],
+      "descendant_count": 4,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "products",
+      "artifact_ids": [
+        "EFX-ART-0046",
+        "EFX-ART-0047",
+        "EFX-ART-0048",
+        "EFX-ART-0049",
+        "EFX-ART-0050",
+        "EFX-ART-0051",
+        "EFX-ART-0052",
+        "EFX-ART-0053",
+        "EFX-ART-0054",
+        "EFX-ART-0055",
+        "EFX-ART-0056",
+        "EFX-ART-0057"
+      ],
+      "descendant_count": 12,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "products/learning",
+      "artifact_ids": [
+        "EFX-ART-0046"
+      ],
+      "descendant_count": 1,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "products/python",
+      "artifact_ids": [
+        "EFX-ART-0047",
+        "EFX-ART-0048",
+        "EFX-ART-0049"
+      ],
+      "descendant_count": 3,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "products/shortcuts",
+      "artifact_ids": [
+        "EFX-ART-0050",
+        "EFX-ART-0051",
+        "EFX-ART-0052",
+        "EFX-ART-0053",
+        "EFX-ART-0054",
+        "EFX-ART-0055",
+        "EFX-ART-0056",
+        "EFX-ART-0057"
+      ],
+      "descendant_count": 8,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "tests",
+      "artifact_ids": [
+        "EFX-ART-0058",
+        "EFX-ART-0059",
+        "EFX-ART-0060",
+        "EFX-ART-0061",
+        "EFX-ART-0062",
+        "EFX-ART-0063",
+        "EFX-ART-0064",
+        "EFX-ART-0065",
+        "EFX-ART-0066",
+        "EFX-ART-0067",
+        "EFX-ART-0068",
+        "EFX-ART-0069"
+      ],
+      "descendant_count": 12,
+      "status": "INVENTARIADO"
+    },
+    {
+      "path": "tools",
+      "artifact_ids": [
+        "EFX-ART-0070",
+        "EFX-ART-0071",
+        "EFX-ART-0072",
+        "EFX-ART-0073",
+        "EFX-ART-0074",
+        "EFX-ART-0075",
+        "EFX-ART-0076",
+        "EFX-ART-0077",
+        "EFX-ART-0078",
+        "EFX-ART-0079",
+        "EFX-ART-0080",
+        "EFX-ART-0081"
+      ],
+      "descendant_count": 12,
+      "status": "INVENTARIADO"
+    }
+  ],
+  "layers": {
+    "G": "Governança",
+    "EXP": "Experiência",
+    "DOM": "Domínio",
+    "T1": "Segurança e privacidade",
+    "T2": "Integração",
+    "T3": "Observabilidade",
+    "T4": "Dados",
+    "T5": "Infraestrutura e entrega",
+    "T6": "Resiliência"
+  },
+  "verticals": {
+    "ATALHOS": "Biblioteca de atalhos",
+    "PYTHON": "Catálogo Python",
+    "CURSOS": "Fórmulas, Power Query e cursos",
+    "TRANSVERSAL": "Atravessa os produtos"
+  },
+  "technology_packages": {
+    "source": "tools/ci-requirements.txt",
+    "declared_requirements": [
+      "attrs==26.1.0",
+      "greenlet==3.5.6",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "playwright==1.51.0",
+      "pyee==12.1.1",
+      "referencing==0.37.0",
+      "rpds-py==2026.9.1",
+      "typing-extensions==4.16.0"
+    ],
+    "runtime_candidates": [
+      "Python",
+      "Node.js",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "GitHub Actions",
+      "JSON"
+    ],
+    "status": "DECLARADO_NAO_HOMOLOGADO"
+  },
+  "scripts": [
+    {
+      "artifact_id": "EFX-ART-0041",
+      "path": "gestao/validar.py",
+      "git_blob_sha": "b4a3c0896866966335fc85fd28135e4ac40864a8",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0070",
+      "path": "tools/atividades.py",
+      "git_blob_sha": "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0071",
+      "path": "tools/bench.py",
+      "git_blob_sha": "3994391221fa56c7b3a35533f39e2236f2066808",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0072",
+      "path": "tools/build.py",
+      "git_blob_sha": "012c96cffca1115091524dc3babbd2cb95ff9837",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0073",
+      "path": "tools/catalog.py",
+      "git_blob_sha": "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0074",
+      "path": "tools/check.py",
+      "git_blob_sha": "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0075",
+      "path": "tools/ci-requirements.txt",
+      "git_blob_sha": "94f8e9e8b9c729aff584b231f063aca39aa97dd7",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0076",
+      "path": "tools/evidence.py",
+      "git_blob_sha": "cd0851a1ce947281458fa8fdb76dc310638591f2",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0077",
+      "path": "tools/matrix.py",
+      "git_blob_sha": "35a9ab5c867b3f9b831655445942d07787055c7d",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0078",
+      "path": "tools/package_preview.py",
+      "git_blob_sha": "07a06181a5c8e763eacc5bdba16b8cd20dcb8cd7",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0079",
+      "path": "tools/release.py",
+      "git_blob_sha": "886945e9ab9af1219b27c2af0e40716478deb855",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0080",
+      "path": "tools/session.py",
+      "git_blob_sha": "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
+      "status": "INVENTARIADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0081",
+      "path": "tools/verify_session.py",
+      "git_blob_sha": "6cfee3f9330e19da94dcc11c1178a018c177d928",
+      "status": "INVENTARIADO"
+    }
+  ],
+  "tests": [
+    {
+      "artifact_id": "EFX-ART-0058",
+      "path": "tests/accessibility.py",
+      "git_blob_sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0059",
+      "path": "tests/atividades.py",
+      "git_blob_sha": "460a1b838f9a01424f9f57593d58134696d41904",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0060",
+      "path": "tests/browser.py",
+      "git_blob_sha": "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0061",
+      "path": "tests/dom.cjs",
+      "git_blob_sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0062",
+      "path": "tests/integrity.py",
+      "git_blob_sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0063",
+      "path": "tests/matrix.cjs",
+      "git_blob_sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0064",
+      "path": "tests/python_examples.py",
+      "git_blob_sha": "6a60adeb4365a597eb704f8f622cceeb1b69326e",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0065",
+      "path": "tests/queries.json",
+      "git_blob_sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0066",
+      "path": "tests/restore.py",
+      "git_blob_sha": "e6f7003f4fff6158382ebf12e002ad3a8765660a",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0067",
+      "path": "tests/review.py",
+      "git_blob_sha": "e26bbf17aee65f9a7109638a1eb9fa844b356054",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0068",
+      "path": "tests/roundtrip.py",
+      "git_blob_sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    },
+    {
+      "artifact_id": "EFX-ART-0069",
+      "path": "tests/search.cjs",
+      "git_blob_sha": "5e950b2102e450ebba700e4447709ff3714bc6be",
+      "status": "INVENTARIADO_NAO_EXECUTADO"
+    }
+  ],
+  "candidate_artifacts": [
+    {
+      "path": "tools/normalizacao/validate_register.py",
+      "commit": "dc9991e31d5dd0bcfb8d7223c1de5a6d919191e5",
+      "git_blob_sha": "d4d4c70173b40cbf23e0805641b84f2571ba163b",
+      "version": 1,
+      "status": "CRIADO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    },
+    {
+      "path": "tests/normalizacao_register.py",
+      "commit": "9062eed207cc78cdacf1b8c3cf5b9319497cd4bc",
+      "git_blob_sha": "987a802762f48fb5b3ed5107951661313444cc53",
+      "version": 1,
+      "status": "CRIADO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    },
+    {
+      "path": "tools/normalizacao/validate_register.py",
+      "version": 2,
+      "commit": "3f2830752c431894912f78c125713a29ae46c276",
+      "git_blob_sha": "e8475be207519194bbcf15c79b6c2a1eff4b1d43",
+      "status": "CORRIGIDO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    },
+    {
+      "path": "tools/normalizacao/validate_register.py",
+      "version": 3,
+      "commit": "d5fb79b9bec12597646d200fb5de63269e2d9969",
+      "git_blob_sha": "950e93d74efd1eb087f54be85fa328a8b0df4652",
+      "status": "CORRIGIDO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    },
+    {
+      "path": "tools/normalizacao/validate_register.py",
+      "version": 4,
+      "commit": "6498aeae84748239efe759fb42baafadc3a6182e",
+      "git_blob_sha": "ddfa69316ef781fb08020510b67b594a331418a2",
+      "status": "CORRIGIDO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    },
+    {
+      "path": "tools/normalizacao/enrich_register.py",
+      "version": 1,
+      "commit": "db6a6d014ddb5f032f40b371e274fb24c30b3ae2",
+      "git_blob_sha": "aac091c6379cf7237b53bb16f7aa27096e877789",
+      "status": "CRIADO_CANDIDATO",
+      "validation_status": "PENDENTE_EXECUCAO"
+    }
+  ],
+  "limitations": [
+    "Baseline only; current branch additions require reconciliation.",
+    "Technology runtime versions and transitive packages not verified."
+  ]
+}

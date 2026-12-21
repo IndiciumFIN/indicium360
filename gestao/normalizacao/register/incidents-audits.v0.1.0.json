@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0-draft",
+  "audits": [
+    {
+      "id": "AUD-001",
+      "scope": "Inventário baseline",
+      "evidence": "https://github.com/IndiciumFIN/indicium360/issues/5#issuecomment-7906077173",
+      "status": "PARCIAL"
+    },
+    {
+      "id": "AUD-002",
+      "scope": "Validadores",
+      "evidence": "https://github.com/IndiciumFIN/indicium360/issues/5#issuecomment-7906113580",
+      "status": "PARCIAL"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "ERR-001",
+      "activity_id": "A-E12-01",
+      "artifact": "SHA256SUMS",
+      "description": "Manifesto fora do escopo",
+      "status": "HOLD"
+    },
+    {
+      "id": "ERR-002",
+      "activity_id": "AUT-13.01",
+      "description": "Testes Python não executados",
+      "status": "ABERTO"
+    },
+    {
+      "id": "ERR-003",
+      "activity_id": "AUT-21.05",
+      "description": "Register ausente em efx",
+      "status": "ABERTO"
+    }
+  ],
+  "required_links": [
+    "activity_id",
+    "artifact",
+    "commit",
+    "pr",
+    "evidence",
+    "correction",
+    "validation"
+  ],
+  "missing_value": null
+}
