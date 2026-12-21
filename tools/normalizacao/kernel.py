@@ -1,5 +1,6 @@
 """EFX integrity kernel: read-only, fail closed, no self-referential hashes."""
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -20,7 +21,10 @@ def verify(root):
     persisted = json.loads(latest(register, "position").read_text(encoding="utf-8"))
     snapshots = persisted["snapshots"]
     # Select a single baseline; never union unrelated branch versions.
-    candidates = [s for s in snapshots if s["ref"] == "auto/efx/governanca-register"]
+    ref = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME")
+    if not ref:
+        ref = subprocess.check_output(["git","-C",str(root),"branch","--show-current"],text=True).strip()
+    candidates = [s for s in snapshots if s["ref"] == ref]
     if len(candidates) != 1:
         raise ValueError("Missing or ambiguous candidate baseline")
     known = {a["path"]: a for a in candidates[0]["artifacts"]}
@@ -34,13 +38,39 @@ def verify(root):
             invalid.append(p)
     # Only explicitly registered additions may extend the immutable snapshot.
     ledger = json.loads(latest(register, "commits").read_text(encoding="utf-8"))
-    declared = {p for row in ledger["records"] for p in row.get("artifacts", [])}
+    baseline = candidates[0]["commit"]
+    actual_baseline = {e["path"]: e for e in position(root, baseline)["entries"] if e["type"] != "tree"}
+    identity = lambda e: tuple(e.get(k) for k in ("sha","mode","type"))
+    baseline_errors = [] if {p:identity(e) for p,e in known.items()} == {p:identity(e) for p,e in actual_baseline.items()} else ["snapshot differs from Git baseline"]
+    def git(*args):
+        return subprocess.check_output(["git","-C",str(root),*args])
+    if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",baseline,"HEAD"]) != 0:
+        baseline_errors.append("baseline not ancestor of HEAD")
+    declared = set()
+    ledger_errors = []
+    for row in ledger["records"]:
+        sha = row.get("sha","")
+        try:
+            full = git("rev-parse","--verify",sha+"^{commit}").decode().strip()
+            if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",full,"HEAD"]) != 0:
+                continue
+            if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",full,baseline]) == 0:
+                continue
+            paths = set(git("diff-tree","--root","--no-commit-id","--name-only","-r","-z",full).decode().split("\\0"))
+            for p in row.get("artifacts",[]):
+                if p not in paths:
+                    ledger_errors.append("path not changed by declared commit: "+p)
+                    continue
+                if p in entries and git("rev-parse",full+":"+p).decode().strip() == entries[p]["sha"]:
+                    declared.add(p)
+        except (ValueError, subprocess.CalledProcessError):
+            ledger_errors.append("unresolved commit: "+sha)
     # The current ledger cannot contain its own commit SHA.
     self_path = latest(register, "commits").relative_to(root).as_posix()
     missing = sorted(set(entries)-set(known)-declared-{self_path})
     removed = sorted(set(known)-set(entries))
-    changed = sorted(p for p in set(known) & set(entries) if any(known[p].get(k) != entries[p].get(k) for k in ("sha","mode","type")))
-    checks = {}
+    changed = sorted(p for p in set(known) & set(entries) if identity(known[p]) != identity(entries[p]) and p not in declared)
+    checks = {"baseline":baseline_errors,"ledger":ledger_errors}
     for name, filename, validator in (
         ("governance", latest(register, "git-governance").name, lambda data: validate_policy(data)),
         ("metamodel", latest(register, "metamodel").name, lambda data: validate_model(root, data)),
