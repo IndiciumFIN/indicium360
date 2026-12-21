@@ -737,7 +737,12 @@
     "DOM"
    ],
    "executor": "IA",
-   "estado": "PENDENTE",
+   "estado": "CONCLUIDO",
+   "evidencia": [
+    "arquivo:products/python/finance_python_core_catalog.v1.0.0.json",
+    "arquivo:SHA256SUMS",
+    "arquivo:tests/python_examples.py"
+   ],
    "titulo": "Preencher when_not_to_use e limitations dos 38 itens",
    "criterio": "38/38 com when_not_to_use e limitations preenchidos; sem alterar código nem schema",
    "escopo": [

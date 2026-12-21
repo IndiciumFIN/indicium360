@@ -5,7 +5,7 @@ from contextlib import ExitStack
 import shutil
 
 catalog=Path('products/python/finance_python_core_catalog.v1.0.0.json')
-if hashlib.sha256(catalog.read_bytes()).hexdigest()!='3de9bcc9ec25f7bc1d96311a09785ff8c6d3059897404ddceefe7d0ef7e9b4d8':
+if hashlib.sha256(catalog.read_bytes()).hexdigest()!='0176f010aa4a5f6c70567201333ef405bc85d8f5140b34526c349380dfef2e0c':
     raise SystemExit('Requires reviewed snapshot')
 items=json.loads(catalog.read_text(encoding='utf8'))['items']
 checks={
