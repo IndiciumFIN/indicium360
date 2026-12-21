@@ -51,6 +51,32 @@ def verify_content(data, root):
                 errors.append("stale certification: " + row["original_path"])
     return errors
 
+
+def verify_chain(data, root):
+    import subprocess
+    errors = []
+    identity = lambda doc: sorted((r["artifact_id"], r["original_path"], r["git_blob_sha"]) for r in doc["artifacts"])
+    expected = identity(data)
+    baseline = data["baseline_commit"]
+    seen = set()
+    current = data
+    while current.get("previous_register"):
+        prev = current["previous_register"]
+        commit, path = prev["commit"], prev["path"]
+        if not re.fullmatch(r"[0-9a-f]{40}", commit) or not re.fullmatch(r"gestao/normalizacao/register/baseline\.v0\.[0-9]+\.0\.json", path):
+            return ["invalid previous register reference"]
+        if (commit, path) in seen:
+            return ["cyclic register chain"]
+        seen.add((commit, path))
+        old = json.loads(subprocess.check_output(["git", "-C", str(root), "show", commit + ":" + path]))
+        version = lambda doc: int(re.fullmatch(r"0\.([0-9]+)\.0-draft", doc["register_version"]).group(1))
+        if version(old) != version(current) - 1 or old["baseline_commit"] != baseline or identity(old) != expected:
+            return ["register chain mismatch"]
+        current = old
+    if current.get("register_version") != "0.1.0-draft":
+        errors.append("incomplete register chain")
+    return errors
+
 if __name__ == "__main__":
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     errors = validate(data)
@@ -58,5 +84,6 @@ if __name__ == "__main__":
         errors += verify_git_baseline(data, Path(__file__).resolve().parents[2])
         if not errors:
             errors += verify_content(data, Path(__file__).resolve().parents[2])
+            errors += verify_chain(data, Path(__file__).resolve().parents[2])
     print("\n".join(errors) if errors else "PASS: structural checks")
     sys.exit(bool(errors))
