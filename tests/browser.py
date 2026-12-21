@@ -30,3 +30,26 @@ with tempfile.TemporaryDirectory() as d:
         if r.returncode or b'data-efx="passed"' not in r.stdout:
             raise RuntimeError((width,r.stderr[-250:]))
         print('Chrome',width,'PASS')
+
+bench=Path('dist/bench.html').read_text()
+src=bench.split('<script>')[1].split('</script>')[0]
+assert digest(src) in bench
+probe="""
+let total=0;
+for (const batch of $('batch').options){
+ $('batch').value=batch.value;selectBatch();
+ total+=$('case').options.length;
+}
+$('save').click();
+if(total===329 && entries.size===0 && $('state').textContent.includes('Preencha'))
+ document.body.dataset.matrix='passed';
+"""
+with tempfile.TemporaryDirectory() as d:
+    page=Path(d)/'bench.html'
+    page.write_text(bench.replace(digest(src),digest(src+probe)).replace(src,src+probe))
+    r=subprocess.run([browser,'--headless','--disable-gpu','--no-first-run',
+                      f'--user-data-dir={d}/profile','--dump-dom',page.as_uri()],
+                     capture_output=True,timeout=40)
+    if r.returncode or b'data-matrix="passed"' not in r.stdout:
+        raise RuntimeError(('bench',r.stderr[-250:]))
+    print('Chrome 329 desktop cases listed, blank record rejected')

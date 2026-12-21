@@ -39,3 +39,24 @@ for f in ['g2_casos','g3_casos','g4_casos','gates','matriz_g1']:
         r=subprocess.run([sys.executable,'gestao/validar.py'],cwd=d,capture_output=True)
         require(r.returncode!=0 and b'ValueError' in r.stderr,f)
 print('5 invalid control changes rejected')
+
+from verify_session import verify
+with tempfile.TemporaryDirectory() as d:
+    folder=Path(d)
+    case=read('gestao/registros/g2_casos.json')[0]
+    f=folder/(case['Caso ID']+'.txt')
+    f.write_text('synthetic fixture')
+    sample=folder/'fixture.json'
+    row=dict(case,Ambiente='pt-BR / ABNT2',Executor='TEST',SHA256=hashlib.sha256(f.read_bytes()).hexdigest())
+    row.update({'Versão/build':'synthetic','Status funcional':'BLOQUEADO',
+                'Resultado observado':'synthetic','Arquivo evidência':f.name})
+    sample.write_text(json.dumps([row]))
+    require(verify(sample,folder)==1,'synthetic record')
+    f.write_text('tampered fixture')
+    try:
+        verify(sample,folder)
+    except ValueError:
+        pass
+    else:
+        raise ValueError('changed attachment')
+print('Session verifier: synthetic file accepted and modification rejected')

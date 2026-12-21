@@ -34,3 +34,9 @@ Para G1, registrar decisão e Parecer em riscos.json após verificar a fonte. Pa
 Gates são sequenciais. A aprovação no registro exige revisor diferente dos executores funcionais. O responsável independente confirma identidade, evidência e conflitos no PR. Não há assinatura digital embutida. Reexecutar caso após correção. Antes de liberar, usar python3 -B tools/release.py DIRETORIO_PRIVADO para conferir os hashes dos 329 anexos e os estados. O comando não faz deploy.
 
 Em incidente, suspender distribuição, identificar o build por SHA-256, recuperar a última revisão aprovada em diretório isolado, confirmar SHA256SUMS, reconstruir e repetir a bateria. Sem versão aprovada, manter indisponível. Não usar os protótipos antigos como versão de produção.
+
+## Bancada de homologação desconectada
+
+Execute python3 -B tools/bench.py e abra dist/bench.html em navegador moderno. Escolha um dos seis lotes. A página apresenta os 329 roteiros e recolhe somente resultados informados após execução real no Windows. Utilize identificador pseudônimo, entrada sintética e anexo sem dados pessoais. A bancada calcula SHA-256 localmente e indica como nomear o arquivo fora do repositório. Exporte a sessão antes de fechar. A página não mantém resultados entre sessões.
+
+Em ambiente privado com Python 3.12, execute python3 -B tools/verify_session.py CAMINHO_JSON DIRETORIO_DE_ANEXOS. A verificação recusa caso repetido, ambiente divergente e hash inválido. Não publique a sessão. Após revisão, transcreva somente metadados sanitizados para os registros, preservando anexos privados. A bancada não automatiza o Excel nem comprova a veracidade de uma declaração humana.

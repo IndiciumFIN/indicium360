@@ -29,6 +29,7 @@ def check():
     run('node','tests/search.cjs','dist/search.json')
     run('node','tests/dom.cjs')
     run('node','tests/matrix.cjs')
+    run(sys.executable,'-B','tools/bench.py')
     run(sys.executable,'-B','tests/integrity.py')
     run(sys.executable,'-B','tests/python_examples.py')
     if '--browser' in sys.argv:

@@ -8,9 +8,10 @@ Linux, Python 3.12, Node.js 20 ou superior. A página funciona localmente sem se
 
 ```sh
 python3 -B tools/build.py
+python3 -B tools/bench.py
 ```
 
-Abrir dist/index.html. A pesquisa não requer cadastro, conexão nem envio de arquivos. Referências externas só são acessadas ao seguir seus links. A opção de idioma afeta as variantes e a ordenação por tecla. Não reconhece automaticamente o teclado físico.
+Abrir dist/index.html para consultas e dist/bench.html para os ensaios de homologação. A pesquisa não requer cadastro, conexão nem envio de arquivos. Referências externas só são acessadas ao seguir seus links. A opção de idioma afeta as variantes e a ordenação por tecla. Não reconhece automaticamente o teclado físico.
 
 ## Validar
 
