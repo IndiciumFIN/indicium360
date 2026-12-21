@@ -15,7 +15,7 @@ def position(root, ref, namespace=None):
     prefix = namespace.rstrip("/") + "/" if namespace else ""
     commit = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
     entries = []
-    for entry in git("ls-tree", "-r", "-t", "-l", "-z", commit).split(b"\0"):
+    for entry in git("ls-tree", "--full-tree", "-r", "-t", "-l", "-z", commit).split(b"\0"):
         if not entry:
             continue
         metadata, path = entry.split(b"\t", 1)
