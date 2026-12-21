@@ -18,6 +18,10 @@ jobs:
           fetch-depth: 0
       - name: Test inventory reconciliation
         run: python3 -B tests/normalizacao_inventory.py
+      - name: Test executable governance policy
+        run: python3 -B tests/normalizacao_git_policy.py
+      - name: Validate registered governance
+        run: python3 -B tools/normalizacao/validate_git_policy.py gestao/normalizacao/register/git-governance.v0.2.0.json
       - name: Generate current inventory and compare persisted position
         run: |
           python3 -B tools/normalizacao/current_position.py HEAD > "$RUNNER_TEMP/efx-current.json"
