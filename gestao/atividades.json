@@ -737,14 +737,17 @@
     "DOM"
    ],
    "executor": "IA",
-   "estado": "PENDENTE",
+   "estado": "EM_CURSO",
    "titulo": "Preencher when_not_to_use e limitations dos 38 itens",
    "criterio": "38/38 com when_not_to_use e limitations preenchidos; sem alterar código nem schema",
    "escopo": [
     "products/python/finance_python_core_catalog.v1.0.0.json"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "evidencia": [
+    "arquivo:products/python/finance_python_core_catalog.v1.0.0.json"
+   ]
   },
   {
    "id": "A-E12-02",

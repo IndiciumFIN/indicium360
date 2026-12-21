@@ -123,7 +123,9 @@
           "Melhora reprodutibilidade",
           "Facilita revisão de premissas"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando o volume exigir leitura incremental ou a fonte for não confiável sem limites de tamanho."
+        ]
       },
       "execution": {
         "inputs": [
@@ -148,7 +150,9 @@
         "validation_checks": [
           "Comparar contagem de registros e totais de controle antes/depois."
         ],
-        "limitations": [],
+        "limitations": [
+          "Carrega o documento em memória; não valida schema nem precisão monetária automaticamente."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -227,7 +231,9 @@
           "Cria evidência legível por máquina",
           "Reduz copy/paste"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando for necessário preservar tipos financeiros exatos ou garantir gravação transacional sem controles adicionais."
+        ]
       },
       "execution": {
         "inputs": [
@@ -254,7 +260,9 @@
           "Reler o JSON gerado",
           "Comparar totais com a fonte"
         ],
-        "limitations": [],
+        "limitations": [
+          "Tipos como Decimal e datas exigem conversão explícita; escrita direta pode deixar arquivo parcial."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -333,7 +341,9 @@
           "Reduz busca manual",
           "Ajuda cobertura documental"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a origem for um serviço remoto ou exigir inventário transacional."
+        ]
       },
       "execution": {
         "inputs": [
@@ -359,7 +369,9 @@
           "Comparar quantidade com expectativa",
           "Registrar raiz pesquisada"
         ],
-        "limitations": [],
+        "limitations": [
+          "Permissões e alterações simultâneas podem tornar o inventário incompleto."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -434,7 +446,9 @@
           "Facilita implantação",
           "Reduz alterações manuais no script"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para guardar segredos em código ou assumir que a variável sempre existe."
+        ]
       },
       "execution": {
         "inputs": [
@@ -460,7 +474,9 @@
           "Verificar se variável obrigatória está preenchida",
           "Registrar ambiente utilizado"
         ],
-        "limitations": [],
+        "limitations": [
+          "Retorna texto ou valor padrão; não valida tipo, presença ou autorização."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -537,7 +553,9 @@
           "Padroniza organização",
           "Evita criação manual"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando o caminho vier de entrada não confiável sem validação de destino."
+        ]
       },
       "execution": {
         "inputs": [
@@ -563,7 +581,9 @@
           "Confirmar caminho absoluto",
           "Verificar existência após criação"
         ],
-        "limitations": [],
+        "limitations": [
+          "Não garante atomicidade da estrutura inteira; permissões e colisões podem impedir criação."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -641,7 +661,9 @@
           "Simplifica caminhos",
           "Melhora legibilidade do script"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a busca exigir índice remoto ou cobertura garantida de áreas sem permissão."
+        ]
       },
       "execution": {
         "inputs": [
@@ -667,7 +689,9 @@
           "Validar quantidade encontrada",
           "Exibir amostra dos caminhos antes de processar"
         ],
-        "limitations": [],
+        "limitations": [
+          "Resultados dependem do sistema de arquivos, padrões e tratamento de links."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -743,7 +767,9 @@
           "Ajuda a identificar anomalias",
           "Cria metadado de auditoria"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Como prova isolada de integridade ou autoria de documento."
+        ]
       },
       "execution": {
         "inputs": [
@@ -769,7 +795,9 @@
           "Não interpretar mtime como prova de autoria",
           "Registrar timezone quando relevante"
         ],
-        "limitations": [],
+        "limitations": [
+          "Tamanho e mtime não substituem hash; metadados podem mudar."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -845,7 +873,9 @@
           "Reduz tratamento manual",
           "Transforma texto semiestruturado em campos"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a estrutura exigir parser formal ou validação jurídica de identificadores."
+        ]
       },
       "execution": {
         "inputs": [
@@ -871,7 +901,9 @@
           "Testar falsos positivos e falsos negativos",
           "Versionar o padrão regex"
         ],
-        "limitations": [],
+        "limitations": [
+          "Correspondências dependem do padrão; grupos de captura alteram o retorno."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -949,7 +981,9 @@
           "Melhora consistência",
           "Aumenta qualidade de conciliações"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando remover caracteres puder destruir informação contábil relevante."
+        ]
       },
       "execution": {
         "inputs": [
@@ -975,7 +1009,9 @@
           "Comparar amostras antes/depois",
           "Checar se números relevantes não foram removidos"
         ],
-        "limitations": [],
+        "limitations": [
+          "Substituição pode alterar significado; preservar original e validar transformação."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1052,7 +1088,9 @@
           "Reduz divergências superficiais",
           "Facilita matching"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para concluir identidade de fornecedores sem CNPJ ou outra chave confiável."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1078,7 +1116,8 @@
           "Revisar colisões entre nomes distintos que virem a mesma chave"
         ],
         "limitations": [
-          "Normalização textual não prova identidade jurídica da contraparte."
+          "Normalização textual não prova identidade jurídica da contraparte.",
+          "Normalização pode produzir colisões entre nomes distintos."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -1154,7 +1193,9 @@
           "Permite cálculos de prazo",
           "Reduz ambiguidade de formato"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para interpretar datas locais ambíguas ou calendários fiscais sem conversão explícita."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1180,7 +1221,9 @@
           "Rejeitar datas inválidas",
           "Não assumir formato local diferente de ISO"
         ],
-        "limitations": [],
+        "limitations": [
+          "Aceita formatos ISO suportados pela versão; não representa horário nem fuso."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1255,7 +1298,9 @@
           "Automatiza classificação temporal",
           "Apoia priorização operacional"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando o prazo depender de dias úteis, feriados ou regras contratuais."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1282,7 +1327,8 @@
           "Validar timezone quando usar datetime"
         ],
         "limitations": [
-          "Dias corridos não equivalem a dias úteis; feriados exigem calendário próprio."
+          "Dias corridos não equivalem a dias úteis; feriados exigem calendário próprio.",
+          "A diferença entre datas não aplica automaticamente convenções de vencimento."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -1358,7 +1404,9 @@
           "Identifica concentração",
           "Gera diagnóstico rápido"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a análise exigir somar valores monetários em vez de contar ocorrências."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1383,7 +1431,9 @@
         "validation_checks": [
           "Distinguir frequência de valor financeiro; mais ocorrências não significa maior impacto monetário"
         ],
-        "limitations": [],
+        "limitations": [
+          "Contagens dependem de chaves hashable e da qualidade da classificação."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1458,7 +1508,9 @@
           "Evita lógica repetitiva de inicialização",
           "Facilita agregação"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando uma chave ausente deva gerar erro em vez de inicialização automática."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1484,7 +1536,9 @@
         "validation_checks": [
           "Reconciliar soma dos grupos com soma total da origem"
         ],
-        "limitations": [],
+        "limitations": [
+          "Acesso a chave ausente pode criar entrada; não controla precisão monetária."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1559,7 +1613,9 @@
           "Visualiza trajetória",
           "Evita fórmula manual repetida"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando registros não estiverem em ordem temporal ou houver saldos iniciais não reconciliados."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1585,7 +1641,9 @@
         "validation_checks": [
           "Saldo final = saldo inicial + soma dos fluxos"
         ],
-        "limitations": [],
+        "limitations": [
+          "A sequência acumulada depende da ordem e da operação escolhida."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1660,7 +1718,9 @@
           "Simplifica análise temporal",
           "Evita índices manuais"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando períodos não forem comparáveis ou estiverem fora de ordem."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1685,7 +1745,9 @@
         "validation_checks": [
           "Garantir ordem cronológica e denominador diferente de zero para percentuais"
         ],
-        "limitations": [],
+        "limitations": [
+          "Não detecta lacunas temporais nem calcula percentuais automaticamente."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1760,7 +1822,9 @@
           "Reduz picos de memória/processamento",
           "Facilita retomada por lote"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando lotes precisarem manter grupos de negócio indivisíveis."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1785,7 +1849,9 @@
         "validation_checks": [
           "Registrar quantidade total e soma das quantidades por lote"
         ],
-        "limitations": [],
+        "limitations": [
+          "Último lote pode ser menor; disponibilidade e opções dependem da versão Python."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -1862,7 +1928,9 @@
           "Cobertura sistemática de combinações",
           "Reduz montagem manual"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando combinações forem inviáveis ou a explosão combinatória não estiver limitada."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1888,7 +1956,8 @@
           "Validar número esperado de cenários pelo produto das cardinalidades"
         ],
         "limitations": [
-          "Não atribui probabilidades nem substitui modelo financeiro validado."
+          "Não atribui probabilidades nem substitui modelo financeiro validado.",
+          "Número de combinações cresce multiplicativamente."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -1961,7 +2030,9 @@
         "business_value": [
           "Agrupamento sem dependência externa"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para agregar chaves dispersas sem ordenar ou preparar a sequência."
+        ]
       },
       "execution": {
         "inputs": [
@@ -1987,7 +2058,9 @@
           "Ordenar explicitamente antes de agrupar",
           "Reconciliar total"
         ],
-        "limitations": [],
+        "limitations": [
+          "Agrupa apenas ocorrências consecutivas; iteradores de grupos compartilham a origem."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -2063,7 +2136,9 @@
         "business_value": [
           "Indicador rápido de nível central"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando pesos diferentes ou distribuições assimétricas exigirem outra medida."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2089,7 +2164,8 @@
           "Verificar valores ausentes/erros antes do cálculo"
         ],
         "limitations": [
-          "A média pode ser distorcida por outliers."
+          "A média pode ser distorcida por outliers.",
+          "Não é média ponderada; requer dados numéricos não vazios."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2164,7 +2240,9 @@
         "business_value": [
           "Ajuda análise robusta de distribuições assimétricas"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a decisão depender de totais, pesos ou dispersão da distribuição."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2189,7 +2267,9 @@
         "validation_checks": [
           "Explicitar unidade e população analisada"
         ],
-        "limitations": [],
+        "limitations": [
+          "Não descreve extremos nem dispersão; exige dados não vazios."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -2264,7 +2344,9 @@
           "Quantifica variabilidade",
           "Ajuda comparar estabilidade"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando houver menos de duas observações ou a métrica exigir risco de cauda."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2290,7 +2372,8 @@
           "Definir se o cálculo deve ser amostral ou populacional"
         ],
         "limitations": [
-          "Desvio-padrão isolado não mede todos os tipos de risco."
+          "Desvio-padrão isolado não mede todos os tipos de risco.",
+          "stdev estima dispersão amostral e depende da qualidade dos dados."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2366,7 +2449,9 @@
           "Ajuda segmentação",
           "Destaca caudas da distribuição"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a amostra for insuficiente ou o método de corte não estiver definido."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2392,7 +2477,8 @@
           "Não tratar quantil como limite normativo sem regra aprovada"
         ],
         "limitations": [
-          "Amostras pequenas podem produzir cortes pouco estáveis."
+          "Amostras pequenas podem produzir cortes pouco estáveis.",
+          "Métodos inclusive/exclusive podem produzir resultados diferentes."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2468,7 +2554,9 @@
           "Ajuda exploração de drivers",
           "Suporta hipóteses analíticas"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para inferir causalidade ou comparar séries não alinhadas."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2495,7 +2583,8 @@
         ],
         "limitations": [
           "Correlação não estabelece causalidade.",
-          "Resultados podem ser dominados por outliers ou tendências comuns."
+          "Resultados podem ser dominados por outliers ou tendências comuns.",
+          "Exige pares comparáveis e variabilidade; relações não lineares podem passar despercebidas."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2571,7 +2660,9 @@
           "Produz hipótese quantitativa inicial",
           "É leve e sem dependências externas"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para previsão oficial sem diagnóstico, validação e premissas econômicas."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2597,7 +2688,8 @@
           "Não usar coeficientes para decisão material sem validação estatística e de negócio"
         ],
         "limitations": [
-          "É regressão linear simples; não cobre múltiplos drivers, heterocedasticidade ou diagnóstico completo."
+          "É regressão linear simples; não cobre múltiplos drivers, heterocedasticidade ou diagnóstico completo.",
+          "Extrapolação pode ser inadequada; sensível a outliers e especificação."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2673,7 +2765,9 @@
           "Permite protótipo de Monte Carlo simples",
           "Seed dá reprodutibilidade"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para capital regulatório ou decisões de risco sem modelo calibrado e validado."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2702,7 +2796,8 @@
         ],
         "limitations": [
           "Pseudoaleatoriedade e distribuição escolhida não representam automaticamente o comportamento real.",
-          "Não é motor de risco validado."
+          "Não é motor de risco validado.",
+          "Limites e moda precisam ser justificados; registrar semente para reprodução."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2778,7 +2873,9 @@
           "Reduz dicionários soltos",
           "Melhora legibilidade e testes"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando for necessária validação automática de tipos ou persistência transacional."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2804,7 +2901,8 @@
           "Não usar float para regras de precisão monetária sem política explícita"
         ],
         "limitations": [
-          "O material atual não inclui Decimal; precisão monetária deve ser tratada na extensão financeira."
+          "O material atual não inclui Decimal; precisão monetária deve ser tratada na extensão financeira.",
+          "Anotações de tipo não impõem validação em runtime por si só."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -2879,7 +2977,9 @@
         "business_value": [
           "Facilita integração entre camadas"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando for necessário preservar identidade de objetos ou serializar segredos seletivamente."
+        ]
       },
       "execution": {
         "inputs": [
@@ -2904,7 +3004,9 @@
         "validation_checks": [
           "Revisar campos sensíveis antes de serializar"
         ],
-        "limitations": [],
+        "limitations": [
+          "Conversão recursiva pode copiar estruturas e não garante compatibilidade JSON."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -2981,7 +3083,9 @@
           "Reduz inconsistência",
           "Facilita regras e filtros"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando estados precisarem ser configuráveis dinamicamente sem alteração de código."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3006,7 +3110,9 @@
         "validation_checks": [
           "Controlar alterações na lista de estados"
         ],
-        "limitations": [],
+        "limitations": [
+          "StrEnum requer Python 3.11+; não valida transições de estado."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3081,7 +3187,9 @@
           "Melhora manutenção",
           "Ajuda análise estática"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Como substituto de schema ou validação de entrada em produção."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3107,7 +3215,8 @@
           "Comparar contagem de registros e totais de controle antes/depois."
         ],
         "limitations": [
-          "TypedDict não valida os dados em runtime sozinho."
+          "TypedDict não valida os dados em runtime sozinho.",
+          "As garantias dependem de análise estática e da disciplina do consumidor."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -3182,7 +3291,9 @@
         "business_value": [
           "Mais legível que tupla posicional"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando o registro exigir mutabilidade, validação complexa ou evolução flexível."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3207,7 +3318,9 @@
         "validation_checks": [
           "Comparar contagem de registros e totais de controle antes/depois."
         ],
-        "limitations": [],
+        "limitations": [
+          "Campos são posicionais e a imutabilidade não se estende a objetos internos."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3282,7 +3395,9 @@
           "Padroniza comunicação",
           "Reduz erro de montagem"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para gerar SQL, HTML ou comandos de shell sem escape específico."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3308,7 +3423,9 @@
         "validation_checks": [
           "Escapar/revisar conteúdo quando o texto for para canal externo"
         ],
-        "limitations": [],
+        "limitations": [
+          "Substituição textual não valida valores nem aplica escaping contextual."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3381,7 +3498,9 @@
         "business_value": [
           "Melhora leitura operacional"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a quebra de linha puder alterar arquivo de largura fixa ou identificador."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3406,7 +3525,9 @@
         "validation_checks": [
           "Comparar contagem de registros e totais de controle antes/depois."
         ],
-        "limitations": [],
+        "limitations": [
+          "Largura textual não equivale necessariamente à largura visual Unicode."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3481,7 +3602,9 @@
           "Melhora rastreabilidade",
           "Ajuda suporte"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Como evidência única da versão ou integridade do ambiente de execução."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3506,7 +3629,9 @@
         "validation_checks": [
           "Registrar também versão do script e parâmetros"
         ],
-        "limitations": [],
+        "limitations": [
+          "O caminho do interpretador não comprova versão, dependências ou hash do ambiente."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3581,7 +3706,9 @@
           "Ajuda observabilidade",
           "Reduz esquecimento de finalização"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando a operação exigir transação de banco ou rollback que não foi implementado."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3606,7 +3733,9 @@
         "validation_checks": [
           "Não suprimir exceções financeiras silenciosamente"
         ],
-        "limitations": [],
+        "limitations": [
+          "O gerenciador precisa implementar limpeza e tratamento de exceções corretamente."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3680,7 +3809,9 @@
           "Pode melhorar desempenho",
           "Evita repetição desnecessária"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando resultados dependerem de dados externos mutáveis sem invalidação."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3706,7 +3837,8 @@
           "Invalidar/reiniciar cache quando regras ou referências mudarem"
         ],
         "limitations": [
-          "Não usar para dados mutáveis ou dependentes de fonte externa sem estratégia de invalidação."
+          "Não usar para dados mutáveis ou dependentes de fonte externa sem estratégia de invalidação.",
+          "Argumentos precisam ser hashable; cache consome memória e pode reter resultados obsoletos."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
@@ -3781,7 +3913,9 @@
           "Explicita precedência",
           "Evita duplicar todos os parâmetros"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Quando for necessário mesclar profundamente configurações ou produzir snapshot imutável."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3807,7 +3941,9 @@
         "validation_checks": [
           "Documentar ordem de precedência"
         ],
-        "limitations": [],
+        "limitations": [
+          "Busca segue precedência; alterações normalmente atingem o primeiro mapa."
+        ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
         ]
@@ -3880,7 +4016,9 @@
         "business_value": [
           "Evita truncamento silencioso do zip normal"
         ],
-        "when_not_to_use": []
+        "when_not_to_use": [
+          "Para conciliar documentos por chave ou assumir equivalência entre posições."
+        ]
       },
       "execution": {
         "inputs": [
@@ -3906,7 +4044,8 @@
           "Comparar contagem de registros e totais de controle antes/depois."
         ],
         "limitations": [
-          "Alinhamento posicional não substitui join por identificador."
+          "Alinhamento posicional não substitui join por identificador.",
+          "Preenchimento pode ocultar ausências se não houver marcador inequívoco e validação."
         ],
         "audit_evidence": [
           "Registrar script/versão, parâmetros usados, timestamp e resultado de validação."
