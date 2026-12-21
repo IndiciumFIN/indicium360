@@ -1,0 +1,42 @@
+[
+  {
+    "Gate": "G1",
+    "Objetivo": "Auditoria documental por idioma",
+    "Status": "PENDENTE",
+    "Progresso documental": "146/146 (100%)",
+    "Decisão / bloqueio": "HOLD_HUMAN: conflito/contexto; precisa de aceite",
+    "Aprovação": null,
+    "Evidência": null,
+    "Situação original v0.5.0": "0 executados"
+  },
+  {
+    "Gate": "G2",
+    "Objetivo": "Piloto balanceado de 27 casos por ambiente",
+    "Status": "PENDENTE",
+    "Progresso documental": "Não aplicável",
+    "Decisão / bloqueio": "54 casos planejados. Consultar g2_casos.json e o validador.",
+    "Aprovação": null,
+    "Evidência": null,
+    "Situação original v0.5.0": "0/30 casos"
+  },
+  {
+    "Gate": "G3",
+    "Objetivo": "Homologação completa 73 atalhos",
+    "Status": "PENDENTE",
+    "Progresso documental": "Não aplicável",
+    "Decisão / bloqueio": "Exige evidência do Excel real",
+    "Aprovação": null,
+    "Evidência": null,
+    "Situação original v0.5.0": "0/146 casos básicos"
+  },
+  {
+    "Gate": "G4",
+    "Objetivo": "Compatibilidade cruzada e liberação",
+    "Status": "PENDENTE",
+    "Progresso documental": "Não aplicável",
+    "Decisão / bloqueio": "Publicação proibida sem aprovação",
+    "Aprovação": null,
+    "Evidência": null,
+    "Situação original v0.5.0": "0/146 casos cruzados"
+  }
+]
