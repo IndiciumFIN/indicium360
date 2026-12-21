@@ -19,7 +19,26 @@ def validate(data):
             errors.append("unsupported certification")
     return errors
 
+
+def verify_git_baseline(data, root):
+    """Compare register against immutable Git tree, not working-tree bytes."""
+    import subprocess
+    raw = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z", data["baseline_commit"]])
+    actual = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        header, name = entry.split(b"\t", 1)
+        mode, kind, sha = header.decode("ascii").split()
+        if kind == "blob":
+            actual[name.decode("utf-8")] = (mode, sha)
+    expected = {r["original_path"]: (r["git_mode"], r["git_blob_sha"]) for r in data["artifacts"]}
+    return [] if actual == expected else ["Git baseline tree mismatch"]
+
 if __name__ == "__main__":
-    errors = validate(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))
+    data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    errors = validate(data)
+    if not errors and "--git" in sys.argv[2:]:
+        errors += verify_git_baseline(data, Path(__file__).resolve().parents[2])
     print("\n".join(errors) if errors else "PASS: structural checks")
     sys.exit(bool(errors))
