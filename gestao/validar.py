@@ -69,10 +69,17 @@ for doc in g1.values():
     exigir(doc['Fonte oficial Microsoft'].startswith('https://support.microsoft.com/'),doc['Verificação'])
 
 def comprovar(linha):
+    exigir(re.fullmatch(re.escape(linha['Caso ID'])+r'(?:\.[a-zA-Z0-9]{1,10})?',linha.get('Arquivo evidência') or ''),'Nome do anexo')
     for k in ('Executor','Versão/build','Resultado observado','Arquivo evidência'):
         exigir(isinstance(linha.get(k),str) and linha[k].strip(),k)
     exigir(re.fullmatch(r'[a-fA-F0-9]{64}',linha['SHA256'] or ''),'Hash inválido')
 
+originais=origem['G2_CASOS']
+for r in originais[1:]:
+    exigir([casos[r[0]][k] for k in originais[0][:9]]==r[:9],r[0]+' diverge do roteiro original')
+for env in ('E01','E02'):
+    novo=casos['CTX-'+env+'-061']
+    exigir(novo['Ambiente']==env and novo['Atalho ID']=='SCT-XLS-WIN-061',env)
 for linha in casos.values():
     if linha['Status funcional']!='PENDENTE':
         comprovar(linha)
@@ -93,6 +100,8 @@ resultados={}
 for linha in ler('registros/ensaios'):
     k=linha['Caso ID']
     exigir(k in planos.get(k[:2],{}) and k not in resultados,k)
+    caso=planos[k[:2]][k]
+    exigir(linha.get('Atalho ID')==caso['atalho'] and linha.get('Ambiente')==caso['ambiente'],k)
     exigir(linha['Status funcional'] in {'PASSOU','FALHOU','BLOQUEADO'},k)
     comprovar(linha)
     resultados[k]=linha
@@ -102,9 +111,9 @@ for i in range(1,5):
     exigir(g['Status'] in {'PENDENTE','BLOQUEADO','APROVADO'},key)
     linhas=casos if i==2 else {k:v for k,v in resultados.items() if k.startswith(key+'-')}
     if g['Status']=='APROVADO':
-        exigir(g['Aprovação'] and g['Evidência'] and (i==1 or gates[f'G{i-1}']['Status']=='APROVADO'),key)
+        exigir(all(isinstance(g[c],str) and g[c].strip() for c in ('Aprovação','Evidência')) and (i==1 or gates[f'G{i-1}']['Status']=='APROVADO'),key)
         if i==1:
-            exigir(all(x['Decisão']!='HOLD_HUMAN' and x.get('Parecer') for x in riscos.values()),key)
+            exigir(all(x['Decisão'] in ('RESOLVIDO','ENCAMINHADO_G2') and all(isinstance(x.get(c),str) and x[c].strip() for c in ('Parecer','Responsável','Evidência')) for x in riscos.values()),key)
         else:
             exigir(len(linhas)==(37 if i==2 else 146) and all(
                    x['Status funcional']=='PASSOU' for x in linhas.values()),key)

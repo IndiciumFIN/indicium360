@@ -1,5 +1,6 @@
 """Release preflight only. Does not publish or write evidence."""
-import hashlib,sys,subprocess
+from evidence import attachment
+import sys,subprocess
 from pathlib import Path
 from catalog import read, require, ROOT
 
@@ -12,12 +13,7 @@ def release(directory):
     rows=read('gestao/registros/g2_casos.json')+read('gestao/registros/ensaios.json')
     require(len(rows)==329,'Casos incompletos')
     for row in rows:
-        ref=Path(row['Arquivo evidência'])
-        require(not ref.is_absolute() and '..' not in ref.parts,'Referência inválida')
-        p=(evidence/ref).resolve(strict=True)
-        require(p.is_relative_to(evidence) and p.is_file() and p.stat().st_size>0,'Arquivo inválido')
-        with p.open('rb') as f:
-            require(hashlib.file_digest(f,'sha256').hexdigest()==row['SHA256'].lower(),row['Caso ID'])
+        attachment(evidence,row)
     require(all(x['estado']=='CONCLUIDO' for x in read('gestao/entregas.json')
                 if int(x['id'][1:])<=10),'Aceites E01–E10 incompletos')
     print('Evidências conferidas. Decisão humana de distribuição necessária.')

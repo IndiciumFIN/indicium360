@@ -40,3 +40,11 @@ Em incidente, suspender distribuição, identificar o build por SHA-256, recuper
 Execute python3 -B tools/bench.py e abra dist/bench.html em navegador moderno. Escolha um dos seis lotes. A página apresenta os 329 roteiros e recolhe somente resultados informados após execução real no Windows. Utilize identificador pseudônimo, entrada sintética e anexo sem dados pessoais. A bancada calcula SHA-256 localmente e indica como nomear o arquivo fora do repositório. Exporte a sessão antes de fechar. A página não mantém resultados entre sessões.
 
 Em ambiente privado com Python 3.12, execute python3 -B tools/verify_session.py CAMINHO_JSON DIRETORIO_DE_ANEXOS. A verificação recusa caso repetido, ambiente divergente e hash inválido. Não publique a sessão. Após revisão, transcreva somente metadados sanitizados para os registros, preservando anexos privados. A bancada não automatiza o Excel nem comprova a veracidade de uma declaração humana.
+
+### Retomada e conferência da sessão
+
+Na bancada, use **Retomar registros exportados** para selecionar um JSON exportado pela própria ferramenta. A carga inteira é recusada se houver um caso já registrado, campos obrigatórios ausentes, hash malformado ou divergência no roteiro. Um hash com formato correto ainda requer comparação com o anexo. Use **Próximo caso pendente no lote** para avançar. Os resultados retomados permanecem travados. Exporte novamente antes de sair.
+
+A conferência local e a pré-liberação usam o mesmo controle de arquivo. Conserve cada evidência diretamente na pasta privada com nome igual ao ID do caso e extensão opcional de 1 a 10 caracteres alfanuméricos. Limite de 20 MiB. Não use links simbólicos. Os registros públicos G3 e G4 precisam identificar Atalho ID e Ambiente pelo código curto E01, E02, E03 ou E04 conforme o roteiro. O JSON privado apresenta o idioma e layout por extenso. Não copie informações pessoais para o Git.
+
+Em G1, registrar Decisão como RESOLVIDO ou ENCAMINHADO_G2, preencher Parecer, Responsável e Evidência por risco. Um encaminhamento só autoriza o ensaio contextual. A aprovação documental não comprova compatibilidade real.

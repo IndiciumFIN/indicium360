@@ -60,3 +60,27 @@ with tempfile.TemporaryDirectory() as d:
     else:
         raise ValueError('changed attachment')
 print('Session verifier: synthetic file accepted and modification rejected')
+
+from evidence import attachment
+with tempfile.TemporaryDirectory() as d:
+    folder=Path(d)
+    original=folder/'CASO-A.txt'
+    original.write_text('fixture')
+    row={'Caso ID':'CASO-A','Arquivo evidência':original.name,
+         'SHA256':hashlib.sha256(original.read_bytes()).hexdigest()}
+    attachment(folder,row)
+    for invalid in ['../CASO-A.txt','CASO-B.txt',str(original),'CASO-A.dll.exe']:
+        try:
+            attachment(folder,dict(row,**{'Arquivo evidência':invalid}))
+        except ValueError:
+            continue
+        raise AssertionError(invalid)
+    moved=original.rename(folder/'moved')
+    original.symlink_to(moved)
+    try:
+        attachment(folder,row)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('symbolic link')
+print('Evidence: 4 invalid names and symbolic link rejected')

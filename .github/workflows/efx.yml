@@ -18,6 +18,8 @@ jobs:
         run: |
           sha256sum -c SHA256SUMS
           python3 -m venv "$RUNNER_TEMP/efx"
-          "$RUNNER_TEMP/efx/bin/python" -m pip install --only-binary=:all: jsonschema==4.26.0
+          "$RUNNER_TEMP/efx/bin/python" -m pip install --only-binary=:all: jsonschema==4.26.0 playwright==1.51.0
       - name: Testar conteúdo, recuperação, busca e Chrome
         run: '"$RUNNER_TEMP/efx/bin/python" -B tools/check.py --browser'
+      - name: Conferir captura, exportação e retomada no Chrome
+        run: '"$RUNNER_TEMP/efx/bin/python" -B tests/roundtrip.py'

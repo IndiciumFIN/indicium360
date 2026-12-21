@@ -35,3 +35,7 @@ Os exemplos Python usam apenas o catálogo CORE em rascunho. A estrutura é vali
 ## Evidência e responsabilidade
 
 A bateria de testes é executável em tools/check.py. Resultado de CI não é aceite humano. Para preservar privacidade, guardar capturas, nomes e arquivos de trabalho fora do Git. Revisar fontes e políticas em cada mudança de versão do Excel, inclusive conflitos de idioma e contexto. Dados de execução não devem ser enviados ao navegador.
+
+## Fluxo de evidências
+
+O ensaio tests/roundtrip.py requer Chrome e Playwright para Python 1.51.0. Ele interage com a página gerada sem modificar o HTML, anexa um arquivo fictício por lote, baixa uma sessão, compara seis hashes, retoma os registros e testa a rejeição de duplicata e importação inválida. Os fixtures temporários não entram nos registros operacionais.

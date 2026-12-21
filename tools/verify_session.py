@@ -1,5 +1,6 @@
 """Validate an exported private observation session without writing into Git."""
-import hashlib,json,sys
+from evidence import attachment
+import json,sys
 from pathlib import Path
 from catalog import ROOT,require,read
 
@@ -23,9 +24,7 @@ def verify(session,folder):
         require(row['Atalho ID']==sid and row['Ambiente']==profiles[env],k)
         require(row['Status funcional'] in ('PASSOU','FALHOU','BLOQUEADO'),k)
         require(all(row[n].strip() for n in ('Executor','Versão/build','Resultado observado')),k)
-        path=(folder/row['Arquivo evidência']).resolve(strict=True)
-        require(path.is_relative_to(folder) and path.stem==k and path.is_file() and 0<path.stat().st_size<=20971520,k)
-        require(hashlib.sha256(path.read_bytes()).hexdigest()==row['SHA256'],k)
+        attachment(folder,row)
     return len(seen)
 
 if __name__=='__main__':
