@@ -42,3 +42,59 @@ jobs:
           else
             echo 'HOLD: no kernel report' >> "$GITHUB_STEP_SUMMARY"
           fi
+  functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: efx
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify original content manifest
+        run: sha256sum -c SHA256SUMS
+      - name: Activity matrix
+        if: always()
+        run: python3 -B tools/atividades.py validar
+      - name: Activity tests
+        if: always()
+        run: python3 -B tests/atividades.py
+      - name: Install pinned dependencies
+        if: always()
+        id: deps
+        run: |
+          python3 -m venv "$RUNNER_TEMP/efx"
+          "$RUNNER_TEMP/efx/bin/python" -m pip install --only-binary=:all: -r tools/ci-requirements.txt
+          "$RUNNER_TEMP/efx/bin/python" -m pip check
+      - name: Functional suite
+        if: always() && steps.deps.outcome == 'success'
+        run: '"$RUNNER_TEMP/efx/bin/python" -B tools/check.py --browser'
+      - name: Roundtrip
+        if: always() && steps.deps.outcome == 'success'
+        run: '"$RUNNER_TEMP/efx/bin/python" -B tests/roundtrip.py'
+      - name: Restore
+        if: always() && steps.deps.outcome == 'success'
+        run: '"$RUNNER_TEMP/efx/bin/python" -B tests/restore.py'
+      - name: Accessibility
+        if: always() && steps.deps.outcome == 'success'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/a11y" --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          "$RUNNER_TEMP/efx/bin/python" -B tests/accessibility.py "$RUNNER_TEMP/a11y/node_modules/axe-core/axe.min.js"
+  python-windows:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: efx
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Python examples
+        run: py -3.12 -B tests/python_examples.py
+      - name: Native Windows examples
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: py -3.12 -B tests/python_examples.py --native-windows
