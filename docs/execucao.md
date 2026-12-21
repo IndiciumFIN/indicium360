@@ -57,3 +57,9 @@ O teste tests/restore.py extrai o commit 8efe6532 em diretório temporário, con
 [Execução de referência](https://github.com/IndiciumFIN/indicium360/actions/runs/50711040166) no commit 648224c7. A reconstrução em diretório limpo recuperou os dois HTML do commit 8efe6532, com hashes idênticos. A navegação não gerou requisições externas no percurso testado. Os tempos indicativos do evento load foram 72,8 ms na biblioteca e 32,6 ms na bancada. O axe não apontou violações automáticas nos seis estados avaliados. A avaliação assistiva manual permanece em E08.
 
 O pacote de prévia inclui apenas os dois documentos offline e o manifesto SHA256SUMS. As dependências Python do CI são fixadas em tools/ci-requirements.txt e verificadas com pip check. Isso testa consistência das versões instaladas. Não representa varredura de vulnerabilidades ou certificação. O pacote funciona sem essas dependências. Em cada revisão comparar os hashes do CI com o build local antes de distribuir para teste.
+
+## R5 · revisão independente e resultados esperados
+
+Em G1, o aprovador não pode ser o responsável por nenhum dos pareceres. O validador compara identificadores após remover espaços externos e normalizar maiúsculas. A confirmação da identidade continua humana. tests/review.py trabalha em cópia temporária e exercita aprovação sintética, autoaprovação, parecer vazio e falta de evidência.
+
+Os 38 exemplos Python têm verificações por identificador no catálogo fixado por hash. Elas conferem variáveis, saídas, arquivos ou propriedades de cada exemplo em Linux. O caso zip_longest demonstra alinhamento por posição e não deve ser interpretado como conciliação por chave. Os quatro gabaritos são recalculados em Python a partir de entradas sintéticas independentes. A execução nativa de SOMASES, CONT.SES e das duas consultas M continua pendente. Esta revisão não altera os HTML da R4 nem promove itens DRAFT.

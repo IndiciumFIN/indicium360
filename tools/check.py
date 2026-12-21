@@ -33,6 +33,7 @@ def check():
     run(sys.executable,'-B','tools/package_preview.py')
     run(sys.executable,'-B','tests/integrity.py')
     run(sys.executable,'-B','tests/python_examples.py')
+    run(sys.executable,'-B','tests/review.py')
     if '--browser' in sys.argv:
         run(sys.executable,'-B','tests/browser.py')
     with tempfile.TemporaryDirectory() as d:

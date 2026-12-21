@@ -14,7 +14,7 @@
 | E08 | Interface responsiva, semântica e controle de foco | Medir contraste, zoom, teclado e leitor de tela com avaliadores |
 | E09 | CSP, hashes, compilação determinística e restauração ensaiada | Repetir o controle em cada revisão. Prévia anterior restaurada no CI, sem autorização produtiva |
 | E10 | Pré-validação de liberação com bloqueio por padrão | Decisão humana, versão, aprovador, canal, prazo e plano de retirada |
-| E11–E12 | Laboratório de quatro exercícios e 38 exemplos | Direitos, demanda, revisão editorial, resultados semânticos e escopo de entrega separados |
+| E11–E12 | Laboratório de quatro exercícios e 38 exemplos | Direitos, demanda, revisão editorial, validação nativa e escopo de entrega separados |
 
 ## Execução em Windows
 
@@ -47,4 +47,4 @@ Na bancada, use **Retomar registros exportados** para selecionar um JSON exporta
 
 A conferência local e a pré-liberação usam o mesmo controle de arquivo. Conserve cada evidência diretamente na pasta privada com nome igual ao ID do caso e extensão opcional de 1 a 10 caracteres alfanuméricos. Limite de 20 MiB. Não use links simbólicos. Os registros públicos G3 e G4 precisam identificar Atalho ID e Ambiente pelo código curto E01, E02, E03 ou E04 conforme o roteiro. O JSON privado apresenta o idioma e layout por extenso. Não copie informações pessoais para o Git.
 
-Em G1, registrar Decisão como RESOLVIDO ou ENCAMINHADO_G2, preencher Parecer, Responsável e Evidência por risco. Um encaminhamento só autoriza o ensaio contextual. A aprovação documental não comprova compatibilidade real.
+Em G1, escolher um aprovador distinto de todos os responsáveis pelos pareceres. Registrar Decisão como RESOLVIDO ou ENCAMINHADO_G2, preencher Parecer, Responsável e Evidência por risco. Um encaminhamento só autoriza o ensaio contextual. A aprovação documental não comprova compatibilidade real.

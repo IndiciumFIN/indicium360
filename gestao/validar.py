@@ -135,6 +135,8 @@ for i in range(1,5):
     if g['Status']=='APROVADO':
         exigir(all(isinstance(g[c],str) and g[c].strip() for c in ('Aprovação','Evidência')) and (i==1 or gates[f'G{i-1}']['Status']=='APROVADO'),key)
         if i==1:
+            exigir(all(g['Aprovação'].strip().casefold()!=str(r.get('Responsável','')).strip().casefold()
+                       for r in riscos.values()),'Autoaprovação G1')
             exigir(all(x['Decisão'] in ('RESOLVIDO','ENCAMINHADO_G2') and all(isinstance(x.get(c),str) and x[c].strip() for c in ('Parecer','Responsável','Evidência')) for x in riscos.values()),key)
         else:
             exigir(len(linhas)==(54 if i==2 else 146) and all(
