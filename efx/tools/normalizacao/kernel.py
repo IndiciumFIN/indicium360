@@ -46,6 +46,8 @@ def verify(root):
             invalid.append(p)
     # Only explicitly registered additions may extend the immutable snapshot.
     ledger = json.loads(latest(register, "commits").read_text(encoding="utf-8"))
+    if prefix:
+        ledger = {"records": []}  # historical branch ledger is evidence, not main authorization
     baseline = candidates[0]["commit"]
     actual_baseline = {e["path"]: e for e in position(root, baseline)["entries"] if e["type"] != "tree"}
     identity = lambda e: tuple(e.get(k) for k in ("sha","mode","type"))
@@ -76,9 +78,31 @@ def verify(root):
                     declared.add(p)
         except (ValueError, subprocess.CalledProcessError):
             ledger_errors.append("unresolved commit: "+sha)
+    # Main changes are derived from actual commits, with explicit activity trailers.
+    # No self-referential ledger write is required.
+    if prefix:
+        allowed = (prefix, ".github/workflows/efx-integrity.yml")
+        for sha in git("rev-list","--reverse",baseline+"..HEAD").decode().splitlines():
+            message = git("show","-s","--format=%B",sha).decode()
+            paths = set(git("diff-tree","--root","-m","--no-commit-id","--name-only","-r","-z",sha).decode().split("\0")) - {""}
+            scoped = {p for p in paths if p.startswith(prefix) or p == allowed[1]}
+            if not scoped:
+                continue
+            if paths - scoped:
+                ledger_errors.append("mixed project commit: "+sha)
+            if not (message.startswith("AUD-R") or message.startswith("M01")):
+                ledger_errors.append("missing remediation activity: "+sha)
+                continue
+            historical = {e["path"]:e for e in position(root,sha)["entries"]}
+            for path in scoped:
+                if not path.startswith(prefix):
+                    continue
+                p = path[len(prefix):]
+                if p in entries and p in historical and identity(entries[p]) == identity(historical[p]):
+                    declared.add(p)
     # The current ledger cannot contain its own commit SHA.
     self_path = latest(register, "commits").relative_to(root).as_posix()
-    missing = sorted(set(entries)-set(known)-declared-{self_path})
+    missing = sorted(set(entries)-set(known)-declared-({self_path} if not prefix else set()))
     removed = sorted(set(known)-set(entries))
     changed = sorted(p for p in set(known) & set(entries) if identity(known[p]) != identity(entries[p]) and p not in declared)
     checks = {"baseline":baseline_errors,"ledger":ledger_errors}
