@@ -5,6 +5,10 @@ import sys
 from pathlib import Path
 
 def validate(root, model):
+    root = Path(root).resolve()
+    git_root = Path(subprocess.check_output(["git","-C",str(root),"rev-parse","--show-toplevel"],text=True).strip()).resolve()
+    namespace = root.relative_to(git_root).as_posix()
+    prefix = "" if namespace == "." else namespace + "/"
     errors = []
     names = [e["name"] for e in model["entities"]]
     if len(names) != len(set(names)):
@@ -17,7 +21,7 @@ def validate(root, model):
         try:
             raw = subprocess.check_output(["git","-C",str(root),"cat-file","blob",source["blob_sha"]])
             data = json.loads(raw)
-            current = subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD:"+path]).decode().strip()
+            current = subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD:"+prefix+path]).decode().strip()
             if current != source["blob_sha"]:
                 errors.append("stale source: "+path)
             actual = {k: "array" if isinstance(v,list) else "null" if v is None else "boolean" if isinstance(v,bool) else "object" if isinstance(v,dict) else "number" if isinstance(v,(int,float)) else "string" for k,v in data.items()}

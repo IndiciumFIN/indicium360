@@ -15,6 +15,10 @@ def latest(register, family):
     return files[-1]
 
 def verify(root):
+    root = Path(root).resolve()
+    git_root = Path(subprocess.check_output(["git","-C",str(root),"rev-parse","--show-toplevel"],text=True).strip()).resolve()
+    namespace = root.relative_to(git_root).as_posix()
+    prefix = "" if namespace == "." else namespace + "/"
     current = position(root, "HEAD")
     entries = {e["path"]: e for e in current["entries"] if e["type"] != "tree"}
     register = root / "gestao/normalizacao/register"
@@ -24,7 +28,11 @@ def verify(root):
     ref = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME")
     if not ref:
         ref = subprocess.check_output(["git","-C",str(root),"branch","--show-current"],text=True).strip()
-    candidates = [s for s in snapshots if s["ref"] == ref]
+    if prefix:
+        audit = json.loads((register / "audit-remediation.v0.1.0.json").read_text(encoding="utf-8"))
+        candidates = [{"commit":audit["baseline"]["commit"],"artifacts":[dict(e,path=e["path"][len(prefix):]) for e in audit["baseline"]["entries"] if e["path"].startswith(prefix)]}]
+    else:
+        candidates = [s for s in snapshots if s["ref"] == ref]
     if len(candidates) != 1:
         raise ValueError("Missing or ambiguous candidate baseline")
     known = {a["path"]: a for a in candidates[0]["artifacts"]}
@@ -33,7 +41,7 @@ def verify(root):
     invalid = []
     for p in sorted(derived):
         try:
-            json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:"+p]))
+            json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:"+prefix+p]))
         except (ValueError, subprocess.CalledProcessError):
             invalid.append(p)
     # Only explicitly registered additions may extend the immutable snapshot.
@@ -56,12 +64,15 @@ def verify(root):
                 continue
             if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",full,baseline]) == 0:
                 continue
-            paths = set(git("diff-tree","--root","--no-commit-id","--name-only","-r","-z",full).decode().split("\\0"))
+            paths = set(git("diff-tree","--root","--no-commit-id","--name-only","-r","-z",full).decode().split("\0"))
             for p in row.get("artifacts",[]):
-                if p not in paths:
+                if prefix+p not in paths:
                     ledger_errors.append("path not changed by declared commit: "+p)
                     continue
-                if p in entries and git("rev-parse",full+":"+p).decode().strip() == entries[p]["sha"]:
+                if p in entries:
+                    historical = {e["path"]:e for e in position(root,full)["entries"]}
+                    if p not in historical or identity(historical[p]) != identity(entries[p]):
+                        continue
                     declared.add(p)
         except (ValueError, subprocess.CalledProcessError):
             ledger_errors.append("unresolved commit: "+sha)
@@ -76,7 +87,7 @@ def verify(root):
         ("metamodel", latest(register, "metamodel").name, lambda data: validate_model(root, data)),
     ):
         try:
-            data = json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:gestao/normalizacao/register/"+filename]))
+            data = json.loads(subprocess.check_output(["git","-C",str(root),"show","HEAD:"+prefix+"gestao/normalizacao/register/"+filename]))
             checks[name] = validator(data)
         except Exception as exc:
             checks[name] = [type(exc).__name__ + ": " + str(exc)]
