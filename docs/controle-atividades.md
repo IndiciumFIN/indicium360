@@ -1,10 +1,12 @@
 # Controle de atividades
 
-Fonte única: [gestao/atividades.json](../gestao/atividades.json). Cada atividade cruza **entrega × vertical × camadas** e tem executor (HUMANO, IA ou CI), critério mensurável, escopo de arquivos, dependências e evidência. Os pesos devem coincidir com os de entregas.json e somar 100. As 12 atividades `baseline` incluem duas de entregas em curso (E04 e E08) e aguardam ratificação humana no primeiro PR.
+Fonte única: [gestao/atividades.json](../gestao/atividades.json). Cada atividade cruza **entrega × vertical × camadas** e tem executor (HUMANO, IA ou CI), critério mensurável, escopo de arquivos, dependências e evidência. A única fonte dos pesos é `peso_pct` em [entregas.json](../gestao/entregas.json). As 13 atividades `baseline` incluem três em entregas ainda abertas (E04, E05 e E08) e aguardam ratificação humana no primeiro PR.
 
 ## Instalação e revisão
 
 O PR inicial fica restrito aos 11 caminhos de instalação e dispensa o ID, pois a base ainda não contém a matriz. Se a leitura da base falhar, o CI bloqueia. Após a instalação exige-se uma atividade por PR. Renomeações são verificadas como remoção e criação. Não se pode excluir IDs nem atribuir novas exceções baseline. Atividades livres dispensam dependências entre entregas, mantendo as dependências explícitas entre atividades. Referências externas de evidência exigem conferência humana.
+
+A-E05-01 registra a correção da descrição na R6. Seu crédito parcial é 10 ÷ 5 = 2 pontos percentuais. Nenhum ensaio de G2 foi realizado por essa correção. Para entregas concluídas o controle verifica arquivo e, quando indicada, seção Markdown no formato `## E01` correspondente à entrega. A suficiência do conteúdo depende de revisão.
 
 ## O que o CI recusa
 

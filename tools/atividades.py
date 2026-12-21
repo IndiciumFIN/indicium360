@@ -49,10 +49,9 @@ def indexar(dados):
 
 def validar(dados, entregas, raiz=ROOT):
     ent = {e['id']: e for e in entregas}
-    exigir(set(dados['pesos_entrega']) == set(ent) and sum(dados['pesos_entrega'].values()) == 100,
-           'Pesos devem cobrir as entregas e somar 100')
-    exigir(all(type(w) is int and w > 0 and w == ent[k]['peso_pct']
-               for k,w in dados['pesos_entrega'].items()), 'Pesos divergentes de entregas.json')
+    exigir('pesos_entrega' not in dados, 'Pesos apenas em entregas.json')
+    exigir(len(ent)==len(entregas) and all(type(e.get('peso_pct')) is int and e['peso_pct']>0 for e in entregas)
+           and sum(e['peso_pct'] for e in entregas)==100, 'Pesos inválidos')
     ativ = indexar(dados)
     por_entrega = {k: [] for k in ent}
     for a in ativ.values():
@@ -96,13 +95,21 @@ def validar(dados, entregas, raiz=ROOT):
                        f'Atividade humana exige executor e aprovador distintos: {i}')
     for k, e in ent.items():
         if e['estado'] == 'CONCLUIDO':
+            ref = e.get('evidencia')
+            exigir(texto(ref), f'Evidência ausente: {k}')
+            arquivo, sep, ancora = ref.partition('#')
+            path = (raiz / arquivo).resolve()
+            exigir(path.is_relative_to(raiz.resolve()) and path.is_file(), f'Arquivo ausente: {k}')
+            if sep:
+                exigir(ancora == k.lower() and f'## {k}' in path.read_text(encoding='utf8').splitlines(),
+                       f'Seção inválida: {k}')
             exigir(all(x['estado'] == 'CONCLUIDO' for x in por_entrega[k]), f'{k} concluída com atividade aberta')
     return ativ, por_entrega
 
 
 def progresso(dados, entregas, ativ=None, por_entrega=None):
     ent = {e['id']: e for e in entregas}
-    pesos = dados['pesos_entrega']
+    pesos = {k:e['peso_pct'] for k,e in ent.items()}
     formal = sum(pesos[k] for k, e in ent.items() if e['estado'] == 'CONCLUIDO')
     parcial = sum(pesos[k] * sum(x['estado'] == 'CONCLUIDO' for x in v) / len(v) for k, v in por_entrega.items())
     return {
@@ -126,9 +133,13 @@ def funcional(raiz=ROOT):
             'gates_aprovados': sum(g['Status'] == 'APROVADO' for g in gates), 'gates_total': len(gates)}
 
 
-def verificar_pr(head, base, corpo, arquivos):
+def verificar_pr(head, base, corpo, arquivos, entregas_head=None, entregas_base=None):
     """Regras do PR. head/base: dados de atividades. Sem base, o PR introduz o controle: vale só a validação."""
     ia = bool(re.search(r'\[x\]\s*produzido\s+(totalmente|parcialmente)\s+com\s+ia', corpo or '', re.I))
+    if ia:
+        def pesos(rows):
+            return {e['id']:e['peso_pct'] for e in rows or []}
+        exigir(pesos(entregas_head)==pesos(entregas_base), 'PR com IA não altera peso_pct')
     if base is None:
         inicial = {ATIVIDADES, 'tools/atividades.py', 'tests/atividades.py', 'AGENTS.md',
                    'CLAUDE.md', 'README.md', 'docs/controle-atividades.md',
@@ -158,7 +169,6 @@ def verificar_pr(head, base, corpo, arquivos):
     alteradas = {i for i, a in ativ.items() if antes.get(i) != a}
     exigir(alteradas <= citadas, f'Atividades alteradas e não citadas: {sorted(alteradas - citadas)}')
     if ia:
-        exigir(head['pesos_entrega'] == base['pesos_entrega'], 'PR com IA não altera pesos')
         exigir(not (set(arquivos) & PROTEGIDOS_IA), f'PR com IA não altera resultados: {sorted(set(arquivos) & PROTEGIDOS_IA)}')
         for i in alteradas:
             if i in antes:
@@ -207,7 +217,8 @@ def principal(cmd):
             base = json.loads(git('show', f'{base_sha}:{ATIVIDADES}'))
             exigir(isinstance(base,dict), 'Base inválida')
         arquivos = git('diff','--no-renames','--name-only','-z',f'{base_sha}...HEAD').split('\0')[:-1]
-        citadas, ia = verificar_pr(dados, base, os.environ.get('PR_BODY', ''), arquivos)
+        plano_base = json.loads(git('show', f'{base_sha}:gestao/entregas.json'))
+        citadas, ia = verificar_pr(dados, base, os.environ.get('PR_BODY', ''), arquivos, entregas, plano_base)
         print('OK · atividades', ', '.join(sorted(citadas)), '· IA' if ia else '· sem marca de IA')
     else:
         raise ValueError('Comando desconhecido')

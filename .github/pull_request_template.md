@@ -14,4 +14,4 @@ Atividade: A-EXX-XX
 - [ ] Produzido parcialmente com IA
 - [ ] Sem uso de IA
 
-<!-- PR marcado como produzido com IA não conclui atividade HUMANO, não altera gates, ensaios, g2_casos, riscos nem pesos. -->
+<!-- PR marcado como produzido com IA não conclui atividade HUMANO, não altera gates, ensaios, g2_casos, riscos nem peso_pct. -->

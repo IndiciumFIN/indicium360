@@ -1,20 +1,6 @@
 {
  "versao": 1,
- "descricao": "Matriz camada × entrega × critério. Fonte única do controle de atividades. Atividades baseline refletem entregas já concluídas em entregas.json e aguardam ratificação humana.",
- "pesos_entrega": {
-  "E01": 8,
-  "E02": 7,
-  "E03": 8,
-  "E04": 10,
-  "E05": 10,
-  "E06": 13,
-  "E07": 12,
-  "E08": 8,
-  "E09": 7,
-  "E10": 7,
-  "E11": 5,
-  "E12": 5
- },
+ "descricao": "Matriz camada × entrega × critério. Os pesos ficam em peso_pct de gestao/entregas.json (fonte única). Atividades baseline refletem entregas ou correções já concluídas e aguardam ratificação humana.",
  "camadas": {
   "G": "Governança",
   "EXP": "Experiência",
@@ -241,15 +227,19 @@
     "G"
    ],
    "executor": "IA",
-   "estado": "PENDENTE",
+   "estado": "CONCLUIDO",
    "titulo": "Corrigir a descrição da E05 em entregas.json",
-   "criterio": "Texto diz 30 testes básicos e 24 contextuais, coerente com o aceite de 54 resultados",
+   "criterio": "Texto da E05 diz 30 testes básicos e 24 contextuais, coerente com o aceite de 54 resultados (conferido por gestao/validar.py)",
    "escopo": [
     "gestao/entregas.json",
     "PLANO.md"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "baseline": true,
+   "evidencia": [
+    "arquivo:gestao/entregas.json"
+   ]
   },
   {
    "id": "A-E05-02",
