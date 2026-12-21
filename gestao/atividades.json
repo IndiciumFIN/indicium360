@@ -1,0 +1,817 @@
+{
+ "versao": 1,
+ "descricao": "Matriz camada × entrega × critério. Fonte única do controle de atividades. Atividades baseline refletem entregas já concluídas em entregas.json e aguardam ratificação humana.",
+ "pesos_entrega": {
+  "E01": 8,
+  "E02": 7,
+  "E03": 8,
+  "E04": 10,
+  "E05": 10,
+  "E06": 13,
+  "E07": 12,
+  "E08": 8,
+  "E09": 7,
+  "E10": 7,
+  "E11": 5,
+  "E12": 5
+ },
+ "camadas": {
+  "G": "Governança",
+  "EXP": "Experiência",
+  "DOM": "Domínio",
+  "T1": "Segurança e privacidade",
+  "T2": "Integração",
+  "T3": "Observabilidade",
+  "T4": "Dados",
+  "T5": "Infraestrutura e entrega",
+  "T6": "Resiliência"
+ },
+ "verticais": {
+  "ATALHOS": "Biblioteca de atalhos",
+  "PYTHON": "Catálogo Python",
+  "CURSOS": "Fórmulas, Power Query e cursos",
+  "TRANSVERSAL": "Atravessa os produtos"
+ },
+ "atividades": [
+  {
+   "id": "A-E01-01",
+   "entrega": "E01",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Reconciliar 73 ações, atalhos, vínculos, teclas e evidências",
+   "criterio": "Identificadores únicos, referências bidirecionais e hashes verificados pelo teste de integridade",
+   "escopo": [
+    "products/shortcuts/*",
+    "tests/integrity.py"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/integrity.py"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E01-02",
+   "entrega": "E01",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM",
+    "G"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Matriz documental de 146 pares com divergências registradas",
+   "criterio": "146 linhas = 73 atalhos × 2 idiomas, com fonte oficial e tecla US conferida contra o catálogo",
+   "escopo": [
+    "gestao/registros/matriz_g1.json"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:gestao/registros/matriz_g1.json"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E02-01",
+   "entrega": "E02",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM",
+    "EXP"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Excluir inativos da consulta, navegação, relacionados e atalhos diretos",
+   "criterio": "73/73 simulações de desativação sem aparecer em nenhuma superfície",
+   "escopo": [
+    "products/shortcuts/engine.js",
+    "tests/search.cjs"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/search.cjs"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E02-02",
+   "entrega": "E02",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Regressão de busca por versão suportada",
+   "criterio": "20 consultas com acerto e 4 buscas negativas sem resultado inventado",
+   "escopo": [
+    "tests/queries.json",
+    "tests/search.cjs"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/queries.json"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E03-01",
+   "entrega": "E03",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Separar idioma da interface, idioma do aplicativo, teclado e contexto",
+   "criterio": "4 perfis de ambiente e variantes sinalizadas, sem substituição silenciosa de teclas",
+   "escopo": [
+    "products/shortcuts/*",
+    "tests/matrix.cjs"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/matrix.cjs"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E03-02",
+   "entrega": "E03",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Aviso de conflito para F4, Ctrl+A e Ctrl+F5",
+   "criterio": "Os três contextos aparecem na consulta com aviso ou abstenção",
+   "escopo": [
+    "platform/*",
+    "tests/dom.cjs"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/dom.cjs"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E04-01",
+   "entrega": "E04",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G",
+    "DOM"
+   ],
+   "executor": "IA",
+   "estado": "CONCLUIDO",
+   "titulo": "Análise técnica dos 11 riscos com ensaio sugerido",
+   "criterio": "11/11 riscos com tema, constatação, ensaio, data e proposta",
+   "escopo": [
+    "gestao/registros/riscos.json"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:gestao/registros/riscos.json"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E04-02",
+   "entrega": "E04",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "EM_CURSO",
+   "titulo": "Decidir os 11 riscos com parecer, responsável e evidência",
+   "criterio": "11/11 com Decisão RESOLVIDO ou ENCAMINHADO_G2, Parecer, Responsável e Evidência preenchidos",
+   "escopo": [
+    "gestao/registros/riscos.json"
+   ],
+   "depende": []
+  },
+  {
+   "id": "A-E04-03",
+   "entrega": "E04",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "PENDENTE",
+   "titulo": "Decidir o CTX-004 reservado",
+   "criterio": "Liberar o caso ou descartá-lo com justificativa registrada em revisao-r4.json",
+   "escopo": [
+    "gestao/revisao-r4.json",
+    "gestao/registros/g2_casos.json"
+   ],
+   "depende": []
+  },
+  {
+   "id": "A-E04-04",
+   "entrega": "E04",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "PENDENTE",
+   "titulo": "Aprovar o G1 com aprovador distinto dos responsáveis",
+   "criterio": "gates.json: G1 APROVADO com Aprovação e Evidência; aprovador ausente da lista de responsáveis dos riscos",
+   "escopo": [
+    "gestao/registros/gates.json"
+   ],
+   "depende": [
+    "A-E04-02",
+    "A-E04-03"
+   ]
+  },
+  {
+   "id": "A-E05-01",
+   "entrega": "E05",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "IA",
+   "estado": "PENDENTE",
+   "titulo": "Corrigir a descrição da E05 em entregas.json",
+   "criterio": "Texto diz 30 testes básicos e 24 contextuais, coerente com o aceite de 54 resultados",
+   "escopo": [
+    "gestao/entregas.json",
+    "PLANO.md"
+   ],
+   "depende": [],
+   "livre": true
+  },
+  {
+   "id": "A-E05-02",
+   "entrega": "E05",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "T5"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Preparar os ambientes E01 (PT-BR/ABNT2) e E02 (EN-US/US)",
+   "criterio": "Sistema, build, idioma e layout registrados por ambiente; arquivo de teste sintético descartável",
+   "escopo": [
+    "docs/ambientes.md"
+   ],
+   "depende": [
+    "A-E04-04"
+   ]
+  },
+  {
+   "id": "A-E05-03",
+   "entrega": "E05",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 27 casos do G2 no E01",
+   "criterio": "27/27 com status, executor, versão/build, resultado, arquivo e SHA-256",
+   "escopo": [
+    "gestao/registros/g2_casos.json"
+   ],
+   "depende": [
+    "A-E05-02"
+   ]
+  },
+  {
+   "id": "A-E05-04",
+   "entrega": "E05",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 27 casos do G2 no E02",
+   "criterio": "27/27 com status, executor, versão/build, resultado, arquivo e SHA-256",
+   "escopo": [
+    "gestao/registros/g2_casos.json"
+   ],
+   "depende": [
+    "A-E05-02"
+   ]
+  },
+  {
+   "id": "A-E05-05",
+   "entrega": "E05",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Aprovar o G2 com revisor distinto dos executores",
+   "criterio": "54/54 PASSOU; gates.json: G2 APROVADO; aprovador fora da lista de executores",
+   "escopo": [
+    "gestao/registros/gates.json"
+   ],
+   "depende": [
+    "A-E05-03",
+    "A-E05-04"
+   ]
+  },
+  {
+   "id": "A-E06-01",
+   "entrega": "E06",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 73 atalhos no E01 (G3)",
+   "criterio": "73/73 casos G3-E01 com evidência por caso",
+   "escopo": [
+    "gestao/registros/ensaios.json"
+   ],
+   "depende": [
+    "A-E05-05"
+   ]
+  },
+  {
+   "id": "A-E06-02",
+   "entrega": "E06",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 73 atalhos no E02 (G3)",
+   "criterio": "73/73 casos G3-E02 com evidência por caso",
+   "escopo": [
+    "gestao/registros/ensaios.json"
+   ],
+   "depende": [
+    "A-E05-05"
+   ]
+  },
+  {
+   "id": "A-E06-03",
+   "entrega": "E06",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Aprovar o G3 com revisão independente",
+   "criterio": "146/146 PASSOU; G3 APROVADO; aprovador distinto dos executores",
+   "escopo": [
+    "gestao/registros/gates.json"
+   ],
+   "depende": [
+    "A-E06-01",
+    "A-E06-02"
+   ]
+  },
+  {
+   "id": "A-E07-01",
+   "entrega": "E07",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "T5"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Preparar os ambientes cruzados E03 (PT-BR/US) e E04 (EN-US/ABNT2)",
+   "criterio": "Sistema, build, idioma e layout registrados",
+   "escopo": [
+    "docs/ambientes.md"
+   ],
+   "depende": [
+    "A-E06-03"
+   ]
+  },
+  {
+   "id": "A-E07-02",
+   "entrega": "E07",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 73 atalhos no E03 (G4)",
+   "criterio": "73/73 casos G4-E03 com evidência",
+   "escopo": [
+    "gestao/registros/ensaios.json"
+   ],
+   "depende": [
+    "A-E07-01"
+   ]
+  },
+  {
+   "id": "A-E07-03",
+   "entrega": "E07",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Executar os 73 atalhos no E04 (G4)",
+   "criterio": "73/73 casos G4-E04 com evidência",
+   "escopo": [
+    "gestao/registros/ensaios.json"
+   ],
+   "depende": [
+    "A-E07-01"
+   ]
+  },
+  {
+   "id": "A-E07-04",
+   "entrega": "E07",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G",
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Delimitar exceções e decidir o G4",
+   "criterio": "Exceções documentadas; G4 APROVADO com decisão explícita",
+   "escopo": [
+    "gestao/registros/gates.json",
+    "docs/compatibilidade.md"
+   ],
+   "depende": [
+    "A-E07-02",
+    "A-E07-03"
+   ]
+  },
+  {
+   "id": "A-E08-01",
+   "entrega": "E08",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Acessibilidade automatizada (axe) em 4 larguras e 6 estados",
+   "criterio": "Sem violações automáticas WCAG 2.0/2.1 A/AA; sem requisições externas",
+   "escopo": [
+    "tests/accessibility.py"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/accessibility.py"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E08-02",
+   "entrega": "E08",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP"
+   ],
+   "executor": "HUMANO",
+   "estado": "PENDENTE",
+   "titulo": "Avaliar com leitor de tela e avaliadores",
+   "criterio": "Fluxo de consulta e detalhes completo com leitor de tela; falhas registradas com navegador e versão",
+   "escopo": [
+    "docs/acessibilidade.md"
+   ],
+   "depende": [],
+   "livre": true
+  },
+  {
+   "id": "A-E08-03",
+   "entrega": "E08",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP"
+   ],
+   "executor": "HUMANO",
+   "estado": "PENDENTE",
+   "titulo": "Avaliar contraste, zoom e telas móveis",
+   "criterio": "Contraste, zoom de 200% e larguras móveis registrados com falhas e reteste",
+   "escopo": [
+    "docs/acessibilidade.md"
+   ],
+   "depende": [],
+   "livre": true
+  },
+  {
+   "id": "A-E08-04",
+   "entrega": "E08",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "EXP",
+    "T3"
+   ],
+   "executor": "IA",
+   "estado": "PENDENTE",
+   "titulo": "Corrigir falhas encontradas e repetir a bateria",
+   "criterio": "Reteste sem falhas abertas; métricas de desempenho registradas",
+   "escopo": [
+    "platform/*",
+    "tests/accessibility.py",
+    "docs/acessibilidade.md"
+   ],
+   "depende": [
+    "A-E08-02",
+    "A-E08-03"
+   ]
+  },
+  {
+   "id": "A-E09-01",
+   "entrega": "E09",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T1"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Privacidade: sem requisições externas e com CSP por hash",
+   "criterio": "Navegação sem requisições HTTP externas; CSP com hash de script",
+   "escopo": [
+    "tests/accessibility.py"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/accessibility.py"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E09-02",
+   "entrega": "E09",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T5"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Pacote de prévia reproduzível com manifesto de hashes",
+   "criterio": "Reconstrução em diretório limpo idêntica; dependências do CI fixadas e verificadas",
+   "escopo": [
+    "tools/package_preview.py"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tools/package_preview.py"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E09-03",
+   "entrega": "E09",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T6"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Restaurar a versão anterior em diretório isolado",
+   "criterio": "Os dois HTML reconstruídos com hashes idênticos",
+   "escopo": [
+    "tests/restore.py"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:tests/restore.py"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E09-04",
+   "entrega": "E09",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T4"
+   ],
+   "executor": "CI",
+   "estado": "CONCLUIDO",
+   "titulo": "Integridade do acervo preservado por hash",
+   "criterio": "SHA256SUMS confere nos conteúdos preservados",
+   "escopo": [
+    "SHA256SUMS"
+   ],
+   "depende": [],
+   "evidencia": [
+    "arquivo:SHA256SUMS"
+   ],
+   "baseline": true
+  },
+  {
+   "id": "A-E10-01",
+   "entrega": "E10",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T3",
+    "T1"
+   ],
+   "executor": "HUMANO",
+   "estado": "PENDENTE",
+   "titulo": "Decidir como medir buscas sem resultado sem violar a privacidade",
+   "criterio": "Decisão registrada: só local, exportação voluntária ou telemetria com consentimento; compatível com a política de privacidade",
+   "escopo": [
+    "docs/monitoramento.md"
+   ],
+   "depende": [],
+   "livre": true
+  },
+  {
+   "id": "A-E10-02",
+   "entrega": "E10",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T5",
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Definir versão, aprovador, canal, prazo e responsável por incidentes",
+   "criterio": "Todos os cinco campos preenchidos em docs/liberacao.md",
+   "escopo": [
+    "docs/liberacao.md"
+   ],
+   "depende": [
+    "A-E10-01"
+   ]
+  },
+  {
+   "id": "A-E10-03",
+   "entrega": "E10",
+   "vertical": "TRANSVERSAL",
+   "camadas": [
+    "T6"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Teste de reversão e medição de RTO/RPO",
+   "criterio": "Última revisão aprovada restaurada em pasta isolada; tempos medidos e registrados",
+   "escopo": [
+    "docs/reversao.md"
+   ],
+   "depende": [
+    "A-E10-02"
+   ]
+  },
+  {
+   "id": "A-E10-04",
+   "entrega": "E10",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "IA",
+   "estado": "BLOQUEADO",
+   "titulo": "Publicar a matriz de compatibilidade",
+   "criterio": "Matriz derivada dos registros aprovados, sem acréscimo manual de teclas",
+   "escopo": [
+    "docs/compatibilidade.md"
+   ],
+   "depende": [
+    "A-E07-04"
+   ]
+  },
+  {
+   "id": "A-E10-05",
+   "entrega": "E10",
+   "vertical": "ATALHOS",
+   "camadas": [
+    "G"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Rodar o pré-voo de liberação e decidir a distribuição",
+   "criterio": "tools/release.py com pasta externa concluído; decisão humana de distribuição registrada",
+   "escopo": [
+    "docs/liberacao.md"
+   ],
+   "depende": [
+    "A-E10-03",
+    "A-E10-04"
+   ]
+  },
+  {
+   "id": "A-E11-01",
+   "entrega": "E11",
+   "vertical": "CURSOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Validar demanda e direitos de cada coleção",
+   "criterio": "Demanda e direitos aprovados por coleção, separadamente",
+   "escopo": [
+    "docs/cursos.md"
+   ],
+   "depende": [
+    "A-E10-05"
+   ]
+  },
+  {
+   "id": "A-E11-02",
+   "entrega": "E11",
+   "vertical": "CURSOS",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Testar FX01, FX02, PQ01 e PQ02 no Excel nativo",
+   "criterio": "4/4 exercícios executados no Excel real com resultado e evidência",
+   "escopo": [
+    "products/learning/lessons.json",
+    "docs/cursos.md"
+   ],
+   "depende": [
+    "A-E11-01"
+   ]
+  },
+  {
+   "id": "A-E12-01",
+   "entrega": "E12",
+   "vertical": "PYTHON",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "IA",
+   "estado": "PENDENTE",
+   "titulo": "Preencher when_not_to_use e limitations dos 38 itens",
+   "criterio": "38/38 com when_not_to_use e limitations preenchidos; sem alterar código nem schema",
+   "escopo": [
+    "products/python/finance_python_core_catalog.v1.0.0.json"
+   ],
+   "depende": [],
+   "livre": true
+  },
+  {
+   "id": "A-E12-02",
+   "entrega": "E12",
+   "vertical": "PYTHON",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Revisão editorial e mudança de DRAFT para REVIEWED",
+   "criterio": "38/38 REVIEWED com revisor distinto de quem preencheu",
+   "escopo": [
+    "products/python/finance_python_core_catalog.v1.0.0.json"
+   ],
+   "depende": [
+    "A-E12-01"
+   ]
+  },
+  {
+   "id": "A-E12-03",
+   "entrega": "E12",
+   "vertical": "PYTHON",
+   "camadas": [
+    "DOM"
+   ],
+   "executor": "HUMANO",
+   "estado": "BLOQUEADO",
+   "titulo": "Confirmar a equivalência dos 38 exemplos no Windows",
+   "criterio": "38/38 executados no Windows com resultado igual ao de Linux ou divergência registrada",
+   "escopo": [
+    "docs/python-windows.md"
+   ],
+   "depende": [
+    "A-E12-02"
+   ]
+  },
+  {
+   "id": "A-E12-04",
+   "entrega": "E12",
+   "vertical": "PYTHON",
+   "camadas": [
+    "DOM",
+    "EXP"
+   ],
+   "executor": "IA",
+   "estado": "BLOQUEADO",
+   "titulo": "Separar extensões do núcleo e confirmar fonte única nas projeções",
+   "criterio": "SMART, EFX e FAMILIAR leem o mesmo objeto; extensões marcadas como FINANCE_EXTENSION",
+   "escopo": [
+    "products/python/*",
+    "tests/*",
+    "docs/python-windows.md"
+   ],
+   "depende": [
+    "A-E10-05"
+   ]
+  }
+ ]
+}

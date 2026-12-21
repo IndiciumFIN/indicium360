@@ -1,0 +1,119 @@
+"""Testa as regras do controle de atividades com dados sintéticos. Somente biblioteca padrão."""
+import copy
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
+import atividades as t
+
+ROOT = t.ROOT
+DADOS = t.ler(ROOT / t.ATIVIDADES)
+ENTREGAS = t.ler(ROOT / 'gestao/entregas.json')
+falhas = []
+
+
+def deve_falhar(nome, fn):
+    try:
+        fn()
+    except ValueError:
+        return
+    falhas.append(nome)
+
+
+def deve_passar(nome, fn):
+    try:
+        fn()
+    except ValueError as e:
+        falhas.append(f'{nome}: {e}')
+
+
+def novo():
+    return copy.deepcopy(DADOS)
+
+
+def ativ(d, i):
+    return next(a for a in d['atividades'] if a['id'] == i)
+
+
+def corpo(ids, ia=False):
+    marca = ia if isinstance(ia, str) else 'parcialmente'
+    return f"Atividade: {ids}\n" + (f'- [x] Produzido {marca} com IA\n' if ia else '- [x] Sem uso de IA\n')
+
+
+deve_passar('matriz atual', lambda: t.validar(novo(), ENTREGAS))
+
+d = novo(); d['pesos_entrega']['E01'] = 9
+deve_falhar('pesos não somam 100', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E04-02').update(estado='CONCLUIDO', evidencia=['registro:G1'])
+deve_falhar('humana concluída sem executor e aprovador', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E04-02').update(estado='CONCLUIDO', evidencia=['registro:G1'], executado_por='ana', aprovado_por='Ana')
+deve_falhar('autoaprovação', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E04-02').update(estado='CONCLUIDO', evidencia=['registro:G1'], executado_por='ana', aprovado_por='bruno')
+deve_passar('humana com aprovador distinto', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E05-01').update(estado='CONCLUIDO')
+deve_falhar('concluída sem evidência', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E05-01').update(estado='CONCLUIDO', evidencia=['arquivo:nao/existe.json'])
+deve_falhar('evidência aponta arquivo inexistente', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E05-03').update(estado='EM_CURSO')
+deve_falhar('execução sem dependência concluída', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E01-01')['depende'] = ['A-E01-01']
+deve_falhar('dependência de si mesma', lambda: t.validar(d, ENTREGAS))
+
+d = novo(); ativ(d, 'A-E01-01')['camadas'] = ['XX']
+deve_falhar('camada inexistente', lambda: t.validar(d, ENTREGAS))
+
+# Regras do PR
+head = novo(); ativ(head, 'A-E05-01').update(estado='EM_CURSO')
+deve_passar('PR válido', lambda: t.verificar_pr(head, DADOS, corpo('A-E05-01'), ['PLANO.md', 'gestao/atividades.json']))
+deve_falhar('PR sem atividade', lambda: t.verificar_pr(head, DADOS, 'sem citar', ['PLANO.md']))
+deve_falhar('PR cita atividade inexistente', lambda: t.verificar_pr(head, DADOS, corpo('A-E99-01'), []))
+deve_falhar('PR fora do escopo', lambda: t.verificar_pr(head, DADOS, corpo('A-E05-01'), ['tools/build.py']))
+d = novo()
+deve_falhar('PR cita atividade pendente', lambda: t.verificar_pr(d, DADOS, corpo('A-E05-01'), ['PLANO.md']))
+h2 = novo(); ativ(h2, 'A-E05-01').update(estado='EM_CURSO'); ativ(h2, 'A-E12-01').update(estado='EM_CURSO')
+deve_falhar('PR altera atividade não citada', lambda: t.verificar_pr(h2, DADOS, corpo('A-E05-01'), ['PLANO.md']))
+
+h3 = novo(); ativ(h3, 'A-E04-02').update(estado='CONCLUIDO', evidencia=['registro:G1'], executado_por='ana', aprovado_por='bruno')
+deve_passar('PR humano conclui atividade humana', lambda: t.verificar_pr(h3, DADOS, corpo('A-E04-02'), [t.ATIVIDADES, 'gestao/registros/riscos.json']))
+deve_falhar('PR com IA conclui atividade humana', lambda: t.verificar_pr(h3, DADOS, corpo('A-E04-02', True), [t.ATIVIDADES]))
+deve_falhar('declaração totalmente com IA é reconhecida', lambda: t.verificar_pr(h3, DADOS, corpo('A-E04-02', 'totalmente'), [t.ATIVIDADES]))
+deve_passar('declaração desmarcada não vale como IA', lambda: t.verificar_pr(head, DADOS, 'Atividade: A-E05-01\n- [ ] Produzido totalmente com IA\n', ['PLANO.md']))
+deve_falhar('PR com IA altera registros protegidos', lambda: t.verificar_pr(h3, DADOS, corpo('A-E04-02', True), ['gestao/registros/riscos.json']))
+
+h4 = novo(); ativ(h4, 'A-E05-01').update(estado='EM_CURSO', criterio='Texto qualquer')
+deve_falhar('PR com IA enfraquece critério', lambda: t.verificar_pr(h4, DADOS, corpo('A-E05-01', True), [t.ATIVIDADES]))
+h5 = novo(); ativ(h5, 'A-E05-01').update(estado='EM_CURSO'); h5['pesos_entrega']['E01'] = 7; h5['pesos_entrega']['E02'] = 8
+deve_falhar('PR com IA altera pesos', lambda: t.verificar_pr(h5, DADOS, corpo('A-E05-01', True), [t.ATIVIDADES]))
+deve_passar('PR com IA atualiza atividade de IA', lambda: t.verificar_pr(head, DADOS, corpo('A-E05-01', True), ['PLANO.md', t.ATIVIDADES]))
+deve_passar('PR inicial sem base', lambda: t.verificar_pr(head, None, '', [t.ATIVIDADES, 'tools/atividades.py']))
+
+deve_falhar('pesos com soma certa mas divergentes', lambda: t.validar(h5, ENTREGAS))
+deve_falhar('instalação com riscos', lambda: t.verificar_pr(head,None,'',[t.ATIVIDADES,'gestao/registros/riscos.json']))
+deve_falhar('duas atividades', lambda: t.verificar_pr(head,DADOS,corpo('A-E05-01 A-E01-01'),[]))
+removed=novo()
+removed['atividades'].pop()
+deve_falhar('remoção silenciosa', lambda: t.verificar_pr(removed,DADOS,corpo('A-E01-01'),[t.ATIVIDADES]))
+fake=copy.deepcopy(head)
+ativ(fake,'A-E05-01')['baseline']=True
+deve_falhar('nova baseline',lambda: t.verificar_pr(fake,DADOS,corpo('A-E05-01'),[t.ATIVIDADES]))
+d=novo()
+ativ(d,'A-E01-01')['evidencia']=['arquivo:gestao']
+deve_falhar('diretório como evidência', lambda: t.validar(d,ENTREGAS))
+
+for field,value in [('executor','CI'),('escopo',['*']),('depende',['A-E01-01'])]:
+    changed=copy.deepcopy(head)
+    ativ(changed,'A-E05-01')[field]=value
+    deve_falhar('IA altera '+field,lambda: t.verificar_pr(changed,DADOS,corpo('A-E05-01',True),[t.ATIVIDADES]))
+deve_passar('instalação declarada com IA',lambda: t.verificar_pr(DADOS,None,'- [x] Produzido parcialmente com IA',[t.ATIVIDADES]))
+
+if falhas:
+    sys.exit('FALHOU · ' + '; '.join(falhas))
+print('OK · regras do controle de atividades')
