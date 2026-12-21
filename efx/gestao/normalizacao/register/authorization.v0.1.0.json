@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "checkpoint": "0122aa66c8ce9460b65374b92c52b67e93e17304",
+  "authority": "User-approved M01 remediation scope; not independent approval",
+  "activities": {
+    "AUD-R02": [
+      "efx/tools/normalizacao/current_position.py",
+      "efx/tests/normalizacao_namespace.py"
+    ],
+    "AUD-R03": [
+      "efx/gestao/normalizacao/register/audit-remediation.v*.json"
+    ],
+    "AUD-R04": [
+      ".github/workflows/efx-integrity.yml"
+    ],
+    "AUD-R05": [
+      "efx/tools/normalizacao/kernel.py"
+    ],
+    "AUD-R06": [
+      "efx/tools/normalizacao/kernel.py",
+      "efx/tools/normalizacao/authorization.py",
+      "efx/tests/normalizacao_authorization.py",
+      "efx/gestao/normalizacao/register/authorization.v0.1.0.json"
+    ],
+    "AUD-R10": [
+      "efx/tools/normalizacao/git_state.py",
+      "efx/tests/normalizacao_live_governance.py",
+      "efx/gestao/normalizacao/register/git-governance.v*.json"
+    ],
+    "AUD-R13": [
+      "efx/tests/*",
+      ".github/workflows/efx-integrity.yml"
+    ]
+  }
+}

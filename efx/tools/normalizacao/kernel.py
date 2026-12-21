@@ -8,6 +8,7 @@ from current_position import position
 from validate_git_policy import validate as validate_policy
 from validate_metamodel import validate as validate_model
 from git_state import collect, reconcile
+from authorization import validate_scope
 
 def latest(register, family):
     files = sorted(register.glob(family+".v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
@@ -83,6 +84,11 @@ def verify(root):
     # No self-referential ledger write is required.
     if prefix:
         allowed = (prefix, ".github/workflows/efx-integrity.yml")
+        auth = json.loads(git("show","HEAD:"+prefix+"gestao/normalizacao/register/authorization.v0.1.0.json"))
+        checkpoint = auth["checkpoint"]
+        if subprocess.call(["git","-C",str(root),"merge-base","--is-ancestor",checkpoint,"HEAD"]) != 0:
+            ledger_errors.append("authorization checkpoint not ancestor")
+        governed = set(git("rev-list",checkpoint+"..HEAD").decode().splitlines())
         for sha in git("rev-list","--reverse",baseline+"..HEAD").decode().splitlines():
             message = git("show","-s","--format=%B",sha).decode()
             paths = set(git("diff-tree","--root","-m","--no-commit-id","--name-only","-r","-z",sha).decode().split("\0")) - {""}
@@ -94,6 +100,8 @@ def verify(root):
             if not (message.startswith("AUD-R") or message.startswith("M01")):
                 ledger_errors.append("missing remediation activity: "+sha)
                 continue
+            if sha in governed:
+                ledger_errors.extend(validate_scope(message, paths, auth))
             historical = {e["path"]:e for e in position(root,sha)["entries"]}
             for path in scoped:
                 if not path.startswith(prefix):
