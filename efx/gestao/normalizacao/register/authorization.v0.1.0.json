@@ -67,6 +67,11 @@
       "efx/tools/build.py",
       "efx/platform/app.js",
       "efx/tests/browser.py"
+    ],
+    "AUD-R20": [
+      "efx/gestao/registros/rastreabilidade.json",
+      "efx/tools/atividades.py",
+      "efx/tests/atividades.py"
     ]
   },
   "reconciliacao_historica_proposta": {
