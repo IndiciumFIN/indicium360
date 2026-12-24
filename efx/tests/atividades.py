@@ -183,6 +183,29 @@ d = novo()
 ativ(d, 'A-E06-01')['estado'] = 'EM_CURSO'
 deve_falhar('R17 G3 exige ambiente preparado', lambda: t.validar(d, ENTREGAS))
 
+# AUD-R19: synthetic fixture isolates weighting from live progress.
+def test_progresso_tecnico():
+    atividades = {
+        'a': {'id':'a', 'tipo_controle':'EXECUCAO_TECNICA', 'estado':'PENDENTE'},
+        'b': {'id':'b', 'tipo_controle':'EXECUCAO_TECNICA', 'estado':'PENDENTE'},
+        'c': {'id':'c', 'tipo_controle':'HOMOLOGACAO', 'estado':'PENDENTE'},
+        'd': {'id':'d', 'tipo_controle':'EXECUCAO_TECNICA', 'estado':'CONCLUIDO'}}
+    entregas = [{'id':'E1','peso_pct':60}, {'id':'E2','peso_pct':30}, {'id':'E3','peso_pct':10}]
+    grupos = {'E1':[atividades['a'],atividades['b']], 'E2':[atividades['c']], 'E3':[atividades['d']]}
+    tecnico = {i:{'estado_tecnico':s} for i,s in (
+        ('a','CONCLUIDO_TECNICAMENTE'),('b','PENDENTE_VERIFICACAO'),
+        ('c','NAO_APLICAVEL'),('d','CONCLUIDO_COM_EVIDENCIA_HISTORICA'))}
+    p = t.progresso_tecnico(atividades, entregas, grupos, tecnico)
+    t.exigir(p['total']==3 and p['concluidos']==2, 'R19 denominador técnico')
+    t.exigir(p['percentual_quantidade']==66.67 and p['percentual_ponderado']==57.14, 'R19 ponderação')
+    t.exigir(p['peso_aplicavel']==70, 'R19 peso aplicável')
+    t.exigir(p['entregas'][0]['concluidos_sem_aceite']==['a'], 'R19 aceite independente')
+    t.exigir(atividades['a']['estado']=='PENDENTE', 'R19 não altera aceite')
+    vazio = t.progresso_tecnico(atividades, entregas[1:2], grupos, tecnico)
+    t.exigir(vazio['percentual_ponderado'] is None and vazio['percentual_quantidade'] is None, 'R19 denominador vazio')
+
+deve_passar('R19 progresso técnico', test_progresso_tecnico)
+
 if falhas:
     sys.exit('FALHOU · ' + '; '.join(falhas))
 print('OK · regras do controle de atividades')
