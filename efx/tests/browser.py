@@ -17,6 +17,17 @@ ensure(document.querySelectorAll('article').length===2);
 $('reset').click();
 $('product').value='learning';$('product').dispatchEvent(new Event('change'));
 ensure(document.querySelectorAll('article').length===4);
+$('product').value='python';$('product').dispatchEvent(new Event('change'));
+for(const mode of ['smart','efx','familiar']){
+ $('view').value=mode;$('view').dispatchEvent(new Event('change'));
+ const cards=[...document.querySelectorAll('article')];
+ ensure(cards.length===38);
+ ensure(new Set(cards.map(c=>c.dataset.id)).size===38);
+ for(const c of cards){
+   const item=db.python.find(x=>x.id===c.dataset.id);
+   ensure(item && item.views[mode] && c.querySelector('p').textContent===item.views[mode]);
+ }
+}
 ensure(document.documentElement.scrollWidth<=window.innerWidth);
 document.body.dataset.efx='passed';
 """
