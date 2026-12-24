@@ -77,10 +77,16 @@ def validar(dados, entregas, raiz=ROOT):
     for a in ativ.values():
         i, e = a['id'], ent[a['entrega']]
         if a['estado'] in {'EM_CURSO', 'CONCLUIDO'} and not a.get('baseline'):
-            exigir(all(ativ[d]['estado'] == 'CONCLUIDO' for d in a['depende']), f'Dependência aberta: {i}')
+            # A preparação/execução técnica pode avançar sem aceite humano.
+            # Conclusão formal e atividades de decisão mantêm todas as dependências.
+            def satisfeita(x):
+                return x['estado'] == 'CONCLUIDO' or (
+                    a['estado'] == 'EM_CURSO' and i not in HOMOLOGACAO
+                    and x['id'] in HOMOLOGACAO)
+            exigir(all(satisfeita(ativ[d]) for d in a['depende']), f'Dependência aberta: {i}')
             if not a.get('livre'):
                 for d in e['depende']:
-                    exigir(all(x['estado'] == 'CONCLUIDO' for x in por_entrega[d]),
+                    exigir(all(satisfeita(x) for x in por_entrega[d]),
                            f'Entrega {d} ainda aberta para {i}')
         if a['estado'] == 'CONCLUIDO':
             ev = a.get('evidencia') or []
