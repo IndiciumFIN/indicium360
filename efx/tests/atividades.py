@@ -160,6 +160,29 @@ d = novo()
 ativ(d, 'A-E05-02')['tipo_controle'] = 'INVALIDO'
 deve_falhar('R16 classificação inválida', lambda: t.validar(d, ENTREGAS))
 
+# AUD-R17: register técnico e independência das verticais.
+registro = t.ler(ROOT / 'gestao/registros/execucao_tecnica.json')
+ix, grupos = t.validar(novo(), ENTREGAS)
+deve_passar('R17 register integral', lambda: t.validar_execucao_tecnica(ix, registro))
+bad = copy.deepcopy(registro)
+bad['atividades'].pop()
+deve_falhar('R17 cobertura incompleta', lambda: t.validar_execucao_tecnica(ix, bad))
+bad = copy.deepcopy(registro)
+next(x for x in bad['atividades'] if x['id'] == 'A-E12-04').update(
+    estado_tecnico='CONCLUIDO_TECNICAMENTE', evidencias=[])
+deve_falhar('R17 conclusão sem evidência', lambda: t.validar_execucao_tecnica(ix, bad))
+bad = copy.deepcopy(registro)
+next(x for x in bad['atividades'] if x['id'] == 'A-E12-04').update(
+    estado_tecnico='RESTRICAO_COMPROVADA', restricoes=[{'operacao':'teste'}])
+deve_falhar('R17 restrição incompleta', lambda: t.validar_execucao_tecnica(ix, bad))
+for i in ('A-E12-03', 'A-E12-04'):
+    d = novo()
+    ativ(d, i)['estado'] = 'EM_CURSO'
+    deve_passar('R17 execução independente '+i, lambda: t.validar(d, ENTREGAS))
+d = novo()
+ativ(d, 'A-E06-01')['estado'] = 'EM_CURSO'
+deve_falhar('R17 G3 exige ambiente preparado', lambda: t.validar(d, ENTREGAS))
+
 if falhas:
     sys.exit('FALHOU · ' + '; '.join(falhas))
 print('OK · regras do controle de atividades')
