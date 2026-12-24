@@ -107,6 +107,33 @@ def validar(dados, entregas, raiz=ROOT):
     return ativ, por_entrega
 
 
+# AUD-R14: homologação não bloqueia preparação técnica; aceite formal permanece intacto.
+# Somente decisões/aceites, nunca ensaios reais ou correções, entram nesta classificação.
+HOMOLOGACAO = {'A-E04-02', 'A-E04-03', 'A-E04-04', 'A-E05-05',
+               'A-E06-03', 'A-E07-04', 'A-E10-01', 'A-E10-02',
+               'A-E10-05', 'A-E11-01', 'A-E12-02'}
+
+def fila_tecnica(ativ, entregas, por_entrega):
+    """Triagem não autoriza publicação, execução sem insumo ou conclusão formal."""
+    ent = {e['id']: e for e in entregas}
+    fila = []
+    for i, a in ativ.items():
+        deps = set(a['depende'])
+        if not a.get('livre'):
+            for d in ent[a['entrega']]['depende']:
+                deps.update(x['id'] for x in por_entrega[d])
+        abertas = sorted(d for d in deps if ativ[d]['estado'] != 'CONCLUIDO')
+        homologacao = [d for d in abertas if d in HOMOLOGACAO]
+        tecnicas = [d for d in abertas if d not in HOMOLOGACAO]
+        fila.append({'id': i, 'estado_formal': a['estado'],
+                     'preparacao_tecnica_permitida': a['estado'] != 'CONCLUIDO',
+                     'execucao_integral_sem_dependencias_tecnicas': not tecnicas and i not in HOMOLOGACAO,
+                     'dependencias_tecnicas': tecnicas,
+                     'homologacao_pendente': homologacao,
+                     'aceite_proprio_pendente': i in HOMOLOGACAO and a['estado'] != 'CONCLUIDO'})
+    return fila
+
+
 def progresso(dados, entregas, ativ=None, por_entrega=None):
     ent = {e['id']: e for e in entregas}
     pesos = {k:e['peso_pct'] for k,e in ent.items()}
@@ -115,6 +142,7 @@ def progresso(dados, entregas, ativ=None, por_entrega=None):
     return {
         'formal_por_quantidade': round(100 * sum(e['estado'] == 'CONCLUIDO' for e in ent.values()) / len(ent), 2),
         'formal_ponderada': formal,
+        'fila_tecnica': fila_tecnica(ativ, entregas, por_entrega),
         'parcial_ponderada': round(parcial, 2),
         'atividades': {s: sum(a['estado'] == s for a in ativ.values()) for s in sorted(ESTADOS)},
         'por_camada': {c: [sum(1 for a in ativ.values() if c in a['camadas'] and a['estado'] == 'CONCLUIDO'),
