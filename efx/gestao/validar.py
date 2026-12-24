@@ -1,6 +1,7 @@
 """Execute com Python 3.10+ na raiz do projeto."""
 import json
 import re
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -49,6 +50,15 @@ for codigo, item in itens.items():
                for d in item["depende"]), f"Conclusão sem evidência ou dependência em {codigo}")
     vistos.add(codigo)
 
+
+# Reconciliar as duas matrizes sem alterar critérios de aceite ou gates.
+sys.path.insert(0, str(root / "tools"))
+import atividades as controle
+ativ, grupos = controle.validar(ler("atividades"), list(itens.values()), root)
+for entrega in controle.consolidar_entregas(ativ, list(itens.values()), grupos):
+    print("Reconciliação", entrega["id"], "formal:", entrega["estado_formal"],
+          "técnicas abertas:", len(entrega["tecnicas_abertas"]),
+          "homologações abertas:", len(entrega["homologacoes_abertas"]))
 
 g1 = indexar(ler("registros/matriz_g1"), "Verificação")
 riscos = indexar(ler("registros/riscos"), "ID")
