@@ -62,7 +62,8 @@
     "A-E12-04": [
       "efx/products/python/projections.py",
       "efx/tests/python_projections.py",
-      "efx/gestao/registros/execucao_tecnica.json"
+      "efx/gestao/registros/execucao_tecnica.json",
+      "efx/tools/check.py"
     ]
   },
   "reconciliacao_historica_proposta": {
