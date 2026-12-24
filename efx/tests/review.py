@@ -25,7 +25,9 @@ with tempfile.TemporaryDirectory() as d:
     sandbox=Path(d)
     shutil.copytree('docs',sandbox/'docs')
     shutil.copytree('gestao',sandbox/'gestao')
-    shutil.copytree('products/shortcuts',sandbox/'products/shortcuts')
+    shutil.copytree('tools',sandbox/'tools')
+    shutil.copytree('products',sandbox/'products')
+
     files=sandbox/'gestao/registros'
     risks=json.loads((files/'riscos.json').read_text())
     gates=json.loads((files/'gates.json').read_text())
