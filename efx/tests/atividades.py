@@ -206,6 +206,32 @@ def test_progresso_tecnico():
 
 deve_passar('R19 progresso técnico', test_progresso_tecnico)
 
+# AUD-R19: technical completion releases execution, never formal acceptance.
+d = novo()
+ativ(d, 'A-E06-01')['estado'] = 'EM_CURSO'
+reg = copy.deepcopy(registro)
+for row in reg['atividades']:
+    if row['id'] == 'A-E06-01':
+        row['aceite_formal'] = 'EM_CURSO'
+    if row['id'] == 'A-E05-02':
+        row.update(estado_tecnico='CONCLUIDO_TECNICAMENTE', evidencias=['arquivo:tests/atividades.py'])
+deve_passar('R19 dependência técnica comprovada', lambda: t.validar(d, ENTREGAS, tecnico=reg))
+deve_falhar('R19 sem register não libera dependência', lambda: t.validar(d, ENTREGAS))
+ix2, grupos2 = t.validar(d, ENTREGAS, tecnico=reg)
+tech = t.validar_execucao_tecnica(ix2, reg)
+fila2 = {x['id']: x for x in t.fila_tecnica(ix2, ENTREGAS, grupos2, tech)}
+if 'A-E05-02' in fila2['A-E06-01']['dependencias_tecnicas'] or 'A-E05-02' not in fila2['A-E06-01']['dependencias_formais']:
+    falhas.append('R19 separação de precedência')
+d2 = copy.deepcopy(d)
+ativ(d2, 'A-E06-01').update(estado='CONCLUIDO', evidencia=['registro:teste'], executado_por='ana', aprovado_por='bruno')
+reg2 = copy.deepcopy(reg)
+next(x for x in reg2['atividades'] if x['id']=='A-E06-01')['aceite_formal']='CONCLUIDO'
+deve_falhar('R19 aceite formal não liberado', lambda: t.validar(d2, ENTREGAS, tecnico=reg2))
+for ev in ('arquivo:nao/existe.json', 'arquivo:../', 'arquivo:gestao'):
+    bad = copy.deepcopy(reg)
+    next(x for x in bad['atividades'] if x['id']=='A-E05-02')['evidencias']=[ev]
+    deve_falhar('R19 evidência inválida '+ev, lambda: t.validar_execucao_tecnica(ix2, bad))
+
 if falhas:
     sys.exit('FALHOU · ' + '; '.join(falhas))
 print('OK · regras do controle de atividades')
