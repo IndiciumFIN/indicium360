@@ -9,6 +9,10 @@ from validate_git_policy import validate as validate_policy
 from validate_metamodel import validate as validate_model
 from git_state import collect, reconcile
 from authorization import validate_remediation
+import re
+
+def re_has_trailer(message):
+    return bool(re.search(r'^Activities:', message, re.M))
 
 def latest(register, family):
     files = sorted(register.glob(family+".v*.json"), key=lambda p: tuple(map(int,p.name.split(".v")[1].removesuffix(".json").split("."))))
@@ -98,6 +102,17 @@ def verify(root):
             if paths - scoped:
                 ledger_errors.append("mixed project commit: "+sha)
             errors = validate_remediation(message, paths, auth, sha in governed)
+            # Historical omissions remain recorded; only exact SHA/path matches
+            # may reconcile a missing trailer, never other policy violations.
+            if errors == ["missing or ambiguous Activities trailer"] and sha in governed and not re_has_trailer(message):
+                records = auth.get("reconciliacao_historica_proposta", {}).get("registros", [])
+                matches = [row for row in records if row.get("sha") == sha]
+                if len(matches) == 1:
+                    row = matches[0]
+                    activity = row.get("activity")
+                    if (paths == set(row.get("paths", [])) and activity in auth["activities"]
+                            and not validate_remediation(message.rstrip() + "\n\nActivities: " + activity, paths, auth, True)):
+                        errors = []
             if errors:
                 ledger_errors.extend(sha + ": " + error for error in errors)
                 continue
