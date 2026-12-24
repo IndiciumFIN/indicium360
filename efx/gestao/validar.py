@@ -54,8 +54,10 @@ for codigo, item in itens.items():
 # Reconciliar as duas matrizes sem alterar critérios de aceite ou gates.
 sys.path.insert(0, str(root / "tools"))
 import atividades as controle
-ativ, grupos = controle.validar(ler("atividades"), list(itens.values()), root)
-for entrega in controle.consolidar_entregas(ativ, list(itens.values()), grupos):
+registro_tecnico = controle.ler(root / "gestao/registros/execucao_tecnica.json")
+ativ, grupos = controle.validar(ler("atividades"), list(itens.values()), root, tecnico=registro_tecnico)
+tecnico = controle.validar_execucao_tecnica(ativ, registro_tecnico)
+for entrega in controle.consolidar_entregas(ativ, list(itens.values()), grupos, tecnico):
     print("Reconciliação", entrega["id"], "formal:", entrega["estado_formal"],
           "técnicas abertas:", len(entrega["tecnicas_abertas"]),
           "homologações abertas:", len(entrega["homologacoes_abertas"]))
