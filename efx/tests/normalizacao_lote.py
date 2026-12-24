@@ -37,20 +37,19 @@ def queue():
     data = read("gestao/atividades.json")
     deliveries = read("gestao/entregas.json")
     activities, groups = plan.validar(data, deliveries)
-    weights = {e["id"]: e for e in deliveries}
     result = []
-    for key, item in activities.items():
-        pending = set(item["depende"])
-        if not item.get("livre"):
-            for delivery in weights[item["entrega"]]["depende"]:
-                pending.update(x["id"] for x in groups[delivery])
-        missing = sorted(k for k in pending if activities[k]["estado"] != "CONCLUIDO")
-        done = item["estado"] == "CONCLUIDO"
-        phase = "Registrada" if done else ("Aguarda dependências" if missing else "Revisar com executor")
+    for entry in plan.fila_tecnica(activities, deliveries, groups):
+        key = entry["id"]
+        item = activities[key]
+        phase = ("Registrada" if item["estado"] == "CONCLUIDO" else
+                 "Aceite pendente" if entry["aceite_proprio_pendente"] else
+                 "Preparação permitida; evidência técnica pendente" if entry["dependencias_tecnicas"] else
+                 "Execução técnica disponível; verificar ambiente")
         result.append({"ID": key, "Atividade": item["titulo"], "Estado": item["estado"],
                        "Executor": item["executor"], "Triagem": phase,
-                       "Dependências abertas": ", ".join(missing), "Critério": item["criterio"],
-                       "Arquivos previstos": ", ".join(item["escopo"]),
+                       "Dependências técnicas": ", ".join(entry["dependencias_tecnicas"]),
+                       "Homologação pendente": ", ".join(entry["homologacao_pendente"]),
+                       "Critério": item["criterio"], "Arquivos previstos": ", ".join(item["escopo"]),
                        "Evidências registradas": ", ".join(item.get("evidencia", []))})
     return result, plan.progresso(data, deliveries, activities, groups)
 
@@ -207,7 +206,7 @@ def export(destination):
         "01 lista as dependências de atividade e entrega. O estado oficial permanece separado.\n"
         "03 registra propostas. Decida os 11 riscos e trate CTX-004 separadamente antes do G1. "
         "Preserve o identificador reservado até decisão documentada.\n"
-        "Após aceite independente de cada etapa, execute a seguinte no Excel real nas configurações "
+        "Execute ensaios independentes sem aguardar aceite; use Excel real nas configurações "
         "de 05. Os CSV e JSONL de sessoes são duas representações dos mesmos 346 casos. "
         "Use a bancada para registrar resultados e validar anexos fora do Git.\n"
         "02 contém referências calculadas em Python. Valide direitos e demanda antes dos ensaios. "
