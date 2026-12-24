@@ -67,15 +67,16 @@ def validar(dados, entregas, raiz=ROOT):
         exigir(texto(a['titulo']) and texto(a['criterio']), f'Título ou critério vazio: {i}')
         exigir(a['escopo'] and all(texto(e) and not e.startswith('/') and '..' not in e for e in a['escopo']),
                f'Escopo inválido: {i}')
+        exigir(set(a.get('dependencias_tecnicas_aud_r17', [])) <= set(ativ) and i not in a.get('dependencias_tecnicas_aud_r17', []), f'Dependência técnica inválida: {i}')
         exigir(set(a['depende']) <= set(ativ) and i not in a['depende'], f'Dependência inválida: {i}')
     for a in ativ.values():  # sem ciclos
-        visto, pilha = set(), list(a['depende'])
+        visto, pilha = set(), list(set(a['depende']) | set(a.get('dependencias_tecnicas_aud_r17', [])))
         while pilha:
             x = pilha.pop()
             exigir(x != a['id'], f"Ciclo em {a['id']}")
             if x not in visto:
                 visto.add(x)
-                pilha += ativ[x]['depende']
+                pilha += list(set(ativ[x]['depende']) | set(ativ[x].get('dependencias_tecnicas_aud_r17', [])))
     exigir(all(por_entrega.values()), 'Entrega sem atividade')
     for a in ativ.values():
         i, e = a['id'], ent[a['entrega']]
@@ -86,7 +87,10 @@ def validar(dados, entregas, raiz=ROOT):
                 return x['estado'] == 'CONCLUIDO' or (
                     a['estado'] == 'EM_CURSO' and not homologacao(a)
                     and homologacao(x))
-            exigir(all(satisfeita(ativ[d]) for d in a['depende']), f'Dependência aberta: {i}')
+            deps = set(a['depende']) if a['estado'] == 'CONCLUIDO' else set(a.get('dependencias_tecnicas_aud_r17', a['depende']))
+            if a['estado'] == 'CONCLUIDO':
+                deps.update(a.get('dependencias_tecnicas_aud_r17', []))
+            exigir(all(satisfeita(ativ[d]) for d in deps), f'Dependência aberta: {i}')
             if a['estado'] == 'CONCLUIDO' and not a.get('livre'):
                 for d in e['depende']:
                     exigir(all(satisfeita(x) for x in por_entrega[d]),
@@ -129,8 +133,8 @@ def fila_tecnica(ativ, entregas, por_entrega):
     ent = {e['id']: e for e in entregas}
     fila = []
     for i, a in ativ.items():
-        deps = set(a['depende'])
-        formais = set(deps)
+        deps = set(a.get('dependencias_tecnicas_aud_r17', a['depende']))
+        formais = set(a['depende']) | deps
         if not a.get('livre'):
             for d in ent[a['entrega']]['depende']:
                 formais.update(x['id'] for x in por_entrega[d])
