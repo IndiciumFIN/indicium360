@@ -23,10 +23,9 @@ print('4 independent exercise answers checked')
 
 with tempfile.TemporaryDirectory() as d:
     sandbox=Path(d)
-    shutil.copytree('docs',sandbox/'docs')
-    shutil.copytree('gestao',sandbox/'gestao')
-    shutil.copytree('tools',sandbox/'tools')
-    shutil.copytree('products',sandbox/'products')
+    # Preserve the full evidence graph in the disposable fixture.
+    shutil.copytree(Path.cwd(), sandbox, dirs_exist_ok=True,
+                    ignore=shutil.ignore_patterns('.git', '.venv', 'node_modules', '__pycache__'))
 
     files=sandbox/'gestao/registros'
     risks=json.loads((files/'riscos.json').read_text())
