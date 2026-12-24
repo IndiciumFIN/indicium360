@@ -79,7 +79,7 @@ def validar(dados, entregas, raiz=ROOT, tecnico=None):
                 pilha += list(set(ativ[x]['depende']) | set(ativ[x].get('dependencias_tecnicas_aud_r17', [])))
     exigir(all(por_entrega.values()), 'Entrega sem atividade')
     if tecnico is not None:
-        tecnico = validar_execucao_tecnica(ativ, tecnico)
+        tecnico = validar_execucao_tecnica(ativ, tecnico, raiz)
     for a in ativ.values():
         i, e = a['id'], ent[a['entrega']]
         if a['estado'] in {'EM_CURSO', 'CONCLUIDO'} and not a.get('baseline'):
@@ -194,7 +194,7 @@ def progresso(dados, entregas, ativ=None, por_entrega=None, tecnico=None):
     }
 
 
-def validar_execucao_tecnica(ativ, registro):
+def validar_execucao_tecnica(ativ, registro, raiz=ROOT):
     linhas = registro['atividades']
     ix = {x['id']: x for x in linhas}
     exigir(len(ix) == len(linhas) and set(ix) == set(ativ), 'Register técnico divergente')
@@ -206,6 +206,10 @@ def validar_execucao_tecnica(ativ, registro):
         if x['estado_tecnico'].startswith('CONCLUIDO'):
             exigir(x['evidencias'] and all(EVIDENCIA.fullmatch(e) for e in x['evidencias']),
                    f'Conclusão técnica sem evidência: {i}')
+            for ev in x['evidencias']:
+                if ev.startswith('arquivo:'):
+                    path = (raiz / ev[8:]).resolve()
+                    exigir(path.is_relative_to(raiz.resolve()) and path.is_file(), f'Evidência técnica ausente: {i} {ev}')
         if x['estado_tecnico'] == 'CONCLUIDO_COM_EVIDENCIA_HISTORICA':
             exigir(ativ[i]['estado'] == 'CONCLUIDO' and x['evidencias'] == ativ[i]['evidencia'],
                    f'Histórico divergente: {i}')
