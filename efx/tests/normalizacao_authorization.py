@@ -23,3 +23,13 @@ class AuthorizationTests(unittest.TestCase):
         self.assertTrue(validate_remediation(msg, {"efx/other"}, policy, True))
         self.assertTrue(validate_remediation("M02: x\n\nActivities: AUD-R06", {"efx/tools/kernel.py"}, policy, True))
         self.assertTrue(validate_remediation(msg.replace("M02", "M03"), paths, policy, True))
+
+    def test_historical_trailer_not_general_exemption(self):
+        policy = {"activities": {"AUD-R17": ["efx/tools/kernel.py"]},
+                  "reconciliacao_historica_proposta": {"registros": [
+                      {"sha": "a"*40, "paths": ["efx/tools/kernel.py"], "activity": "AUD-R17"}]}}
+        paths = {"efx/tools/kernel.py"}
+        self.assertTrue(validate_remediation("AUD-R17: missing", paths, policy, True))
+        self.assertTrue(validate_remediation("AUD-R17: duplicate\nActivities: AUD-R17\nActivities: AUD-R17", paths, policy, True))
+        self.assertTrue(validate_remediation("AUD-R17: wrong scope\nActivities: AUD-R17", paths | {"efx/other"}, policy, True))
+        self.assertEqual(validate_remediation("AUD-R17: valid\nActivities: AUD-R17", paths, policy, True), [])
