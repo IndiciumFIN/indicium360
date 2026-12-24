@@ -317,10 +317,18 @@
     },
     {
       "id": "A-E12-04",
-      "estado_tecnico": "PENDENTE_VERIFICACAO",
-      "evidencias": [],
+      "estado_tecnico": "CONCLUIDO_TECNICAMENTE",
+      "evidencias": [
+        "arquivo:products/python/projections.py",
+        "arquivo:tests/python_projections.py",
+        "arquivo:tests/browser.py",
+        "arquivo:tools/build.py",
+        "arquivo:platform/app.js",
+        "run:51687415856/job/159777249000"
+      ],
       "restricoes": [],
-      "aceite_formal": "PENDENTE"
+      "aceite_formal": "PENDENTE",
+      "observacao": "Critério técnico: 38 identidades comuns nas três projeções, 8 grupos FINANCE_EXTENSION em backlog, quatro testes unitários e Chrome 390/768/1440 PASS. Interface contextual compacta; aceite formal permanece PENDENTE."
     }
   ]
 }
