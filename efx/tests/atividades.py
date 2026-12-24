@@ -126,6 +126,22 @@ for ref in ['docs/execucao.md#e09','docs/ausente.md#e01','docs/execucao.md#']:
     invalid[0]['evidencia']=ref
     deve_falhar('evidência de entrega incorreta',lambda: t.validar(novo(),invalid))
 deve_falhar('pesos divergentes apesar de soma 100',lambda: t.verificar_pr(h5,DADOS,corpo('A-E12-01',True),[t.ATIVIDADES],en5,ENTREGAS))
+# AUD-R14: aceite pendente não bloqueia execução; insumo real e aceite formal permanecem.
+d = novo()
+ativ(d, 'A-E05-02')['estado'] = 'EM_CURSO'
+deve_passar('preparação de ambiente sem G1 aprovado', lambda: t.validar(d, ENTREGAS))
+d = novo()
+ativ(d, 'A-E05-02').update(estado='CONCLUIDO', evidencia=['registro:teste'],
+                           executado_por='ana', aprovado_por='bruno')
+deve_falhar('conclusão formal sem G1 aprovado', lambda: t.validar(d, ENTREGAS))
+d = novo()
+ix, grupos = t.validar(d, ENTREGAS)
+fila = {x['id']: x for x in t.fila_tecnica(ix, ENTREGAS, grupos)}
+if 'A-E04-04' not in fila['A-E05-02']['homologacao_pendente']:
+    falhas.append('G1 pendente deve ser evidenciado')
+if 'A-E05-02' not in fila['A-E05-03']['dependencias_tecnicas']:
+    falhas.append('ambiente real continua dependência técnica')
+
 if falhas:
     sys.exit('FALHOU · ' + '; '.join(falhas))
 print('OK · regras do controle de atividades')
