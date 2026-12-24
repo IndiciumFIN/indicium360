@@ -36,9 +36,11 @@ def run(*args):
 def queue():
     data = read("gestao/atividades.json")
     deliveries = read("gestao/entregas.json")
-    activities, groups = plan.validar(data, deliveries)
+    registro = plan.ler(plan.ROOT / 'gestao/registros/execucao_tecnica.json')
+    activities, groups = plan.validar(data, deliveries, tecnico=registro)
+    tecnico = plan.validar_execucao_tecnica(activities, registro)
     result = []
-    for entry in plan.fila_tecnica(activities, deliveries, groups):
+    for entry in plan.fila_tecnica(activities, deliveries, groups, tecnico):
         key = entry["id"]
         item = activities[key]
         phase = ("Registrada" if item["estado"] == "CONCLUIDO" else
