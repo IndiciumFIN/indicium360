@@ -260,7 +260,7 @@
     "T5"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Preparar os ambientes E01 (PT-BR/ABNT2) e E02 (EN-US/US)",
    "criterio": "Sistema, build, idioma e layout registrados por ambiente; arquivo de teste sintético descartável",
    "escopo": [
@@ -269,7 +269,9 @@
    "depende": [
     "A-E04-04"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-03",
@@ -279,7 +281,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 27 casos do G2 no E01",
    "criterio": "27/27 com status, executor, versão/build, resultado, arquivo e SHA-256",
    "escopo": [
@@ -288,7 +290,9 @@
    "depende": [
     "A-E05-02"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-04",
@@ -298,7 +302,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 27 casos do G2 no E02",
    "criterio": "27/27 com status, executor, versão/build, resultado, arquivo e SHA-256",
    "escopo": [
@@ -307,7 +311,9 @@
    "depende": [
     "A-E05-02"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-05",
@@ -317,7 +323,7 @@
     "G"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Aprovar o G2 com revisor distinto dos executores",
    "criterio": "54/54 PASSOU; gates.json: G2 APROVADO; aprovador fora da lista de executores",
    "escopo": [
@@ -327,7 +333,9 @@
     "A-E05-03",
     "A-E05-04"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E06-01",
@@ -337,7 +345,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 73 atalhos no E01 (G3)",
    "criterio": "73/73 casos G3-E01 com evidência por caso",
    "escopo": [
@@ -346,7 +354,9 @@
    "depende": [
     "A-E05-05"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E06-02",
@@ -356,7 +366,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 73 atalhos no E02 (G3)",
    "criterio": "73/73 casos G3-E02 com evidência por caso",
    "escopo": [
@@ -365,7 +375,9 @@
    "depende": [
     "A-E05-05"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E06-03",
@@ -375,7 +387,7 @@
     "G"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Aprovar o G3 com revisão independente",
    "criterio": "146/146 PASSOU; G3 APROVADO; aprovador distinto dos executores",
    "escopo": [
@@ -385,7 +397,9 @@
     "A-E06-01",
     "A-E06-02"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E07-01",
@@ -395,7 +409,7 @@
     "T5"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Preparar os ambientes cruzados E03 (PT-BR/US) e E04 (EN-US/ABNT2)",
    "criterio": "Sistema, build, idioma e layout registrados",
    "escopo": [
@@ -404,7 +418,9 @@
    "depende": [
     "A-E06-03"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-02",
@@ -414,7 +430,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 73 atalhos no E03 (G4)",
    "criterio": "73/73 casos G4-E03 com evidência",
    "escopo": [
@@ -423,7 +439,9 @@
    "depende": [
     "A-E07-01"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-03",
@@ -433,7 +451,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Executar os 73 atalhos no E04 (G4)",
    "criterio": "73/73 casos G4-E04 com evidência",
    "escopo": [
@@ -442,7 +460,9 @@
    "depende": [
     "A-E07-01"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-04",
@@ -453,7 +473,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Delimitar exceções e decidir o G4",
    "criterio": "Exceções documentadas; G4 APROVADO com decisão explícita",
    "escopo": [
@@ -464,7 +484,9 @@
     "A-E07-02",
     "A-E07-03"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E08-01",
@@ -658,7 +680,7 @@
     "G"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Definir versão, aprovador, canal, prazo e responsável por incidentes",
    "criterio": "Todos os cinco campos preenchidos em docs/liberacao.md",
    "escopo": [
@@ -667,7 +689,9 @@
    "depende": [
     "A-E10-01"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E10-03",
@@ -677,7 +701,7 @@
     "T6"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Teste de reversão e medição de RTO/RPO",
    "criterio": "Última revisão aprovada restaurada em pasta isolada; tempos medidos e registrados",
    "escopo": [
@@ -686,7 +710,9 @@
    "depende": [
     "A-E10-02"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E10-04",
@@ -696,7 +722,7 @@
     "DOM"
    ],
    "executor": "IA",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Publicar a matriz de compatibilidade",
    "criterio": "Matriz derivada dos registros aprovados, sem acréscimo manual de teclas",
    "escopo": [
@@ -705,7 +731,9 @@
    "depende": [
     "A-E07-04"
    ],
-   "tipo_controle": "EXECUCAO_TECNICA"
+   "tipo_controle": "EXECUCAO_TECNICA",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EXECUCAO"
   },
   {
    "id": "A-E10-05",
@@ -715,7 +743,7 @@
     "G"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Rodar o pré-voo de liberação e decidir a distribuição",
    "criterio": "tools/release.py com pasta externa concluído; decisão humana de distribuição registrada",
    "escopo": [
@@ -725,7 +753,9 @@
     "A-E10-03",
     "A-E10-04"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E11-01",
@@ -735,7 +765,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Validar demanda e direitos de cada coleção",
    "criterio": "Demanda e direitos aprovados por coleção, separadamente",
    "escopo": [
@@ -744,7 +774,9 @@
    "depende": [
     "A-E10-05"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E11-02",
@@ -754,7 +786,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Testar FX01, FX02, PQ01 e PQ02 no Excel nativo",
    "criterio": "4/4 exercícios executados no Excel real com resultado e evidência",
    "escopo": [
@@ -764,7 +796,9 @@
    "depende": [
     "A-E11-01"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E12-01",
@@ -799,7 +833,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Revisão editorial e mudança de DRAFT para REVIEWED",
    "criterio": "38/38 REVIEWED com revisor distinto de quem preencheu",
    "escopo": [
@@ -808,7 +842,9 @@
    "depende": [
     "A-E12-01"
    ],
-   "tipo_controle": "HOMOLOGACAO"
+   "tipo_controle": "HOMOLOGACAO",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "HOLD_HOMOLOGACAO"
   },
   {
    "id": "A-E12-03",
@@ -818,7 +854,7 @@
     "DOM"
    ],
    "executor": "HUMANO",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Confirmar a equivalência dos 38 exemplos no Windows",
    "criterio": "38/38 executados no Windows com resultado igual ao de Linux ou divergência registrada",
    "escopo": [
@@ -827,7 +863,9 @@
    "depende": [
     "A-E12-02"
    ],
-   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EVIDENCIA_REAL"
   },
   {
    "id": "A-E12-04",
@@ -838,7 +876,7 @@
     "EXP"
    ],
    "executor": "IA",
-   "estado": "BLOQUEADO",
+   "estado": "PENDENTE",
    "titulo": "Separar extensões do núcleo e confirmar fonte única nas projeções",
    "criterio": "SMART, EFX e FAMILIAR leem o mesmo objeto; extensões marcadas como FINANCE_EXTENSION",
    "escopo": [
@@ -849,7 +887,9 @@
    "depende": [
     "A-E10-05"
    ],
-   "tipo_controle": "EXECUCAO_TECNICA"
+   "tipo_controle": "EXECUCAO_TECNICA",
+   "estado_anterior_aud_r14": "BLOQUEADO",
+   "situacao_execucao": "PENDENTE_EXECUCAO"
   }
  ],
  "politica_execucao": {
