@@ -259,6 +259,26 @@ def cobertura_evidencias_ci(ativ, entregas, por_entrega, tecnico):
             'criterio': 'Referência run não implica PASS, vigência ou cobertura integral; ausência não implica teste não executado.'}
 
 
+def cobertura_governanca(ativ, tecnico, autorizacao):
+    """Measure explicit links, not inferred coverage or permission to modify."""
+    escopos = autorizacao['activities']
+    linhas = []
+    for i, a in sorted(ativ.items()):
+        refs = tecnico[i]['evidencias']
+        linhas.append({'id': i, 'entrega': a['entrega'],
+                       'escopo_kernel_individual': i in escopos,
+                       'pr_explicito': bool(a.get('pr')),
+                       'referencias_ci': [e for e in refs if e.startswith('run:')],
+                       'referencias_pr': [e for e in refs if e.startswith('pr:')],
+                       'estado_formal': a['estado'],
+                       'estado_tecnico': tecnico[i]['estado_tecnico']})
+    return {'total': len(linhas),
+            'escopo_kernel_individual': sum(x['escopo_kernel_individual'] for x in linhas),
+            'pr_explicito': sum(x['pr_explicito'] for x in linhas),
+            'com_referencia_ci': sum(bool(x['referencias_ci']) for x in linhas),
+            'atividades': linhas}
+
+
 def funcional(raiz=ROOT):
     g2 = ler(raiz / 'gestao/registros/g2_casos.json')
     ens = ler(raiz / 'gestao/registros/ensaios.json')
@@ -326,7 +346,7 @@ def principal(cmd):
     if cmd == 'validar':
         print(f'OK · {len(ativ)} atividades em {len(por)} entregas')
     elif cmd == 'progresso':
-        print(json.dumps({**progresso(dados, entregas, ativ, por, tecnico), 'funcional': funcional(), 'rastreabilidade_ci': cobertura_evidencias_ci(ativ, entregas, por, tecnico), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
+        print(json.dumps({**progresso(dados, entregas, ativ, por, tecnico), 'funcional': funcional(), 'cobertura_governanca': cobertura_governanca(ativ, tecnico, ler(ROOT / 'gestao/normalizacao/register/authorization.v0.1.0.json')), 'rastreabilidade_ci': cobertura_evidencias_ci(ativ, entregas, por, tecnico), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
     elif cmd == 'matriz':
         ids = sorted(por)
         print('| Camada | ' + ' | '.join(ids) + ' |\n|---|' + '---|' * len(ids))
