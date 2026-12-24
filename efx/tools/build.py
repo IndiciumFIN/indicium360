@@ -2,12 +2,17 @@
 import base64
 import hashlib
 import json
+import sys
 from catalog import ROOT, archive, compile_catalog, load, read, indexed, require
 
 
 def build():
     archive()
-    examples=read('products/python/finance_python_core_catalog.v1.0.0.json')['items']
+    sys.path.insert(0, str(ROOT/'products/python'))
+    from projections import load_catalog, project
+    catalog=load_catalog()
+    examples=catalog['items']
+    views={mode:{x['canonical_id']:x for x in project(mode,catalog)['items']} for mode in ('SMART','EFX','FAMILIAR')}
     require(len(indexed(examples,'canonical_id'))==38,'Python')
     python=[]
     for x in examples:
@@ -16,7 +21,10 @@ def build():
         python.append(dict(active=True,id=x['canonical_id'],category=module,
             title=x['title'],goal=x['summary'],code=x['python']['code_example'],
             aliases=x['search_intent']['keywords'],check=' '.join(x['assurance']['validation_checks']),
-            source='https://docs.python.org/3/library/'+module+'.html'))
+            source='https://docs.python.org/3/library/'+module+'.html',
+            views=dict(smart=views['SMART'][x['canonical_id']]['search_intent']['primary_question'],
+                efx=views['EFX'][x['canonical_id']]['finance']['job_to_be_done'],
+                familiar=views['FAMILIAR'][x['canonical_id']]['education']['plain_language'])))
     lessons=read('products/learning/lessons.json')
     indexed(lessons)
     for x in lessons:
