@@ -308,9 +308,12 @@
     {
       "id": "A-E12-03",
       "estado_tecnico": "PENDENTE_VERIFICACAO",
-      "evidencias": [],
+      "evidencias": [
+        "run:51686805804/job/159775258992"
+      ],
       "restricoes": [],
-      "aceite_formal": "PENDENTE"
+      "aceite_formal": "PENDENTE",
+      "observacao": "Windows Python 3.12: 38/38 verificações semânticas nativas com insumos sintéticos, 0 adaptadas; suíte adicional 38/38 com 4 adaptadas. Equivalência integral e aceite editorial não inferidos."
     },
     {
       "id": "A-E12-04",
