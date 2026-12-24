@@ -47,7 +47,7 @@ def indexar(dados):
     return indice
 
 
-def validar(dados, entregas, raiz=ROOT):
+def validar(dados, entregas, raiz=ROOT, tecnico=None):
     ent = {e['id']: e for e in entregas}
     exigir('pesos_entrega' not in dados, 'Pesos apenas em entregas.json')
     exigir(len(ent)==len(entregas) and all(type(e.get('peso_pct')) is int and e['peso_pct']>0 for e in entregas)
@@ -78,6 +78,8 @@ def validar(dados, entregas, raiz=ROOT):
                 visto.add(x)
                 pilha += list(set(ativ[x]['depende']) | set(ativ[x].get('dependencias_tecnicas_aud_r17', [])))
     exigir(all(por_entrega.values()), 'Entrega sem atividade')
+    if tecnico is not None:
+        tecnico = validar_execucao_tecnica(ativ, tecnico)
     for a in ativ.values():
         i, e = a['id'], ent[a['entrega']]
         if a['estado'] in {'EM_CURSO', 'CONCLUIDO'} and not a.get('baseline'):
@@ -86,7 +88,7 @@ def validar(dados, entregas, raiz=ROOT):
             def satisfeita(x):
                 return x['estado'] == 'CONCLUIDO' or (
                     a['estado'] == 'EM_CURSO' and not homologacao(a)
-                    and homologacao(x))
+                    and (homologacao(x) or concluida_tecnicamente(x, tecnico)))
             deps = set(a['depende']) if a['estado'] == 'CONCLUIDO' else set(a.get('dependencias_tecnicas_aud_r17', a['depende']))
             if a['estado'] == 'CONCLUIDO':
                 deps.update(a.get('dependencias_tecnicas_aud_r17', []))
@@ -128,7 +130,11 @@ def homologacao(a):
     return a['tipo_controle'] == 'HOMOLOGACAO'
 
 
-def fila_tecnica(ativ, entregas, por_entrega):
+def concluida_tecnicamente(a, tecnico=None):
+    return a['estado'] == 'CONCLUIDO' or (not homologacao(a) and tecnico is not None and tecnico[a['id']]['estado_tecnico'] in {'CONCLUIDO_TECNICAMENTE', 'CONCLUIDO_COM_EVIDENCIA_HISTORICA'})
+
+
+def fila_tecnica(ativ, entregas, por_entrega, tecnico=None):
     """Triagem não autoriza publicação, execução sem insumo ou conclusão formal."""
     ent = {e['id']: e for e in entregas}
     fila = []
@@ -140,7 +146,7 @@ def fila_tecnica(ativ, entregas, por_entrega):
                 formais.update(x['id'] for x in por_entrega[d])
         abertas = sorted(d for d in deps if ativ[d]['estado'] != 'CONCLUIDO')
         aceites = sorted(d for d in formais if ativ[d]['estado'] != 'CONCLUIDO' and homologacao(ativ[d]))
-        tecnicas = [d for d in abertas if not homologacao(ativ[d])]
+        tecnicas = [d for d in abertas if not homologacao(ativ[d]) and not concluida_tecnicamente(ativ[d], tecnico)]
         fila.append({'id': i, 'estado_formal': a['estado'],
                      'preparacao_tecnica_permitida': a['estado'] != 'CONCLUIDO',
                      'execucao_integral_sem_dependencias_tecnicas': not tecnicas and not homologacao(a),
@@ -151,16 +157,17 @@ def fila_tecnica(ativ, entregas, por_entrega):
     return fila
 
 
-def consolidar_entregas(ativ, entregas, por_entrega):
-    fila = {x['id']: x for x in fila_tecnica(ativ, entregas, por_entrega)}
+def consolidar_entregas(ativ, entregas, por_entrega, tecnico=None):
+    fila = {x['id']: x for x in fila_tecnica(ativ, entregas, por_entrega, tecnico)}
     resultado = []
     for e in entregas:
         grupo = por_entrega[e['id']]
         tecnicas = [a for a in grupo if not homologacao(a)]
-        abertas = [a for a in tecnicas if a['estado'] != 'CONCLUIDO']
+        abertas = [a for a in tecnicas if not concluida_tecnicamente(a, tecnico)]
         resultado.append({'id': e['id'], 'estado_formal': e['estado'],
                           'tecnicas_total': len(tecnicas),
-                          'tecnicas_concluidas_formalmente': len(tecnicas) - len(abertas),
+                          'tecnicas_concluidas_formalmente': sum(a['estado'] == 'CONCLUIDO' for a in tecnicas),
+                          'tecnicas_concluidas': len(tecnicas) - len(abertas),
                           'tecnicas_abertas': [a['id'] for a in abertas],
                           'homologacoes_abertas': [a['id'] for a in grupo if homologacao(a) and a['estado'] != 'CONCLUIDO'],
                           'preparacao_disponivel': [a['id'] for a in abertas if fila[a['id']]['preparacao_tecnica_permitida']],
@@ -168,7 +175,7 @@ def consolidar_entregas(ativ, entregas, por_entrega):
     return resultado
 
 
-def progresso(dados, entregas, ativ=None, por_entrega=None):
+def progresso(dados, entregas, ativ=None, por_entrega=None, tecnico=None):
     ent = {e['id']: e for e in entregas}
     pesos = {k:e['peso_pct'] for k,e in ent.items()}
     formal = sum(pesos[k] for k, e in ent.items() if e['estado'] == 'CONCLUIDO')
@@ -176,8 +183,8 @@ def progresso(dados, entregas, ativ=None, por_entrega=None):
     return {
         'formal_por_quantidade': round(100 * sum(e['estado'] == 'CONCLUIDO' for e in ent.values()) / len(ent), 2),
         'formal_ponderada': formal,
-        'fila_tecnica': fila_tecnica(ativ, entregas, por_entrega),
-        'entregas_reconciliadas': consolidar_entregas(ativ, entregas, por_entrega),
+        'fila_tecnica': fila_tecnica(ativ, entregas, por_entrega, tecnico),
+        'entregas_reconciliadas': consolidar_entregas(ativ, entregas, por_entrega, tecnico),
         'parcial_ponderada': round(parcial, 2),
         'atividades': {s: sum(a['estado'] == s for a in ativ.values()) for s in sorted(ESTADOS)},
         'por_camada': {c: [sum(1 for a in ativ.values() if c in a['camadas'] and a['estado'] == 'CONCLUIDO'),
@@ -293,12 +300,13 @@ def git(*args):
 
 def principal(cmd):
     dados, entregas = ler(ROOT / ATIVIDADES), ler(ROOT / 'gestao/entregas.json')
-    ativ, por = validar(dados, entregas)
-    tecnico = validar_execucao_tecnica(ativ, ler(ROOT / 'gestao/registros/execucao_tecnica.json'))
+    registro = ler(ROOT / 'gestao/registros/execucao_tecnica.json')
+    ativ, por = validar(dados, entregas, tecnico=registro)
+    tecnico = validar_execucao_tecnica(ativ, registro)
     if cmd == 'validar':
         print(f'OK · {len(ativ)} atividades em {len(por)} entregas')
     elif cmd == 'progresso':
-        print(json.dumps({**progresso(dados, entregas, ativ, por), 'funcional': funcional(), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
+        print(json.dumps({**progresso(dados, entregas, ativ, por, tecnico), 'funcional': funcional(), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
     elif cmd == 'matriz':
         ids = sorted(por)
         print('| Camada | ' + ' | '.join(ids) + ' |\n|---|' + '---|' * len(ids))
