@@ -213,6 +213,25 @@ def validar_execucao_tecnica(ativ, registro):
     return ix
 
 
+def progresso_tecnico(ativ, entregas, por_entrega, tecnico):
+    """Separate technical completion from formal acceptance; no inferred test pass."""
+    concluidos = {'CONCLUIDO_COM_EVIDENCIA_HISTORICA', 'CONCLUIDO_TECNICAMENTE'}
+    linhas = []
+    for e in entregas:
+        grupo = [a for a in por_entrega[e['id']] if not homologacao(a)]
+        feitos = [a for a in grupo if tecnico[a['id']]['estado_tecnico'] in concluidos]
+        linhas.append({'id': e['id'], 'peso_pct': e['peso_pct'],
+                       'total_tecnico': len(grupo), 'concluido_tecnico': len(feitos),
+                       'concluidos_sem_aceite': [a['id'] for a in feitos if a['estado'] != 'CONCLUIDO']})
+    total = sum(x['total_tecnico'] for x in linhas)
+    feitos = sum(x['concluido_tecnico'] for x in linhas)
+    peso = sum(x['peso_pct'] for x in linhas if x['total_tecnico'])
+    return {'total': total, 'concluidos': feitos,
+            'percentual_quantidade': round(100 * feitos / total, 2) if total else None,
+            'percentual_ponderado': round(100 * sum(x['peso_pct'] * x['concluido_tecnico'] / x['total_tecnico'] for x in linhas if x['total_tecnico']) / peso, 2) if peso else None,
+            'peso_aplicavel': peso, 'entregas': linhas}
+
+
 def funcional(raiz=ROOT):
     g2 = ler(raiz / 'gestao/registros/g2_casos.json')
     ens = ler(raiz / 'gestao/registros/ensaios.json')
@@ -279,7 +298,7 @@ def principal(cmd):
     if cmd == 'validar':
         print(f'OK · {len(ativ)} atividades em {len(por)} entregas')
     elif cmd == 'progresso':
-        print(json.dumps({**progresso(dados, entregas, ativ, por), 'funcional': funcional(), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
+        print(json.dumps({**progresso(dados, entregas, ativ, por), 'funcional': funcional(), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
     elif cmd == 'matriz':
         ids = sorted(por)
         print('| Camada | ' + ' | '.join(ids) + ' |\n|---|' + '---|' * len(ids))
