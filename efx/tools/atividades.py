@@ -134,13 +134,13 @@ def fila_tecnica(ativ, entregas, por_entrega):
             for d in ent[a['entrega']]['depende']:
                 deps.update(x['id'] for x in por_entrega[d])
         abertas = sorted(d for d in deps if ativ[d]['estado'] != 'CONCLUIDO')
-        homologacao = [d for d in abertas if homologacao(ativ[d])]
+        aceites = [d for d in abertas if homologacao(ativ[d])]
         tecnicas = [d for d in abertas if not homologacao(ativ[d])]
         fila.append({'id': i, 'estado_formal': a['estado'],
                      'preparacao_tecnica_permitida': a['estado'] != 'CONCLUIDO',
                      'execucao_integral_sem_dependencias_tecnicas': not tecnicas and not homologacao(a),
                      'dependencias_tecnicas': tecnicas,
-                     'homologacao_pendente': homologacao,
+                     'homologacao_pendente': aceites,
                      'aceite_proprio_pendente': homologacao(a) and a['estado'] != 'CONCLUIDO'})
     return fila
 
