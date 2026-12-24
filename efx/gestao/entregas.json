@@ -8,7 +8,8 @@
     "aceite": "Referências resolvidas, identificadores únicos, revisão das 146 linhas e registro de divergências",
     "estado": "CONCLUIDO",
     "evidencia": "docs/execucao.md#e01",
-    "peso_pct": 8
+    "peso_pct": 8,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E02",
@@ -19,7 +20,8 @@
     "aceite": "Nenhum dos 73 inativos simulados aparece. Preservar 20 acertos por versão suportada e duas buscas negativas",
     "estado": "CONCLUIDO",
     "evidencia": "docs/execucao.md#e02",
-    "peso_pct": 7
+    "peso_pct": 7,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E03",
@@ -33,7 +35,8 @@
     "aceite": "Exibir variante e aviso ou abster-se quando incerto. IA limitada a intenção, sem gerar teclas. Testar Ctrl+A, F4 e Ctrl+F5",
     "estado": "CONCLUIDO",
     "evidencia": "docs/execucao.md#e03",
-    "peso_pct": 8
+    "peso_pct": 8,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E04",
@@ -47,7 +50,8 @@
     "estado": "EM_CURSO",
     "evidencia": null,
     "evidencia_tecnica": "docs/execucao.md",
-    "peso_pct": 10
+    "peso_pct": 10,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E05",
@@ -58,9 +62,11 @@
     ],
     "entrega": "G2. Executar 30 testes básicos e 24 contextuais no Excel Desktop",
     "aceite": "54 resultados aprovados com versão, idioma, executor, observado, arquivo e SHA-256. Resolver bloqueios e obter aprovação",
-    "estado": "BLOQUEADO",
+    "estado": "PENDENTE",
     "evidencia": null,
-    "peso_pct": 10
+    "peso_pct": 10,
+    "estado_anterior_aud_r16": "BLOQUEADO",
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E06",
@@ -71,9 +77,11 @@
     ],
     "entrega": "G3. Executar matriz completa dos 73 atalhos nos dois ambientes nativos",
     "aceite": "146 combinações únicas aprovadas com evidência por caso e revisão independente",
-    "estado": "BLOQUEADO",
+    "estado": "PENDENTE",
     "evidencia": null,
-    "peso_pct": 13
+    "peso_pct": 13,
+    "estado_anterior_aud_r16": "BLOQUEADO",
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E07",
@@ -84,9 +92,11 @@
     ],
     "entrega": "G4. Cruzar idiomas e teclados, validar compatibilidade",
     "aceite": "146 casos cruzados com evidência, exceções delimitadas e decisão explícita antes da liberação",
-    "estado": "BLOQUEADO",
+    "estado": "PENDENTE",
     "evidencia": null,
-    "peso_pct": 12
+    "peso_pct": 12,
+    "estado_anterior_aud_r16": "BLOQUEADO",
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E08",
@@ -100,7 +110,8 @@
     "estado": "EM_CURSO",
     "evidencia": null,
     "evidencia_tecnica": "docs/execucao.md",
-    "peso_pct": 8
+    "peso_pct": 8,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E09",
@@ -113,7 +124,8 @@
     "aceite": "Consulta sem dados privados, sem envio não previsto. Reproduzir pacote, conferir hashes e restaurar versão anterior",
     "estado": "CONCLUIDO",
     "evidencia": "docs/execucao.md#e09",
-    "peso_pct": 7
+    "peso_pct": 7,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E10",
@@ -126,9 +138,11 @@
     ],
     "entrega": "Decidir liberação, monitorar buscas sem resultado e regressões",
     "aceite": "Aceite registrado, matriz de compatibilidade publicada, responsável por incidentes e teste de reversão",
-    "estado": "BLOQUEADO",
+    "estado": "PENDENTE",
     "evidencia": null,
-    "peso_pct": 7
+    "peso_pct": 7,
+    "estado_anterior_aud_r16": "BLOQUEADO",
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E11",
@@ -143,7 +157,8 @@
     "evidencia": null,
     "prototipo": "LABORATORIO_SEPARADO",
     "evidencia_tecnica": "docs/execucao.md#laboratorio",
-    "peso_pct": 5
+    "peso_pct": 5,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   },
   {
     "id": "E12",
@@ -158,6 +173,7 @@
     "evidencia": null,
     "prototipo": "LABORATORIO_SEPARADO",
     "evidencia_tecnica": "docs/execucao.md#laboratorio",
-    "peso_pct": 5
+    "peso_pct": 5,
+    "politica_dependencias": "PRECEDENCIA_ACEITE_FORMAL"
   }
 ]
