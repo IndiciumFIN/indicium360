@@ -63,7 +63,9 @@
       "efx/products/python/projections.py",
       "efx/tests/python_projections.py",
       "efx/gestao/registros/execucao_tecnica.json",
-      "efx/tools/check.py"
+      "efx/tools/check.py",
+      "efx/tools/build.py",
+      "efx/platform/app.js"
     ]
   },
   "reconciliacao_historica_proposta": {
