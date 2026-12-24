@@ -58,6 +58,11 @@
       "efx/docs/restricoes-tecnicas-aud-r15.md",
       "efx/tools/normalizacao/kernel.py",
       "efx/tests/normalizacao_authorization.py"
+    ],
+    "A-E12-04": [
+      "efx/products/python/projections.py",
+      "efx/tests/python_projections.py",
+      "efx/gestao/registros/execucao_tecnica.json"
     ]
   },
   "reconciliacao_historica_proposta": {
