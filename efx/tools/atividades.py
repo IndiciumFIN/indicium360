@@ -87,7 +87,7 @@ def validar(dados, entregas, raiz=ROOT):
                     a['estado'] == 'EM_CURSO' and not homologacao(a)
                     and homologacao(x))
             exigir(all(satisfeita(ativ[d]) for d in a['depende']), f'Dependência aberta: {i}')
-            if not a.get('livre'):
+            if a['estado'] == 'CONCLUIDO' and not a.get('livre'):
                 for d in e['depende']:
                     exigir(all(satisfeita(x) for x in por_entrega[d]),
                            f'Entrega {d} ainda aberta para {i}')
@@ -130,19 +130,38 @@ def fila_tecnica(ativ, entregas, por_entrega):
     fila = []
     for i, a in ativ.items():
         deps = set(a['depende'])
+        formais = set(deps)
         if not a.get('livre'):
             for d in ent[a['entrega']]['depende']:
-                deps.update(x['id'] for x in por_entrega[d])
+                formais.update(x['id'] for x in por_entrega[d])
         abertas = sorted(d for d in deps if ativ[d]['estado'] != 'CONCLUIDO')
-        aceites = [d for d in abertas if homologacao(ativ[d])]
+        aceites = sorted(d for d in formais if ativ[d]['estado'] != 'CONCLUIDO' and homologacao(ativ[d]))
         tecnicas = [d for d in abertas if not homologacao(ativ[d])]
         fila.append({'id': i, 'estado_formal': a['estado'],
                      'preparacao_tecnica_permitida': a['estado'] != 'CONCLUIDO',
                      'execucao_integral_sem_dependencias_tecnicas': not tecnicas and not homologacao(a),
                      'dependencias_tecnicas': tecnicas,
+                     'dependencias_formais': sorted(d for d in formais if ativ[d]['estado'] != 'CONCLUIDO'),
                      'homologacao_pendente': aceites,
                      'aceite_proprio_pendente': homologacao(a) and a['estado'] != 'CONCLUIDO'})
     return fila
+
+
+def consolidar_entregas(ativ, entregas, por_entrega):
+    fila = {x['id']: x for x in fila_tecnica(ativ, entregas, por_entrega)}
+    resultado = []
+    for e in entregas:
+        grupo = por_entrega[e['id']]
+        tecnicas = [a for a in grupo if not homologacao(a)]
+        abertas = [a for a in tecnicas if a['estado'] != 'CONCLUIDO']
+        resultado.append({'id': e['id'], 'estado_formal': e['estado'],
+                          'tecnicas_total': len(tecnicas),
+                          'tecnicas_concluidas_formalmente': len(tecnicas) - len(abertas),
+                          'tecnicas_abertas': [a['id'] for a in abertas],
+                          'homologacoes_abertas': [a['id'] for a in grupo if homologacao(a) and a['estado'] != 'CONCLUIDO'],
+                          'preparacao_disponivel': [a['id'] for a in abertas if fila[a['id']]['preparacao_tecnica_permitida']],
+                          'sem_dependencias_tecnicas_abertas': [a['id'] for a in abertas if fila[a['id']]['execucao_integral_sem_dependencias_tecnicas']]})
+    return resultado
 
 
 def progresso(dados, entregas, ativ=None, por_entrega=None):
@@ -154,6 +173,7 @@ def progresso(dados, entregas, ativ=None, por_entrega=None):
         'formal_por_quantidade': round(100 * sum(e['estado'] == 'CONCLUIDO' for e in ent.values()) / len(ent), 2),
         'formal_ponderada': formal,
         'fila_tecnica': fila_tecnica(ativ, entregas, por_entrega),
+        'entregas_reconciliadas': consolidar_entregas(ativ, entregas, por_entrega),
         'parcial_ponderada': round(parcial, 2),
         'atividades': {s: sum(a['estado'] == s for a in ativ.values()) for s in sorted(ESTADOS)},
         'por_camada': {c: [sum(1 for a in ativ.values() if c in a['camadas'] and a['estado'] == 'CONCLUIDO'),
