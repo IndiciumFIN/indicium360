@@ -187,6 +187,32 @@ def progresso(dados, entregas, ativ=None, por_entrega=None):
     }
 
 
+def validar_execucao_tecnica(ativ, registro):
+    linhas = registro['atividades']
+    ix = {x['id']: x for x in linhas}
+    exigir(len(ix) == len(linhas) and set(ix) == set(ativ), 'Register técnico divergente')
+    estados = {'CONCLUIDO_COM_EVIDENCIA_HISTORICA', 'CONCLUIDO_TECNICAMENTE',
+               'PENDENTE_VERIFICACAO', 'EM_EXECUCAO', 'RESTRICAO_COMPROVADA', 'NAO_APLICAVEL'}
+    for i, x in ix.items():
+        exigir(x['estado_tecnico'] in estados, f'Estado técnico inválido: {i}')
+        exigir(x['aceite_formal'] == ativ[i]['estado'], f'Aceite divergente: {i}')
+        if x['estado_tecnico'].startswith('CONCLUIDO'):
+            exigir(x['evidencias'] and all(EVIDENCIA.fullmatch(e) for e in x['evidencias']),
+                   f'Conclusão técnica sem evidência: {i}')
+        if x['estado_tecnico'] == 'CONCLUIDO_COM_EVIDENCIA_HISTORICA':
+            exigir(ativ[i]['estado'] == 'CONCLUIDO' and x['evidencias'] == ativ[i]['evidencia'],
+                   f'Histórico divergente: {i}')
+        if x['estado_tecnico'] == 'NAO_APLICAVEL':
+            exigir(homologacao(ativ[i]), f'Execução técnica omitida: {i}')
+        if x['estado_tecnico'] == 'RESTRICAO_COMPROVADA':
+            exigir(bool(x['restricoes']), f'Restrição sem registro: {i}')
+        for restricao in x['restricoes']:
+            exigir(all(texto(restricao.get(k)) for k in
+                       ('operacao', 'pre_requisito', 'evidencia', 'alternativa', 'resolucao')),
+                   f'Restrição incompleta: {i}')
+    return ix
+
+
 def funcional(raiz=ROOT):
     g2 = ler(raiz / 'gestao/registros/g2_casos.json')
     ens = ler(raiz / 'gestao/registros/ensaios.json')
@@ -249,10 +275,11 @@ def git(*args):
 def principal(cmd):
     dados, entregas = ler(ROOT / ATIVIDADES), ler(ROOT / 'gestao/entregas.json')
     ativ, por = validar(dados, entregas)
+    tecnico = validar_execucao_tecnica(ativ, ler(ROOT / 'gestao/registros/execucao_tecnica.json'))
     if cmd == 'validar':
         print(f'OK · {len(ativ)} atividades em {len(por)} entregas')
     elif cmd == 'progresso':
-        print(json.dumps({**progresso(dados, entregas, ativ, por), 'funcional': funcional()}, ensure_ascii=False, indent=2))
+        print(json.dumps({**progresso(dados, entregas, ativ, por), 'funcional': funcional(), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
     elif cmd == 'matriz':
         ids = sorted(por)
         print('| Camada | ' + ' | '.join(ids) + ' |\n|---|' + '---|' * len(ids))
