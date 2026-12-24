@@ -61,6 +61,9 @@ def validar(dados, entregas, raiz=ROOT):
         por_entrega[a['entrega']].append(a)
         exigir(a['vertical'] in VERTICAIS and a['camadas'] and set(a['camadas']) <= CAMADAS, f'Camada ou vertical: {i}')
         exigir(a['executor'] in EXECUTORES and a['estado'] in ESTADOS, f'Executor ou estado: {i}')
+        exigir(a.get('tipo_controle') in TIPOS_CONTROLE, f'Tipo de controle inválido: {i}')
+        exigir(a['tipo_controle'] == 'EXECUCAO_TECNICA' if a['executor'] != 'HUMANO'
+               else a['tipo_controle'] != 'EXECUCAO_TECNICA', f'Tipo incompatível com executor: {i}')
         exigir(texto(a['titulo']) and texto(a['criterio']), f'Título ou critério vazio: {i}')
         exigir(a['escopo'] and all(texto(e) and not e.startswith('/') and '..' not in e for e in a['escopo']),
                f'Escopo inválido: {i}')
@@ -81,8 +84,8 @@ def validar(dados, entregas, raiz=ROOT):
             # Conclusão formal e atividades de decisão mantêm todas as dependências.
             def satisfeita(x):
                 return x['estado'] == 'CONCLUIDO' or (
-                    a['estado'] == 'EM_CURSO' and i not in HOMOLOGACAO
-                    and x['id'] in HOMOLOGACAO)
+                    a['estado'] == 'EM_CURSO' and not homologacao(a)
+                    and homologacao(x))
             exigir(all(satisfeita(ativ[d]) for d in a['depende']), f'Dependência aberta: {i}')
             if not a.get('livre'):
                 for d in e['depende']:
@@ -115,9 +118,11 @@ def validar(dados, entregas, raiz=ROOT):
 
 # AUD-R14: homologação não bloqueia preparação técnica; aceite formal permanece intacto.
 # Somente decisões/aceites, nunca ensaios reais ou correções, entram nesta classificação.
-HOMOLOGACAO = {'A-E04-02', 'A-E04-03', 'A-E04-04', 'A-E05-05',
-               'A-E06-03', 'A-E07-04', 'A-E10-01', 'A-E10-02',
-               'A-E10-05', 'A-E11-01', 'A-E12-02'}
+TIPOS_CONTROLE = {'HOMOLOGACAO', 'EXECUCAO_COM_EVIDENCIA_REAL', 'EXECUCAO_TECNICA'}
+
+def homologacao(a):
+    return a['tipo_controle'] == 'HOMOLOGACAO'
+
 
 def fila_tecnica(ativ, entregas, por_entrega):
     """Triagem não autoriza publicação, execução sem insumo ou conclusão formal."""
@@ -129,14 +134,14 @@ def fila_tecnica(ativ, entregas, por_entrega):
             for d in ent[a['entrega']]['depende']:
                 deps.update(x['id'] for x in por_entrega[d])
         abertas = sorted(d for d in deps if ativ[d]['estado'] != 'CONCLUIDO')
-        homologacao = [d for d in abertas if d in HOMOLOGACAO]
-        tecnicas = [d for d in abertas if d not in HOMOLOGACAO]
+        homologacao = [d for d in abertas if homologacao(ativ[d])]
+        tecnicas = [d for d in abertas if not homologacao(ativ[d])]
         fila.append({'id': i, 'estado_formal': a['estado'],
                      'preparacao_tecnica_permitida': a['estado'] != 'CONCLUIDO',
-                     'execucao_integral_sem_dependencias_tecnicas': not tecnicas and i not in HOMOLOGACAO,
+                     'execucao_integral_sem_dependencias_tecnicas': not tecnicas and not homologacao(a),
                      'dependencias_tecnicas': tecnicas,
                      'homologacao_pendente': homologacao,
-                     'aceite_proprio_pendente': i in HOMOLOGACAO and a['estado'] != 'CONCLUIDO'})
+                     'aceite_proprio_pendente': homologacao(a) and a['estado'] != 'CONCLUIDO'})
     return fila
 
 
