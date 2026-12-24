@@ -38,7 +38,8 @@
    "evidencia": [
     "arquivo:tests/integrity.py"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E01-02",
@@ -59,7 +60,8 @@
    "evidencia": [
     "arquivo:gestao/registros/matriz_g1.json"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E02-01",
@@ -81,7 +83,8 @@
    "evidencia": [
     "arquivo:tests/search.cjs"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E02-02",
@@ -102,7 +105,8 @@
    "evidencia": [
     "arquivo:tests/queries.json"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E03-01",
@@ -123,7 +127,8 @@
    "evidencia": [
     "arquivo:tests/matrix.cjs"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E03-02",
@@ -144,7 +149,8 @@
    "evidencia": [
     "arquivo:tests/dom.cjs"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E04-01",
@@ -165,7 +171,8 @@
    "evidencia": [
     "arquivo:gestao/registros/riscos.json"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E04-02",
@@ -181,7 +188,8 @@
    "escopo": [
     "gestao/registros/riscos.json"
    ],
-   "depende": []
+   "depende": [],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E04-03",
@@ -198,7 +206,8 @@
     "gestao/revisao-r4.json",
     "gestao/registros/g2_casos.json"
    ],
-   "depende": []
+   "depende": [],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E04-04",
@@ -217,7 +226,8 @@
    "depende": [
     "A-E04-02",
     "A-E04-03"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E05-01",
@@ -239,7 +249,8 @@
    "baseline": true,
    "evidencia": [
     "arquivo:gestao/entregas.json"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E05-02",
@@ -257,7 +268,8 @@
    ],
    "depende": [
     "A-E04-04"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-03",
@@ -275,7 +287,8 @@
    ],
    "depende": [
     "A-E05-02"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-04",
@@ -293,7 +306,8 @@
    ],
    "depende": [
     "A-E05-02"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E05-05",
@@ -312,7 +326,8 @@
    "depende": [
     "A-E05-03",
     "A-E05-04"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E06-01",
@@ -330,7 +345,8 @@
    ],
    "depende": [
     "A-E05-05"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E06-02",
@@ -348,7 +364,8 @@
    ],
    "depende": [
     "A-E05-05"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E06-03",
@@ -367,7 +384,8 @@
    "depende": [
     "A-E06-01",
     "A-E06-02"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E07-01",
@@ -385,7 +403,8 @@
    ],
    "depende": [
     "A-E06-03"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-02",
@@ -403,7 +422,8 @@
    ],
    "depende": [
     "A-E07-01"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-03",
@@ -421,7 +441,8 @@
    ],
    "depende": [
     "A-E07-01"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E07-04",
@@ -442,7 +463,8 @@
    "depende": [
     "A-E07-02",
     "A-E07-03"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E08-01",
@@ -462,7 +484,8 @@
    "evidencia": [
     "arquivo:tests/accessibility.py"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E08-02",
@@ -479,7 +502,8 @@
     "docs/acessibilidade.md"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E08-03",
@@ -496,7 +520,8 @@
     "docs/acessibilidade.md"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E08-04",
@@ -518,7 +543,8 @@
    "depende": [
     "A-E08-02",
     "A-E08-03"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E09-01",
@@ -538,7 +564,8 @@
    "evidencia": [
     "arquivo:tests/accessibility.py"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E09-02",
@@ -558,7 +585,8 @@
    "evidencia": [
     "arquivo:tools/package_preview.py"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E09-03",
@@ -578,7 +606,8 @@
    "evidencia": [
     "arquivo:tests/restore.py"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E09-04",
@@ -598,7 +627,8 @@
    "evidencia": [
     "arquivo:SHA256SUMS"
    ],
-   "baseline": true
+   "baseline": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E10-01",
@@ -616,7 +646,8 @@
     "docs/monitoramento.md"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E10-02",
@@ -635,7 +666,8 @@
    ],
    "depende": [
     "A-E10-01"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E10-03",
@@ -653,7 +685,8 @@
    ],
    "depende": [
     "A-E10-02"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E10-04",
@@ -671,7 +704,8 @@
    ],
    "depende": [
     "A-E07-04"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E10-05",
@@ -690,7 +724,8 @@
    "depende": [
     "A-E10-03",
     "A-E10-04"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E11-01",
@@ -708,7 +743,8 @@
    ],
    "depende": [
     "A-E10-05"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E11-02",
@@ -727,7 +763,8 @@
    ],
    "depende": [
     "A-E11-01"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E12-01",
@@ -751,7 +788,8 @@
     "tests/python_examples.py"
    ],
    "depende": [],
-   "livre": true
+   "livre": true,
+   "tipo_controle": "EXECUCAO_TECNICA"
   },
   {
    "id": "A-E12-02",
@@ -769,7 +807,8 @@
    ],
    "depende": [
     "A-E12-01"
-   ]
+   ],
+   "tipo_controle": "HOMOLOGACAO"
   },
   {
    "id": "A-E12-03",
@@ -787,7 +826,8 @@
    ],
    "depende": [
     "A-E12-02"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_COM_EVIDENCIA_REAL"
   },
   {
    "id": "A-E12-04",
@@ -808,7 +848,14 @@
    ],
    "depende": [
     "A-E10-05"
-   ]
+   ],
+   "tipo_controle": "EXECUCAO_TECNICA"
   }
- ]
+ ],
+ "politica_execucao": {
+  "versao": 1,
+  "homologacao_bloqueia_preparacao": false,
+  "homologacao_bloqueia_aceite_formal": true,
+  "criterio": "Preparação técnica independente; resultados reais e aceite formal não podem ser simulados."
+ }
 }
