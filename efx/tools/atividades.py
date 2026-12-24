@@ -243,6 +243,22 @@ def progresso_tecnico(ativ, entregas, por_entrega, tecnico):
             'peso_aplicavel': peso, 'entregas': linhas}
 
 
+def cobertura_evidencias_ci(ativ, entregas, por_entrega, tecnico):
+    """Run references are traceability, not independently verified PASS results."""
+    def resumo(grupo):
+        aplicaveis = [a for a in grupo if not homologacao(a)]
+        refs = [a for a in aplicaveis if any(e.startswith('run:') for e in tecnico[a['id']]['evidencias'])]
+        return {'atividades_tecnicas': len(aplicaveis), 'com_referencia_run': len(refs),
+                'sem_referencia_run': len(aplicaveis)-len(refs),
+                'percentual_rastreabilidade': round(100*len(refs)/len(aplicaveis),2) if aplicaveis else None,
+                'ids_com_run': [a['id'] for a in refs]}
+    return {'global': resumo(ativ.values()),
+            'por_entrega': {e['id']: resumo(por_entrega[e['id']]) for e in entregas},
+            'por_camada': {c: resumo([a for a in ativ.values() if c in a['camadas']]) for c in sorted(CAMADAS)},
+            'por_vertical': {v: resumo([a for a in ativ.values() if a['vertical']==v]) for v in sorted(VERTICAIS)},
+            'criterio': 'Referência run não implica PASS, vigência ou cobertura integral; ausência não implica teste não executado.'}
+
+
 def funcional(raiz=ROOT):
     g2 = ler(raiz / 'gestao/registros/g2_casos.json')
     ens = ler(raiz / 'gestao/registros/ensaios.json')
@@ -310,7 +326,7 @@ def principal(cmd):
     if cmd == 'validar':
         print(f'OK · {len(ativ)} atividades em {len(por)} entregas')
     elif cmd == 'progresso':
-        print(json.dumps({**progresso(dados, entregas, ativ, por, tecnico), 'funcional': funcional(), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
+        print(json.dumps({**progresso(dados, entregas, ativ, por, tecnico), 'funcional': funcional(), 'rastreabilidade_ci': cobertura_evidencias_ci(ativ, entregas, por, tecnico), 'progresso_tecnico': progresso_tecnico(ativ, entregas, por, tecnico), 'execucao_tecnica': {s: sum(x['estado_tecnico'] == s for x in tecnico.values()) for s in sorted({x['estado_tecnico'] for x in tecnico.values()})}}, ensure_ascii=False, indent=2))
     elif cmd == 'matriz':
         ids = sorted(por)
         print('| Camada | ' + ' | '.join(ids) + ' |\n|---|' + '---|' * len(ids))
