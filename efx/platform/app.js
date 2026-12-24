@@ -30,7 +30,11 @@ function shortcut(card,x,lang){
   }
 }
 function lesson(card,x){
-  el('p',card,x.goal);el('pre',card,x.code);
+  if(x.views){
+    const mode=$('view').value;
+    el('p',card,x.views[mode]||x.goal);
+  }else el('p',card,x.goal);
+  el('pre',card,x.code);
   el('p',card,x.check);
   if(x.source)link(el('p',card),x.source,'Consultar referência');
   if(!x.question)return;
