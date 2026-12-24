@@ -142,6 +142,24 @@ if 'A-E04-04' not in fila['A-E05-02']['homologacao_pendente']:
 if 'A-E05-02' not in fila['A-E05-03']['dependencias_tecnicas']:
     falhas.append('ambiente real continua dependência técnica')
 
+# AUD-R16: precedência formal não deve contaminar dependências técnicas.
+d = novo()
+ativ(d, 'A-E05-02')['estado'] = 'EM_CURSO'
+deve_passar('R16 ambiente sem aceite da entrega anterior', lambda: t.validar(d, ENTREGAS))
+ix, grupos = t.validar(novo(), ENTREGAS)
+resumo = t.consolidar_entregas(ix, ENTREGAS, grupos)
+if len(resumo) != 12 or sum(x['tecnicas_total'] for x in resumo) != 30:
+    falhas.append('R16 reconciliação de cobertura')
+if sum(len(x['homologacoes_abertas']) for x in resumo) != sum(
+        t.homologacao(a) and a['estado'] != 'CONCLUIDO' for a in ix.values()):
+    falhas.append('R16 reconciliação de homologações')
+en = copy.deepcopy(ENTREGAS)
+next(e for e in en if e['id'] == 'E05').update(estado='CONCLUIDO', evidencia='docs/execucao.md')
+deve_falhar('R16 entrega não conclui com atividades abertas', lambda: t.validar(novo(), en))
+d = novo()
+ativ(d, 'A-E05-02')['tipo_controle'] = 'INVALIDO'
+deve_falhar('R16 classificação inválida', lambda: t.validar(d, ENTREGAS))
+
 if falhas:
     sys.exit('FALHOU · ' + '; '.join(falhas))
 print('OK · regras do controle de atividades')
