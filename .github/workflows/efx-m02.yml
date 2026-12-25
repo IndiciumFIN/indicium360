@@ -162,3 +162,54 @@ jobs:
               raise SystemExit('STORED_INVENTORY_MISMATCH')
           print('Stored evidence verified:', len(expected))
           PY
+  prepare_writeback:
+    needs: [m02, verify_evidence]
+    if: github.ref == 'refs/heads/claude/efx-m02'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/writeback-evidence
+      - name: Prepare atomic Git candidate without publication
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          from tools.execution.orchestrator import (REGISTER_POINTERS, digest_bytes,
+              reconciliation_diagnostics, register_candidates, materialize_candidate_batch,
+              stage_candidate_batch, verify_published_batch)
+          root = Path.cwd()
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'writeback-evidence/program/automatic-reconciliation.json').read_text())
+          if git('rev-parse','HEAD') != os.environ['GITHUB_SHA'] or report['source_commit'] != os.environ['GITHUB_SHA'] or git('status','--porcelain'):
+              raise SystemExit('STALE_OR_DIRTY_CHECKOUT')
+          ledger = json.loads((root / 'registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+          proposals = register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan))
+          batch = materialize_candidate_batch(root, proposals)
+          if batch != report['materialized_candidates'] or ledger['version'] != report['ledger_version']:
+              raise SystemExit('CANDIDATE_REPLAY_MISMATCH')
+          stage_candidate_batch(root, batch)
+          paths = []
+          for item in batch['files']:
+              path = root / item['path']
+              if item['path'] not in dict(REGISTER_POINTERS) or path.resolve() != path or digest_bytes(path.read_bytes()) != item['input_sha256']:
+                  raise SystemExit('INVALID_WRITEBACK_INPUT')
+              path.write_bytes(item['content'].encode('utf-8'))
+              paths.append(item['path'])
+          verify_published_batch(root, batch)
+          if paths:
+              git('add','--',*paths)
+              if set(git('diff','--cached','--name-only').splitlines()) != set(paths):
+                  raise SystemExit('UNEXPECTED_TRANSACTION_SCOPE')
+          tree = git('write-tree')
+          print('Candidate Git tree:', tree, 'files:', len(paths))
+          print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
+          PY
