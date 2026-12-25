@@ -226,3 +226,11 @@ class ExecutionClosureTests(unittest.TestCase):
         errors=validate_execution_closure(d)
         self.assertIn("OPEN_INHERITED_SUBACTIVITY:EXEC-000063:EXEC-000062-A01",errors)
         self.assertIn("OPEN_INHERITED_SUBACTIVITY:EXEC-000063:EXEC-000062-A01-T01",errors)
+
+    def test_path_identity_collision(self):
+        from validators.validate_registers import path_identity_collisions
+        self.assertEqual(path_identity_collisions(["teste/index.html","teste/Index.html","other/index.html"]), [["teste/Index.html","teste/index.html"]])
+
+    def test_path_identity_no_collision(self):
+        from validators.validate_registers import path_identity_collisions
+        self.assertEqual(path_identity_collisions(["a/index.html","b/index.html","a/index.html"]), [])
