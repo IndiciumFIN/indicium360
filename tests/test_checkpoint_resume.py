@@ -34,3 +34,29 @@ class ResumeTests(unittest.TestCase):
         before=deepcopy(self.row)
         self.run_resume()
         self.assertEqual(self.row,before)
+
+    def test_missing_identity(self):
+        for key in ("path", "blob_sha"):
+            with self.subTest(key=key):
+                previous = deepcopy(self.row)
+                previous.pop(key)
+                self.assertEqual(resume(previous, deepcopy(previous), self.fp)["next_action"], "inventory")
+
+    def test_malformed_evidence(self):
+        for evidence in (None, {}, [None], [{"stage":"inventory","ref":[]}], [{"stage":"inventory","ref":" "}]):
+            with self.subTest(evidence=evidence):
+                previous = deepcopy(self.row)
+                previous["evidence"] = evidence
+                self.assertEqual(resume(previous, deepcopy(self.row), self.fp)["next_action"], "inventory")
+
+    def test_malformed_history(self):
+        for key in ("stages", "stage_fingerprints"):
+            previous = deepcopy(self.row)
+            previous[key] = None
+            self.assertEqual(resume(previous, deepcopy(self.row), self.fp)["next_action"], "inventory")
+
+    def test_invalid_current(self):
+        with self.assertRaisesRegex(ValueError, "INVALID_CURRENT_CHECKPOINT"):
+            resume(self.row, {}, self.fp)
+        with self.assertRaisesRegex(ValueError, "INVALID_FINGERPRINTS"):
+            resume(self.row, deepcopy(self.row), None)
