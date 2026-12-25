@@ -1,5 +1,5 @@
 {
-  "version": "0.56.0",
+  "version": "0.57.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1451,6 +1451,26 @@
         "SHA output binds jobs within same workflow, not authenticated opinion",
         "No semantic audit or branch protection verified",
         "Formal closure remains blocked"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_run": 51710879785,
+      "verified_jobs": [
+        159854503876,
+        159854597007,
+        159854672079
+      ],
+      "tests_passed": 72,
+      "workflow_commit": "d24c112952dce503fdc47be191ba4eba9084602c",
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Artifact digest and run identity are not independent auditor authentication",
+        "No semantic audit or branch protection verified",
+        "Negative integration tests for tampered artifacts pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
