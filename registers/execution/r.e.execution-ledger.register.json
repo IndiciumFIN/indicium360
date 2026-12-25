@@ -1,5 +1,5 @@
 {
-  "version": "0.46.0",
+  "version": "0.47.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -742,6 +742,125 @@
         ]
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000047",
+      "activity": "Confirmação da CI do metamodelo e dos dois jobs",
+      "status": "CONCLUIDO",
+      "commit": "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
+      "assessment_commit": "6b33a5b37a416972864a198dc4877f1712059b32",
+      "prior_ci": {
+        "execution_id": "EXEC-000046",
+        "run_id": 51703508968,
+        "conclusion": "success",
+        "jobs": [
+          159830303326,
+          159830386179
+        ],
+        "metamodel_step": 5,
+        "scope": "Contratos de primeiro nível da origem fixada"
+      },
+      "completion_plan": {
+        "status": "PLANEJADO",
+        "estimate": true,
+        "scope": "Macrolotes candidatos, não execuções realizadas; contagens históricas a reconfirmar.",
+        "items": [
+          {
+            "id": "EXEC-000047",
+            "activity": "Confirmar CI do metamodelo e reconciliar falhas",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "execution_id": "EXEC-000046",
+              "run_id": 51703508968,
+              "conclusion": "success",
+              "jobs": [
+                159830303326,
+                159830386179
+              ],
+              "metamodel_step": 5,
+              "scope": "Contratos de primeiro nível da origem fixada"
+            }
+          },
+          {
+            "id": "EXEC-000048",
+            "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000049",
+            "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000050",
+            "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000051",
+            "activity": "Consolidar dicionário, contratos e consumidores de estados",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000052",
+            "activity": "Validar reabertura, identidade e transições com evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000053",
+            "activity": "Migrar estados para português e validar regressão",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000054",
+            "activity": "Validar instâncias e templates dos 507 artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000055",
+            "activity": "Validar precisão interna, semântica e evidências dos artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000056",
+            "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000057",
+            "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000058",
+            "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000059",
+            "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000060",
+            "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000061",
+            "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000062",
+            "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
+            "status": "PLANEJADO"
+          }
+        ],
+        "remaining": 15
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências."
     }
   ]
 }
