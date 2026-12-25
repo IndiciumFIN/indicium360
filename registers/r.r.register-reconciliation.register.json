@@ -1,5 +1,5 @@
 {
-  "version": "0.9.0",
+  "version": "0.10.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.115.0",
-    "ledger_commit": "9fa9faa35d9b2d40ac5336aec834dea4394db2d8",
+    "ledger_version": "0.116.0",
+    "ledger_commit": "1bb9dc1fdeef8b0dc37ea6a4134f4920e59688aa",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -432,9 +432,9 @@
       "ci": "PENDENTE_VERIFICACAO"
     },
     "status_counts": {
-      "PARCIAL": 9,
+      "PARCIAL": 10,
       "MERGED": 13,
-      "PLANEJADO": 29
+      "PLANEJADO": 28
     },
     "open_by_status": 30,
     "declared_remaining": 34,
@@ -459,6 +459,12 @@
       "verified_closed": 0,
       "ref": "document_review_queue",
       "exec090": "PARCIAL"
+    },
+    "automation_coverage_policy": {
+      "rule": "Every open execution must have an automation disposition; deterministic work uses existing kernel or tested handlers; semantic and external evidence work may require agent or human; publication remains gated.",
+      "assessment_ref": "EXEC-000094",
+      "unimplemented_handler_tracking": "orchestrator.open_without_diagnostic_handler",
+      "closure": "No untracked gap; reuse existing execution or create successor for distinct scope."
     }
   }
 }
