@@ -1,5 +1,5 @@
 {
-  "version": "0.44.0",
+  "version": "0.45.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -423,49 +423,73 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/actions.json",
       "sha": "49beb518f77c575384d1815892b20efac1146998",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "73 ações com IDs únicos e relações performed_by. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "49beb518f77c575384d1815892b20efac1146998"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/bindings.json",
       "sha": "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "73 vínculos únicos; separação de idioma, layout e escopo documental. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "642ad3d42e51a5dea4f452141eb4895838cdaf3a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/engine.js",
       "sha": "c01fe145f740307fd4f16e61f27540016f394478",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Busca normalizada, ranking e filtro de ativos; mapa de intenções fixo e perfil de teclado reduzido a idioma; reconciliar contratos. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "c01fe145f740307fd4f16e61f27540016f394478"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/evidence.json",
       "sha": "69619f054ff7790ee2516c450e57eaed633d771a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "73 evidências únicas; status legado VERIFIED separado de rechecagem independente e runtime pendente. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "69619f054ff7790ee2516c450e57eaed633d771a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/key_sequences.json",
       "sha": "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "74 sequências únicas por ID; contexto pode alterar ação. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/localized_variants.json",
       "sha": "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Cinco variantes únicas; HOLD_HUMAN e validação desktop pendente. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/shortcuts.json",
       "sha": "f12a120da081b0a9396e296c3b5536a567255ecd",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "73 atalhos únicos; reconciliar VERIFIED legado com evidência atual sem promover homologação. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "f12a120da081b0a9396e296c3b5536a567255ecd"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/products/shortcuts/sources.json",
       "sha": "481828be7d8b7a25afe47168167eaa9cec63788c",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Duas fontes Microsoft com escopos distintos; complementar identidade versionada e evidência de consulta. Revisão estrutural/amostral, sem teste funcional.",
+      "reviewed_blob_sha": "481828be7d8b7a25afe47168167eaa9cec63788c"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1324,10 +1348,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar ML-050-05: oito artefatos de atalhos; 24 candidatos e quatro sobreposições.",
+    "next_action": "Continuar ML-050-08 e ML-050-02; 16 candidatos e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51707290101,
+      "run_id": 51707459016,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1514,34 +1538,58 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 4,
-            "reviewed_total": 116,
-            "pending": 24,
+            "reviewed_this_execution": 8,
+            "reviewed_total": 124,
+            "pending": 16,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "efx-audit-catalog/products/learning/lessons.json",
-                "e5b71e232fe565492011b5cb46e5b16a4b806d86",
+                "efx-audit-catalog/products/shortcuts/actions.json",
+                "49beb518f77c575384d1815892b20efac1146998",
                 "REUSE",
-                "Quatro exercícios sintéticos com respostas 150, 1, 2 e 60 coerentes com os dados; fontes declaradas, sem execução Excel."
+                "73 ações com IDs únicos e relações performed_by. Revisão estrutural/amostral, sem teste funcional."
               ],
               [
-                "efx-audit-catalog/products/python/finance_python_command.schema.json",
-                "a8627df8dca6ccfb99e150ec863e57474527b035",
-                "EXTEND",
-                "JSON Schema 2020-12, 12 campos obrigatórios, restrição de propriedades, governança e assurance; substituir example.org por identidade canônica e reconciliar estados."
-              ],
-              [
-                "efx-audit-catalog/products/python/finance_python_core_catalog.v1.0.0.json",
-                "c24fba08c4c1d0269090d1fb2527a44ababc5370",
+                "efx-audit-catalog/products/shortcuts/bindings.json",
+                "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
                 "REUSE",
-                "38 itens, oito extensões propostas, manifesto DRAFT, origem e aplicabilidade editorial separadas; revisão agregada e amostral, sem validar cada item."
+                "73 vínculos únicos; separação de idioma, layout e escopo documental. Revisão estrutural/amostral, sem teste funcional."
               ],
               [
-                "efx-audit-catalog/products/python/finance_python_core_guide.v1.0.0.md",
-                "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+                "efx-audit-catalog/products/shortcuts/engine.js",
+                "c01fe145f740307fd4f16e61f27540016f394478",
                 "EXTEND",
-                "Revisão amostral do guia: tarefa financeira, origem, validação e ponte Excel; verificar geração a partir do catálogo e precisão monetária antes de publicar."
+                "Busca normalizada, ranking e filtro de ativos; mapa de intenções fixo e perfil de teclado reduzido a idioma; reconciliar contratos. Revisão estrutural/amostral, sem teste funcional."
+              ],
+              [
+                "efx-audit-catalog/products/shortcuts/evidence.json",
+                "69619f054ff7790ee2516c450e57eaed633d771a",
+                "REUSE",
+                "73 evidências únicas; status legado VERIFIED separado de rechecagem independente e runtime pendente. Revisão estrutural/amostral, sem teste funcional."
+              ],
+              [
+                "efx-audit-catalog/products/shortcuts/key_sequences.json",
+                "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
+                "REUSE",
+                "74 sequências únicas por ID; contexto pode alterar ação. Revisão estrutural/amostral, sem teste funcional."
+              ],
+              [
+                "efx-audit-catalog/products/shortcuts/localized_variants.json",
+                "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
+                "REUSE",
+                "Cinco variantes únicas; HOLD_HUMAN e validação desktop pendente. Revisão estrutural/amostral, sem teste funcional."
+              ],
+              [
+                "efx-audit-catalog/products/shortcuts/shortcuts.json",
+                "f12a120da081b0a9396e296c3b5536a567255ecd",
+                "EXTEND",
+                "73 atalhos únicos; reconciliar VERIFIED legado com evidência atual sem promover homologação. Revisão estrutural/amostral, sem teste funcional."
+              ],
+              [
+                "efx-audit-catalog/products/shortcuts/sources.json",
+                "481828be7d8b7a25afe47168167eaa9cec63788c",
+                "EXTEND",
+                "Duas fontes Microsoft com escopos distintos; complementar identidade versionada e evidência de consulta. Revisão estrutural/amostral, sem teste funcional."
               ]
             ],
             "microlotes": [
@@ -1567,8 +1615,8 @@
               },
               {
                 "id": "ML-050-05",
-                "status": "PARCIAL",
-                "reviewed": 4
+                "status": "CONCLUIDO",
+                "reviewed": 12
               },
               {
                 "id": "ML-050-06",
@@ -1591,7 +1639,7 @@
                 "reviewed": 1
               }
             ],
-            "scope": "Revisão estática, agregada e amostral do catálogo e guia; sem homologação funcional."
+            "scope": "Revisão estrutural agregada de 373 objetos JSON e revisão estática do motor; sem validação semântica individual."
           }
         },
         {
@@ -1998,34 +2046,58 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 4,
-      "reviewed_total": 116,
-      "pending": 24,
+      "reviewed_this_execution": 8,
+      "reviewed_total": 124,
+      "pending": 16,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "efx-audit-catalog/products/learning/lessons.json",
-          "e5b71e232fe565492011b5cb46e5b16a4b806d86",
+          "efx-audit-catalog/products/shortcuts/actions.json",
+          "49beb518f77c575384d1815892b20efac1146998",
           "REUSE",
-          "Quatro exercícios sintéticos com respostas 150, 1, 2 e 60 coerentes com os dados; fontes declaradas, sem execução Excel."
+          "73 ações com IDs únicos e relações performed_by. Revisão estrutural/amostral, sem teste funcional."
         ],
         [
-          "efx-audit-catalog/products/python/finance_python_command.schema.json",
-          "a8627df8dca6ccfb99e150ec863e57474527b035",
-          "EXTEND",
-          "JSON Schema 2020-12, 12 campos obrigatórios, restrição de propriedades, governança e assurance; substituir example.org por identidade canônica e reconciliar estados."
-        ],
-        [
-          "efx-audit-catalog/products/python/finance_python_core_catalog.v1.0.0.json",
-          "c24fba08c4c1d0269090d1fb2527a44ababc5370",
+          "efx-audit-catalog/products/shortcuts/bindings.json",
+          "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
           "REUSE",
-          "38 itens, oito extensões propostas, manifesto DRAFT, origem e aplicabilidade editorial separadas; revisão agregada e amostral, sem validar cada item."
+          "73 vínculos únicos; separação de idioma, layout e escopo documental. Revisão estrutural/amostral, sem teste funcional."
         ],
         [
-          "efx-audit-catalog/products/python/finance_python_core_guide.v1.0.0.md",
-          "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+          "efx-audit-catalog/products/shortcuts/engine.js",
+          "c01fe145f740307fd4f16e61f27540016f394478",
           "EXTEND",
-          "Revisão amostral do guia: tarefa financeira, origem, validação e ponte Excel; verificar geração a partir do catálogo e precisão monetária antes de publicar."
+          "Busca normalizada, ranking e filtro de ativos; mapa de intenções fixo e perfil de teclado reduzido a idioma; reconciliar contratos. Revisão estrutural/amostral, sem teste funcional."
+        ],
+        [
+          "efx-audit-catalog/products/shortcuts/evidence.json",
+          "69619f054ff7790ee2516c450e57eaed633d771a",
+          "REUSE",
+          "73 evidências únicas; status legado VERIFIED separado de rechecagem independente e runtime pendente. Revisão estrutural/amostral, sem teste funcional."
+        ],
+        [
+          "efx-audit-catalog/products/shortcuts/key_sequences.json",
+          "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
+          "REUSE",
+          "74 sequências únicas por ID; contexto pode alterar ação. Revisão estrutural/amostral, sem teste funcional."
+        ],
+        [
+          "efx-audit-catalog/products/shortcuts/localized_variants.json",
+          "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
+          "REUSE",
+          "Cinco variantes únicas; HOLD_HUMAN e validação desktop pendente. Revisão estrutural/amostral, sem teste funcional."
+        ],
+        [
+          "efx-audit-catalog/products/shortcuts/shortcuts.json",
+          "f12a120da081b0a9396e296c3b5536a567255ecd",
+          "EXTEND",
+          "73 atalhos únicos; reconciliar VERIFIED legado com evidência atual sem promover homologação. Revisão estrutural/amostral, sem teste funcional."
+        ],
+        [
+          "efx-audit-catalog/products/shortcuts/sources.json",
+          "481828be7d8b7a25afe47168167eaa9cec63788c",
+          "EXTEND",
+          "Duas fontes Microsoft com escopos distintos; complementar identidade versionada e evidência de consulta. Revisão estrutural/amostral, sem teste funcional."
         ]
       ],
       "microlotes": [
@@ -2051,8 +2123,8 @@
         },
         {
           "id": "ML-050-05",
-          "status": "PARCIAL",
-          "reviewed": 4
+          "status": "CONCLUIDO",
+          "reviewed": 12
         },
         {
           "id": "ML-050-06",
@@ -2075,7 +2147,7 @@
           "reviewed": 1
         }
       ],
-      "scope": "Revisão estática, agregada e amostral do catálogo e guia; sem homologação funcional."
+      "scope": "Revisão estrutural agregada de 373 objetos JSON e revisão estática do motor; sem validação semântica individual."
     }
   }
 }
