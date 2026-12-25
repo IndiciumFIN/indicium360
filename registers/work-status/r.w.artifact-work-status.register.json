@@ -1,5 +1,5 @@
 {
-  "version": "0.87.0",
+  "version": "0.88.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.86.0",
+  "previous_version": "0.87.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19043,6 +19043,52 @@
         "Auditor authentication and branch protection pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    "execution_closure_hierarchy_regression": {
+      "status": "PARCIAL",
+      "failed_run": 51712167390,
+      "tests_total": 78,
+      "tests_passed": 76,
+      "tests_failed": 2,
+      "fix_commit": "4d3d774a3675bd13d242db73ddfaeafe5b7fd71f",
+      "verification": "PENDING_CI",
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    "parallel_artifact_validation_planning": {
+      "status": "PARCIAL",
+      "execution_id": "EXEC-000054",
+      "activity": "Inventory-based validation batch planning",
+      "scope": 507,
+      "extensions": {
+        "yml": 8,
+        "html": 81,
+        "css": 27,
+        "ttf": 8,
+        "woff2": 13,
+        "jpeg": 3,
+        "png": 8,
+        "jpg": 20,
+        "webp": 8,
+        "json": 129,
+        "js": 48,
+        "obj": 1,
+        "mtl": 1,
+        "txt": 9,
+        "xml": 1,
+        "gitattributes": 2,
+        "github/CODEOWNERS": 2,
+        "md": 23,
+        "gitignore": 2,
+        "efx-audit-catalog/SHA256SUMS": 1,
+        "cjs": 8,
+        "zip": 4,
+        "py": 84,
+        "jsx": 14,
+        "efx/SHA256SUMS": 1,
+        "software-carbono": 1
+      },
+      "limitations": "Extension grouping is preliminary, not semantic classification or contract validation",
+      "next": "Map existing validators to artifact families and validate pinned source samples"
     }
   }
 }
