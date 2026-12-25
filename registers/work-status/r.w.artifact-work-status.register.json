@@ -19385,7 +19385,7 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.135.0",
+      "version": "0.137.0",
       "blob_sha": "46f51327815f7929cbfff99b74aa903bc9886ff5",
       "commit": "8a8348cbb09b579d8cffea2625ad73f323407da7",
       "active_plan_selector": "latest entries[].completion_plan",
