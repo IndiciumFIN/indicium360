@@ -11,10 +11,10 @@ STAGE_STATES = {"DONE", "CONCLUIDO", "CANDIDATE", "CANDIDATO", "PENDING", "PENDE
 STAGE_ALLOWED = {
     "inventory": {"DONE", "CONCLUIDO"},
     "classification": {"PENDING", "PENDENTE", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
-    "content_review": STAGE_STATES,
+    "content_review": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
     "pilot_mapping": {"PENDING", "PENDENTE", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
-    "normative_mapping": STAGE_STATES,
-    "contract_validation": STAGE_STATES,
+    "normative_mapping": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
+    "contract_validation": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
     "technical_completion": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
     "human_approval": {"PENDING", "PENDENTE"},
 }
