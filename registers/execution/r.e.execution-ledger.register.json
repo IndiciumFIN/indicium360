@@ -1,5 +1,5 @@
 {
-  "version": "0.98.0",
+  "version": "0.99.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8868,7 +8868,38 @@
               "status": "PARCIAL",
               "closure": "NAO_CONCLUIDO",
               "limitation": "Baseline reconciliation only; technical work not inferred"
-            }
+            },
+            "completion_review": {
+              "execution": "EXEC-000066",
+              "validator_commit": "20b1bc3455fc99aaa1bd960124c7c7c433c77000",
+              "test_commit": "2ed5bb32ee507fada67483989d8ea68350956dfd",
+              "new_tests": 2,
+              "verification": "PENDING_CI",
+              "closure": "NAO_CONCLUIDO",
+              "limitations": [
+                "Diagnostic HOLD only; does not fail candidate CI",
+                "Collision resolution and CE/EFX segregation pending"
+              ]
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000066-A01",
+                "status": "PARCIAL",
+                "activity": "Detect and resolve path identity collisions",
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000066-A01-T01",
+                    "status": "PARCIAL",
+                    "activity": "Validate diagnostic in CI"
+                  },
+                  {
+                    "id": "EXEC-000066-A01-T02",
+                    "status": "PENDENTE",
+                    "activity": "Resolve collision without loss and reconcile CE/EFX boundary"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "EXEC-000067",
