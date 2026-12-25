@@ -1,5 +1,5 @@
 {
-  "version": "0.148.0",
+  "version": "0.149.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7715,6 +7715,90 @@
                     "path": "registers/artifact-work-status.v0.11.0.json",
                     "source_commit": "920b658477426388602f5006bb69b4263db6b5e9",
                     "blob": "e1c8d77c353357c06b46787027872f3a356f2846",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000012",
+                    "path": "registers/artifact-work-status.v0.14.0.json",
+                    "source_commit": "1ba7c80119c8b5a9880d744fc5818054f06bdb0d",
+                    "blob": "033208f0d9874074aca8b2b52fc658025ca86958",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000013",
+                    "path": "registers/artifact-work-status.v0.15.0.json",
+                    "source_commit": "2587932de40ca8829620f545292649af50fca597",
+                    "blob": "037ae42727f32d2c1005c79593b5dd75bf03ced8",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000014",
+                    "path": "registers/artifact-work-status.v0.16.0.json",
+                    "source_commit": "b8c581e01911754513875b89074c1de695c6c161",
+                    "blob": "6d6746f895d7da4af2f921c0041725de4a45ada2",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000015",
+                    "path": "registers/artifact-work-status.v0.17.0.json",
+                    "source_commit": "20a2a81aa79f7c3c4ef7f808e43e75edb1e1fc3e",
+                    "blob": "9e16d665017708d0b1ac14d485f34faab62d147d",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000016",
+                    "path": "registers/artifact-work-status.v0.18.0.json",
+                    "source_commit": "ab2431707d2bb0a101ea51a676ce63ae29de46c6",
+                    "blob": "1676784936452e53b1e54bb2843f4eed01340efb",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000017",
+                    "path": "registers/artifact-work-status.v0.19.0.json",
+                    "source_commit": "9b2585e2804b2b7ab860c89b0c7b8e15556e2c5b",
+                    "blob": "66d8d2c66d1d3beb5be59ec44190d9cb47679843",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000018",
+                    "path": "registers/artifact-work-status.v0.20.0.json",
+                    "source_commit": "e9d69faf7e77dd4bb7acb29b8ecfd997addb3f12",
+                    "blob": "6ffb96d8cb09fdd929580d18a329eaa6ec10b150",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000019",
+                    "path": "registers/artifact-work-status.v0.21.0.json",
+                    "source_commit": "14ed5cff11fe13c0fe68a2be137f97675b95e157",
+                    "blob": "3d2a5f57c6604ccee959874af7cbbb84cc5437fd",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000020",
+                    "path": "registers/artifact-work-status.v0.22.0.json",
+                    "source_commit": "4ff4add104063598e617cebdd538e60665af0f80",
+                    "blob": "d01917de353d9063d9cffb3f074cf831a8738926",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000021",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "9795b2fb4ab0ef9fc825696d12fa25e61d71f7e2",
+                    "blob": "665a0110708718f8c52ace1ef1d1896324f4d009",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000022",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "9b3e3412c8b16e23b70c1b067c8bbfe64893b7e9",
+                    "blob": "1ad47394a86e0dc53fb9ff4763499b9054f529f1",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000023",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "62ad68d3ded02017ef0822cb53bd497660f96623",
+                    "blob": "135548fbf1c6b4c8fcefc338ebdc2ec977b359a7",
                     "status": "RECOVERED_LATER_COMMIT"
                   }
                 ],
