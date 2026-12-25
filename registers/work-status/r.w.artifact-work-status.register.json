@@ -1,5 +1,5 @@
 {
-  "version": "0.104.0",
+  "version": "0.105.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.103.0",
+  "previous_version": "0.104.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19385,9 +19385,9 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.106.0",
-      "blob_sha": "13c3deb5c3ffdc36a16a51c1ef36f2eca7da110e",
-      "commit": "7f5758c385c5149a16e87569093243d169ae28fb",
+      "version": "0.109.0",
+      "blob_sha": "dc8b5d47b2debff2cbdaf4482129676458077335",
+      "commit": "1f1274a3176646cf7cd0eeb2789f9a474ef073a5",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
         "EXEC-000047",
@@ -19426,15 +19426,21 @@
         "EXEC-000080",
         "EXEC-000081",
         "EXEC-000082",
-        "EXEC-000083"
+        "EXEC-000083",
+        "EXEC-000084",
+        "EXEC-000085",
+        "EXEC-000086",
+        "EXEC-000087",
+        "EXEC-000088",
+        "EXEC-000089"
       ],
       "status_counts": {
         "PARCIAL": 7,
         "MERGED": 13,
-        "PLANEJADO": 17
+        "PLANEJADO": 23
       },
-      "declared_remaining": 28,
-      "remaining_reconciliation": "EXEC-000073: reconcile historical counter",
+      "declared_remaining": 34,
+      "remaining_reconciliation": "EXEC-000073",
       "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
       "automation_authorization": {
         "status": "CONDICIONAL_NAO_ATIVADA",
@@ -19448,6 +19454,14 @@
           "EXEC-000083"
         ],
         "write_enabled": false
+      },
+      "document_review_ref": "document_review_queue",
+      "nonblocking_policy": {
+        "homologation_blocks_preparation": false,
+        "homologation_blocks_formal_acceptance": true,
+        "technical_dependencies_required": true,
+        "real_evidence_required": true,
+        "security_gates_required": true
       }
     },
     "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
