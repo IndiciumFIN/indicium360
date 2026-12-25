@@ -278,6 +278,56 @@ def automation_inventory(root):
             'functional_coverage_inferred': False}
 
 
+def aut03_inventory(root, controls):
+    """Discovery only: reuse the control inventory and inspect the complete tracked tree."""
+    import ast
+    root = Path(root)
+    entries = git(root, 'ls-tree', '-r', '-z', 'HEAD')[1].split('\0')
+    components, interfaces, contracts, names = [], [], [], []
+    control_paths = {row['path'] for row in controls['controls']}
+    for entry in entries:
+        if not entry:
+            continue
+        meta, name = entry.split('\t', 1)
+        mode, kind, oid = meta.split()
+        path = root / name
+        components.append({'path': name, 'mode': mode, 'kind': kind, 'git_oid': oid,
+                           'component': name.split('/')[0], 'existing_control': name in control_paths})
+        if any(c.isspace() for c in name) or name != name.lower():
+            names.append({'path': name, 'status': 'REVIEW_NAMING_POLICY'})
+        if kind != 'blob' or mode == '120000' or path.is_symlink() or not path.is_file():
+            continue
+        if path.suffix == '.py':
+            try:
+                tree = ast.parse(path.read_bytes(), filename=name)
+            except (SyntaxError, ValueError):
+                interfaces.append({'path': name, 'status': 'PARSE_ERROR'})
+                continue
+            for node in tree.body:
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    interfaces.append({'path': name, 'symbol': node.name,
+                                       'signature': ast.unparse(node.args),
+                                       'returns': ast.unparse(node.returns) if node.returns else None})
+        if path.suffix == '.json' and any(t in name.lower() for t in ('schema', 'contract')):
+            try:
+                doc = json.loads(path.read_bytes())
+                contracts.append({'path': name, 'status': 'PARSED',
+                                  'schema_id': doc.get('$id') if isinstance(doc, dict) else None,
+                                  'dialect': doc.get('$schema') if isinstance(doc, dict) else None})
+            except (ValueError, UnicodeError):
+                contracts.append({'path': name, 'status': 'PARSE_ERROR'})
+    return {'source_commit': git(root, 'rev-parse', 'HEAD')[1].strip(),
+            'scope': 'ALL_TRACKED_TREE_ENTRIES', 'components': components,
+            'interfaces': interfaces, 'contracts': contracts, 'naming_observations': names,
+            'existing_control_count': len(control_paths),
+            'activities': {'AUT-03.01': 'INVENTORY_CANDIDATE',
+                           'AUT-03.02': 'STATIC_PYTHON_DISCOVERY_ONLY',
+                           'AUT-03.03': 'JSON_CONTRACT_DISCOVERY_ONLY',
+                           'AUT-03.04': 'POLICY_RECONCILIATION_REQUIRED',
+                           'AUT-03.05': 'COMPATIBILITY_EVIDENCE_REQUIRED'},
+            'formal_closure': False, 'canonical_writeback': False}
+
+
 def reconcile_controls(root, ledger):
     """Reuse canonical guarded proposals; never infer approval or publish changes."""
     from tools.execution.orchestrator import (
@@ -323,7 +373,9 @@ def execute(m02, output):
     def save(name, document):
         (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
-    save('automation-inventory.json', automation_inventory(ROOT))
+    controls = automation_inventory(ROOT)
+    save('automation-inventory.json', controls)
+    save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     modules = {}
     matrix, modules['M01'] = m01_requirements(ROOT, ledger)
