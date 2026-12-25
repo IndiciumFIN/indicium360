@@ -1,5 +1,5 @@
 {
-  "version": "0.36.0",
+  "version": "0.37.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -444,6 +444,28 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores."
+    },
+    {
+      "id": "EXEC-000037",
+      "activity": "Regressão do vocabulário e distinção de autorização por etapa",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "5db726afedb8be904d5d9a84a7e4b52baffbf0eb",
+      "assessment_commit": "4e81ac26b9045a77760c47c001cbc8fb105e5614",
+      "prior_ci": {
+        "execution_id": "EXEC-000036",
+        "run_id": 51701877735,
+        "conclusion": "success"
+      },
+      "vocabulary_tests": {
+        "decision": "EXTEND",
+        "test_commit": "93fdec6a0dc3ac4d908c3d11b3e44b7c865821ad",
+        "additional_methods": 2,
+        "additional_subcases": 6,
+        "scope": "Distinguir vocabulário inválido de estado reconhecido mas não autorizado na aprovação humana.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles."
     }
   ]
 }
