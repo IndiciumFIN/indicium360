@@ -1,5 +1,5 @@
 {
-  "version": "0.89.0",
+  "version": "0.90.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.88.0",
+  "previous_version": "0.89.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19110,6 +19110,65 @@
         "Missing references do not prove missing controls"
       ],
       "next": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
+    },
+    "parallel_contract_normative_path_audit": {
+      "findings": [
+        {
+          "execution_id": "EXEC-000051",
+          "status": "PARCIAL",
+          "activity": "Inventory existing contracts and metamodel",
+          "evidence": [
+            "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+            "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+            "efx/products/python/finance_python_command.schema.json",
+            "efx-audit-catalog/products/python/finance_python_command.schema.json"
+          ],
+          "next": "Compare contract semantics, dictionary coverage and existing validators against pinned source",
+          "limitations": "Path discovery only; no semantic approval"
+        },
+        {
+          "execution_id": "EXEC-000057",
+          "status": "PARCIAL",
+          "activity": "Inventory existing source and evidence registers",
+          "evidence": [
+            "efx/gestao/registros/fontes.json",
+            "efx/gestao/registros/g2_fontes.json",
+            "efx/products/shortcuts/sources.json",
+            "efx/products/shortcuts/evidence.json",
+            "efx-audit-catalog/gestao/registros/fontes.json",
+            "efx-audit-catalog/gestao/registros/g2_fontes.json",
+            "efx-audit-catalog/products/shortcuts/sources.json",
+            "efx-audit-catalog/products/shortcuts/evidence.json"
+          ],
+          "next": "Reconcile official source URLs, licensing, applicability and duplicate source records",
+          "limitations": "No external source or licensing verification yet"
+        },
+        {
+          "execution_id": "EXEC-000058",
+          "status": "PARCIAL",
+          "activity": "Audit case-insensitive path identity",
+          "evidence": [
+            "teste/Index.html",
+            "teste/index.html"
+          ],
+          "total": 507,
+          "unique_exact": 507,
+          "unique_casefold": 506,
+          "next": "Compare source blobs and references; resolve collision without data loss",
+          "limitations": "No file renamed or deleted"
+        }
+      ],
+      "ci": {
+        "run": 51712557135,
+        "jobs": [
+          159859913861,
+          159859998602,
+          159860078366
+        ],
+        "tests": 78,
+        "status": "PASS_CANDIDATE",
+        "approval": "NOT_INFERRED"
+      }
     }
   }
 }
