@@ -715,6 +715,76 @@ def run_checks():
                         "diagnostic_only":True,"reused_checks":list(sources),
                         "observed_checks":sorted(observed),"normative_semantics_verified":False,
                         "formal_closure":False})
+    # Remaining diagnostic probes: exercise existing guards, never manufacture approval.
+    import hashlib
+    def probe(eid, fn):
+        try:
+            evidence = fn()
+            results.append({"execution":eid,"returncode":0,"diagnostic_only":True,
+                            "evidence":evidence,"formal_closure":False})
+        except Exception as exc:
+            results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
+    def reject(fn, expected):
+        try:
+            fn()
+        except ValueError as exc:
+            if expected in str(exc):
+                return expected
+            raise
+        raise ValueError("NEGATIVE_TEST_ACCEPTED:" + expected)
+    def functional_probe():
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "synthetic.txt"
+            target.write_bytes(b"synthetic validator fixture")
+            row = {"id":"fixture","executor":"fixture","build":"fixture","observed":"fixture",
+                   "file":target.name,"sha256":digest_bytes(target.read_bytes()),"status":"PASSOU"}
+            positive = validate_functional_evidence_batch(["fixture"], [row], folder)
+            negative = reject(lambda: validate_functional_evidence_batch(["fixture"], [{**row,"sha256":"0"*64}], folder), "EVIDENCE_HASH_MISMATCH")
+            return {"synthetic_positive":positive,"synthetic_negative":negative,"native_excel_verified":False}
+    probe("EXEC-000064", functional_probe)
+    def review_probe():
+        row = {"reviewer":"fixture-reviewer","decision":"HOLD","evidence":"synthetic"}
+        return {"structural":validate_candidate_review_structure(row, ["fixture-executor"]),
+                "self_review_rejected":reject(lambda: validate_candidate_review_structure(row, ["FIXTURE-REVIEWER"]), "REVIEWER_NOT_INDEPENDENT"),
+                "invalid_decision_rejected":reject(lambda: validate_candidate_review_structure({**row,"decision":"INVALID"}, []), "INVALID_REVIEW_DECISION"),
+                "authentication_verified":False,"actual_independence_verified":False}
+    review = {}
+    def shared_review():
+        if not review:
+            review.update(review_probe())
+        return review
+    for eid in ("EXEC-000078","EXEC-000079","EXEC-000080"):
+        probe(eid, shared_review)
+    def publication_probe():
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = REGISTER_POINTERS[0][0]
+            target = root / path
+            target.parent.mkdir(parents=True)
+            target.write_bytes(b"synthetic publication fixture")
+            batch = {"files":[{"path":path,"output_sha256":digest_bytes(target.read_bytes())}]}
+            positive = verify_published_batch(root, batch)
+            target.write_bytes(b"tampered fixture")
+            negative = reject(lambda: verify_published_batch(root, batch), "POST_PUBLICATION_HASH_MISMATCH")
+            scope = reject(lambda: verify_published_batch(root, {"files":[{"path":"outside.json","output_sha256":"0"*64}]}), "INVALID_PUBLICATION_SCOPE")
+            return {"synthetic_positive":positive,"tampering_rejected":negative,"scope_rejected":scope,"remote_publication_verified":False}
+    probe("EXEC-000082", publication_probe)
+    probe("EXEC-000083", lambda: {"review":shared_review(),"publication":publication_probe(),"security_suite_complete":False})
+    def normative_probe():
+        raw = subprocess.check_output(["git","ls-files","-z"], cwd=ROOT)
+        paths = sorted(p.decode("utf-8","surrogateescape") for p in raw.split(bytes([0])) if p)
+        candidates = [p for p in paths if any(t in p.casefold() for t in ("normativ","normative","reg-30","metamodel","metamodelo"))]
+        return {"candidate_paths":candidates,"candidate_count":len(candidates),
+                "qualification_mapping":plan.get("qualification_mapping",[]),
+                "official_sources_verified":False,"proposal_reconciliation_verified":False,
+                "applicability_verified":False,"validity_verified":False}
+    normative = {}
+    def shared_normative():
+        if not normative:
+            normative.update(normative_probe())
+        return normative
+    for eid in ("EXEC-000084","EXEC-000086"):
+        probe(eid, shared_normative)
     covered = {r["execution"] for r in results}
     # A passing diagnostic is not evidence of completed automation.
     missing = sorted(open_ids - covered)
