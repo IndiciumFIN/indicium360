@@ -39,10 +39,27 @@ def resolve_dependency_impact(old_graph, old_digests, new_graph, new_digests):
             'graph_completeness_verified':False}
 
 
+def execution_plan(impact):
+    """Propose test groups without granting authority to skip any gate."""
+    paths = impact.get('changed_paths', [])
+    groups = [
+        {'id':'repository-regression','command':['python3','-B','-m','unittest','discover','-s','tools/m02'],
+         'candidate_priority':0 if any(p.startswith('tools/m02/') for p in paths) else 1},
+        {'id':'program-regression','command':['python3','-B','-m','unittest','discover','-s','tools/program'],
+         'candidate_priority':0 if any(p.startswith(('tools/program/','validators/')) for p in paths) else 1},
+    ]
+    return {'mode':'SHADOW','required_execution':'FULL',
+            'test_groups':sorted(groups,key=lambda g:(g['candidate_priority'],g['id'])),
+            'skip_authorized':False,'kernel_gate_authority_verified':False,
+            'coverage_equivalence_verified':False}
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('base')
     parser.add_argument('head')
     parser.add_argument('output')
     args=parser.parse_args()
-    Path(args.output).write_text(json.dumps(plan(args.base,args.head),indent=2)+'\n')
+    impact = plan(args.base,args.head)
+    impact['execution_plan'] = execution_plan(impact)
+    Path(args.output).write_text(json.dumps(impact,indent=2)+'\n')
