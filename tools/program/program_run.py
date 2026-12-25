@@ -158,7 +158,7 @@ def m08_dossiers(output, direct, planned, ledger_version, commit):
     folder = output / 'dossiers'
     folder.mkdir()
     gaps = Counter()
-    expected = sorted(set(direct) | set(planned))
+    expected = sorted(set(direct) | set(planned) | {exec_id(n) for n in range(1, 98)})
     for key in expected:
         entry, item = direct.get(key, {}), planned.get(key, {})
         check = entry.get('formal_closure_check') or item.get('formal_closure_check') or {}
