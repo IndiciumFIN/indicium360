@@ -4,9 +4,9 @@ from validators.validate_registers import validate
 
 class ApprovalLocalizationTests(unittest.TestCase):
     def check(self, human, approval):
-        inventory = {"commit":"source","entries":[{"path":"a","sha":"blob","type":"blob"}]}
-        status = {"source_commit":"source","stages":["human_approval"],"artifacts":[{"path":"a","blob_sha":"blob","pilot_ref":"p","semantic_candidate":"type","stages":{"human_approval":human}}]}
-        pilots = {"source_commit":"source","pilots":[{"id":"p","type":"type","source_count":1,"approval":approval}]}
+        inventory = {"commit":"a"*40,"entries":[{"path":"a","sha":"b"*40,"type":"blob"}]}
+        status = {"source_commit":"a"*40,"stages":["human_approval"],"artifacts":[{"path":"a","blob_sha":"b"*40,"pilot_ref":"p","semantic_candidate":"type","stages":{"human_approval":human}}]}
+        pilots = {"source_commit":"a"*40,"pilots":[{"id":"p","type":"type","source_count":1,"approval":approval}]}
         return validate(inventory,status,pilots)
 
     def test_pending_legacy_and_portuguese(self):
