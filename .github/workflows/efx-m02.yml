@@ -256,7 +256,15 @@ jobs:
               remote('push','origin',commit+':'+ref)
               if remote('ls-remote','origin',ref).split()[0] != commit:
                   raise SystemExit('POST_PUBLICATION_HEAD_MISMATCH')
-              proof.update(publication='PUBLISHED', published_commit=commit)
+              remote('fetch','--no-tags','origin',ref)
+              if git('rev-parse','FETCH_HEAD') != commit or git('rev-parse',commit+'^{tree}') != proof['tree']:
+                  raise SystemExit('POST_PUBLICATION_TREE_MISMATCH')
+              for item in proof['files']:
+                  raw = subprocess.check_output(['git','show',commit+':'+item['path']])
+                  if hashlib.sha256(raw).hexdigest() != item['sha256']:
+                      raise SystemExit('POST_PUBLICATION_FILE_MISMATCH')
+              proof.update(publication='PUBLISHED', published_commit=commit,
+                           remote_tree_verified=True, remote_files_verified=len(paths))
           else:
               proof.update(publication='NO_CHANGES')
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
