@@ -126,6 +126,36 @@ jobs:
           (root / 'executor-discovery-batches.json').write_text(json.dumps(output, indent=2)+chr(10))
           print(json.dumps({k:v for k,v in output.items() if k != 'batches'}))
           PY
+      - name: Reconcile deterministic execution queue and ledger counters
+        run: |
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          from tools.execution.orchestrator import reconciliation_diagnostics, candidate_remaining_patch, dependency_diagnostics
+          root = Path(os.environ['RUNNER_TEMP']) / 'program'
+          ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan', {}).get('items')][-1]
+          coverage = json.loads((root / 'macrolot-coverage.json').read_text())
+          discovery = json.loads((root / 'executor-discovery-batches.json').read_text())
+          if any(d['source_commit'] != os.environ['GITHUB_SHA'] or d['ledger_version'] != ledger['version'] for d in (coverage, discovery)):
+              raise SystemExit('QUEUE_INPUT_IDENTITY_MISMATCH')
+          diag = reconciliation_diagnostics(ledger, plan)
+          deps = dependency_diagnostics(ledger, plan)
+          patch = candidate_remaining_patch(plan, diag)
+          rows = []
+          for lot, activities in sorted(coverage['macrolots'].items()):
+              for activity in activities:
+                  rows.append({'id': activity['id'], 'macrolot': lot,
+                               'status': activity['status'], 'closure_authorized': False})
+          if len(rows) != diag['open_by_status'] or len({r['id'] for r in rows}) != len(rows):
+              raise SystemExit('QUEUE_COVERAGE_MISMATCH')
+          output = {'source_commit': os.environ['GITHUB_SHA'], 'ledger_version': ledger['version'],
+                    'counter_reconciliation': diag, 'guarded_counter_patch': patch,
+                    'dependency_diagnostics': deps, 'batches': [rows[i:i+5] for i in range(0,len(rows),5)],
+                    'execution_mode': 'DETERMINISTIC_CANDIDATE_ONLY', 'publication_authorized': False}
+          (root / 'deterministic-execution-queue.json').write_text(json.dumps(output, indent=2)+chr(10))
+          print(json.dumps({'open':len(rows),'batches':len(output['batches']),'counter_delta':diag['remaining_delta'],'patch_status':patch['status']}))
+          PY
       - name: Publish execution metrics and control summary
         if: always()
         run: |
