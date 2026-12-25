@@ -119,3 +119,47 @@ class CandidateIntegrationTests(unittest.TestCase):
         self.assertEqual(result["core"], 38)
         self.assertEqual(result["modes"], 3)
         self.assertEqual(result["status"], "CANDIDATE_CHECK_PASS_NOT_CERTIFIED")
+
+
+class ReconciliationRegressionTests(unittest.TestCase):
+    def test_reconciliation_is_idempotent(self):
+        import json
+        from tools.execution.orchestrator import REGISTER_POINTERS, register_candidates, validate_register_candidate
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for path, keys in REGISTER_POINTERS:
+                obj = {"remaining": {"declared": 34, "open_by_status": 30, "delta": 4, "resolution": "EXEC-000073"}}
+                for key in reversed(keys):
+                    obj = {key: obj}
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(obj), encoding="utf-8")
+            diagnostics = {"status_counts": {"PARCIAL": 14, "PLANEJADO": 24, "MERGED": 13},
+                           "open_by_status": 38, "declared_remaining": 42}
+            ledger = {"version": "0.135.0"}
+            first = register_candidates(root, ledger, {}, diagnostics)
+            for proposal in first:
+                target = root / proposal["path"]
+                result = validate_register_candidate(target.read_bytes(), proposal)
+                target.write_text(json.dumps(result), encoding="utf-8")
+            second = register_candidates(root, ledger, {}, diagnostics)
+            self.assertTrue(all(not p["operations"] for p in second))
+
+    def test_remaining_metadata_and_arithmetic_guard(self):
+        import json
+        from tools.execution.orchestrator import REGISTER_POINTERS, validate_register_candidate, digest_bytes
+        path, keys = REGISTER_POINTERS[2]
+        old = {"declared": 42, "open_by_status": 38, "delta": 4, "resolution": "EXEC-000073"}
+        obj = {"remaining": old}
+        for key in reversed(keys):
+            obj = {key: obj}
+        raw = json.dumps(obj).encode()
+        pointer = "/" + "/".join(keys) + "/remaining"
+        for new, error in [(dict(old, resolution="other"), "UNAUTHORIZED_REMAINING_METADATA"),
+                           (dict(old, delta=0), "INVALID_REMAINING_COUNTERS"),
+                           (dict(old, declared=True), "INVALID_REMAINING_COUNTERS")]:
+            proposal = {"path": path, "input_sha256": digest_bytes(raw), "operations": [
+                {"op": "test", "path": pointer, "value": old},
+                {"op": "replace", "path": pointer, "value": new}]}
+            with self.assertRaisesRegex(ValueError, error):
+                validate_register_candidate(raw, proposal)
