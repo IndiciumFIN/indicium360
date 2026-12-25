@@ -120,6 +120,24 @@ REGISTER_POINTERS = (
     ("audit/au.r.control-reuse-assessment.report.json", ("active_plan_reconciliation",)),
 )
 
+def active_ledger_identity(root, ledger):
+    """Resolve the committed Ledger content without binding to moving HEAD."""
+    root = Path(root)
+    relative = LEDGER.relative_to(ROOT).as_posix()
+    raw = (root / relative).read_bytes()
+    if json.loads(raw) != ledger:
+        raise ValueError("LEDGER_CONTENT_MISMATCH")
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root).strip()
+    blob = git("rev-parse", "HEAD:" + relative).decode("ascii")
+    if git("hash-object", "--", relative).decode("ascii") != blob:
+        raise ValueError("UNCOMMITTED_LEDGER_CONTENT")
+    commit = git("log", "-1", "--format=%H", "HEAD", "--", relative).decode("ascii")
+    if git("rev-parse", commit + ":" + relative).decode("ascii") != blob:
+        raise ValueError("LEDGER_COMMIT_BLOB_MISMATCH")
+    return {"commit": commit, "blob_sha": blob, "version": ledger["version"]}
+
+
 def register_candidates(root, ledger, plan, diagnostics):
     """Produce guarded field-level proposals for existing derived pointers."""
     proposals = []
