@@ -1,5 +1,5 @@
 {
-  "version": "0.24.0",
+  "version": "0.25.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,18 +1042,12 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências.",
+    "next_action": "Concluir EXEC-000048: verificar cobertura posterior de 001–002 e escopo funcional de 003–015.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000046",
-      "run_id": 51703508968,
-      "conclusion": "success",
-      "jobs": [
-        159830303326,
-        159830386179
-      ],
-      "metamodel_step": 5,
-      "scope": "Contratos de primeiro nível da origem fixada"
+      "execution_id": "EXEC-000047",
+      "run_id": 51703652405,
+      "conclusion": "success"
     },
     "dictionary_discovery": {
       "scope": "MAIN-INVENTORY.json (inventário de origem, não árvore atual da branch)",
@@ -1199,7 +1193,13 @@
         {
           "id": "EXEC-000048",
           "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
-          "status": "PLANEJADO"
+          "status": "PARCIAL",
+          "evidence": {
+            "reviewed": 15,
+            "direct_ci_success": 13,
+            "no_direct_ci": 2,
+            "scope": "Reconciliação de CI direta; fechamento funcional não inferido."
+          }
         },
         {
           "id": "EXEC-000049",
@@ -1273,6 +1273,113 @@
         }
       ],
       "remaining": 15
-    }
+    },
+    "historical_reconciliation": [
+      {
+        "id": "EXEC-000001",
+        "run_id": null,
+        "ci_status": "SEM_CI_DIRETA",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Verificar cobertura posterior dos testes e validador M01."
+      },
+      {
+        "id": "EXEC-000002",
+        "run_id": null,
+        "ci_status": "SEM_CI_DIRETA",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Verificar cobertura posterior dos testes e validador M01."
+      },
+      {
+        "id": "EXEC-000003",
+        "run_id": 51692904573,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000004",
+        "run_id": 51693117509,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000005",
+        "run_id": 51693254151,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000006",
+        "run_id": 51693421191,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000007",
+        "run_id": 51693512440,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000008",
+        "run_id": 51693597042,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000009",
+        "run_id": 51693699946,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000010",
+        "run_id": 51693813064,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000011",
+        "run_id": 51693915054,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000012",
+        "run_id": 51694023220,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000013",
+        "run_id": 51694107864,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000014",
+        "run_id": 51694230890,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      {
+        "id": "EXEC-000015",
+        "run_id": 51694422420,
+        "ci_status": "APROVADO",
+        "closure": "NAO_INFERIDA",
+        "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      }
+    ]
   }
 }
