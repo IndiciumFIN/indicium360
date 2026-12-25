@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores.",
+    "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000035",
-      "run_id": 51701743307,
+      "execution_id": "EXEC-000036",
+      "run_id": 51701877735,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1110,6 +1110,14 @@
         "PARTIAL": "PARCIAL"
       },
       "scope": "Vocabulário candidato global; não constitui domínio definitivo por etapa.",
+      "validation": "PENDING_CI"
+    },
+    "vocabulary_tests": {
+      "decision": "EXTEND",
+      "test_commit": "93fdec6a0dc3ac4d908c3d11b3e44b7c865821ad",
+      "additional_methods": 2,
+      "additional_subcases": 6,
+      "scope": "Distinguir vocabulário inválido de estado reconhecido mas não autorizado na aprovação humana.",
       "validation": "PENDING_CI"
     }
   }
