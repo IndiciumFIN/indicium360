@@ -73,3 +73,16 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(observed,expected)
         with self.assertRaisesRegex(ValueError,'NOT_COMMIT'):
             files(self.p,candidate['tree'])
+
+    def test_stage_reconciliation_never_inherits_approval(self):
+        from consolidation_ci import stage_reconciliation
+        stages=['inventory','classification','content_review','pilot_mapping',
+                'normative_mapping','contract_validation','technical_completion','human_approval']
+        row={'path':'same','blob_sha':'old','stages':{s:'DONE' for s in stages}}
+        register={'stages':stages,'artifacts':[row,dict(row,path='duplicate'),dict(row,path='duplicate')]}
+        result=stage_reconciliation(register,{('same','old'),('same','new'),('new','new'),('duplicate','old')})
+        self.assertEqual(result['identity_counts'],{'EXACT':1,'CHANGED':1,'NEW':1,'DUPLICATE':1})
+        self.assertEqual(len(result['stage_counts']),8)
+        for item in result['rows']:
+            self.assertTrue(all(not s['reuse_authorized'] for s in item['stages'].values()))
+        self.assertFalse(result['canonical_mutation'])
