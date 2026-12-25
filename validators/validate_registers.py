@@ -95,7 +95,7 @@ def validate(inventory, status, pilots):
                 errors.append("DUPLICATE_INVENTORY_PATH:" + path)
         for x in blobs:
             p = x["path"]
-            if not p or "\\" in p or any(c in ("", ".", "..") for c in p.split("/")):
+            if not p or "\x00" in p or "\\" in p or any(c in ("", ".", "..") for c in p.split("/")):
                 errors.append("INVALID_INVENTORY_PATH:" + p)
             if not re.fullmatch(r"[0-9a-f]{40}", x["sha"]):
                 errors.append("INVALID_BLOB_SHA:" + p)
@@ -103,6 +103,17 @@ def validate(inventory, status, pilots):
         return ["INVALID_REGISTER:" + str(exc)]
     if errors:
         return sorted(set(errors))
+    # Reject malformed downstream rows before constructing indexes.
+    if not isinstance(status.get("stages"), list) or not all(isinstance(x, str) for x in status["stages"]):
+        return ["INVALID_STATUS_STAGES"]
+    for row in status["artifacts"]:
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in ("path", "blob_sha", "pilot_ref", "semantic_candidate")) or not isinstance(row.get("stages"), dict):
+            return ["INVALID_ARTIFACT_ROW"]
+    for row in pilots["pilots"]:
+        if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in ("id", "type", "approval")) or type(row.get("source_count")) is not int or row["source_count"] < 0:
+            return ["INVALID_PILOT_ROW"]
+    if not isinstance(status.get("source_commit"), str) or not isinstance(pilots.get("source_commit"), str):
+        return ["INVALID_SOURCE_COMMIT_REFERENCE"]
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
     rows = status["artifacts"]
     actual = {x["path"]: x["blob_sha"] for x in rows}
