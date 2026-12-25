@@ -49,7 +49,16 @@ jobs:
           rows = []
           for directory in ('m02', 'consolidation', 'program'):
               base = root / directory
-              for path in sorted(base.glob('*')):
+              candidates = list(base.glob('*'))
+              if directory == 'program':
+                  candidates += list((base / 'dossiers').glob('*.md'))
+              if directory == 'consolidation':
+                  candidates = list(base.rglob('*'))
+              for path in sorted(set(candidates)):
+                  if any(parent.is_symlink() for parent in path.parents if parent != root):
+                      continue
+                  if any(part.startswith('.') for part in path.relative_to(root).parts):
+                      continue
                   if path.is_symlink() or not path.is_file():
                       continue
                   if directory != 'consolidation' and path.suffix not in ('.json', '.md', '.bundle'):
@@ -62,7 +71,7 @@ jobs:
           manifest = {'repository': os.environ['GITHUB_REPOSITORY'], 'commit': os.environ['GITHUB_SHA'],
                       'ref': os.environ['GITHUB_REF'], 'run_id': os.environ['GITHUB_RUN_ID'],
                       'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'files': rows,
-                      'scope': 'TOP_LEVEL_EVIDENCE', 'formal_approval': False}
+                      'scope': 'UPLOAD_EVIDENCE_AND_DOSSIERS', 'formal_approval': False}
           (root / 'efx-evidence-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
           PY
       - name: Preserve evidence and backup
