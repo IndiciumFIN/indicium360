@@ -1,5 +1,5 @@
 {
-  "version": "0.86.0",
+  "version": "0.87.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6180,7 +6180,7 @@
           {
             "id": "EXEC-000047",
             "activity": "Confirmar CI do metamodelo e reconciliar falhas",
-            "status": "CONCLUIDO",
+            "status": "PARCIAL",
             "evidence": {
               "execution_id": "EXEC-000046",
               "run_id": 51703508968,
@@ -6191,12 +6191,14 @@
               ],
               "metamodel_step": 5,
               "scope": "Contratos de primeiro nível da origem fixada"
-            }
+            },
+            "previous_status": "CONCLUIDO",
+            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained"
           },
           {
             "id": "EXEC-000048",
             "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
-            "status": "CONCLUIDO",
+            "status": "PARCIAL",
             "evidence": {
               "early": {
                 "run_id": 51692904573,
@@ -6217,18 +6219,22 @@
                 "mapping_errors": 0
               },
               "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
-            }
+            },
+            "previous_status": "CONCLUIDO",
+            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained"
           },
           {
             "id": "EXEC-000049",
             "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
-            "status": "CONCLUIDO",
+            "status": "PARCIAL",
             "evidence": {
               "reviewed": 30,
               "direct": 14,
               "prior_recorded": 16,
               "scope": "Reconciliação de evidências, não fechamento funcional."
-            }
+            },
+            "previous_status": "CONCLUIDO",
+            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained"
           },
           {
             "id": "EXEC-000050",
