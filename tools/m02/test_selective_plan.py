@@ -39,3 +39,26 @@ class PlanTests(unittest.TestCase):
         p=self.plan();p['rows'][0]['action']='CANDIDATE_ADD'
         with self.assertRaisesRegex(ValueError,'INVALID_OR_STALE_PLAN'):
             stage_additions(self.p,p,self.target,self.source)
+
+    def test_multibranch_identical_additions(self):
+        from consolidation_ci import consolidate_candidates
+        candidate=stage_additions(self.p,self.plan(),self.target,self.source)
+        result=consolidate_candidates(self.p,self.target,[dict(candidate,branch='a'),dict(candidate,branch='b')])
+        self.assertEqual(result['tree'],candidate['tree'])
+        self.assertEqual(result['accepted'][0]['origins'],['a','b'])
+        self.assertFalse(result['deletion_authorized'])
+    def test_multibranch_conflicting_additions(self):
+        from consolidation_ci import consolidate_candidates
+        first=stage_additions(self.p,self.plan(),self.target,self.source)
+        (self.p/'added').write_text('different')
+        other=self.commit()
+        second=stage_additions(self.p,propose(self.p,self.target,other),self.target,other)
+        result=consolidate_candidates(self.p,self.target,[dict(first,branch='a'),dict(second,branch='b')])
+        self.assertEqual(result['tree'],self.git('rev-parse',self.target+'^{tree}'))
+        self.assertEqual(result['conflicts'][0]['reason'],'DIVERGENT_ORIGINS')
+        self.assertEqual(result['accepted'],[])
+    def test_multibranch_reject_undeclared(self):
+        from consolidation_ci import consolidate_candidates
+        candidate=stage_additions(self.p,self.plan(),self.target,self.source)
+        with self.assertRaisesRegex(ValueError,'UNDECLARED_ADDITIONS'):
+            consolidate_candidates(self.p,self.target,[dict(candidate,branch='a',additions=[])])
