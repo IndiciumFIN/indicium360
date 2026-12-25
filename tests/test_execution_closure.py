@@ -132,3 +132,20 @@ class ExecutionClosureTests(unittest.TestCase):
         check["status"]="CONCLUIDO"
         check["audit_opinion"]={"execution_id":row["id"],"contract_version":"0.1.0","audited_commit":"a"*40,"executor_id":"executor","auditor_id":"auditor","criterion_ids":[c["id"] for c in check["criteria"]],"result":"PASS","evidence_refs":["proof"],"blocking_findings":[]}
         self.assertEqual(validate_audit_opinion(row),["AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:EXEC-000001"])
+
+    def test_preliminary_manifest_integrity(self):
+        import hashlib
+        from validators.validate_registers import validate_preliminary_manifest
+        raw=b'{"status":"PASS_CANDIDATE_RECONCILIATION","errors":[],"approval":"NOT_INFERRED"}'
+        m={"commit":"a"*40,"run_id":"1","run_attempt":"1","kind":"PRELIMINARY_NOT_INDEPENDENT","sha256":hashlib.sha256(raw).hexdigest()}
+        self.assertTrue(validate_preliminary_manifest(m,raw,"a"*40,"1","1"))
+        for altered in [raw+b" ",b"invalid"]:
+            self.assertFalse(validate_preliminary_manifest(m,altered,"a"*40,"1","1"))
+        for commit,run,attempt in [("b"*40,"1","1"),("a"*40,"2","1"),("a"*40,"1","2")]:
+            self.assertFalse(validate_preliminary_manifest(m,raw,commit,run,attempt))
+    def test_preliminary_manifest_rejects_false_approval(self):
+        import hashlib
+        from validators.validate_registers import validate_preliminary_manifest
+        for raw in [b'{"status":"PASS_CANDIDATE_RECONCILIATION","errors":["failure"],"approval":"NOT_INFERRED"}',b'{"status":"PASS_CANDIDATE_RECONCILIATION","errors":[],"approval":"APPROVED"}',b'[]',b'invalid']:
+            m={"commit":"a"*40,"run_id":"1","run_attempt":"1","kind":"PRELIMINARY_NOT_INDEPENDENT","sha256":hashlib.sha256(raw).hexdigest()}
+            self.assertFalse(validate_preliminary_manifest(m,raw,"a"*40,"1","1"))
