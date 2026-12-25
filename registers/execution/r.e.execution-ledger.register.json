@@ -1,5 +1,5 @@
 {
-  "version": "0.50.0",
+  "version": "0.51.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1812,6 +1812,236 @@
       ],
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições."
+    },
+    {
+      "id": "EXEC-000050",
+      "activity": "Revisão de seis workflows e identificação de pares idênticos",
+      "status": "PARCIAL",
+      "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
+      "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
+      "prior_ci": {
+        "execution_id": "EXEC-000049",
+        "run_id": 51704198761,
+        "conclusion": "success"
+      },
+      "completion_plan": {
+        "status": "PLANEJADO",
+        "estimate": true,
+        "scope": "Macrolotes candidatos, não execuções realizadas; contagens históricas a reconfirmar.",
+        "items": [
+          {
+            "id": "EXEC-000047",
+            "activity": "Confirmar CI do metamodelo e reconciliar falhas",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "execution_id": "EXEC-000046",
+              "run_id": 51703508968,
+              "conclusion": "success",
+              "jobs": [
+                159830303326,
+                159830386179
+              ],
+              "metamodel_step": 5,
+              "scope": "Contratos de primeiro nível da origem fixada"
+            }
+          },
+          {
+            "id": "EXEC-000048",
+            "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "early": {
+                "run_id": 51692904573,
+                "job_id": 159795449231,
+                "tests": 11,
+                "validator": "PASS_CANDIDATE_RECONCILIATION",
+                "covers": [
+                  "EXEC-000001",
+                  "EXEC-000002"
+                ]
+              },
+              "later": {
+                "run_id": 51694422420,
+                "job_id": 159800486316,
+                "tests": 37,
+                "fingerprints": 507,
+                "mismatches": 0,
+                "mapping_errors": 0
+              },
+              "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
+            }
+          },
+          {
+            "id": "EXEC-000049",
+            "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "reviewed": 30,
+              "direct": 14,
+              "prior_recorded": 16,
+              "scope": "Reconciliação de evidências, não fechamento funcional."
+            }
+          },
+          {
+            "id": "EXEC-000050",
+            "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
+            "status": "PARCIAL",
+            "evidence": {
+              "reviewed_this_execution": 6,
+              "reviewed_total": 28,
+              "pending": 112,
+              "identical_workflow_pairs": 2,
+              "existing_overlap_resolved": 0,
+              "reviews": [
+                [
+                  ".github/workflows/efx-integrity.yml",
+                  "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+                  "REUSE",
+                  "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+                ],
+                [
+                  "efx/.github/workflows/efx-register.yml",
+                  "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+                  "REUSE",
+                  "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+                ],
+                [
+                  "efx-audit-catalog/.github/workflows/atividades.yml",
+                  "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+                  "CONSOLIDATE_CANDIDATE",
+                  "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+                ],
+                [
+                  "efx-audit-catalog/.github/workflows/efx.yml",
+                  "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+                  "CONSOLIDATE_CANDIDATE",
+                  "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+                ],
+                [
+                  "efx/.github/workflows/atividades.yml",
+                  "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+                  "CONSOLIDATE_CANDIDATE",
+                  "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+                ],
+                [
+                  "efx/.github/workflows/efx.yml",
+                  "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+                  "CONSOLIDATE_CANDIDATE",
+                  "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+                ]
+              ]
+            }
+          },
+          {
+            "id": "EXEC-000051",
+            "activity": "Consolidar dicionário, contratos e consumidores de estados",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000052",
+            "activity": "Validar reabertura, identidade e transições com evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000053",
+            "activity": "Migrar estados para português e validar regressão",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000054",
+            "activity": "Validar instâncias e templates dos 507 artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000055",
+            "activity": "Validar precisão interna, semântica e evidências dos artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000056",
+            "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000057",
+            "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000058",
+            "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000059",
+            "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000060",
+            "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000061",
+            "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000062",
+            "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
+            "status": "PLANEJADO"
+          }
+        ],
+        "remaining": 13
+      },
+      "control_review": {
+        "reviewed_this_execution": 6,
+        "reviewed_total": 28,
+        "pending": 112,
+        "identical_workflow_pairs": 2,
+        "existing_overlap_resolved": 0,
+        "reviews": [
+          [
+            ".github/workflows/efx-integrity.yml",
+            "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+            "REUSE",
+            "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+          ],
+          [
+            "efx/.github/workflows/efx-register.yml",
+            "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+            "REUSE",
+            "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+          ],
+          [
+            "efx-audit-catalog/.github/workflows/atividades.yml",
+            "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+            "CONSOLIDATE_CANDIDATE",
+            "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+          ],
+          [
+            "efx-audit-catalog/.github/workflows/efx.yml",
+            "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+            "CONSOLIDATE_CANDIDATE",
+            "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+          ],
+          [
+            "efx/.github/workflows/atividades.yml",
+            "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+            "CONSOLIDATE_CANDIDATE",
+            "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+          ],
+          [
+            "efx/.github/workflows/efx.yml",
+            "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+            "CONSOLIDATE_CANDIDATE",
+            "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+          ]
+        ]
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Continuar EXEC-000050: revisar 112 candidatos e testar quatro sobreposições existentes; reconciliar pares idênticos sem excluir arquivos."
     }
   ]
 }
