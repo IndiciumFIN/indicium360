@@ -112,3 +112,23 @@ class ExecutionClosureTests(unittest.TestCase):
         from validators.validate_registers import validate_execution_hierarchy
         plan=[{"id":"EXEC-000050","subactivities":[{"id":"EXEC-000050-A01","status":"PARCIAL","remaining_activities":[{"id":"EXEC-000050-A01-T01","status":"PENDENTE"}]}]}]
         self.assertEqual(validate_execution_hierarchy(plan,[]),[])
+
+    def test_audit_missing_blocks_closure(self):
+        from validators.validate_registers import validate_audit_opinion
+        row=fixture()["entries"][0]
+        row["formal_closure_check"]["status"]="CONCLUIDO"
+        self.assertIn("MISSING_AUDIT_OPINION:EXEC-000001",validate_audit_opinion(row))
+    def test_audit_conflict_and_coverage(self):
+        from validators.validate_registers import validate_audit_opinion
+        row=fixture()["entries"][0]
+        row["formal_closure_check"]["audit_opinion"]={"execution_id":row["id"],"contract_version":"0.1.0","audited_commit":"a"*40,"executor_id":"same","auditor_id":"same","criterion_ids":[],"result":"HOLD"}
+        errors=validate_audit_opinion(row)
+        self.assertIn("AUDIT_ROLE_CONFLICT:EXEC-000001",errors)
+        self.assertIn("AUDIT_COVERAGE_MISMATCH:EXEC-000001",errors)
+    def test_audit_pass_cannot_bypass_provenance(self):
+        from validators.validate_registers import validate_audit_opinion
+        row=fixture()["entries"][0]
+        check=row["formal_closure_check"]
+        check["status"]="CONCLUIDO"
+        check["audit_opinion"]={"execution_id":row["id"],"contract_version":"0.1.0","audited_commit":"a"*40,"executor_id":"executor","auditor_id":"auditor","criterion_ids":[c["id"] for c in check["criteria"]],"result":"PASS","evidence_refs":["proof"],"blocking_findings":[]}
+        self.assertEqual(validate_audit_opinion(row),["AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:EXEC-000001"])
