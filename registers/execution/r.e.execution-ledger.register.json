@@ -1,5 +1,5 @@
 {
-  "version": "0.108.0",
+  "version": "0.109.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11047,9 +11047,185 @@
               ],
               "closure_rule": "Evidências verificadas e critérios aplicáveis aprovados; não duplicar controles."
             }
+          },
+          {
+            "id": "EXEC-000088",
+            "activity": "Verificar SHA-256 dos bytes do catálogo Python e reconciliar expectativas de proveniência",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000069"
+            ],
+            "origin_ref": "Reauditoria EFX terceira rodada ACH-025",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000089",
+            "activity": "Validar restauração Git e namespace dos diretórios sem duplicar controles",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000069"
+            ],
+            "origin_ref": "Reauditoria EFX terceira rodada ACH-027",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
           }
         ],
-        "remaining": 32,
+        "remaining": 34,
         "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
         "automation_authorization": {
           "status": "CONDICIONAL_NAO_ATIVADA",
@@ -11250,7 +11426,118 @@
             }
           ],
           "reconciliation_ref": "EXEC-000084",
-          "policy": "Preservar escopos originais; criar nova EXEC para lacunas distintas após deduplicação; não importar numeração do anexo."
+          "policy": "Preservar escopos originais; criar nova EXEC para lacunas distintas após deduplicação; não importar numeração do anexo.",
+          "third_round": {
+            "source": "Markdown colado(20261225-033216).md",
+            "baseline": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+            "findings": [
+              {
+                "id": "ACH-019",
+                "candidate_refs": [
+                  "EXEC-000073",
+                  "EXEC-000074"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-020",
+                "candidate_refs": [
+                  "EXEC-000074"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-021",
+                "candidate_refs": [
+                  "EXEC-000074"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-022",
+                "candidate_refs": [
+                  "EXEC-000064",
+                  "EXEC-000067"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-023",
+                "candidate_refs": [
+                  "EXEC-000074"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-024",
+                "candidate_refs": [
+                  "EXEC-000064"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-025",
+                "candidate_refs": [
+                  "EXEC-000088"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-026",
+                "candidate_refs": [
+                  "EXEC-000064",
+                  "EXEC-000067"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              },
+              {
+                "id": "ACH-027",
+                "candidate_refs": [
+                  "EXEC-000089"
+                ],
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              }
+            ],
+            "activity_deltas": {
+              "technical": [
+                "A-E10-04",
+                "A-E12-04"
+              ],
+              "evidence": [
+                "A-E05-02",
+                "A-E05-03",
+                "A-E05-04",
+                "A-E06-01",
+                "A-E06-02",
+                "A-E07-01",
+                "A-E07-02",
+                "A-E07-03",
+                "A-E10-03",
+                "A-E11-02",
+                "A-E12-03"
+              ],
+              "homologation": [
+                "A-E05-05",
+                "A-E06-03",
+                "A-E07-04",
+                "A-E10-02",
+                "A-E10-05",
+                "A-E11-01",
+                "A-E12-02"
+              ],
+              "reported_completed": [
+                "A-E12-01"
+              ]
+            },
+            "policy": {
+              "homologation_blocks_preparation": false,
+              "homologation_blocks_formal_acceptance": true,
+              "technical_dependencies_required": true,
+              "real_evidence_required": true,
+              "security_gates_required": true
+            },
+            "status": "DOCUMENTARY_PENDING_VERIFICATION"
+          }
         }
       },
       "control_review": {
