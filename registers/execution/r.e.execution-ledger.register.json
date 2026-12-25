@@ -1,5 +1,5 @@
 {
-  "version": "0.110.0",
+  "version": "0.111.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9067,7 +9067,7 @@
           },
           {
             "id": "EXEC-000067",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "activity": "Automação e integridade contínua",
             "merged_from": [
               "EXEC-000059",
@@ -9162,6 +9162,24 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "implementation_checkpoint": {
+              "mode": "READ_ONLY_DIAGNOSTICS",
+              "files": [
+                "tools/execution/orchestrator.py",
+                ".github/workflows/pilot-candidate.yml"
+              ],
+              "commits": [
+                "bbd9c4e14d6c26e9643b979973c053e76577d466",
+                "201a2c01e26a417836140838f640c71bc43ded81"
+              ],
+              "handlers": [
+                "validators.validate_registers",
+                "validators.inventory_checkpoints",
+                "validators.lab_activity_mapping"
+              ],
+              "ci": "PENDENTE_VERIFICACAO",
+              "write_enabled": false
             }
           },
           {
