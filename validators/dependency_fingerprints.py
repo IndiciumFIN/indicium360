@@ -14,3 +14,31 @@ def fingerprint(stage, dependencies):
 
 def digest_bytes(content):
     return hashlib.sha256(content).hexdigest()
+
+
+def fingerprint_file(path):
+    """Hash an explicit regular file; never follow symbolic links."""
+    from pathlib import Path
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("INVALID_FILE")
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def detect_changes(old, new):
+    """Compare explicit SHA-256 manifests deterministically."""
+    for manifest in (old, new):
+        if not isinstance(manifest, dict):
+            raise ValueError("INVALID_MANIFEST")
+        for name, digest in manifest.items():
+            if not isinstance(name, str) or not name or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError("INVALID_DEPENDENCY")
+    return {
+        "added": sorted(new.keys() - old.keys()),
+        "removed": sorted(old.keys() - new.keys()),
+        "modified": sorted(k for k in old.keys() & new.keys() if old[k] != new[k]),
+    }
