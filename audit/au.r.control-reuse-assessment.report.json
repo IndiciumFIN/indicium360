@@ -1,5 +1,5 @@
 {
-  "version": "0.52.0",
+  "version": "0.53.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1360,6 +1360,28 @@
       "new_tests": 2,
       "total_closure_tests": 13,
       "verification": "PENDING_CI",
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_run": 51710206296,
+      "verified_jobs": [
+        159852306650,
+        159852393904
+      ],
+      "tests_passed": 62,
+      "validator_commit": "fa2c0e6b6b8a5b7dd5c5019892b6390362177005",
+      "test_commit": "da85f0f8dbc64ac317934077b024d7458d2cd0d5",
+      "new_tests": 3,
+      "total_closure_tests": 16,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "SHA256 verifies content integrity, not semantic sufficiency or provenance",
+        "Only local file evidence supported; CI/commit evidence adapters pending",
+        "Subactivity validation and auditor pending"
+      ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
   ],
