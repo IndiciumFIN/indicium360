@@ -1,5 +1,5 @@
 {
-  "version": "0.18.0",
+  "version": "0.19.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar testes e integrar comparação histórica ao fluxo CI com versão anterior verificável.",
+    "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000040",
-      "run_id": 51702699771,
+      "execution_id": "EXEC-000041",
+      "run_id": 51702863917,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1132,6 +1132,12 @@
       "validator_commit": "36c3fe2241f6fa55e312edb9b5ab20b774d340da",
       "test_commit": "6f3344c4b1b0a027aba353af98750bfdb8ef9955",
       "scope": "Função candidata de comparação por path/blob_sha; normaliza aliases e detecta regressão de CONCLUIDO. Ainda não chamada pelo fluxo principal; mudanças de identidade exigem política separada.",
+      "validation": "PENDING_CI"
+    },
+    "transition_ci": {
+      "decision": "EXTEND",
+      "workflow_commit": "c10c2403d498445346bfee912f85b7027ca1c7ac",
+      "scope": "CI candidata compara registro vigente com github.event.before no push, HEAD^ na execução manual; histórico completo; falha se base indisponível. Reutiliza validate_transitions.",
       "validation": "PENDING_CI"
     }
   }
