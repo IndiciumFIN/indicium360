@@ -1,5 +1,5 @@
 {
-  "version": "0.39.0",
+  "version": "0.40.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.38.0",
+  "previous_version": "0.39.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,19 +17906,19 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000037",
+      "execution_id": "EXEC-000038",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "4e81ac26b9045a77760c47c001cbc8fb105e5614",
+      "assessment_commit": "8b8352f090a3435ab09dae4f958d6dc69eb74d43",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles.",
+      "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000036",
-        "run_id": 51701877735,
+        "execution_id": "EXEC-000037",
+        "run_id": 51701998345,
         "conclusion": "success"
       },
       "historical_status_evidence": {
@@ -17983,6 +17983,13 @@
         "additional_methods": 2,
         "additional_subcases": 6,
         "scope": "Distinguir vocabulário inválido de estado reconhecido mas não autorizado na aprovação humana.",
+        "validation": "PENDING_CI"
+      },
+      "contextual_domain": {
+        "decision": "EXTEND",
+        "validator_commit": "332ac4ee416cdb8d29b28b06b2075b8c45bb5a51",
+        "test_commit": "8afc2d0b8d8e4326f15624204b296f8e0e686c07",
+        "scope": "Oito etapas reconhecidas; inventário e aprovação humana restritos; seis etapas mantêm vocabulário global provisório.",
         "validation": "PENDING_CI"
       }
     }
