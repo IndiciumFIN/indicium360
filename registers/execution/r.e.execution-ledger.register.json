@@ -1,5 +1,5 @@
 {
-  "version": "0.85.0",
+  "version": "0.86.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6456,18 +6456,19 @@
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
-                    "planned": 6,
-                    "completed": 4,
+                    "planned": 7,
+                    "completed": 5,
                     "pending": 2,
                     "completed_items": [
-                      "Confirm regression CI",
-                      "Identify trust configuration limitations",
-                      "Record acceptance and reconcile registers",
-                      "Document closure decision"
+                      "Identify exceptions",
+                      "Reopen preserving evidence",
+                      "Remove bypass",
+                      "Publish regression test",
+                      "Reconcile registers and document closure"
                     ],
                     "pending_items": [
-                      "Deploy authenticated auditor",
-                      "Verify branch protection"
+                      "Confirm CI",
+                      "Reconcile historical snapshots"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6709,12 +6710,21 @@
                 },
                 "historical_exception_checkpoint": {
                   "status": "PARCIAL",
-                  "ids": [
+                  "reopened": [
                     "EXEC-000047",
                     "EXEC-000048",
                     "EXEC-000049"
                   ],
-                  "next": "Remove validator exception and test; reconcile historical plan snapshots and verify CI"
+                  "ledger_commit": "9538c7a86f35d373b43291bf72e7e882936751f2",
+                  "validator_commit": "1d51b1ea9731096a08c9d7790d73b49b7873137b",
+                  "test_commit": "e689e9c99867635510d534369277c594bdcd148b",
+                  "new_tests": 1,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Historical plan snapshots and direct-entry subactivities not reconciled",
+                    "Auditor authentication and branch protection pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
                 }
               }
             ]
