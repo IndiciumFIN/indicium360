@@ -1,5 +1,5 @@
 {
-  "version": "0.66.0",
+  "version": "0.67.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1724,6 +1724,45 @@
         }
       ],
       "closure": "NAO_CONCLUIDO"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "MERGED",
+      "source_range": "EXEC-000050–EXEC-000062",
+      "successors": {
+        "EXEC-000063": [
+          50,
+          51,
+          52,
+          53
+        ],
+        "EXEC-000064": [
+          54,
+          55
+        ],
+        "EXEC-000065": [
+          56,
+          57
+        ],
+        "EXEC-000066": [
+          58
+        ],
+        "EXEC-000067": [
+          59,
+          60
+        ],
+        "EXEC-000068": [
+          61,
+          62
+        ]
+      },
+      "ledger_commit": "ee9474ab813b081a9036764bcfed891f0b9cda1d",
+      "validator_commit": "970a5a26007c4b08c57d32b0a655077ba8c139dc",
+      "test_commit": "f558744aaac61b33f4eaaf5a990094e8a0b418d2",
+      "closure": "NOT_INFERRED",
+      "verification": "PENDING_CI",
+      "limitations": "Successor formal closure blocked until inherited criteria gate is implemented; original records preserved by reference."
     }
   ],
   "overlap_findings": [
