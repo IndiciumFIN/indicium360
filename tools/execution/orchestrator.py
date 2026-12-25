@@ -221,6 +221,15 @@ def run_checks():
     results.append({"execution":"EXEC-000076","returncode":int(bool(gaps or duplicates or unknown)),
                     "diagnostics":{"open_count":len(open_ids),"mapped_open":len(open_ids & mapped.keys()),
                                    "unmapped":gaps,"duplicate_mappings":duplicates,"unknown":unknown}})
+    # Explicitly distinguish successful reconciliation diagnostics from closure.
+    if not any(r["execution"] == "EXEC-000073" for r in results):
+        results.append({"execution": "EXEC-000073",
+                        "returncode": int(bool(reconciliation["duplicate_execution_ids"] or
+                                               reconciliation["unknown_execution_refs"] or
+                                               reconciliation["unmapped_findings"])),
+                        "diagnostics": {"remaining_delta": reconciliation["remaining_delta"],
+                                        "candidate_patch": reconciliation["candidate_patch"],
+                                        "disposition": "REVIEW_REQUIRED" if reconciliation["remaining_delta"] else "NO_COUNTER_CHANGE"}})
     covered = {r["execution"] for r in results}
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
