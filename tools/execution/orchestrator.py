@@ -1,5 +1,7 @@
 """Read-only execution batch; no formal closure or publication authority."""
 import json
+import importlib.util
+import tempfile
 from collections import defaultdict
 from validators.dependency_fingerprints import digest_bytes
 import subprocess
@@ -17,18 +19,18 @@ CHECKS = (
 def inventory_diagnostics():
     """Compare pinned source and candidate trees without mutating either."""
     source = json.loads((ROOT / "MAIN-INVENTORY.json").read_text(encoding="utf-8"))["commit"]
-    def tree(ref):
-        raw = subprocess.check_output(["git", "ls-tree", "-rz", ref], cwd=ROOT)
-        rows = {}
-        for item in raw.split(b"\x00"):
-            if not item:
-                continue
-            meta, path = item.split(b"\t", 1)
-            mode, kind, sha = meta.decode("ascii").split()
-            if kind == "blob":
-                rows[path.decode("utf-8", errors="surrogateescape")] = sha
-        return rows
-    left, right = tree(source), tree("HEAD")
+    # Load the exact existing inventory implementation from the pinned source.
+    with tempfile.TemporaryDirectory() as temp:
+        script = Path(temp) / "current_position.py"
+        script.write_bytes(subprocess.check_output(
+            ["git", "show", source + ":efx/tools/normalizacao/current_position.py"], cwd=ROOT))
+        spec = importlib.util.spec_from_file_location("efx_pinned_position", script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        def tree(ref):
+            position = module.position(ROOT, ref, namespace="")
+            return {e["path"]: e["sha"] for e in position["entries"] if e["type"] == "blob"}
+        left, right = tree(source), tree("HEAD")
     groups = defaultdict(list)
     for label, rows in (("source", left), ("candidate", right)):
         for path, sha in rows.items():
@@ -60,6 +62,7 @@ def run_checks():
         inventory = inventory_diagnostics()
         results.append({"execution":"EXEC-000069","returncode":0,"diagnostics":inventory})
         results.append({"execution":"EXEC-000070","returncode":0,"diagnostics_ref":"EXEC-000069"})
+        results.append({"execution":"EXEC-000090","returncode":0,"diagnostics_ref":"EXEC-000069","implementation":"PINNED_CURRENT_POSITION"})
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
     covered = {r["execution"] for r in results}
