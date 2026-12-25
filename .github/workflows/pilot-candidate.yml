@@ -37,8 +37,10 @@ jobs:
         id: identity
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m validators.validate_registers > "$RUNNER_TEMP/audit-preliminary.json"
+          rc=0
+          python -m validators.validate_registers > "$RUNNER_TEMP/audit-preliminary.json" || rc=$?
           cat "$RUNNER_TEMP/audit-preliminary.json"
+          test "$rc" -eq 0
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
