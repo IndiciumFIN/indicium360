@@ -97,6 +97,34 @@ def register_candidates(root, ledger, plan, diagnostics):
         proposals.append({"path":path,"input_sha256":digest_bytes(raw),"operations":operations})
     return proposals
 
+def validate_register_candidate(raw, proposal):
+    """Apply only supported pointer operations in memory; reject stale input."""
+    if digest_bytes(raw) != proposal["input_sha256"]:
+        raise ValueError("STALE_INPUT")
+    obj = json.loads(raw)
+    allowed = dict(REGISTER_POINTERS)[proposal["path"]]
+    tested = set()
+    for op in proposal["operations"]:
+        parts = tuple(op["path"].strip("/").split("/"))
+        if parts[:-1] != allowed or parts[-1] not in {"status_counts", "version", "ledger_version"}:
+            raise ValueError("UNAUTHORIZED_FIELD")
+        parent = obj
+        for key in parts[:-1]:
+            parent = parent[key]
+        key = parts[-1]
+        if op["op"] == "test":
+            if key not in parent or parent[key] != op["value"]:
+                raise ValueError("PRECONDITION_FAILED")
+            tested.add(parts)
+        elif op["op"] == "replace" and parts in tested:
+            parent[key] = op["value"]
+            tested.remove(parts)
+        elif op["op"] == "add" and key not in parent:
+            parent[key] = op["value"]
+        else:
+            raise ValueError("UNSUPPORTED_OPERATION")
+    return obj
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -126,6 +154,7 @@ def run_checks():
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
     try:
         reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
+        reconciliation["candidate_validation"] = [{"path": p["path"], "result_sha256": digest_bytes(json.dumps(validate_register_candidate((ROOT / p["path"]).read_bytes(), p), sort_keys=True).encode())} for p in reconciliation["register_candidates"]]
     except (OSError, ValueError, KeyError, TypeError) as exc:
         results.append({"execution":"EXEC-000073","returncode":1,"stderr":str(exc)})
     from collections import Counter
