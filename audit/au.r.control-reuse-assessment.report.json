@@ -1,5 +1,5 @@
 {
-  "version": "0.70.0",
+  "version": "0.71.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1818,6 +1818,20 @@
         "Authenticate auditor",
         "Confirm new CI"
       ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "REUSE",
+      "run": 51714243408,
+      "jobs": [
+        159865342820,
+        159865448204,
+        159865561119
+      ],
+      "tests": 83,
+      "fingerprints": 507,
+      "verification": "PASS_CANDIDATE",
+      "closure": "NAO_CONCLUIDO"
     }
   ],
   "overlap_findings": [
