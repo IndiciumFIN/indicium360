@@ -1,5 +1,5 @@
 {
-  "version": "0.125.0",
+  "version": "0.126.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9815,6 +9815,12 @@
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
+            },
+            "implementation_checkpoint": {
+              "commit": "c8c60ff29ee246df0cebfc1b6a2664808e3cf72b",
+              "mode": "DIAGNOSTIC_ONLY",
+              "scope": "Explicit reconciliation result including remaining delta and guarded candidate patch",
+              "ci": "PENDENTE_VERIFICACAO"
             }
           },
           {
@@ -12337,7 +12343,13 @@
             "approval_channel": "maintainer conversation",
             "continue_unblocked": true,
             "publication_gate_preserved": true,
-            "source": "Maintainer conversation 2026-12-25; explicit routine authorization and sensitive approval requirement"
+            "source": "Maintainer conversation 2026-12-25; explicit routine authorization and sensitive approval requirement",
+            "verified_ci": {
+              "commit": "e9f439d67a999395928a7e0cb84555dd09a1a8a7",
+              "run_id": 51722028446,
+              "conclusion": "success",
+              "scope": "workflow conclusion only"
+            }
           }
         },
         "ci_regression_observation": {
