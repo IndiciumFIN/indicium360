@@ -1,5 +1,5 @@
 {
-  "version": "0.138.0",
+  "version": "0.139.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9495,6 +9495,17 @@
                   "restorable backup",
                   "publication approval"
                 ]
+              },
+              "full_inventory_candidate": {
+                "commits": [
+                  "c3a02e34b1567a8484381931b39cabd8fc99ab5b",
+                  "f98edb8c5e8eb9395b11b327b010a80ea1b45888",
+                  "e0483555e64ee429d464ffc7e75167b3127a1026",
+                  "2c0e1e93b1b70952f3504c18c7179ce553dd8125"
+                ],
+                "scope": "Full Git tree occurrences and symmetric exclusive commit history",
+                "status": "IMPLEMENTED_NOT_VERIFIED",
+                "cancelled_run": 51728295259
               }
             }
           },
