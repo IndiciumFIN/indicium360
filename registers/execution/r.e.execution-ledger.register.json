@@ -1,5 +1,5 @@
 {
-  "version": "0.111.0",
+  "version": "0.112.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9179,7 +9179,23 @@
                 "validators.lab_activity_mapping"
               ],
               "ci": "PENDENTE_VERIFICACAO",
-              "write_enabled": false
+              "write_enabled": false,
+              "kernel_alignment": {
+                "reused": [
+                  "validators.dependency_fingerprints.digest_bytes",
+                  "validators.inventory_checkpoints",
+                  "validators.validate_registers",
+                  "validators.lab_activity_mapping"
+                ],
+                "checkpoint_resume": "EXISTING_NOT_YET_INTEGRATED",
+                "agent_audit": "HOLD",
+                "new_diagnostics": [
+                  "EXEC-000069",
+                  "EXEC-000070"
+                ],
+                "commit": "4c84b44be8a724ca14fa002081b2f8aee081a914",
+                "ci": "PENDENTE_VERIFICACAO"
+              }
             }
           },
           {
