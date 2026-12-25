@@ -1,5 +1,5 @@
 {
-  "version": "0.118.0",
+  "version": "0.119.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -10022,7 +10022,7 @@
           {
             "id": "EXEC-000076",
             "activity": "Política de registro de novas atividades",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "scope": "Automatizar detecção, deduplicação e nova EXEC para cada atividade nova",
             "dependencies": [
               "EXEC-000075"
@@ -10118,6 +10118,11 @@
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
+            },
+            "implementation_checkpoint": {
+              "commit": "1b2335154875352efbce23ac951b08f255e49f6f",
+              "scope": "qualification mapping coverage",
+              "ci": "PENDENTE_VERIFICACAO"
             }
           },
           {
