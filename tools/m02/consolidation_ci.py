@@ -137,6 +137,28 @@ def execute(source, output, target='claude/efx-m02'):
         item = original.get(path)
         pointers.append({'path':path,'blob_sha':item['sha'] if item else None,
                          'status':'PINNED' if item else 'HOLD_MISSING_REGISTER'})
+    # Match the register's declared composite identity, not path alone.
+    from collections import Counter
+    register_path = 'registers/work-status/r.w.artifact-work-status.register.json'
+    register = json.loads(subprocess.check_output(
+        ['git','-C',str(mirror),'show',base+':'+register_path],timeout=120))
+    if register['identity_key'] != ['path','blob_sha']:
+        raise ValueError('UNSUPPORTED_REGISTER_IDENTITY')
+    registered = Counter((row['path'],row['blob_sha']) for row in register['artifacts'])
+    candidate_files = files(mirror, consolidated['tree'])
+    observed = {(path,row['sha']) for path,row in candidate_files.items()}
+    missing = sorted(observed-set(registered))
+    absent = sorted(set(registered)-observed)
+    duplicates = sorted(key for key,count in registered.items() if count>1)
+    save('artifact-register-reconciliation.json', {
+        'register_version':register['version'],'register_source_commit':register['source_commit'],
+        'candidate_tree':consolidated['tree'],'registered_count':sum(registered.values()),
+        'candidate_count':len(observed),'exact_matches':len(observed & set(registered)),
+        'unregistered_candidates':[{'path':p,'blob_sha':s} for p,s in missing],
+        'registered_not_in_candidate':[{'path':p,'blob_sha':s} for p,s in absent],
+        'duplicate_identities':[{'path':p,'blob_sha':s} for p,s in duplicates],
+        'scope_equivalence_verified':False,'canonical_mutation':False,
+        'status':'HOLD_SCOPE_AND_STAGE_RECONCILIATION'})
     save('register-reconciliation-input.json', {
         'base':base,'candidate_tree':consolidated['tree'],
         'registers':pointers,'accepted_count':len(consolidated['accepted']),
