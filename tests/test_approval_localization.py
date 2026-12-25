@@ -35,4 +35,5 @@ class ApprovalLocalizationTests(unittest.TestCase):
             with self.subTest(value=value):
                 errors = self.check(value,"PENDENTE")
                 self.assertNotIn("INVALID_STAGE_STATE:a:human_approval",errors)
+                self.assertIn("STAGE_STATE_NOT_ALLOWED:a:human_approval",errors)
                 self.assertIn("APPROVAL_NOT_SUPPORTED:a",errors)
