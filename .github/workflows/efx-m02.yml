@@ -127,6 +127,42 @@ jobs:
           (root/'wave-02-exec-acceptance.json').write_text(json.dumps(report,indent=2)+chr(10))
           print(json.dumps({'validated_count':len(results),'held':sum(r['status']=='HOLD' for r in results)}))
           PY
+      - name: Reconcile execution dependencies and guarded correction candidates
+        run: |
+          python3 -B - <<'PY'
+          import json, os, hashlib
+          from pathlib import Path
+          from tools.execution.orchestrator import dependency_diagnostics, reconciliation_diagnostics, candidate_remaining_patch, register_candidates, materialize_candidate_batch
+          root = Path(os.environ['RUNNER_TEMP']) / 'program'
+          ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+          deps = dependency_diagnostics(ledger,plan)
+          diagnostics = reconciliation_diagnostics(ledger,plan)
+          patch = candidate_remaining_patch(plan,diagnostics)
+          proposals = register_candidates(Path.cwd(),ledger,plan,diagnostics)
+          batch = materialize_candidate_batch(Path.cwd(),proposals)
+          acceptance = json.loads((root/'wave-02-exec-acceptance.json').read_text())
+          if acceptance['source_commit'] != os.environ['GITHUB_SHA'] or acceptance['ledger_version'] != ledger['version']:
+              raise SystemExit('CHECKPOINT_IDENTITY_MISMATCH')
+          states = {r['id']:r for r in acceptance['results']}
+          queue = []
+          for row in deps['active']:
+              eid = row['id']
+              holds = list(states[eid]['holds'])
+              if deps['cycles'] or deps['unresolved']:
+                  holds.append('DEPENDENCY_GRAPH_UNQUALIFIED')
+              if any(d['status'] not in ('MERGED','CONCLUIDO') for d in row['dependency_states']):
+                  holds.append('DEPENDENCY_OPEN')
+              queue.append({'id':eid,'dependencies':row['dependencies'],'holds':sorted(set(holds)),
+                            'status':'HOLD','retry_eligible':False})
+          report = {'source_commit':os.environ['GITHUB_SHA'],'ledger_version':ledger['version'],
+                    'dependency_diagnostics':deps,'counter_patch':patch,
+                    'register_candidate_count':len(batch['files']),'queue':queue,
+                    'acceptance_sha256':hashlib.sha256((root/'wave-02-exec-acceptance.json').read_bytes()).hexdigest(),
+                    'checkpoint_scope':'CURRENT_RUN_ONLY','resume_authorized':False,
+                    'canonical_mutation':False,'formal_closure':False}
+          (root/'guarded-execution-checkpoint.json').write_text(json.dumps(report,indent=2)+chr(10))
+          PY
       - name: Evaluate wave 02 functional readiness and wave 03 release gates
         run: |
           python3 -B - <<'PY'
