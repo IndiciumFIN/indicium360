@@ -1,0 +1,2437 @@
+{
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "normative_assessment": "NOT_ASSESSED",
+  "normative_candidates": [
+    "ISO/IEC 11179",
+    "ISO 15489-1",
+    "ISO 23081",
+    "ISO 10007",
+    "ISO/IEC 25012",
+    "ISO/IEC 27001",
+    "ISO 8601",
+    "W3C PROV-O",
+    "JSON Schema 2020-12"
+  ],
+  "groups": [
+    "identity",
+    "designation",
+    "definition",
+    "classification",
+    "versioning",
+    "temporality",
+    "lifecycle",
+    "registration",
+    "authority",
+    "ownership",
+    "governance",
+    "normative",
+    "applicability",
+    "contract",
+    "relationships",
+    "dependencies",
+    "provenance",
+    "integrity",
+    "validation",
+    "approval",
+    "security",
+    "privacy",
+    "retention",
+    "change_management",
+    "payload"
+  ],
+  "objects": [
+    {
+      "type": "PROJECT",
+      "id_pattern": "^PRJ-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "purpose"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "PROJECT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "purpose": null
+        }
+      }
+    },
+    {
+      "type": "METAMODEL",
+      "id_pattern": "^MM-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "entities",
+        "relationships"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "METAMODEL"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "entities": null,
+          "relationships": null
+        }
+      }
+    },
+    {
+      "type": "META_METAMODEL",
+      "id_pattern": "^MMM-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "constructs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "META_METAMODEL"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "constructs": null
+        }
+      }
+    },
+    {
+      "type": "DICTIONARY",
+      "id_pattern": "^DIC-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "elements"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DICTIONARY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "elements": null
+        }
+      }
+    },
+    {
+      "type": "DATA_ELEMENT",
+      "id_pattern": "^DE-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "definition",
+        "data_type",
+        "domain_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DATA_ELEMENT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "definition": null,
+          "data_type": null,
+          "domain_ref": null
+        }
+      }
+    },
+    {
+      "type": "ENTITY",
+      "id_pattern": "^ENT-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "attributes",
+        "primary_key"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ENTITY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "attributes": null,
+          "primary_key": null
+        }
+      }
+    },
+    {
+      "type": "ATTRIBUTE",
+      "id_pattern": "^ATR-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "data_element_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ATTRIBUTE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "data_element_ref": null
+        }
+      }
+    },
+    {
+      "type": "RELATIONSHIP",
+      "id_pattern": "^REL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "source_ref",
+        "target_ref",
+        "cardinality"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "RELATIONSHIP"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "source_ref": null,
+          "target_ref": null,
+          "cardinality": null
+        }
+      }
+    },
+    {
+      "type": "DOMAIN",
+      "id_pattern": "^DOM-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "values"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DOMAIN"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "values": null
+        }
+      }
+    },
+    {
+      "type": "TAXONOMY",
+      "id_pattern": "^TAX-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "terms"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "TAXONOMY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "terms": null
+        }
+      }
+    },
+    {
+      "type": "VOCABULARY",
+      "id_pattern": "^VOC-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "terms"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "VOCABULARY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "terms": null
+        }
+      }
+    },
+    {
+      "type": "SCHEMA",
+      "id_pattern": "^SCH-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "schema"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "SCHEMA"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "schema": null
+        }
+      }
+    },
+    {
+      "type": "POLICY",
+      "id_pattern": "^POL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "rule_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "POLICY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "rule_refs": null
+        }
+      }
+    },
+    {
+      "type": "STANDARD",
+      "id_pattern": "^STD-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "requirement_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "STANDARD"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "requirement_refs": null
+        }
+      }
+    },
+    {
+      "type": "RULE",
+      "id_pattern": "^RUL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "operator",
+        "parameters"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "RULE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "operator": null,
+          "parameters": null
+        }
+      }
+    },
+    {
+      "type": "CONTROL",
+      "id_pattern": "^CTL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "rule_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "CONTROL"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "rule_refs": null
+        }
+      }
+    },
+    {
+      "type": "REGISTER",
+      "id_pattern": "^REG-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "records"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "REGISTER"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "records": null
+        }
+      }
+    },
+    {
+      "type": "ACTIVITY",
+      "id_pattern": "^ACT-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "objective",
+        "acceptance_criteria",
+        "delivery_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ACTIVITY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "objective": null,
+          "acceptance_criteria": null,
+          "delivery_ref": null
+        }
+      }
+    },
+    {
+      "type": "DELIVERY",
+      "id_pattern": "^DLV-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "acceptance_criteria"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DELIVERY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "acceptance_criteria": null
+        }
+      }
+    },
+    {
+      "type": "REQUIREMENT",
+      "id_pattern": "^REQ-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "statement",
+        "source_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "REQUIREMENT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "statement": null,
+          "source_ref": null
+        }
+      }
+    },
+    {
+      "type": "ARTIFACT",
+      "id_pattern": "^ART-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "path",
+        "artifact_type"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ARTIFACT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "path": null,
+          "artifact_type": null
+        }
+      }
+    },
+    {
+      "type": "SCRIPT",
+      "id_pattern": "^SCR-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "artifact_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "SCRIPT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "artifact_ref": null
+        }
+      }
+    },
+    {
+      "type": "TEST",
+      "id_pattern": "^TST-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "control_refs",
+        "expected_result"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "TEST"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "control_refs": null,
+          "expected_result": null
+        }
+      }
+    },
+    {
+      "type": "EVIDENCE",
+      "id_pattern": "^EVD-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "source_ref",
+        "digest"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "EVIDENCE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "source_ref": null,
+          "digest": null
+        }
+      }
+    },
+    {
+      "type": "DIVERGENCE",
+      "id_pattern": "^DIV-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "rule_ref",
+        "expected",
+        "actual"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DIVERGENCE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "rule_ref": null,
+          "expected": null,
+          "actual": null
+        }
+      }
+    },
+    {
+      "type": "RISK",
+      "id_pattern": "^RSK-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "description",
+        "impact"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "RISK"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "description": null,
+          "impact": null
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "id_pattern": "^DEC-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "outcome",
+        "rationale"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "DECISION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "outcome": null,
+          "rationale": null
+        }
+      }
+    },
+    {
+      "type": "CHANGE",
+      "id_pattern": "^CHG-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "affected_refs",
+        "reason"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "CHANGE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "affected_refs": null,
+          "reason": null
+        }
+      }
+    },
+    {
+      "type": "WORKFLOW",
+      "id_pattern": "^WFL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "artifact_ref"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "WORKFLOW"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "artifact_ref": null
+        }
+      }
+    },
+    {
+      "type": "MIGRATION",
+      "id_pattern": "^MIG-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "source_version",
+        "target_version"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "MIGRATION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "source_version": null,
+          "target_version": null
+        }
+      }
+    },
+    {
+      "type": "GATE",
+      "id_pattern": "^GAT-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "rule_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "GATE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "rule_refs": null
+        }
+      }
+    },
+    {
+      "type": "NORMATIVE",
+      "id_pattern": "^NRM-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "issuer",
+        "reference_number",
+        "edition",
+        "official_source"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "NORMATIVE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "issuer": null,
+          "reference_number": null,
+          "edition": null,
+          "official_source": null
+        }
+      }
+    },
+    {
+      "type": "AUTHORITY",
+      "id_pattern": "^ORG-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "name"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "AUTHORITY"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "name": null
+        }
+      }
+    },
+    {
+      "type": "ROLE",
+      "id_pattern": "^ROL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "responsibilities"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ROLE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "responsibilities": null
+        }
+      }
+    },
+    {
+      "type": "RELEASE",
+      "id_pattern": "^RLS-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "artifact_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "RELEASE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "artifact_refs": null
+        }
+      }
+    },
+    {
+      "type": "VALIDATION",
+      "id_pattern": "^VAL-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "rule_ref",
+        "result",
+        "evidence_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "VALIDATION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "rule_ref": null,
+          "result": null,
+          "evidence_refs": null
+        }
+      }
+    },
+    {
+      "type": "ARTIFACT_VERSION",
+      "id_pattern": "^AVR-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "artifact_ref",
+        "git_blob_sha"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ARTIFACT_VERSION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "artifact_ref": null,
+          "git_blob_sha": null
+        }
+      }
+    },
+    {
+      "type": "LOCATION",
+      "id_pattern": "^LOC-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "commit_ref",
+        "path"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "LOCATION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "commit_ref": null,
+          "path": null
+        }
+      }
+    },
+    {
+      "type": "COMMIT",
+      "id_pattern": "^CMT-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "sha"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "COMMIT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "sha": null
+        }
+      }
+    },
+    {
+      "type": "BRANCH",
+      "id_pattern": "^BRN-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "name",
+        "head_sha"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "BRANCH"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "name": null,
+          "head_sha": null
+        }
+      }
+    },
+    {
+      "type": "PULL_REQUEST",
+      "id_pattern": "^PR-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "repository",
+        "number"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "PULL_REQUEST"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "repository": null,
+          "number": null
+        }
+      }
+    },
+    {
+      "type": "ISSUE",
+      "id_pattern": "^ISS-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "repository",
+        "number"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "ISSUE"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "repository": null,
+          "number": null
+        }
+      }
+    },
+    {
+      "type": "CERTIFICATION",
+      "id_pattern": "^CER-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "scope",
+        "evidence_refs"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "CERTIFICATION"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "scope": null,
+          "evidence_refs": null
+        }
+      }
+    },
+    {
+      "type": "MACROLOT",
+      "id_pattern": "^MAC-[0-9]{6}$",
+      "status": "DRAFT",
+      "required_payload": [
+        "objective"
+      ],
+      "template": {
+        "identity": {
+          "id": null,
+          "namespace": "EFX",
+          "object_type": "MACROLOT"
+        },
+        "designation": {},
+        "definition": {},
+        "classification": {},
+        "versioning": {
+          "version": "0.1.0"
+        },
+        "temporality": {
+          "valid_from": null,
+          "valid_until": null,
+          "recorded_from": null,
+          "recorded_until": null
+        },
+        "lifecycle": {
+          "status": "DRAFT"
+        },
+        "registration": {},
+        "authority": {},
+        "ownership": {},
+        "governance": {},
+        "normative": {
+          "requirement_refs": [],
+          "conformity_status": "NOT_ASSESSED"
+        },
+        "applicability": {},
+        "contract": {},
+        "relationships": {},
+        "dependencies": {},
+        "provenance": {},
+        "integrity": {},
+        "validation": {},
+        "approval": {},
+        "security": {},
+        "privacy": {},
+        "retention": {},
+        "change_management": {},
+        "payload": {
+          "objective": null
+        }
+      }
+    }
+  ]
+}
