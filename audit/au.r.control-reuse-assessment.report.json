@@ -1,5 +1,5 @@
 {
-  "version": "0.41.0",
+  "version": "0.42.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -699,25 +699,37 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
       "sha": "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Histórico: 9 achados abertos, 16 lotes, 156 entradas baseline, HOLD; preservar versão.",
+      "reviewed_blob_sha": "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
       "sha": "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Histórico: quatro lotes PASS sem certificação, dois parciais, HOLD; preservar cadeia.",
+      "reviewed_blob_sha": "1d51286f4ffdc624c28a87e0f2e1a98c4249841c"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
       "sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Sete lotes PASS sem certificação, um com evidência, oito pendentes, nove achados abertos; HOLD.",
+      "reviewed_blob_sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
       "sha": "e0848a3b05e24164e4ad02c834471b4277820108",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Rascunho com dois audits e três incidentes, vínculos obrigatórios incompletos e IDs AUD compartilhados; reconciliar namespace e evidências.",
+      "reviewed_blob_sha": "e0848a3b05e24164e4ad02c834471b4277820108"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -885,7 +897,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/python_projections.py",
       "sha": "b7b81d84730eb1853a835f5aa433dc371b41fab6",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Quatro testes de identidade de 38 itens, oito extensões, campos por modo e rejeição de modo inválido; não executados nesta etapa.",
+      "reviewed_blob_sha": "b7b81d84730eb1853a835f5aa433dc371b41fab6"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1285,10 +1300,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar ML-050-07 e ML-050-04: 37 candidatos e quatro sobreposições.",
+    "next_action": "Continuar ML-050-04: 32 candidatos e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51706775685,
+      "run_id": 51706962257,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1476,39 +1491,39 @@
           "status": "PARCIAL",
           "evidence": {
             "reviewed_this_execution": 5,
-            "reviewed_total": 103,
-            "pending": 37,
+            "reviewed_total": 108,
+            "pending": 32,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "efx-audit-catalog/gestao/atividades.json",
-                "c43f5494f581c3d24147d04f24ee1598f9fcb02c",
+                "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
+                "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
                 "REUSE",
-                "41 IDs únicos; 13 concluídos históricos aguardam ratificação, 2 em curso, 6 pendentes, 20 bloqueados; pesos em fonte única. Revisão estrutural agregada; sem conferência dos XLSX originais."
+                "Histórico: 9 achados abertos, 16 lotes, 156 entradas baseline, HOLD; preservar versão."
               ],
               [
-                "efx-audit-catalog/gestao/origem/microtarefas-v0.5.0.json",
-                "15640e8315c795a026115ac9ac39f96a4cb30f7e",
+                "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
+                "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
                 "REUSE",
-                "12 microtarefas históricas, 10 concluídas e duas pendentes, sem homologação física. Revisão estrutural agregada; sem conferência dos XLSX originais."
+                "Histórico: quatro lotes PASS sem certificação, dois parciais, HOLD; preservar cadeia."
               ],
               [
-                "efx-audit-catalog/gestao/origem/v0.3.0.json",
-                "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
+                "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+                "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
                 "REUSE",
-                "Cinco abas históricas, 146 linhas de matriz, hash declarado do XLSX; não usar como painel ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
+                "Sete lotes PASS sem certificação, um com evidência, oito pendentes, nove achados abertos; HOLD."
               ],
               [
-                "efx-audit-catalog/gestao/origem/v0.4.0.json",
-                "afe947029a468ee63d9c7bf77a80057446dca816",
-                "REUSE",
-                "Seis abas históricas, 146 linhas de matriz, 11 riscos, hash declarado; preservar origem. Revisão estrutural agregada; sem conferência dos XLSX originais."
+                "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+                "e0848a3b05e24164e4ad02c834471b4277820108",
+                "EXTEND",
+                "Rascunho com dois audits e três incidentes, vínculos obrigatórios incompletos e IDs AUD compartilhados; reconciliar namespace e evidências."
               ],
               [
-                "efx-audit-catalog/gestao/origem/v0.5.0.json",
-                "acdfade152391ea5f5a5eb214c74eef2feb12279",
+                "efx/tests/python_projections.py",
+                "b7b81d84730eb1853a835f5aa433dc371b41fab6",
                 "REUSE",
-                "Nove abas históricas, 35 casos G2 originais, 146 linhas G1, hash declarado; não substituir registro ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
+                "Quatro testes de identidade de 38 itens, oito extensões, campos por modo e rejeição de modo inválido; não executados nesta etapa."
               ]
             ],
             "microlotes": [
@@ -1531,9 +1546,14 @@
                 "id": "ML-050-03",
                 "status": "CONCLUIDO",
                 "reviewed": 16
+              },
+              {
+                "id": "ML-050-07",
+                "status": "CONCLUIDO",
+                "reviewed": 5
               }
             ],
-            "scope": "Revisão estrutural agregada de registros históricos, sem validação semântica individual ou conferência dos XLSX originais."
+            "scope": "Revisão estática e agregada; sem certificação, sem execução dos testes específicos."
           }
         },
         {
@@ -1941,39 +1961,39 @@
     ],
     "control_review": {
       "reviewed_this_execution": 5,
-      "reviewed_total": 103,
-      "pending": 37,
+      "reviewed_total": 108,
+      "pending": 32,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "efx-audit-catalog/gestao/atividades.json",
-          "c43f5494f581c3d24147d04f24ee1598f9fcb02c",
+          "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
+          "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
           "REUSE",
-          "41 IDs únicos; 13 concluídos históricos aguardam ratificação, 2 em curso, 6 pendentes, 20 bloqueados; pesos em fonte única. Revisão estrutural agregada; sem conferência dos XLSX originais."
+          "Histórico: 9 achados abertos, 16 lotes, 156 entradas baseline, HOLD; preservar versão."
         ],
         [
-          "efx-audit-catalog/gestao/origem/microtarefas-v0.5.0.json",
-          "15640e8315c795a026115ac9ac39f96a4cb30f7e",
+          "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
+          "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
           "REUSE",
-          "12 microtarefas históricas, 10 concluídas e duas pendentes, sem homologação física. Revisão estrutural agregada; sem conferência dos XLSX originais."
+          "Histórico: quatro lotes PASS sem certificação, dois parciais, HOLD; preservar cadeia."
         ],
         [
-          "efx-audit-catalog/gestao/origem/v0.3.0.json",
-          "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
+          "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+          "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
           "REUSE",
-          "Cinco abas históricas, 146 linhas de matriz, hash declarado do XLSX; não usar como painel ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
+          "Sete lotes PASS sem certificação, um com evidência, oito pendentes, nove achados abertos; HOLD."
         ],
         [
-          "efx-audit-catalog/gestao/origem/v0.4.0.json",
-          "afe947029a468ee63d9c7bf77a80057446dca816",
-          "REUSE",
-          "Seis abas históricas, 146 linhas de matriz, 11 riscos, hash declarado; preservar origem. Revisão estrutural agregada; sem conferência dos XLSX originais."
+          "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+          "e0848a3b05e24164e4ad02c834471b4277820108",
+          "EXTEND",
+          "Rascunho com dois audits e três incidentes, vínculos obrigatórios incompletos e IDs AUD compartilhados; reconciliar namespace e evidências."
         ],
         [
-          "efx-audit-catalog/gestao/origem/v0.5.0.json",
-          "acdfade152391ea5f5a5eb214c74eef2feb12279",
+          "efx/tests/python_projections.py",
+          "b7b81d84730eb1853a835f5aa433dc371b41fab6",
           "REUSE",
-          "Nove abas históricas, 35 casos G2 originais, 146 linhas G1, hash declarado; não substituir registro ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
+          "Quatro testes de identidade de 38 itens, oito extensões, campos por modo e rejeição de modo inválido; não executados nesta etapa."
         ]
       ],
       "microlotes": [
@@ -1996,9 +2016,14 @@
           "id": "ML-050-03",
           "status": "CONCLUIDO",
           "reviewed": 16
+        },
+        {
+          "id": "ML-050-07",
+          "status": "CONCLUIDO",
+          "reviewed": 5
         }
       ],
-      "scope": "Revisão estrutural agregada de registros históricos, sem validação semântica individual ou conferência dos XLSX originais."
+      "scope": "Revisão estática e agregada; sem certificação, sem execução dos testes específicos."
     }
   }
 }
