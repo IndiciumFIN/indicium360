@@ -1,5 +1,5 @@
 {
-  "version": "0.15.0",
+  "version": "0.16.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.123.0",
-    "blob_sha": "388bc1f22790bee6b2af197c0120d53d959fec28",
-    "commit": "2cb0a6c75a1a8b1e2caaf3ea45806ad17505a009",
+    "version": "0.124.0",
+    "blob_sha": "8cf9fc4736c179f3af8f469ad6ca3dee8807325f",
+    "commit": "64c7e298285c168581cb70f581b21c57f9150045",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34766,9 +34766,9 @@
       "EXEC-000097"
     ],
     "status_counts": {
-      "PARCIAL": 12,
+      "PARCIAL": 13,
       "MERGED": 13,
-      "PLANEJADO": 26
+      "PLANEJADO": 25
     },
     "declared_remaining": 42,
     "remaining_reconciliation": "EXEC-000073",
@@ -34876,6 +34876,12 @@
       },
       "ci": "PENDENTE_VERIFICACAO",
       "qualification": "Inventory only; real evidence and architectural coverage pending"
+    },
+    "exec38_candidate_review": {
+      "commit": "dde89066db702dfe45b37eaef7d64e70f0618599",
+      "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
+      "ci": "PENDENTE_VERIFICACAO",
+      "scope": "Dependency graph diagnostics; no scheduling or formal closure"
     }
   }
 }
