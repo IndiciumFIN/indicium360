@@ -1,5 +1,5 @@
 {
-  "version": "0.141.0",
+  "version": "0.142.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7235,7 +7235,88 @@
                   "EXEC-000050"
                 ],
                 "qualification": "Identity and successor existence only; requirement absorption and checkpoint verification pending"
-              }
+              },
+              "m01_checkpoint_recovery": [
+                {
+                  "id": "EXEC-000001",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000002",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000003",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000004",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000005",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000006",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000007",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000008",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000009",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000010",
+                  "commit": "920b658477426388602f5006bb69b4263db6b5e9",
+                  "path": "registers/artifact-work-status.v0.12.0.json",
+                  "blob": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+                  "status": "RECOVERED"
+                },
+                {
+                  "id": "EXEC-000011",
+                  "commit": "cc4cefe6f96a457438b2a63c606021cc967cc07f",
+                  "path": "registers/artifact-work-status.v0.13.0.json",
+                  "blob": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+                  "status": "RECOVERED"
+                },
+                {
+                  "id": "EXEC-000012",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000013",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000014",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                },
+                {
+                  "id": "EXEC-000015",
+                  "status": "HOLD_SOURCE_LOOKUP",
+                  "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+                }
+              ]
             }
           },
           {
