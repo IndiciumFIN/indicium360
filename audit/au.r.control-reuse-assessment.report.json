@@ -1,5 +1,5 @@
 {
-  "version": "0.60.0",
+  "version": "0.61.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1540,6 +1540,29 @@
       "verification": "PENDING_CI",
       "limitations": [
         "Historical plan snapshots and direct-entry subactivities not reconciled",
+        "Auditor authentication and branch protection pending"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_run": 51711769690,
+      "verified_jobs": [
+        159857361338,
+        159857436449,
+        159857509129
+      ],
+      "tests_passed": 75,
+      "plan_commit": "d12b77d42ca570b3b7f3882283eabb85f495d200",
+      "validator_commit": "1083dcf4acca424a83e990c7fb9f2e191feba051",
+      "test_commit": "79d5ccf73972da4252d7a6bfac01eb8ce12b855e",
+      "new_tests": 1,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Historical snapshots retained; transition authorization not yet validated",
+        "Direct-entry hierarchy support pending",
         "Auditor authentication and branch protection pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
