@@ -1,5 +1,5 @@
 {
-  "version": "0.142.0",
+  "version": "0.143.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7316,7 +7316,120 @@
                   "status": "HOLD_SOURCE_LOOKUP",
                   "reason": "NOT_FOUND: Error code: NOT_FOUND; Error: GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
                 }
-              ]
+              ],
+              "m01_dossier_primary_recovery": {
+                "source": "EFX_Dossie_001_049_v0.1.0.zip",
+                "sha256": "e91962adeea0873d6611d55c4f0c7ab8219ad7db68c9f68136cb017df2962fed",
+                "manifest_verified": 54,
+                "rows": [
+                  {
+                    "id": "EXEC-000001",
+                    "path": "validators/validate_registers.py",
+                    "commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
+                    "blob": "b70b8aa8a3f1c00f167aa31548c59fd396ca4061",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000002",
+                    "path": "tests/test_registers.py",
+                    "commit": "0f8a025a70cd2cdc633a2da087fd038d00526b87",
+                    "blob": "a2fdfd20a2fd617ce71d7ab0e0a9ece667224020",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000003",
+                    "path": ".github/workflows/pilot-candidate.yml",
+                    "commit": "de87b7365099e1df3454604975a248a9104942d4",
+                    "blob": "5792ca6b967629e1d4cea442ddcc22be190e9577",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000004",
+                    "path": "tests/test_register_versions.py",
+                    "commit": "00c0c98b1fee8a47dce30a833798169f7f028f01",
+                    "blob": "2e9b668b32b4c27e0fd94ad1ebec5ae4f92932be",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000005",
+                    "path": "validators/checkpoint_resume.py",
+                    "commit": "722d86d7e1e1b5fcc7f4c685a598bc1f80266b1b",
+                    "blob": "76bff224a95054b929f0a67d6be3c004dab113ed",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000006",
+                    "path": "tests/test_checkpoint_resume.py",
+                    "commit": "f287de00b2781a6ae4f72efbea7ec61f6a72b02f",
+                    "blob": "de1a4089b78c6b49d1204af361b94e979893d3fa",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000007",
+                    "path": "tests/test_dependency_fingerprints.py",
+                    "commit": "aaf98efa643cf2f353b12e6c2b24d63be3456473",
+                    "blob": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000008",
+                    "path": "validators/inventory_checkpoints.py",
+                    "commit": "fb8bdcd8667cd9dd8ebba6f76b7329aa3a8af869",
+                    "blob": "d8df43da9d1979c31a147863616346e9be7d4898",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000009",
+                    "path": "tests/test_inventory_checkpoints.py",
+                    "commit": "d8c68716044f3af739a20d1e0034d64286ec6701",
+                    "blob": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000010",
+                    "path": "registers/artifact-work-status.v0.12.0.json",
+                    "commit": "920b658477426388602f5006bb69b4263db6b5e9",
+                    "blob": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000011",
+                    "path": "registers/artifact-work-status.v0.13.0.json",
+                    "commit": "cc4cefe6f96a457438b2a63c606021cc967cc07f",
+                    "blob": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000012",
+                    "path": "registers/lab-inventory.v0.1.0.json",
+                    "commit": "bf7161943e5119be14b1c9e2b4dcf05e6f771ee0",
+                    "blob": "c43d1f8e662dfd4a373ce4e92b246b4e2e6db697",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000013",
+                    "path": "registers/activity-registry.v0.2.0.json",
+                    "commit": "1ba7c80119c8b5a9880d744fc5818054f06bdb0d",
+                    "blob": "837df3835ad8d470c769cde503688f0d5ac47e19",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000014",
+                    "path": "tests/test_lab_activity_mapping.py",
+                    "commit": "2587932de40ca8829620f545292649af50fca597",
+                    "blob": "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000015",
+                    "path": "registers/activity-registry.v0.3.0.json",
+                    "commit": "b8c581e01911754513875b89074c1de695c6c161",
+                    "blob": "eadcd7cb4d99d4ffda704517f1f6cd7cbf364d59",
+                    "status": "PRIMARY_ARTIFACT_RECOVERED"
+                  }
+                ],
+                "qualification": "Primary artifact is not replacement for historical checkpoint; no formal closure"
+              }
             }
           },
           {
