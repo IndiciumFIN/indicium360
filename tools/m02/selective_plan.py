@@ -49,6 +49,51 @@ def verify(repo, plan, target, source):
     """Caller must supply current independently resolved destination/source HEADs."""
     return plan==propose(repo,target,source)
 
+def stage_additions(repo, plan, target, source):
+    """Build an isolated Git tree; no checkout, ref update, commit or publication."""
+    import os, subprocess, tempfile
+    from pathlib import Path
+    from tree_inventory import inventory
+    if not verify(repo, plan, target, source):
+        raise ValueError('INVALID_OR_STALE_PLAN')
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp) / 'index'))
+        def run(*args, data=None):
+            return subprocess.check_output(['git', '-C', str(repo), *args],
+                                           input=data, env=env, timeout=120)
+        run('read-tree', target)
+        additions = {}
+        for row in plan['rows']:
+            if row['action'] != 'CANDIDATE_ADD':
+                continue
+            item = row['source']
+            path = base64.b64decode(row['path_b64'], validate=True)
+            # Sensitive executable and policy paths require separate review.
+            if (path.startswith((b'.github/', b'tools/', b'validators/', b'registers/'))
+                    or path.lower().endswith((b'.py', b'.sh', b'.ps1', b'.js', b'.exe', b'.bat', b'.cmd', b'.dll', b'.msi', b'.vbs', b'.xlsm', b'.xlsb'))
+                    or item['mode'] != '100644'):
+                continue
+            additions[row['path_b64']] = item
+            run('update-index', '-z', '--index-info',
+                data=item['mode'].encode()+b' '+item['sha'].encode()+b'\\t'+path+b'\\0')
+        tree = run('write-tree').decode().strip()
+        # Compare the complete tree, not just the newly staged paths.
+        expected = {r['path_b64']: (r['mode'], r['sha']) for r in inventory(repo,target)['entries'] if r['type'] != 'tree'}
+        expected.update({p:(r['mode'],r['sha']) for p,r in additions.items()})
+        actual = {}
+        for entry in run('ls-tree','-r','-z',tree).split(b'\\0'):
+            if entry:
+                meta,path = entry.split(b'\\t',1)
+                mode,kind,oid = meta.decode().split()
+                actual[base64.b64encode(path).decode()] = (mode,oid)
+        if expected != actual:
+            raise ValueError('CANDIDATE_TREE_RECONCILIATION_FAILED')
+        return {'target':target,'source':source,'tree':tree,
+                'additions':sorted(additions),'preserved_target':True,
+                'publication_authorized':False,'deletion_authorized':False,
+                'status':'CANDIDATE_TREE_VERIFIED'}
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('repo');p.add_argument('target');p.add_argument('source');a=p.parse_args()
     print(json.dumps(propose(a.repo,a.target,a.source),indent=2))
