@@ -223,6 +223,32 @@ def execute(source, output, target='claude/efx-m02'):
         'batches':[queue[i:i+3] for i in range(0,len(queue),3)],
         'canonical_mutation':False,'formal_closure':False})
     save('candidate-tree-index.json', staged)
+    # Qualify modifications by exact common-ancestor identity. Never overwrite
+    # the destination or authorize sensitive paths merely because Git is clean.
+    import base64
+    modification_queue = []
+    for item in plans:
+        plan = json.loads((output / item['file']).read_text())
+        ancestor = subprocess.check_output(
+            ['git','-C',str(mirror),'merge-base','--all',base,item['source_commit']],
+            text=True,timeout=120).splitlines()
+        ancestor_files = files(mirror,ancestor[0]) if len(ancestor)==1 else {}
+        for row in plan['rows']:
+            if row['action'] != 'REVIEW_CONFLICT':
+                continue
+            path = base64.b64decode(row['path_b64'],validate=True)
+            prior = ancestor_files.get(path.decode('utf-8','surrogateescape'))
+            a,b = row['target'],row['source']
+            sensitive = path.startswith((b'.github/',b'tools/',b'validators/',b'registers/',b'planning/',b'audit/')) or path.lower().endswith((b'.py',b'.sh',b'.js',b'.sql',b'.xlsm',b'.xlsb'))
+            unchanged = bool(prior and a and prior.get('sha')==a.get('sha') and prior.get('mode')==a.get('mode'))
+            modification_queue.append({'branch':item['branch'],'path_b64':row['path_b64'],
+                'ancestor_commits':ancestor,'target_blob':a.get('sha') if a else None,
+                'source_blob':b.get('sha') if b else None,
+                'target_unchanged_since_ancestor':unchanged,
+                'status':'HOLD_SENSITIVE_PATH' if sensitive else 'CANDIDATE_REPLACEMENT_REVIEW' if unchanged else 'HOLD_DIVERGENT_CONTENT',
+                'apply_authorized':False})
+    save('modification-reconciliation.json',{'target_commit':base,
+        'rows':modification_queue,'canonical_mutation':False,'formal_closure':False})
     consolidated = consolidate_candidates(mirror, base, staged)
     save('consolidated-tree.json', consolidated)
     # Execute each prioritized batch against the pinned base, then verify the
