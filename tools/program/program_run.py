@@ -283,6 +283,18 @@ def execute(m02, output):
     git(mirror, 'worktree', 'remove', '--force', str(main_tree))
     final = {'commit': head, 'modules': dict(sorted(modules.items())), 'formal_closure': False,
              'publication_authorized': False, 'deletion_authorized': False}
+    # Machine-readable queue: diagnostic results never imply approval.
+    queue = []
+    for module, item in sorted(modules.items()):
+        for index, requirement in enumerate(item['remaining'], 1):
+            queue.append({'module': module, 'ordinal': index,
+                          'requirement': requirement, 'module_status': item['status'],
+                          'execution_status': 'UNMAPPED',
+                          'approval_inferred': False})
+    save('automation-gap-report.json', {
+        'source_commit': head, 'ledger_version': ledger['version'],
+        'mode': 'DISCOVERY_ONLY', 'gaps': queue,
+        'formal_closure': False, 'canonical_writeback': False})
     save('program-report.json', final)
     lines = ['# EFX program run (M01, M03-M12)', '', '| Module | Status | Remaining |', '|---|---|---|']
     lines += [f"| {n} | {m['status']} | {'; '.join(m['remaining'])[:300]} |" for n, m in final['modules'].items()]
