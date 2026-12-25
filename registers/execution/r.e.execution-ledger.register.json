@@ -1,5 +1,5 @@
 {
-  "version": "0.29.0",
+  "version": "0.30.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -301,6 +301,17 @@
       "affected_source_files": 507,
       "completed_source_files": 0,
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000030",
+      "activity": "Inventário inicial de estados e avaliação de compatibilidade para português",
+      "commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "assessment_commit": "2ced90f62d57f9fe98299bc39084b083cdcf2e3f",
+      "next_action": "Reconciliar dicionário, contratos e testes; verificar CI."
     }
   ]
 }
