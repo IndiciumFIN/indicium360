@@ -176,3 +176,29 @@ class ExecutionClosureTests(unittest.TestCase):
         row["subactivities"]=[{"id":"EXEC-000001-A01","status":"PENDENTE"}]
         d["entries"][-1]["completion_plan"]={"items":[{"id":row["id"],"status":row["status"],"subactivities":copy.deepcopy(row["subactivities"])}]}
         self.assertIn("DUPLICATE_SUBACTIVITY:EXEC-000001-A01",validate_execution_closure(d))
+
+    def test_merger_reciprocal_link(self):
+        d=fixture()
+        original=d["entries"][-1]
+        successor=copy.deepcopy(original)
+        successor.update(id="EXEC-000063", merged_from=[original["id"]])
+        original.update(status="MERGED", merger={"successor":successor["id"],"previous_status":"PLANEJADO","reason":"consolidation"})
+        d["entries"].append(successor)
+        self.assertEqual(validate_execution_closure(d), [])
+        successor["merged_from"]=[]
+        self.assertIn("INVALID_MERGER_LINK:EXEC-000062",validate_execution_closure(d))
+
+    def test_merger_requires_documentation(self):
+        d=fixture()
+        d["entries"][-1]["status"]="MERGED"
+        self.assertIn("MISSING_MERGER:EXEC-000062",validate_execution_closure(d))
+
+    def test_merger_cannot_infer_closure(self):
+        d=fixture()
+        original=d["entries"][-1]
+        successor=copy.deepcopy(original)
+        successor.update(id="EXEC-000063", merged_from=[original["id"]])
+        original.update(status="MERGED", merger={"successor":successor["id"],"previous_status":"PLANEJADO","reason":"consolidation"})
+        d["entries"].append(successor)
+        successor["formal_closure_check"]["status"]="CONCLUIDO"
+        self.assertIn("MERGER_INHERITED_CLOSURE_GATE_PENDING:EXEC-000063",validate_execution_closure(d))
