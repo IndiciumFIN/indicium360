@@ -1,5 +1,5 @@
 {
-  "version": "0.80.0",
+  "version": "0.81.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6420,20 +6420,19 @@
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
-                    "planned": 8,
-                    "completed": 6,
+                    "planned": 7,
+                    "completed": 5,
                     "pending": 2,
                     "completed_items": [
                       "Confirm prior CI",
-                      "Review pinned object contracts",
-                      "Implement candidate opinion validation",
-                      "Publish regression tests",
-                      "Update three registers",
+                      "Extend existing workflow",
+                      "Read back workflow and verify dependencies",
+                      "Update canonical registers",
                       "Document closure decision"
                     ],
                     "pending_items": [
-                      "Confirm new CI",
-                      "Deploy and authenticate auditor"
+                      "Confirm three-job CI",
+                      "Deploy authenticated semantic auditor"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6506,10 +6505,10 @@
                     "activity": "Implement auditor and CI-02 verification",
                     "target": "EXEC-000060",
                     "limitations": [
-                      "Candidate opinion structure only; no agent deployed",
-                      "Commit format and role labels do not authenticate provenance",
-                      "Formal closure deliberately blocked until provenance gate implemented",
-                      "Workflow integration and historical hierarchy reconciliation pending"
+                      "Preliminary stage reuses deterministic validator; not independent agent",
+                      "SHA output binds jobs within same workflow, not authenticated opinion",
+                      "No semantic audit or branch protection verified",
+                      "Formal closure remains blocked"
                     ]
                   },
                   {
@@ -6561,7 +6560,7 @@
                 },
                 "audit_opinion_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51710524444,
+                  "verified_run": 51710711948,
                   "verified_jobs": [
                     159853343322,
                     159853424310
@@ -6571,7 +6570,7 @@
                   "test_commit": "8ccfa53817b5e36917afb83b3068cfb8ab8a59f0",
                   "new_tests": 3,
                   "total_closure_tests": 23,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "contract_source": "6dfec93cadf69ff8f872e324518e23db3871dea5:efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
                   "contract_reuse": [
                     "VALIDATION",
@@ -6582,6 +6581,24 @@
                     "Commit format and role labels do not authenticate provenance",
                     "Formal closure deliberately blocked until provenance gate implemented",
                     "Workflow integration and historical hierarchy reconciliation pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "workflow_gate_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51710711948,
+                  "verified_jobs": [
+                    159853957309,
+                    159854034228
+                  ],
+                  "tests_passed": 72,
+                  "workflow_commit": "1f27e3d40006bbea63850cb11a0fc40e8fbaed27",
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Preliminary stage reuses deterministic validator; not independent agent",
+                    "SHA output binds jobs within same workflow, not authenticated opinion",
+                    "No semantic audit or branch protection verified",
+                    "Formal closure remains blocked"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
