@@ -225,6 +225,22 @@ def execute(source, output, target='claude/efx-m02'):
     save('candidate-tree-index.json', staged)
     consolidated = consolidate_candidates(mirror, base, staged)
     save('consolidated-tree.json', consolidated)
+    # Execute each prioritized batch against the pinned base, then verify the
+    # global candidate. Batch ordering must never hide cross-batch conflicts.
+    staged_by_branch = {item['branch']:item for item in staged}
+    batch_results = []
+    for offset in range(0,len(queue),3):
+        names = [item['branch'] for item in queue[offset:offset+3]]
+        candidate = consolidate_candidates(mirror,base,[staged_by_branch[n] for n in names])
+        batch_results.append({'batch':offset//3+1,'branches':names,**candidate})
+    ordered = consolidate_candidates(mirror,base,[staged_by_branch[item['branch']] for item in queue])
+    if ordered != consolidated:
+        raise ValueError('ORDER_DEPENDENT_CONSOLIDATION')
+    save('wave-01-batch-execution.json', {
+        'target_commit':base,'batches':batch_results,'global_candidate_tree':ordered['tree'],
+        'accepted_count':len(ordered['accepted']),'conflict_count':len(ordered['conflicts']),
+        'order_independence_verified':True,'publication_authorized':False,
+        'formal_closure':False})
     # Existing register transaction owns canonical writes; emit only pinned evidence.
     register_paths = [
         'planning/p.m.master-plan.plan.json',
