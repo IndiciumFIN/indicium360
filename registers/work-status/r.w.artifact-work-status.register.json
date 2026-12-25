@@ -1,5 +1,5 @@
 {
-  "version": "0.95.0",
+  "version": "0.96.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.94.0",
+  "previous_version": "0.95.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19293,6 +19293,24 @@
         "Authenticate auditor",
         "Confirm new CI"
       ]
+    },
+    "parallel_merger_baseline": {
+      "run": 51714243408,
+      "jobs": [
+        159865342820,
+        159865448204,
+        159865561119
+      ],
+      "tests": 83,
+      "fingerprints": 507,
+      "verification": "PASS_CANDIDATE",
+      "closure": "NAO_CONCLUIDO",
+      "executions": [
+        "EXEC-000064",
+        "EXEC-000065",
+        "EXEC-000066"
+      ],
+      "limitation": "Baseline only"
     }
   }
 }
