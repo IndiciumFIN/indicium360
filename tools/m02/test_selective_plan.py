@@ -1,0 +1,28 @@
+import unittest,tempfile,subprocess,os,base64
+from pathlib import Path
+from selective_plan import propose,verify
+
+class PlanTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=Path(self.tmp.name)
+        self.git('init','-q');self.git('config','user.email','test@example.invalid');self.git('config','user.name','Test')
+        for n,v in {'same':'a','conflict':'old','target':'t','mode':'m'}.items(): (self.p/n).write_text(v)
+        self.target=self.commit();(self.p/'conflict').write_text('new');(self.p/'added').write_text('new file');(self.p/'alias').write_text('a');(self.p/'target').unlink();os.chmod(self.p/'mode',0o755);(self.p/'link').symlink_to('same');(self.p/'lfs').write_text('version https://git-lfs.github.com/spec/v1\noid sha256:'+'a'*64+'\nsize 10\n');self.source=self.commit()
+    def git(self,*a): return subprocess.check_output(['git','-C',str(self.p),*a]).decode().strip()
+    def commit(self): self.git('add','-A');self.git('commit','-qm','fixture');return self.git('rev-parse','HEAD')
+    def plan(self): return propose(self.p,self.target,self.source)
+    def action(self,n): return next(x['action'] for x in self.plan()['rows'] if base64.b64decode(x['path_b64']).decode()==n)
+    def test_same(self): self.assertEqual(self.action('same'),'KEEP_TARGET')
+    def test_conflict(self): self.assertEqual(self.action('conflict'),'REVIEW_CONFLICT')
+    def test_add(self): self.assertEqual(self.action('added'),'CANDIDATE_ADD')
+    def test_alias(self): self.assertEqual(self.action('alias'),'REVIEW_ALIAS')
+    def test_target(self): self.assertEqual(self.action('target'),'KEEP_TARGET')
+    def test_mode(self): self.assertEqual(self.action('mode'),'REVIEW_MODE')
+    def test_link(self): self.assertEqual(self.action('link'),'HOLD_EXTERNAL_OR_LINK')
+    def test_lfs(self): self.assertEqual(self.action('lfs'),'HOLD_EXTERNAL_OR_LINK')
+    def test_tamper(self):
+        p=self.plan();self.assertTrue(verify(self.p,p,self.target,self.source));p['rows'][0]['apply_authorized']=True;self.assertFalse(verify(self.p,p,self.target,self.source))
+    def test_stale(self):
+        p=self.plan();(self.p/'extra').write_text('x');new=self.commit();self.assertFalse(verify(self.p,p,self.target,new))
+    def test_readonly(self):
+        before=self.git('status','--porcelain');p=self.plan();self.assertEqual(before,self.git('status','--porcelain'));self.assertFalse(p['apply_authorized']);self.assertTrue(all(not r['deletion_authorized'] for r in p['rows']))

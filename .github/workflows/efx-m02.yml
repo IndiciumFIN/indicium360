@@ -1,0 +1,36 @@
+name: EFX M02 candidate run
+on:
+  push:
+    branches: ['claude/efx-m02']
+  workflow_dispatch:
+concurrency:
+  group: efx-m02-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  m02:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -B -m unittest discover -s tools/m02
+      - name: Run M02 over every branch
+        run: python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
+      - name: Job summary
+        if: always()
+        run: test ! -f "$RUNNER_TEMP/m02/summary.md" || cat "$RUNNER_TEMP/m02/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve evidence and backup
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/m02/*.json
+            ${{ runner.temp }}/m02/*.md
+            ${{ runner.temp }}/m02/branches.bundle
+          if-no-files-found: error
+          retention-days: 90

@@ -1,0 +1,141 @@
+"""M02-G06: derive dependency edges from pinned blobs. Static only; nothing is executed."""
+import ast, base64, json, posixpath, re
+from commit_divergence import git
+from tree_inventory import inventory
+
+LIMIT = 4 * 1024 * 1024
+MARKDOWN = re.compile(r'\]\(([^)\s#?]+)')
+WEB = re.compile(r'''(?:\bsrc|\bhref)\s*=\s*["']([^"'#?]+)|(?:\bfrom|\bimport|require\()\s*["'](\.{1,2}/[^"']+)["']''')
+WORKFLOW = re.compile(r'(?:python3?(?:\s+-[A-Za-z]+)*|node|bash|sh)\s+([\w./-]+\.(?:py|cjs|js|sh))')
+MODULE = re.compile(r'python3?(?:\s+-[A-Za-z]+)*\s+-m\s+([A-Za-z_][\w.]*)')
+
+
+def enc(path):
+    return base64.b64encode(path.encode('utf-8', 'surrogateescape')).decode()
+
+
+def python_refs(path, text, files):
+    """Return (resolved, unresolved_local) for one Python source."""
+    tree = ast.parse(text)
+    here = posixpath.dirname(path)
+    roots = [here]
+    while here:
+        here = posixpath.dirname(here)
+        roots.append(here)
+    names = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names += [(a.name, 0) for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            base = node.module or ''
+            for a in node.names:
+                names.append((f'{base}.{a.name}' if base else a.name, node.level))
+    found, missing = set(), set()
+    for name, level in names:
+        parts = name.split('.')
+        if level:
+            start = posixpath.dirname(path)
+            for _ in range(level - 1):
+                start = posixpath.dirname(start)
+            search = [start]
+        else:
+            search = roots
+        hit = None
+        # "from a import b" may name a symbol, so also try the parent module.
+        for size in (len(parts), len(parts) - 1):
+            if size <= 0 or hit:
+                continue
+            for root in search:
+                stem = posixpath.join(root, *parts[:size])
+                for candidate in (stem + '.py', stem + '/__init__.py'):
+                    if candidate in files:
+                        hit = candidate
+                        break
+                if hit:
+                    break
+        if hit:
+            if hit != path:
+                found.add(hit)
+        elif level:
+            missing.add('.' * level + name)
+    return found, missing
+
+
+def relative(path, ref, files):
+    if '://' in ref or ref.startswith(('mailto:', 'data:', '/', '$', '{', '<')):
+        return None, False
+    target = posixpath.normpath(posixpath.join(posixpath.dirname(path), ref))
+    if target in files:
+        return target, False
+    if any(f.startswith(target + '/') for f in files):
+        return None, False
+    return None, bool(posixpath.splitext(ref)[1])
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+
+
+def extract(repo, commit):
+    doc = inventory(repo, commit)
+    files = {}
+    for row in doc['entries']:
+        if row['type'] == 'blob' and row['mode'] != '120000':
+            files[base64.b64decode(row['path_b64']).decode('utf-8', 'surrogateescape')] = row
+    edges, unresolved, skipped = set(), [], []
+    for path, row in sorted(files.items()):
+        suffix = posixpath.splitext(path)[1].lower()
+        if suffix not in ('.py', '.json', '.md', '.html', '.js', '.cjs', '.mjs', '.jsx', '.yml', '.yaml'):
+            continue
+        if row['size'] > LIMIT:
+            skipped.append([path, 'SIZE_LIMIT'])
+            continue
+        found, missing = set(), set()
+        try:
+            text = git(repo, 'cat-file', 'blob', row['sha'])[1].decode('utf-8-sig')
+            if suffix == '.py':
+                found, missing = python_refs(path, text, files)
+            elif suffix == '.json':
+                for value in strings(json.loads(text)):
+                    ref = value.split('#')[0]
+                    if ref in files and '/' in ref:
+                        found.add(ref)
+                    elif ref.startswith(('./', '../')):
+                        hit, bad = relative(path, ref, files)
+                        if hit:
+                            found.add(hit)
+                        elif bad:
+                            missing.add(ref)
+            elif suffix in ('.yml', '.yaml'):
+                if path.startswith('.github/workflows/'):
+                    for ref in WORKFLOW.findall(text):
+                        if ref in files:
+                            found.add(ref)
+                    for module in MODULE.findall(text):
+                        ref = module.replace('.', '/') + '.py'
+                        if ref in files:
+                            found.add(ref)
+            else:
+                pattern = MARKDOWN if suffix == '.md' else WEB
+                for match in pattern.findall(text):
+                    ref = match if isinstance(match, str) else match[0] or match[1]
+                    hit, bad = relative(path, ref, files)
+                    if hit:
+                        found.add(hit)
+                    elif bad:
+                        missing.add(ref)
+        except (UnicodeError, ValueError, SyntaxError, RecursionError):
+            skipped.append([path, 'UNPARSEABLE'])
+            continue
+        edges.update((path, target) for target in found if target != path)
+        unresolved += [[path, ref] for ref in sorted(missing)]
+    declarations = [{'source': enc(a), 'target': enc(b)} for a, b in sorted(edges)]
+    return {'commit': commit, 'edges': sorted(map(list, edges)), 'declarations': declarations,
+            'unresolved': unresolved, 'skipped': skipped, 'coverage': 'STATIC_LITERAL_REFERENCES'}

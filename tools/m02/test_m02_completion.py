@@ -1,0 +1,159 @@
+import base64, io, struct, tempfile, unittest, zipfile, zlib, hashlib
+from pathlib import Path
+from branch_backup import run
+from dependency_extraction import extract
+from disposition import build, prove
+from format_validation import manifest, validate
+from identity import path_collisions, resolve_aliases
+from m02_run import execute
+from ownership import classify_path
+from secret_scan import scan, scan_bytes
+
+
+class Repo(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.tmp = Path(t.name)
+        self.repo = self.tmp / 'repo'
+        run('init', '-b', 'main', self.repo)
+        self.git('config', 'user.name', 'Test')
+        self.git('config', 'user.email', 'test@example.invalid')
+
+    def git(self, *a):
+        return run('-C', self.repo, *a).decode().strip()
+
+    def commit(self, files):
+        for name, body in files.items():
+            path = self.repo / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body)
+        self.git('add', '-A')
+        self.git('commit', '-m', 'x')
+        return self.git('rev-parse', 'HEAD')
+
+
+class Dependencies(Repo):
+    def test_resolves_and_reports_broken(self):
+        head = self.commit({'pkg/a.py': 'from pkg import b\nfrom .gone import x\nimport os\n', 'pkg/b.py': '',
+                            'docs/r.md': '[ok](../pkg/b.py) [no](missing.md) [web](https://example.invalid/x.md)',
+                            '.github/workflows/w.yml': 'run: python -m pkg.a\n'})
+        r = extract(self.repo, head)
+        self.assertIn(['pkg/a.py', 'pkg/b.py'], r['edges'])
+        self.assertIn(['docs/r.md', 'pkg/b.py'], r['edges'])
+        self.assertIn(['.github/workflows/w.yml', 'pkg/a.py'], r['edges'])
+        self.assertEqual(sorted(u[1] for u in r['unresolved']), ['.gone.x', 'missing.md'])
+
+    def test_invalid_source_is_skipped_not_executed(self):
+        r = extract(self.repo, self.commit({'bad.py': 'def (:'}))
+        self.assertEqual(r['skipped'], [['bad.py', 'UNPARSEABLE']])
+
+
+class Formats(unittest.TestCase):
+    def test_json_and_python(self):
+        self.assertEqual(validate('a.json', b'{"a":1}'), 'PASS')
+        self.assertEqual(validate('a.json', b'{"a":1,"a":2}'), 'FAIL')
+        self.assertEqual(validate('a.json', b'NaN'), 'FAIL')
+        self.assertEqual(validate('a.py', b'def ('), 'FAIL')
+
+    def test_binary(self):
+        chunk = b'IEND'
+        good = b'\x89PNG\r\n\x1a\n' + struct.pack('>I', 0) + chunk + struct.pack('>I', zlib.crc32(chunk))
+        self.assertEqual(validate('a.png', good), 'PASS')
+        self.assertEqual(validate('a.png', good[:-1] + b'\x00'), 'FAIL')
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, 'w') as z:
+            z.writestr('../x', 'y')
+        self.assertEqual(validate('a.zip', buffer.getvalue()), 'FAIL')
+        self.assertEqual(validate('a.zip', b'nope'), 'FAIL')
+
+    def test_unknown_stays_on_hold(self):
+        self.assertEqual(validate('a.woff2', b'x'), 'HOLD_UNSUPPORTED_FORMAT')
+        self.assertEqual(validate('a.md', b'x'), 'HOLD_ENCODING_ONLY')
+
+    def test_manifest(self):
+        data = {'d/a': b'1', 'd/SHA256SUMS': (hashlib.sha256(b'1').hexdigest() + '  ./a\n').encode()}
+        self.assertEqual(manifest(data, data.get)[0]['status'], 'PASS')
+        data['d/a'] = b'2'
+        self.assertEqual(manifest(data, data.get)[0]['mismatches'], ['d/a'])
+
+
+class Identity(unittest.TestCase):
+    def test_chain_conflict_cycle(self):
+        r = resolve_aliases([('a', 'b'), ('b', 'c'), ('x', 'y'), ('x', 'z'), ('m', 'n'), ('n', 'm')])
+        self.assertEqual(r['resolved'], {'a': 'c', 'b': 'c'})
+        self.assertEqual(r['conflicts'], {'x': ['y', 'z']})
+        self.assertEqual(r['cycles'], [['m', 'n']])
+
+    def test_empty_rejected(self):
+        with self.assertRaises(ValueError):
+            resolve_aliases([('', 'a')])
+
+    def test_collisions(self):
+        self.assertEqual(path_collisions(['A.md', 'a.md', 'b']), [['A.md', 'a.md']])
+
+    def test_ownership(self):
+        self.assertEqual(classify_path('efx/x', 'main'), 'EFX_EXCLUSIVE')
+        self.assertEqual(classify_path('tests/x', 'main'), 'EFX_SHARED')
+        self.assertEqual(classify_path('teste/x', 'main'), 'UNCLASSIFIED')
+
+
+class Disposition(Repo):
+    def make(self):
+        self.commit({'old.txt': 'history'})
+        self.git('rm', '-q', 'old.txt')
+        self.commit({'same.txt': 's', 'conflict.txt': 'main', 'new/name.txt': 'dup'})
+        self.git('checkout', '-q', '-b', 'side')
+        self.commit({'conflict.txt': 'side', 'name.txt': 'dup', 'old.txt': 'history', 'only.txt': 'o'})
+        self.git('checkout', '-q', 'main')
+        return {'main': self.git('rev-parse', 'main'), 'side': self.git('rev-parse', 'side')}
+
+    def test_every_class_and_proof(self):
+        branches = self.make()
+        rows = build(self.repo, branches)
+        got = {r['path']: r['classification'] for r in rows if r['branch'] == 'side'}
+        self.assertEqual(got, {'conflict.txt': 'HOLD', 'name.txt': 'DUPLICATE', 'old.txt': 'ARCHIVE',
+                               'only.txt': 'INCORPORATE', 'same.txt': 'PRESERVE', 'new/name.txt': 'PRESERVE'})
+        self.assertTrue(prove(self.repo, branches, rows)['complete'])
+        self.assertFalse(any(r['deletion_authorized'] for r in rows))
+
+    def test_proof_detects_lost_row(self):
+        branches = self.make()
+        self.assertFalse(prove(self.repo, branches, build(self.repo, branches)[1:])['complete'])
+
+
+class Security(Repo):
+    def test_detects_without_leaking(self):
+        token = 'ghp_' + 'A' * 36
+        self.commit({'k.txt': token})
+        r = scan(self.repo / '.git')
+        self.assertEqual(r['findings'][0]['patterns'], ['GITHUB_TOKEN'])
+        self.assertNotIn(token, str(r))
+
+    def test_clean(self):
+        self.assertEqual(scan_bytes(b'nothing here'), [])
+
+
+class EndToEnd(Repo):
+    def test_run_holds_and_never_closes(self):
+        self.commit({'a.json': '{}'})
+        self.git('checkout', '-q', '-b', 'side')
+        self.commit({'b.py': 'x=1'})
+        self.git('checkout', '-q', 'main')
+        before = self.git('show-ref')
+        r = execute(str(self.repo), self.tmp / 'out')
+        self.assertEqual(self.git('show-ref'), before)
+        self.assertEqual(r['gates']['G08_no_loss']['status'], 'PASS_CANDIDATE')
+        self.assertEqual(r['gates']['G10_closure']['status'], 'HOLD')
+        self.assertFalse(r['formal_closure'])
+        self.assertTrue((self.tmp / 'out' / 'branches.bundle').is_file())
+
+    def test_existing_output_refused(self):
+        self.commit({'a.json': '{}'})
+        (self.tmp / 'out').mkdir()
+        with self.assertRaises(FileExistsError):
+            execute(str(self.repo), self.tmp / 'out')
+
+
+if __name__ == '__main__':
+    unittest.main()
