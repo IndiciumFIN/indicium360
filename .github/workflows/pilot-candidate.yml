@@ -37,9 +37,24 @@ jobs:
         id: identity
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python -m validators.validate_registers
+          python -m validators.validate_registers > "$RUNNER_TEMP/audit-preliminary.json"
+          cat "$RUNNER_TEMP/audit-preliminary.json"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "audit-preliminary.json"
+          manifest = {"commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "kind": "PRELIMINARY_NOT_INDEPENDENT", "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+          p.with_name("audit-manifest.json").write_text(json.dumps(manifest))
+          PY
           echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           echo "HOLD: agente auditor autenticado ainda não implantado"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preliminary-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/audit-preliminary.json
+            ${{ runner.temp }}/audit-manifest.json
+          if-no-files-found: error
   registros:
     name: Integridade dos Registros (candidata)
     needs: [artefatos, auditoria_preliminar]
@@ -55,6 +70,23 @@ jobs:
         env:
           AUDITED_SHA: ${{ needs.auditoria_preliminar.outputs.audited_sha }}
         run: test "$AUDITED_SHA" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: preliminary-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/audit-proof
+      - name: Verificar evidência preliminar
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "audit-proof"
+          m = json.loads((p / "audit-manifest.json").read_text())
+          raw = (p / "audit-preliminary.json").read_bytes()
+          expected = {"commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "kind": "PRELIMINARY_NOT_INDEPENDENT", "sha256": hashlib.sha256(raw).hexdigest()}
+          if m != expected or json.loads(raw).get("status") != "PASS_CANDIDATE_RECONCILIATION":
+              raise SystemExit("Invalid preliminary audit evidence")
+          print("PASS_PRELIMINARY_EVIDENCE; independent audit remains HOLD")
+          PY
       - run: python -m validators.validate_registers
       - name: Validar transições históricas
         env:
