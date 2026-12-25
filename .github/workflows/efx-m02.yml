@@ -86,6 +86,46 @@ jobs:
           (root / 'macrolot-coverage.json').write_text(json.dumps(output, indent=2) + chr(10))
           print(json.dumps(output['counts']))
           PY
+      - name: Discover reusable executor candidates in bounded batches
+        run: |
+          python3 -B - <<'PY'
+          import ast, hashlib, json, os, re, subprocess
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'program'
+          coverage = json.loads((root / 'macrolot-coverage.json').read_text())
+          missing = sorted(row['id'] for rows in coverage['macrolots'].values()
+                           for row in rows if row['status'] == 'HOLD_NO_HANDLER')
+          candidates = {eid: [] for eid in missing}
+          paths = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
+          for name in paths:
+              p = Path(name)
+              if p.suffix != '.py' or not p.is_file() or p.is_symlink() or p.stat().st_size > 1048576:
+                  continue
+              if not name.startswith(('tools/', 'validators/', 'tests/')):
+                  continue
+              raw = p.read_bytes()
+              try:
+                  source = raw.decode('utf-8')
+                  tree = ast.parse(source)
+              except (UnicodeError, SyntaxError):
+                  continue
+              symbols = sorted(n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)))
+              for eid in set(re.findall(r'EXEC-[0-9]{6}', source)) & set(missing):
+                  candidates[eid].append({'path': name, 'sha256': hashlib.sha256(raw).hexdigest(),
+                                          'symbols': symbols, 'qualification': 'REFERENCE_ONLY'})
+          batches = []
+          for offset in range(0, len(missing), 7):
+              rows = [{'id': eid, 'candidates': candidates[eid],
+                       'status': 'HOLD_SEMANTIC_QUALIFICATION' if candidates[eid] else 'HOLD_IMPLEMENTATION_REQUIRED'}
+                      for eid in missing[offset:offset+7]]
+              batches.append({'batch': len(batches)+1, 'activities': rows})
+          output = {'source_commit': coverage['source_commit'], 'ledger_version': coverage['ledger_version'],
+                    'batch_size': 7, 'batches': batches, 'missing_count': len(missing),
+                    'candidate_count': sum(bool(v) for v in candidates.values()),
+                    'execution_authorized': False, 'canonical_mutation': False}
+          (root / 'executor-discovery-batches.json').write_text(json.dumps(output, indent=2)+chr(10))
+          print(json.dumps({k:v for k,v in output.items() if k != 'batches'}))
+          PY
       - name: Publish execution metrics and control summary
         if: always()
         run: |
