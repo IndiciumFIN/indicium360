@@ -214,11 +214,14 @@ jobs:
               git('add','--',*paths)
               if set(git('diff','--cached','--name-only').splitlines()) != set(paths):
                   raise SystemExit('UNEXPECTED_TRANSACTION_SCOPE')
+          replay = materialize_candidate_batch(root, register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan)))
+          if replay['files']:
+              raise SystemExit('PRE_PUBLICATION_REPLAY_NOT_EMPTY')
           tree = git('write-tree')
           proof = {'source_commit': os.environ['GITHUB_SHA'], 'tree': tree,
                    'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                    'files': [{'path': i['path'], 'sha256': i['output_sha256']} for i in batch['files']],
-                   'publication': 'DISABLED', 'formal_approval': False}
+                   'publication': 'DISABLED', 'formal_approval': False, 'pre_publication_replay_changes': 0}
           (Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
           print('Candidate Git tree:', tree, 'files:', len(paths))
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
