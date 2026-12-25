@@ -1,5 +1,5 @@
 {
-  "version": "0.17.0",
+  "version": "0.18.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34882,6 +34882,16 @@
       "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
       "ci": "PENDENTE_VERIFICACAO",
       "scope": "Dependency graph diagnostics; no scheduling or formal closure"
+    },
+    "m01_l09_i02": {
+      "execution_ref": "EXEC-000048",
+      "status": "PENDENTE_CI_E_RECONCILIACAO",
+      "ledger_version": "0.160.0",
+      "ledger_commit": "0d79600076446e8c09360884bf749d6b8d55633a",
+      "work_status_version": "0.119.0",
+      "work_status_commit": "a37430d03ed0cc8d5a53f0b76e730c4ec23b41e7",
+      "next": "Reconcile register reconciliation and control reuse; verify CI before I03",
+      "formal_closure": false
     }
   }
 }
