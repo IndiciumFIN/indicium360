@@ -1,5 +1,5 @@
 {
-  "version": "0.64.0",
+  "version": "0.65.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1623,6 +1623,67 @@
         "Missing references do not prove missing controls"
       ],
       "next": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
+    },
+    {
+      "path": "registers/work-status/r.w.artifact-work-status.register.json",
+      "decision": "REUSE",
+      "findings": [
+        {
+          "execution_id": "EXEC-000051",
+          "status": "PARCIAL",
+          "activity": "Inventory existing contracts and metamodel",
+          "evidence": [
+            "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+            "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+            "efx/products/python/finance_python_command.schema.json",
+            "efx-audit-catalog/products/python/finance_python_command.schema.json"
+          ],
+          "next": "Compare contract semantics, dictionary coverage and existing validators against pinned source",
+          "limitations": "Path discovery only; no semantic approval"
+        },
+        {
+          "execution_id": "EXEC-000057",
+          "status": "PARCIAL",
+          "activity": "Inventory existing source and evidence registers",
+          "evidence": [
+            "efx/gestao/registros/fontes.json",
+            "efx/gestao/registros/g2_fontes.json",
+            "efx/products/shortcuts/sources.json",
+            "efx/products/shortcuts/evidence.json",
+            "efx-audit-catalog/gestao/registros/fontes.json",
+            "efx-audit-catalog/gestao/registros/g2_fontes.json",
+            "efx-audit-catalog/products/shortcuts/sources.json",
+            "efx-audit-catalog/products/shortcuts/evidence.json"
+          ],
+          "next": "Reconcile official source URLs, licensing, applicability and duplicate source records",
+          "limitations": "No external source or licensing verification yet"
+        },
+        {
+          "execution_id": "EXEC-000058",
+          "status": "PARCIAL",
+          "activity": "Audit case-insensitive path identity",
+          "evidence": [
+            "teste/Index.html",
+            "teste/index.html"
+          ],
+          "total": 507,
+          "unique_exact": 507,
+          "unique_casefold": 506,
+          "next": "Compare source blobs and references; resolve collision without data loss",
+          "limitations": "No file renamed or deleted"
+        }
+      ],
+      "ci": {
+        "run": 51712557135,
+        "jobs": [
+          159859913861,
+          159859998602,
+          159860078366
+        ],
+        "tests": 78,
+        "status": "PASS_CANDIDATE",
+        "approval": "NOT_INFERRED"
+      }
     }
   ],
   "overlap_findings": [
