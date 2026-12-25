@@ -3,6 +3,8 @@ on:
   push:
     branches: [ChuchuBeleza]
     paths: ['.github/workflows/**', 'tools/program/validate_workflows.rb']
+  pull_request:
+    branches: [ChuchuBeleza]
   workflow_dispatch:
 permissions:
   contents: read
