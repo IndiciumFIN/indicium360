@@ -1,5 +1,5 @@
 {
-  "version": "0.116.0",
+  "version": "0.117.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11623,7 +11623,10 @@
                 "audit reference coverage"
               ],
               "ci": "PENDENTE_VERIFICACAO",
-              "remaining": "Cross-register candidate patches, idempotence tests and audited publication"
+              "remaining": "Cross-register candidate patches, idempotence tests and audited publication",
+              "patch_commit": "cabb98475f470070ab9ce564b83103b099585799",
+              "test_commit": "e12bb30b51359fbe4400fa43b06aab36efff97eb",
+              "patch_status": "REVIEW_REQUIRED"
             }
           },
           {
