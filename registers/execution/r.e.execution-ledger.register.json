@@ -1,5 +1,5 @@
 {
-  "version": "0.90.0",
+  "version": "0.91.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7332,7 +7332,7 @@
           {
             "id": "EXEC-000056",
             "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Relações, referências e pilotos",
@@ -7425,6 +7425,58 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "parallel_checkpoint": {
+              "status": "PARCIAL",
+              "execution_id": "EXEC-000056",
+              "source_registry": "registers/pilot-registry.v0.1.0.json",
+              "artifacts": 507,
+              "pilots": 75,
+              "linked_pilots": 58,
+              "unused_pilots": 17,
+              "unresolved_refs": 0,
+              "count_mismatches": 0,
+              "contract_refs": 0,
+              "validator_refs": 0,
+              "test_refs": 0,
+              "planned_pilots": 137,
+              "limitations": [
+                "Registry version v0.1.0 only; reconcile current registry and planned universe",
+                "No validation of 5480 document relationships",
+                "Missing references do not prove missing controls"
+              ],
+              "next": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000056-A01",
+                "status": "PARCIAL",
+                "activity": "Reconcile pilot references and coverage",
+                "evidence": [
+                  "registers/pilot-registry.v0.1.0.json",
+                  "registers/work-status/r.w.artifact-work-status.register.json"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000056-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
+                  }
+                ]
+              }
+            ],
+            "completion_review": {
+              "status": "NAO_CONCLUIDO",
+              "completed": [
+                "Inventory reference reconciliation",
+                "Declared source count reconciliation",
+                "Record gaps"
+              ],
+              "pending": [
+                "Registry version v0.1.0 only; reconcile current registry and planned universe",
+                "No validation of 5480 document relationships",
+                "Missing references do not prove missing controls"
+              ]
             }
           },
           {
