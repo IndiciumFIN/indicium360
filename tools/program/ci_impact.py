@@ -21,6 +21,24 @@ def plan(base, head, root='.'):
             'mode':mode,'reason':'CRITICAL_OR_EMPTY' if mode=='FULL' else 'DEPENDENCY_QUALIFICATION_REQUIRED',
             'shadow':True,'required_execution':'FULL','dependency_coverage_verified':False}
 
+def resolve_dependency_impact(old_graph, old_digests, new_graph, new_digests):
+    """Compare transitive identities using the canonical fingerprint validator."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from validators.dependency_fingerprints import transitive_fingerprints, detect_changes
+    try:
+        old = transitive_fingerprints(old_graph, old_digests)
+        new = transitive_fingerprints(new_graph, new_digests)
+        direct = detect_changes(old_digests, new_digests)
+        transitive = detect_changes(old, new)
+    except (ValueError, TypeError):
+        return {'status':'HOLD_INVALID_DEPENDENCIES','required_execution':'FULL','reuse_authorized':False}
+    impacted = sorted(set().union(*transitive.values()))
+    return {'status':'CANDIDATE','direct':direct,'transitive':transitive,
+            'impacted':impacted,'required_execution':'FULL','reuse_authorized':False,
+            'graph_completeness_verified':False}
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('base')
