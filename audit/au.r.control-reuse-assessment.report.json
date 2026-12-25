@@ -1,5 +1,5 @@
 {
-  "version": "0.75.0",
+  "version": "0.76.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1894,6 +1894,21 @@
         "Diagnostic only; no inference of missing external contracts",
         "Canonical pilot universe and contract relationships pending"
       ]
+    },
+    {
+      "path": "validators/register_versions.py",
+      "decision": "REUSE",
+      "run": 51715288058,
+      "tests": 86,
+      "fingerprints": 507,
+      "pilots": 137,
+      "linked": 58,
+      "unlinked": 79,
+      "without_explicit_contract_ref": 137,
+      "unknown_refs": 0,
+      "verification": "PASS_CANDIDATE",
+      "closure": "NAO_CONCLUIDO",
+      "correction": "75 was historical v0.1.0; CI latest resolver confirms 137. No missing 62 pilots inferred."
     }
   ],
   "overlap_findings": [
