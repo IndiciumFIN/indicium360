@@ -1,5 +1,5 @@
 {
-  "version": "0.128.0",
+  "version": "0.129.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11693,6 +11693,42 @@
                     "conclusion": null
                   }
                 ]
+              },
+              "materialization_and_staging": {
+                "mode": "CANDIDATE_ONLY",
+                "commits": [
+                  {
+                    "commit": "b64f99f721b3cd6c90e2e947859ee2f390dddde6",
+                    "runs": [
+                      {
+                        "id": 51722786001,
+                        "status": "completed",
+                        "conclusion": "cancelled"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "197291103aa89dbd7e6f6b3057aca614209ed55d",
+                    "runs": [
+                      {
+                        "id": 51722828346,
+                        "status": "in_progress",
+                        "conclusion": null
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "32386b1e40b3d60eeacda2df915b8a9ea42e116f",
+                    "runs": [
+                      {
+                        "id": 51722879104,
+                        "status": "pending",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "remaining": "Canonical publication, independent authenticated audit, idempotence and cross-register reconciliation"
               }
             }
           },
