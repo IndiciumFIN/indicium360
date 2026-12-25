@@ -238,22 +238,32 @@ def stage_candidate_batch(root, batch):
     """Exercise actual file writes in an isolated temporary directory."""
     from pathlib import Path
     from tempfile import TemporaryDirectory
+    import os
     evidence = []
+    pointers = dict(REGISTER_POINTERS)
+    snapshots = {path: (root / path).read_bytes() for path in pointers}
+    paths = [item["path"] for item in batch["files"]]
+    if len(paths) != len(set(paths)):
+        raise ValueError("DUPLICATE_STAGE_PATH")
     with TemporaryDirectory(prefix="efx-reconciliation-") as directory:
         staging = Path(directory)
         for item in batch["files"]:
             path = item["path"]
             if path not in dict(REGISTER_POINTERS):
                 raise ValueError("UNAUTHORIZED_STAGE_PATH")
-            if digest_bytes((root / path).read_bytes()) != item["input_sha256"]:
+            if digest_bytes(snapshots[path]) != item["input_sha256"]:
                 raise ValueError("STALE_INPUT")
             payload = item["content"].encode("utf-8")
             if digest_bytes(payload) != item["output_sha256"]:
                 raise ValueError("INVALID_OUTPUT_HASH")
             target = staging / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            with target.open("xb") as stream:
+            temporary = target.with_name(target.name + ".tmp")
+            with temporary.open("xb") as stream:
                 stream.write(payload)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, target)
             actual = digest_bytes(target.read_bytes())
             if actual != item["output_sha256"]:
                 raise ValueError("STAGED_HASH_MISMATCH")
@@ -263,7 +273,7 @@ def stage_candidate_batch(root, batch):
             target = staging / path
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes((root / path).read_bytes())
+                target.write_bytes(snapshots[path])
         ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
         plan = [e["completion_plan"] for e in ledger["entries"]
                 if e.get("completion_plan", {}).get("items")][-1]
@@ -272,6 +282,8 @@ def stage_candidate_batch(root, batch):
         if any(p["operations"] for p in replay):
             raise ValueError("RECONCILIATION_NOT_IDEMPOTENT")
         post_write = verify_published_batch(staging, batch)
+        if any((root / path).read_bytes() != raw for path, raw in snapshots.items()):
+            raise ValueError("CONCURRENT_INPUT_CHANGE")
         return {"mode": "TEMPORARY_STAGE", "publication": "DISABLED",
                 "files": evidence, "replay_operation_count": 0, "post_write_verification": post_write}
 
