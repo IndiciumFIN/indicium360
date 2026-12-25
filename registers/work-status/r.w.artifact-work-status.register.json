@@ -1,5 +1,5 @@
 {
-  "version": "0.101.0",
+  "version": "0.102.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.100.0",
+  "previous_version": "0.101.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19365,6 +19365,23 @@
       "verification": "PASS_CANDIDATE",
       "closure": "NAO_CONCLUIDO",
       "correction": "75 was historical v0.1.0; CI latest resolver confirms 137. No missing 62 pilots inferred."
+    },
+    "inventory_scope_gap": {
+      "finding": "INVENTORY_SCOPE_GAP",
+      "main_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+      "candidate_commit": "9112523e2ad170f766c4a6e0f87c93f34a24dd09",
+      "main_files": 507,
+      "candidate_files": 100,
+      "overlap_paths": 0,
+      "combined_paths": 607,
+      "registered_scope_paths": 507,
+      "coverage_pct": 83.53,
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Two pinned trees only; no inference of global universe",
+        "Candidate files may have separate governance registers; reconcile before adding",
+        "Do not mix source baseline with generated governance artifacts"
+      ]
     }
   }
 }
