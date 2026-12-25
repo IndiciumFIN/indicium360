@@ -330,7 +330,7 @@ jobs:
     if: github.ref == 'refs/heads/ChuchuBeleza'
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -390,7 +390,7 @@ jobs:
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
           PY
       - name: Publish deterministic register transaction
-        if: ${{ false }}
+        if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/ChuchuBeleza' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -443,7 +443,7 @@ jobs:
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
           PY
       - name: Record disabled publication explicitly
-        if: success()
+        if: ${{ success() && github.event_name != 'push' }}
         run: |
           python3 -B - <<'PY'
           import json, os
