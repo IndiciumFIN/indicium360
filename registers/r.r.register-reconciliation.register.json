@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.116.0",
-    "ledger_commit": "1bb9dc1fdeef8b0dc37ea6a4134f4920e59688aa",
+    "ledger_version": "0.117.0",
+    "ledger_commit": "d0a4c38f3e354045be8343fe97d242d4ae39455e",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -465,6 +465,21 @@
       "assessment_ref": "EXEC-000094",
       "unimplemented_handler_tracking": "orchestrator.open_without_diagnostic_handler",
       "closure": "No untracked gap; reuse existing execution or create successor for distinct scope."
+    },
+    "exec091_patch": {
+      "commit": "ee76e382f84c727f548f50c92a7705543ce658c0",
+      "mode": "CANDIDATE_ONLY",
+      "scope": [
+        "status counts",
+        "remaining delta",
+        "duplicate execution IDs",
+        "audit reference coverage"
+      ],
+      "ci": "PENDENTE_VERIFICACAO",
+      "remaining": "Cross-register candidate patches, idempotence tests and audited publication",
+      "patch_commit": "cabb98475f470070ab9ce564b83103b099585799",
+      "test_commit": "e12bb30b51359fbe4400fa43b06aab36efff97eb",
+      "patch_status": "REVIEW_REQUIRED"
     }
   }
 }
