@@ -96,6 +96,22 @@ jobs:
           missing = sorted(row['id'] for rows in coverage['macrolots'].values()
                            for row in rows if row['status'] == 'HOLD_NO_HANDLER')
           candidates = {eid: [] for eid in missing}
+          # Existing symbols are explicit reuse hypotheses, not qualified handlers.
+          reuse = {
+              64: [('tools/program/program_run.py','m06_functional')],
+              67: [('tools/program/program_run.py','kernel_integration_inventory')],
+              68: [('tools/program/program_run.py','m10_bidirectional')],
+              71: [('tools/m02/consolidation_ci.py','stage_reconciliation')],
+              72: [('tools/m02/consolidation_ci.py','retirement_queue')],
+              74: [('tools/program/program_run.py','reconcile_controls')],
+              77: [('tools/program/program_run.py','m10_bidirectional')],
+              78: [('tools/program/program_run.py','m07_integrity')],
+              82: [('tools/execution/orchestrator.py','verify_published_batch')],
+              88: [('validators/dependency_fingerprints.py','fingerprint_file')],
+              92: [('tools/m02/consolidation_ci.py','tree_identities')],
+              93: [('tools/program/program_run.py','aut03_inventory')],
+              96: [('tools/program/ci_impact.py','kernel_contract')]
+          }
           paths = subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0))
           for name in paths:
               p = Path(name)
@@ -113,10 +129,20 @@ jobs:
               for eid in set(re.findall(r'EXEC-[0-9]{6}', source)) & set(missing):
                   candidates[eid].append({'path': name, 'sha256': hashlib.sha256(raw).hexdigest(),
                                           'symbols': symbols, 'qualification': 'REFERENCE_ONLY'})
+          for eid in missing:
+              for name, symbol in reuse.get(int(eid.split('-')[-1]), []):
+                  p = Path(name)
+                  if not p.is_file() or p.is_symlink():
+                      continue
+                  raw = p.read_bytes()
+                  tree = ast.parse(raw.decode('utf-8'))
+                  if any(isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == symbol for n in tree.body):
+                      candidates[eid].append({'path':name,'sha256':hashlib.sha256(raw).hexdigest(),
+                                              'symbols':[symbol],'qualification':'REUSE_HYPOTHESIS'})
           batches = []
           for offset in range(0, len(missing), 7):
               rows = [{'id': eid, 'candidates': candidates[eid],
-                       'status': 'HOLD_SEMANTIC_QUALIFICATION' if candidates[eid] else 'HOLD_IMPLEMENTATION_REQUIRED'}
+                       'status': 'HOLD_SEMANTIC_QUALIFICATION' if candidates[eid] else 'HOLD_DISCOVERY_INCOMPLETE'}
                       for eid in missing[offset:offset+7]]
               batches.append({'batch': len(batches)+1, 'activities': rows})
           output = {'source_commit': coverage['source_commit'], 'ledger_version': coverage['ledger_version'],
