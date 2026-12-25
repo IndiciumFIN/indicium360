@@ -1,5 +1,5 @@
 {
-  "version": "0.61.0",
+  "version": "0.62.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.60.0",
+  "previous_version": "0.61.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17910,14 +17910,14 @@
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "f33fef40289395a35a2e67580dbdba71b83076e3",
+      "assessment_commit": "8084a3875ebeec868a757e1e08d513ee70f8a4ec",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Continuar microlotes: 58 candidatos e quatro sobreposições.",
+      "next_action": "Continuar ML-050-09 e ML-050-03: 54 candidatos e quatro sobreposições.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "run_id": 51705951536,
+        "run_id": 51706157372,
         "status": "completed",
         "conclusion": "success"
       },
@@ -18098,33 +18098,33 @@
             "status": "PARCIAL",
             "evidence": {
               "reviewed_this_execution": 4,
-              "reviewed_total": 82,
-              "pending": 58,
+              "reviewed_total": 86,
+              "pending": 54,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/tools/catalog.py",
-                  "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
+                  "efx-audit-catalog/tools/bench.py",
+                  "3994391221fa56c7b3a35533f39e2236f2066808",
+                  "REUSE",
+                  "Seis grupos, 346 IDs únicos, escape de payload e hash CSP; não comprova execução desktop."
+                ],
+                [
+                  "efx-audit-catalog/tools/matrix.py",
+                  "35a9ab5c867b3f9b831655445942d07787055c7d",
                   "EXTEND",
-                  "Valida cardinalidades, referências, fontes e hashes de arquivo; parametrizar cardinalidades fixas por contrato versionado."
+                  "Gera definições G3/G4; sobrescreve arquivos de definição, requer diff e proteção de observações."
                 ],
                 [
-                  "efx-audit-catalog/tools/evidence.py",
-                  "cd0851a1ce947281458fa8fdb76dc310638591f2",
+                  "efx-audit-catalog/tools/build.py",
+                  "012c96cffca1115091524dc3babbd2cb95ff9837",
                   "REUSE",
-                  "Validação compartilhada de anexos externos, nomes, tamanho, symlinks e SHA256."
+                  "Build offline, 38 exemplos, fontes permitidas, CSP e orçamento de 400000 bytes."
                 ],
                 [
-                  "efx-audit-catalog/tools/check.py",
-                  "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
-                  "REUSE",
-                  "Orquestra schema, build determinístico, testes e restauração; navegador opcional, sem autorização desktop."
-                ],
-                [
-                  "efx-audit-catalog/tools/session.py",
-                  "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
-                  "REUSE",
-                  "Gera roteiro JSONL por gate e ambiente, sem alterar repositório ou inferir aprovação."
+                  "efx-audit-catalog/tools/atividades.py",
+                  "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
+                  "EXTEND",
+                  "Pesos, ciclos, escopo, evidências e restrições IA; reconciliar estados e política de aprovador distinto sem relaxar homologação."
                 ]
               ],
               "microlotes": [
@@ -18135,11 +18135,11 @@
                 },
                 {
                   "id": "ML-050-06",
-                  "status": "PARCIAL",
-                  "reviewed": 7
+                  "status": "CONCLUIDO",
+                  "reviewed": 11
                 }
               ],
-              "scope": "Revisão estática paralela; sem execução funcional."
+              "scope": "Conclusão da revisão estática do microlote, sem execução funcional."
             }
           },
           {
@@ -18547,33 +18547,33 @@
       ],
       "control_review": {
         "reviewed_this_execution": 4,
-        "reviewed_total": 82,
-        "pending": 58,
+        "reviewed_total": 86,
+        "pending": 54,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/tools/catalog.py",
-            "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
+            "efx-audit-catalog/tools/bench.py",
+            "3994391221fa56c7b3a35533f39e2236f2066808",
+            "REUSE",
+            "Seis grupos, 346 IDs únicos, escape de payload e hash CSP; não comprova execução desktop."
+          ],
+          [
+            "efx-audit-catalog/tools/matrix.py",
+            "35a9ab5c867b3f9b831655445942d07787055c7d",
             "EXTEND",
-            "Valida cardinalidades, referências, fontes e hashes de arquivo; parametrizar cardinalidades fixas por contrato versionado."
+            "Gera definições G3/G4; sobrescreve arquivos de definição, requer diff e proteção de observações."
           ],
           [
-            "efx-audit-catalog/tools/evidence.py",
-            "cd0851a1ce947281458fa8fdb76dc310638591f2",
+            "efx-audit-catalog/tools/build.py",
+            "012c96cffca1115091524dc3babbd2cb95ff9837",
             "REUSE",
-            "Validação compartilhada de anexos externos, nomes, tamanho, symlinks e SHA256."
+            "Build offline, 38 exemplos, fontes permitidas, CSP e orçamento de 400000 bytes."
           ],
           [
-            "efx-audit-catalog/tools/check.py",
-            "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
-            "REUSE",
-            "Orquestra schema, build determinístico, testes e restauração; navegador opcional, sem autorização desktop."
-          ],
-          [
-            "efx-audit-catalog/tools/session.py",
-            "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
-            "REUSE",
-            "Gera roteiro JSONL por gate e ambiente, sem alterar repositório ou inferir aprovação."
+            "efx-audit-catalog/tools/atividades.py",
+            "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
+            "EXTEND",
+            "Pesos, ciclos, escopo, evidências e restrições IA; reconciliar estados e política de aprovador distinto sem relaxar homologação."
           ]
         ],
         "microlotes": [
@@ -18584,11 +18584,11 @@
           },
           {
             "id": "ML-050-06",
-            "status": "PARCIAL",
-            "reviewed": 7
+            "status": "CONCLUIDO",
+            "reviewed": 11
           }
         ],
-        "scope": "Revisão estática paralela; sem execução funcional."
+        "scope": "Conclusão da revisão estática do microlote, sem execução funcional."
       }
     }
   }
