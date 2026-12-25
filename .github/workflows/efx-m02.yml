@@ -10,7 +10,8 @@ permissions:
   contents: read
 jobs:
   m02:
-    name: Repository inventory, tests and consolidation    runs-on: ubuntu-24.04
+    name: Repository inventory, tests and consolidation
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -121,7 +122,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
   verify_evidence:
-    name: Evidence integrity verification    needs: m02
+    name: Evidence integrity verification
+    needs: m02
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions:
@@ -163,7 +165,8 @@ jobs:
           print('Stored evidence verified:', len(expected))
           PY
   prepare_writeback:
-    name: Controlled register transaction    needs: [m02, verify_evidence]
+    name: Controlled register transaction
+    needs: [m02, verify_evidence]
     if: github.ref == 'refs/heads/ChuchuBeleza'
     runs-on: ubuntu-24.04
     permissions:
