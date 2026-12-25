@@ -143,6 +143,22 @@ def validate_candidate_batch(root, proposals):
                           "operation_count": len(proposal["operations"])})
     return validated
 
+def materialize_candidate_batch(root, proposals):
+    """Prepare exact candidate bytes without modifying the working tree."""
+    validated = validate_candidate_batch(root, proposals)
+    outputs = []
+    for proposal, evidence in zip(proposals, validated):
+        raw = (root / proposal["path"]).read_bytes()
+        updated = validate_register_candidate(raw, proposal)
+        if not evidence["changed"]:
+            continue
+        encoded = (json.dumps(updated, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        outputs.append({"path": proposal["path"],
+                        "input_sha256": evidence["input_sha256"],
+                        "output_sha256": digest_bytes(encoded),
+                        "content": encoded.decode("utf-8")})
+    return {"mode": "CANDIDATE_ONLY", "publication": "DISABLED", "files": outputs}
+
 def functional_case_inventory():
     """Adapt supplied candidate inventory to immutable canonical Git data."""
     from collections import Counter
@@ -228,6 +244,7 @@ def run_checks():
     try:
         reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
         reconciliation["candidate_validation"] = validate_candidate_batch(ROOT, reconciliation["register_candidates"])
+        reconciliation["materialized_candidates"] = materialize_candidate_batch(ROOT, reconciliation["register_candidates"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         results.append({"execution":"EXEC-000073","returncode":1,"stderr":str(exc)})
     from collections import Counter
