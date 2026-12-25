@@ -251,6 +251,46 @@ def execute(source, output, target='claude/efx-m02'):
         'rows':modification_queue,'canonical_mutation':False,'formal_closure':False})
     consolidated = consolidate_candidates(mirror, base, staged)
     save('consolidated-tree.json', consolidated)
+    # Materialize only unambiguous, non-executable documentation replacements
+    # in an isolated index. Preserve all other identities exactly.
+    import os, tempfile
+    claims = {}
+    for row in modification_queue:
+        claims.setdefault(row['path_b64'], []).append(row)
+    replacements = {}
+    for key, candidates in sorted(claims.items()):
+        path = base64.b64decode(key,validate=True)
+        if not path.startswith(b'docs/') or not path.lower().endswith((b'.md',b'.txt')):
+            continue
+        if any(r['status'] != 'CANDIDATE_REPLACEMENT_REVIEW' for r in candidates):
+            continue
+        if len({r['source_blob'] for r in candidates}) != 1:
+            continue
+        replacements[path] = candidates[0]
+    before = tree_identities(mirror,consolidated['tree'])
+    expected = dict(before)
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ,GIT_INDEX_FILE=str(Path(tmp)/'index'))
+        def run(*args,data=None):
+            return subprocess.check_output(['git','-C',str(mirror),*args],env=env,input=data,timeout=120)
+        run('read-tree',consolidated['tree'])
+        applied = []
+        for path,row in sorted(replacements.items()):
+            name = path.decode('utf-8','surrogateescape')
+            if expected.get(name) != row['target_blob']:
+                raise ValueError('REPLACEMENT_TARGET_IDENTITY_MISMATCH')
+            entry = run('ls-tree','-z',consolidated['tree'],'--',name)
+            if not entry.startswith(b'100644 blob '):
+                continue
+            run('update-index','-z','--index-info',data=b'100644 '+row['source_blob'].encode()+bytes([9])+path+bytes([0]))
+            expected[name] = row['source_blob']
+            applied.append(row)
+        replacement_tree = run('write-tree').decode().strip()
+    if tree_identities(mirror,replacement_tree) != set(expected.items()):
+        raise ValueError('REPLACEMENT_TREE_MISMATCH')
+    save('controlled-replacement-tree.json',{'base_tree':consolidated['tree'],
+         'tree':replacement_tree,'applied':applied,'exact_identity_verified':True,
+         'publication_authorized':False,'formal_closure':False})
     # Execute each prioritized batch against the pinned base, then verify the
     # global candidate. Batch ordering must never hide cross-batch conflicts.
     staged_by_branch = {item['branch']:item for item in staged}
