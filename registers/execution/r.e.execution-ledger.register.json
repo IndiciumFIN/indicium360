@@ -1,5 +1,5 @@
 {
-  "version": "0.157.0",
+  "version": "0.158.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8788,6 +8788,201 @@
                 ],
                 "qualification": "Path and recorded identity reconciliation only; full content semantics and job scope remain pending.",
                 "status": "PARTIAL"
+              },
+              "m01_g02_semantic_inventory": {
+                "source_version": "0.157.0",
+                "verified_snapshots": 49,
+                "blob_matches": 49,
+                "artifact_count_per_snapshot": 507,
+                "unique_paths_per_snapshot": 507,
+                "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+                "misaligned_ids": [
+                  "EXEC-000029",
+                  "EXEC-000030",
+                  "EXEC-000031",
+                  "EXEC-000032",
+                  "EXEC-000033",
+                  "EXEC-000034",
+                  "EXEC-000035",
+                  "EXEC-000036",
+                  "EXEC-000037",
+                  "EXEC-000038",
+                  "EXEC-000039",
+                  "EXEC-000040",
+                  "EXEC-000041",
+                  "EXEC-000042",
+                  "EXEC-000043",
+                  "EXEC-000044",
+                  "EXEC-000045",
+                  "EXEC-000046",
+                  "EXEC-000047",
+                  "EXEC-000048",
+                  "EXEC-000049"
+                ],
+                "corrected_candidate_links": [
+                  {
+                    "id": "EXEC-000029",
+                    "source_commit": "2ced90f62d57f9fe98299bc39084b083cdcf2e3f",
+                    "blob": "76383c2b52fdaa0d719c5cd7e8eadca96d0f0948",
+                    "version": "0.31.0",
+                    "qualification": "CONTROL_TEMPLATE_CHECKPOINT"
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "source_commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+                    "blob": "7c5a5603330785e2b14336a8910f1bb3557c4d68",
+                    "version": "0.32.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "source_commit": "1b1ae7165ed8f9065b27e72e392c6b1db1773116",
+                    "blob": "305406537f7429122b462c4689305cf8cba12cb6",
+                    "version": "0.33.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "source_commit": "a5ff8ed52f5f15a2227197847ab2ec9d89dad898",
+                    "blob": "2764d519ecaa4b4b2bb93b3cc05972adcf36ecb4",
+                    "version": "0.34.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "source_commit": "74904a30b777c56abdc79a4d910e5460bb2dec07",
+                    "blob": "878a1215ca653efd45e4ba5398211e9140e91726",
+                    "version": "0.35.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "source_commit": "b300872e9a90f850dc361a320a4b5149123a64f1",
+                    "blob": "4a212876b624439258acff6b48619fdde76353b1",
+                    "version": "0.36.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "source_commit": "998f1b84bfbbecf28bbf48873cec190adf57928f",
+                    "blob": "519ea9d1a6e9f055a2a9601adf2fff99b73a0361",
+                    "version": "0.37.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000036",
+                    "source_commit": "6b64c581c7fef458d80240d9f57cba7e0eef1357",
+                    "blob": "54c736a3ae8114c09f517f587197510f04ca73b2",
+                    "version": "0.38.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000037",
+                    "source_commit": "5db726afedb8be904d5d9a84a7e4b52baffbf0eb",
+                    "blob": "6ec11a5286cba2f9ed5215f90c59fe5b1e7fb7f3",
+                    "version": "0.39.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000038",
+                    "source_commit": "f9d0299effea7d451a10d9d3e1988a9146baa407",
+                    "blob": "6832409a0dd0be320ffd26200265345bce28f089",
+                    "version": "0.40.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000039",
+                    "source_commit": "62efc591aa0dcf8b926acfca9e8e66d4cdb24702",
+                    "blob": "017b16b3711c7bac2187bcdbc1bba2ad8cd5aed1",
+                    "version": "0.41.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000040",
+                    "source_commit": "101b647a1ddbb6b887967e5fd9e5b586bdfb0b23",
+                    "blob": "404d949e038149891aae92454702a77b0f0ecf3d",
+                    "version": "0.42.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000041",
+                    "source_commit": "b9909b49da0633568ed503de4e9056c9339d0517",
+                    "blob": "63e5a1b9348a1cdd1ffa545ff3f7ca2e0dddffa1",
+                    "version": "0.43.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000042",
+                    "source_commit": "ff4fc141df2ae708aac0c4714b9c5e2c422ce579",
+                    "blob": "89ca5ac127cbed247cb45cc13468298e2fa1cb54",
+                    "version": "0.44.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000043",
+                    "source_commit": "8f766eb1e0afb32efcf69a1a90d3fa855f89b8bd",
+                    "blob": "2d3a3f7e9ee1bdc7ebda711f11dcf322addd6be6",
+                    "version": "0.45.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000044",
+                    "source_commit": "a9d459193c95807a70f0367b2d77b70a473aff6c",
+                    "blob": "74b846fc05df3a277090903457160935e177a6d7",
+                    "version": "0.46.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000045",
+                    "source_commit": "e50f6f5e61ba9118b98491c0f3c9c892a7bbebe0",
+                    "blob": "caf2838ce3efa1724e07e9581fea49cb1acd64ed",
+                    "version": "0.47.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000046",
+                    "source_commit": "c57d69c60cf25134b0f4631f5084b6eec7db4346",
+                    "blob": "904ab5321d036cda9348ed22bf55ac7d9afd4690",
+                    "version": "0.48.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000047",
+                    "source_commit": "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
+                    "blob": "c431730225797fcfb9a29fec29612ab1b4a53dda",
+                    "version": "0.49.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000048",
+                    "source_commit": "d8a285b29cb2a31176eb06a79fe04d28e9bf329a",
+                    "blob": "7158110266c8df9ad1ffaf7d770bd4283405ac7f",
+                    "version": "0.50.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000049",
+                    "source_commit": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+                    "blob": "42cf160634c111c77ee0bf917e1dba6d67b847b9",
+                    "version": "0.52.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  },
+                  {
+                    "id": "EXEC-000050",
+                    "source_commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
+                    "blob": "bb9b6573d7482099d21f20c6352be3fe5ac8c030",
+                    "version": "0.53.0",
+                    "qualification": "LOCALIZATION_ID_MATCH"
+                  }
+                ],
+                "additional_snapshot": {
+                  "id": "EXEC-000048",
+                  "version": "0.51.0",
+                  "commit": "92be4ebed06a7a7c61d00fb1f10caea6f1aad4df",
+                  "blob": "5df1fd6f67bb86b8eb20658951ab7ec865b86766"
+                },
+                "status": "PARTIAL_SEMANTIC_RECONCILIATION",
+                "qualification": "Verified snapshot structure and localization identity; corrected links are candidates, not formal closure."
               }
             }
           },
