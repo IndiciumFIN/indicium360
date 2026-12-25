@@ -65,3 +65,11 @@ class ApprovalLocalizationTests(unittest.TestCase):
         for value in ("PENDENTE","PARCIAL","CANDIDATO"):
             self.assertIn("COMPLETION_REGRESSION:a:inventory",validate_transitions(snapshot("DONE"),snapshot(value)))
         self.assertEqual(validate_transitions(snapshot("DONE"),snapshot("PENDENTE","new")),[])
+
+    def test_unknown_historical_state(self):
+        from validators.validate_registers import validate_transitions
+        def snapshot(value):
+            return {"artifacts":[{"path":"a","blob_sha":"blob","stages":{"inventory":value}}]}
+        for before, after in (("UNKNOWN","DONE"),("DONE","UNKNOWN"),(None,"DONE"),("DONE",42)):
+            with self.subTest(before=before,after=after):
+                self.assertIn("INVALID_TRANSITION_STATE:a:inventory",validate_transitions(snapshot(before),snapshot(after)))
