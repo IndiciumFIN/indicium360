@@ -1,5 +1,5 @@
 {
-  "version": "0.14.0",
+  "version": "0.15.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.122.0",
-    "blob_sha": "c6879ca4d1fb7ba5cc7c3c14eb03ec07f77bd646",
-    "commit": "6210cfda70168f9e5830c83989a215dcbc32c7d9",
+    "version": "0.123.0",
+    "blob_sha": "388bc1f22790bee6b2af197c0120d53d959fec28",
+    "commit": "2cb0a6c75a1a8b1e2caaf3ea45806ad17505a009",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34766,9 +34766,9 @@
       "EXEC-000097"
     ],
     "status_counts": {
-      "PARCIAL": 11,
+      "PARCIAL": 12,
       "MERGED": 13,
-      "PLANEJADO": 27
+      "PLANEJADO": 26
     },
     "declared_remaining": 42,
     "remaining_reconciliation": "EXEC-000073",
@@ -34865,6 +34865,17 @@
       "hashes_verified": 32,
       "synthetic_tests_passed": 3,
       "status": "REVIEWED_NOT_INTEGRATED"
+    },
+    "functional_inventory": {
+      "commit": "e888dca85025afb76cbdca2063ed4eb98f13c73d",
+      "scope": "Pinned functional case inventory G2/G3/G4",
+      "counts": {
+        "G2": 54,
+        "G3": 146,
+        "G4": 146
+      },
+      "ci": "PENDENTE_VERIFICACAO",
+      "qualification": "Inventory only; real evidence and architectural coverage pending"
     }
   }
 }
