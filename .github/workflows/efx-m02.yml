@@ -443,7 +443,11 @@ jobs:
               def remote(*args):
                   return subprocess.check_output(['git',*args], env=env, text=True).strip()
               if remote('ls-remote','origin',ref).split()[0] != proof['source_commit']:
-                  raise SystemExit('REMOTE_HEAD_CHANGED')
+                  proof.update(publication='HOLD_STALE_SOURCE', transaction_status='SUPERSEDED',
+                               remote_state='HEAD_CHANGED', formal_approval=False)
+                  proof_path.write_text(json.dumps(proof, indent=2)+chr(10))
+                  print('SUPERSEDED: newer push requires fresh evidence; no publication')
+                  raise SystemExit(0)
               commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): reconcile derived registers automatically')
               remote('push','origin',commit+':'+ref)
               if remote('ls-remote','origin',ref).split()[0] != commit:
