@@ -1,5 +1,5 @@
 {
-  "version": "0.51.0",
+  "version": "0.52.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1337,6 +1337,30 @@
         "Latest plan selection assumes chronological ledger order; historical transition validation pending",
         "Evidence authenticity and auditor not implemented"
       ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_runs": [
+        51710026447,
+        51710058936
+      ],
+      "verified_jobs": [
+        159851724305,
+        159851812554,
+        159851830897,
+        159851914912
+      ],
+      "tests_passed": 60,
+      "fingerprints": 507,
+      "mismatches": 0,
+      "validator_commit": "8a7bf2c23d47b6b79e456315b1a3a928d4f23a51",
+      "test_commit": "9272306c5a660c085c04b5f5a546594824e745ff",
+      "new_tests": 2,
+      "total_closure_tests": 13,
+      "verification": "PENDING_CI",
+      "closure": "HOLD_CI_E_AUDITORIA"
     }
   ],
   "overlap_findings": [
