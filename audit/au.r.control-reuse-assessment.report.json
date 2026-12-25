@@ -1,5 +1,5 @@
 {
-  "version": "0.45.0",
+  "version": "0.46.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1044,61 +1044,91 @@
       "scope": "MAIN_BASELINE",
       "path": "teste.html",
       "sha": "e3c731451da1520b405c2f9bf5f6c18de5233d1e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Protótipo CE, OG image, dependências CDN; segregar domínio. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "e3c731451da1520b405c2f9bf5f6c18de5233d1e"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/Index.html",
       "sha": "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Colisão case-insensitive com index.html; consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/components.js",
       "sha": "5239355bf7479d0c564a457bf05f001d1d80474a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Componentes HTML alternativos; reconciliar duplicação. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "5239355bf7479d0c564a457bf05f001d1d80474a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/global-footer.html",
       "sha": "8455a518cbb8cb0e9f27f7e7105bfa03388c94ae",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Publicidade externa e newsletter; revisar consentimento. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "8455a518cbb8cb0e9f27f7e7105bfa03388c94ae"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/global-header.html",
       "sha": "a2a690e645340e410362888f876e6619b7eb0f82",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Documento HTML completo usado como componente; SEO CE, canonical, hreflang e OG. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "a2a690e645340e410362888f876e6619b7eb0f82"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/global-scripts.js",
       "sha": "a563b9311d1d278baee4f7d643d0f52f3522d66e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Firebase e formulários; revisar dependências e segregação de dados. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "a563b9311d1d278baee4f7d643d0f52f3522d66e"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/global-styles.css",
       "sha": "1ce4d643488f2136028fbc86669ff410d45fa634",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Tokens CSS e widgets; avaliar aderência DS. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "1ce4d643488f2136028fbc86669ff410d45fa634"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/index.html",
       "sha": "408ea08550a3ef697a1020aa08a905d65f0ac675",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Injeção de componentes via outerHTML e consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "408ea08550a3ef697a1020aa08a905d65f0ac675"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/manifest.json",
       "sha": "2b189b4db7cee268ceb45ea7f22cd34d500ae97d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Manifest CE com caminhos absolutos; revisar escopo. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "2b189b4db7cee268ceb45ea7f22cd34d500ae97d"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "teste/service-worker.js",
       "sha": "cdacc9044a0564352b69192917a46b9322584083",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Cache genérico, exclusão de caches não reconhecidos, ausência de filtro GET e fallback de erro. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo.",
+      "reviewed_blob_sha": "cdacc9044a0564352b69192917a46b9322584083"
     },
     {
       "scope": "LAB",
@@ -1348,10 +1378,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar ML-050-08 e ML-050-02; 16 candidatos e quatro sobreposições.",
+    "next_action": "Continuar ML-050-02; seis candidatos e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51707459016,
+      "run_id": 51707627046,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1538,58 +1568,70 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 8,
-            "reviewed_total": 124,
-            "pending": 16,
+            "reviewed_this_execution": 10,
+            "reviewed_total": 134,
+            "pending": 6,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "efx-audit-catalog/products/shortcuts/actions.json",
-                "49beb518f77c575384d1815892b20efac1146998",
-                "REUSE",
-                "73 ações com IDs únicos e relações performed_by. Revisão estrutural/amostral, sem teste funcional."
-              ],
-              [
-                "efx-audit-catalog/products/shortcuts/bindings.json",
-                "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
-                "REUSE",
-                "73 vínculos únicos; separação de idioma, layout e escopo documental. Revisão estrutural/amostral, sem teste funcional."
-              ],
-              [
-                "efx-audit-catalog/products/shortcuts/engine.js",
-                "c01fe145f740307fd4f16e61f27540016f394478",
+                "teste.html",
+                "e3c731451da1520b405c2f9bf5f6c18de5233d1e",
                 "EXTEND",
-                "Busca normalizada, ranking e filtro de ativos; mapa de intenções fixo e perfil de teclado reduzido a idioma; reconciliar contratos. Revisão estrutural/amostral, sem teste funcional."
+                "Protótipo CE, OG image, dependências CDN; segregar domínio. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
               ],
               [
-                "efx-audit-catalog/products/shortcuts/evidence.json",
-                "69619f054ff7790ee2516c450e57eaed633d771a",
-                "REUSE",
-                "73 evidências únicas; status legado VERIFIED separado de rechecagem independente e runtime pendente. Revisão estrutural/amostral, sem teste funcional."
-              ],
-              [
-                "efx-audit-catalog/products/shortcuts/key_sequences.json",
-                "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
-                "REUSE",
-                "74 sequências únicas por ID; contexto pode alterar ação. Revisão estrutural/amostral, sem teste funcional."
-              ],
-              [
-                "efx-audit-catalog/products/shortcuts/localized_variants.json",
-                "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
-                "REUSE",
-                "Cinco variantes únicas; HOLD_HUMAN e validação desktop pendente. Revisão estrutural/amostral, sem teste funcional."
-              ],
-              [
-                "efx-audit-catalog/products/shortcuts/shortcuts.json",
-                "f12a120da081b0a9396e296c3b5536a567255ecd",
+                "teste/Index.html",
+                "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
                 "EXTEND",
-                "73 atalhos únicos; reconciliar VERIFIED legado com evidência atual sem promover homologação. Revisão estrutural/amostral, sem teste funcional."
+                "Colisão case-insensitive com index.html; consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
               ],
               [
-                "efx-audit-catalog/products/shortcuts/sources.json",
-                "481828be7d8b7a25afe47168167eaa9cec63788c",
+                "teste/components.js",
+                "5239355bf7479d0c564a457bf05f001d1d80474a",
                 "EXTEND",
-                "Duas fontes Microsoft com escopos distintos; complementar identidade versionada e evidência de consulta. Revisão estrutural/amostral, sem teste funcional."
+                "Componentes HTML alternativos; reconciliar duplicação. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/global-footer.html",
+                "8455a518cbb8cb0e9f27f7e7105bfa03388c94ae",
+                "EXTEND",
+                "Publicidade externa e newsletter; revisar consentimento. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/global-header.html",
+                "a2a690e645340e410362888f876e6619b7eb0f82",
+                "EXTEND",
+                "Documento HTML completo usado como componente; SEO CE, canonical, hreflang e OG. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/global-scripts.js",
+                "a563b9311d1d278baee4f7d643d0f52f3522d66e",
+                "EXTEND",
+                "Firebase e formulários; revisar dependências e segregação de dados. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/global-styles.css",
+                "1ce4d643488f2136028fbc86669ff410d45fa634",
+                "EXTEND",
+                "Tokens CSS e widgets; avaliar aderência DS. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/index.html",
+                "408ea08550a3ef697a1020aa08a905d65f0ac675",
+                "EXTEND",
+                "Injeção de componentes via outerHTML e consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/manifest.json",
+                "2b189b4db7cee268ceb45ea7f22cd34d500ae97d",
+                "EXTEND",
+                "Manifest CE com caminhos absolutos; revisar escopo. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+              ],
+              [
+                "teste/service-worker.js",
+                "cdacc9044a0564352b69192917a46b9322584083",
+                "EXTEND",
+                "Cache genérico, exclusão de caches não reconhecidos, ausência de filtro GET e fallback de erro. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
               ]
             ],
             "microlotes": [
@@ -1630,8 +1672,8 @@
               },
               {
                 "id": "ML-050-08",
-                "status": "PENDENTE",
-                "reviewed": 0
+                "status": "CONCLUIDO",
+                "reviewed": 10
               },
               {
                 "id": "ML-050-09",
@@ -1639,7 +1681,7 @@
                 "reviewed": 1
               }
             ],
-            "scope": "Revisão estrutural agregada de 373 objetos JSON e revisão estática do motor; sem validação semântica individual."
+            "scope": "Triagem estática amostral de protótipos CE presentes no baseline EFX; sem execução funcional, sem exclusão ou migração."
           }
         },
         {
@@ -2046,58 +2088,70 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 8,
-      "reviewed_total": 124,
-      "pending": 16,
+      "reviewed_this_execution": 10,
+      "reviewed_total": 134,
+      "pending": 6,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "efx-audit-catalog/products/shortcuts/actions.json",
-          "49beb518f77c575384d1815892b20efac1146998",
-          "REUSE",
-          "73 ações com IDs únicos e relações performed_by. Revisão estrutural/amostral, sem teste funcional."
-        ],
-        [
-          "efx-audit-catalog/products/shortcuts/bindings.json",
-          "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
-          "REUSE",
-          "73 vínculos únicos; separação de idioma, layout e escopo documental. Revisão estrutural/amostral, sem teste funcional."
-        ],
-        [
-          "efx-audit-catalog/products/shortcuts/engine.js",
-          "c01fe145f740307fd4f16e61f27540016f394478",
+          "teste.html",
+          "e3c731451da1520b405c2f9bf5f6c18de5233d1e",
           "EXTEND",
-          "Busca normalizada, ranking e filtro de ativos; mapa de intenções fixo e perfil de teclado reduzido a idioma; reconciliar contratos. Revisão estrutural/amostral, sem teste funcional."
+          "Protótipo CE, OG image, dependências CDN; segregar domínio. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
         ],
         [
-          "efx-audit-catalog/products/shortcuts/evidence.json",
-          "69619f054ff7790ee2516c450e57eaed633d771a",
-          "REUSE",
-          "73 evidências únicas; status legado VERIFIED separado de rechecagem independente e runtime pendente. Revisão estrutural/amostral, sem teste funcional."
-        ],
-        [
-          "efx-audit-catalog/products/shortcuts/key_sequences.json",
-          "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
-          "REUSE",
-          "74 sequências únicas por ID; contexto pode alterar ação. Revisão estrutural/amostral, sem teste funcional."
-        ],
-        [
-          "efx-audit-catalog/products/shortcuts/localized_variants.json",
-          "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
-          "REUSE",
-          "Cinco variantes únicas; HOLD_HUMAN e validação desktop pendente. Revisão estrutural/amostral, sem teste funcional."
-        ],
-        [
-          "efx-audit-catalog/products/shortcuts/shortcuts.json",
-          "f12a120da081b0a9396e296c3b5536a567255ecd",
+          "teste/Index.html",
+          "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
           "EXTEND",
-          "73 atalhos únicos; reconciliar VERIFIED legado com evidência atual sem promover homologação. Revisão estrutural/amostral, sem teste funcional."
+          "Colisão case-insensitive com index.html; consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
         ],
         [
-          "efx-audit-catalog/products/shortcuts/sources.json",
-          "481828be7d8b7a25afe47168167eaa9cec63788c",
+          "teste/components.js",
+          "5239355bf7479d0c564a457bf05f001d1d80474a",
           "EXTEND",
-          "Duas fontes Microsoft com escopos distintos; complementar identidade versionada e evidência de consulta. Revisão estrutural/amostral, sem teste funcional."
+          "Componentes HTML alternativos; reconciliar duplicação. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/global-footer.html",
+          "8455a518cbb8cb0e9f27f7e7105bfa03388c94ae",
+          "EXTEND",
+          "Publicidade externa e newsletter; revisar consentimento. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/global-header.html",
+          "a2a690e645340e410362888f876e6619b7eb0f82",
+          "EXTEND",
+          "Documento HTML completo usado como componente; SEO CE, canonical, hreflang e OG. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/global-scripts.js",
+          "a563b9311d1d278baee4f7d643d0f52f3522d66e",
+          "EXTEND",
+          "Firebase e formulários; revisar dependências e segregação de dados. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/global-styles.css",
+          "1ce4d643488f2136028fbc86669ff410d45fa634",
+          "EXTEND",
+          "Tokens CSS e widgets; avaliar aderência DS. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/index.html",
+          "408ea08550a3ef697a1020aa08a905d65f0ac675",
+          "EXTEND",
+          "Injeção de componentes via outerHTML e consentimento concedido por padrão. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/manifest.json",
+          "2b189b4db7cee268ceb45ea7f22cd34d500ae97d",
+          "EXTEND",
+          "Manifest CE com caminhos absolutos; revisar escopo. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
+        ],
+        [
+          "teste/service-worker.js",
+          "cdacc9044a0564352b69192917a46b9322584083",
+          "EXTEND",
+          "Cache genérico, exclusão de caches não reconhecidos, ausência de filtro GET e fallback de erro. Protótipo de outro domínio; revisão estática amostral, não incorporar ao EFX sem decisão de escopo."
         ]
       ],
       "microlotes": [
@@ -2138,8 +2192,8 @@
         },
         {
           "id": "ML-050-08",
-          "status": "PENDENTE",
-          "reviewed": 0
+          "status": "CONCLUIDO",
+          "reviewed": 10
         },
         {
           "id": "ML-050-09",
@@ -2147,7 +2201,7 @@
           "reviewed": 1
         }
       ],
-      "scope": "Revisão estrutural agregada de 373 objetos JSON e revisão estática do motor; sem validação semântica individual."
+      "scope": "Triagem estática amostral de protótipos CE presentes no baseline EFX; sem execução funcional, sem exclusão ou migração."
     }
   }
 }
