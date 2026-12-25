@@ -1,5 +1,5 @@
 {
-  "version": "0.63.0",
+  "version": "0.64.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1600,6 +1600,29 @@
       "fix_commit": "4d3d774a3675bd13d242db73ddfaeafe5b7fd71f",
       "verification": "PENDING_CI",
       "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "decision": "REUSE",
+      "status": "PARCIAL",
+      "execution_id": "EXEC-000056",
+      "source_registry": "registers/pilot-registry.v0.1.0.json",
+      "artifacts": 507,
+      "pilots": 75,
+      "linked_pilots": 58,
+      "unused_pilots": 17,
+      "unresolved_refs": 0,
+      "count_mismatches": 0,
+      "contract_refs": 0,
+      "validator_refs": 0,
+      "test_refs": 0,
+      "planned_pilots": 137,
+      "limitations": [
+        "Registry version v0.1.0 only; reconcile current registry and planned universe",
+        "No validation of 5480 document relationships",
+        "Missing references do not prove missing controls"
+      ],
+      "next": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
     }
   ],
   "overlap_findings": [
