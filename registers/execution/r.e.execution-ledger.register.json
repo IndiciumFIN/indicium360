@@ -1,5 +1,5 @@
 {
-  "version": "0.152.0",
+  "version": "0.153.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8073,7 +8073,29 @@
                   }
                 ],
                 "status": "PARTIAL",
-                "source": "Canonical historical registers; ZIP support only"
+                "source": "Canonical historical registers; ZIP support only",
+                "diff_evidence": [
+                  {
+                    "version": "0.31.0",
+                    "successor_commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+                    "removed_version": "0.31.0",
+                    "removed_previous": "0.30.0",
+                    "added_previous": "0.31.0"
+                  },
+                  {
+                    "version": "0.51.0",
+                    "successor_commit": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+                    "removed_version": "0.51.0",
+                    "removed_previous": "0.50.0",
+                    "added_previous": "0.51.0"
+                  }
+                ],
+                "qualification": "Existence corroborated by actual successor diffs; original blob and semantic validation pending",
+                "ci_observation": {
+                  "commit": "b0de405e35267cefe3959423c1dc3ad75917b5f7",
+                  "run_id": 51730602162,
+                  "status": "in_progress"
+                }
               }
             }
           },
