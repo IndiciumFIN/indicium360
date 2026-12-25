@@ -1,5 +1,5 @@
 {
-  "version": "0.47.0",
+  "version": "0.48.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -180,13 +180,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/design/Painel EFX - Guia de Duplicatas no Excel.png",
       "sha": "00f68c0efa94e304b3115b31cde0186750d428e7",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Inspeção visual desktop: cinco linhas de dados, uma repetição, quatro únicas; modos Smart/EFX/Familiar, checklist e navegação. Mockup sugere prévia de remoção não comprovada no Excel; validar conteúdo e acessibilidade em runtime.",
+      "reviewed_blob_sha": "00f68c0efa94e304b3115b31cde0186750d428e7"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/design/Painel EFX Excel em Tons Neutros.png",
       "sha": "aba3517a656ef99091df4968e54614b03422a49d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Inspeção visual mobile: seis linhas, C001 e C002 repetidos, quatro únicas; mensagem informa um duplicado quando há duas linhas excedentes. Corrigir precisão do exemplo e reconciliar com desktop; mockup não comprova responsividade funcional.",
+      "reviewed_blob_sha": "aba3517a656ef99091df4968e54614b03422a49d"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1390,10 +1396,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Inspecionar dois PNG e reconciliar quatro sobreposições com testes de compatibilidade.",
+    "next_action": "Reconciliar quatro sobreposições com testes de compatibilidade; validar registros e CI antes de encerrar EXEC-050.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51707807037,
+      "run_id": 51708042569,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1580,34 +1586,22 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 4,
-            "reviewed_total": 138,
-            "pending": 2,
+            "reviewed_this_execution": 2,
+            "reviewed_total": 140,
+            "pending": 0,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "EFX-AUDIT-SNAPSHOT.json",
-                "12dd31f3d6f3c8b898765c07bb600d3bc3ea47e4",
-                "REUSE",
-                "Snapshot histórico, CI FAILURE, PR 7, 156 arquivos de governança e 81 de catálogo; não certifica produção."
-              ],
-              [
-                "efx-audit-catalog/PLANO.md",
-                "fc6c7177fa71c5ef2d99f2af81eca74d29467a3b",
+                "efx-audit-catalog/design/Painel EFX - Guia de Duplicatas no Excel.png",
+                "00f68c0efa94e304b3115b31cde0186750d428e7",
                 "EXTEND",
-                "12 entregas, 346 ensaios, segregação de evidências e gates; regra de revisor distinto exige reconciliação formal com mantenedor único; revisão amostral."
+                "Inspeção visual desktop: cinco linhas de dados, uma repetição, quatro únicas; modos Smart/EFX/Familiar, checklist e navegação. Mockup sugere prévia de remoção não comprovada no Excel; validar conteúdo e acessibilidade em runtime."
               ],
               [
-                "efx-audit-catalog/README.md",
-                "74e97b3ee7593f6b5788cdb747e901afcbcfbf38",
+                "efx-audit-catalog/design/Painel EFX Excel em Tons Neutros.png",
+                "aba3517a656ef99091df4968e54614b03422a49d",
                 "EXTEND",
-                "Homologação bloqueada, build reproduzível, 73 ações e 74 sequências; revisar link gestao/revisao-r4.json frente ao registro em gestao/registros."
-              ],
-              [
-                "efx-audit-catalog/SHA256SUMS",
-                "105e5a0025e599fa8cc80840e14e4202c35966b5",
-                "REUSE",
-                "Dez entradas SHA256 declaradas; verificação de bytes não executada."
+                "Inspeção visual mobile: seis linhas, C001 e C002 repetidos, quatro únicas; mensagem informa um duplicado quando há duas linhas excedentes. Corrigir precisão do exemplo e reconciliar com desktop; mockup não comprova responsividade funcional."
               ]
             ],
             "microlotes": [
@@ -1618,8 +1612,8 @@
               },
               {
                 "id": "ML-050-02",
-                "status": "PARCIAL",
-                "reviewed": 4
+                "status": "CONCLUIDO",
+                "reviewed": 6
               },
               {
                 "id": "ML-050-03",
@@ -1657,7 +1651,7 @@
                 "reviewed": 1
               }
             ],
-            "scope": "Revisão documental estática; dois PNG aguardam inspeção visual; hashes declarados não recalculados."
+            "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
           }
         },
         {
@@ -2064,34 +2058,22 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 4,
-      "reviewed_total": 138,
-      "pending": 2,
+      "reviewed_this_execution": 2,
+      "reviewed_total": 140,
+      "pending": 0,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "EFX-AUDIT-SNAPSHOT.json",
-          "12dd31f3d6f3c8b898765c07bb600d3bc3ea47e4",
-          "REUSE",
-          "Snapshot histórico, CI FAILURE, PR 7, 156 arquivos de governança e 81 de catálogo; não certifica produção."
-        ],
-        [
-          "efx-audit-catalog/PLANO.md",
-          "fc6c7177fa71c5ef2d99f2af81eca74d29467a3b",
+          "efx-audit-catalog/design/Painel EFX - Guia de Duplicatas no Excel.png",
+          "00f68c0efa94e304b3115b31cde0186750d428e7",
           "EXTEND",
-          "12 entregas, 346 ensaios, segregação de evidências e gates; regra de revisor distinto exige reconciliação formal com mantenedor único; revisão amostral."
+          "Inspeção visual desktop: cinco linhas de dados, uma repetição, quatro únicas; modos Smart/EFX/Familiar, checklist e navegação. Mockup sugere prévia de remoção não comprovada no Excel; validar conteúdo e acessibilidade em runtime."
         ],
         [
-          "efx-audit-catalog/README.md",
-          "74e97b3ee7593f6b5788cdb747e901afcbcfbf38",
+          "efx-audit-catalog/design/Painel EFX Excel em Tons Neutros.png",
+          "aba3517a656ef99091df4968e54614b03422a49d",
           "EXTEND",
-          "Homologação bloqueada, build reproduzível, 73 ações e 74 sequências; revisar link gestao/revisao-r4.json frente ao registro em gestao/registros."
-        ],
-        [
-          "efx-audit-catalog/SHA256SUMS",
-          "105e5a0025e599fa8cc80840e14e4202c35966b5",
-          "REUSE",
-          "Dez entradas SHA256 declaradas; verificação de bytes não executada."
+          "Inspeção visual mobile: seis linhas, C001 e C002 repetidos, quatro únicas; mensagem informa um duplicado quando há duas linhas excedentes. Corrigir precisão do exemplo e reconciliar com desktop; mockup não comprova responsividade funcional."
         ]
       ],
       "microlotes": [
@@ -2102,8 +2084,8 @@
         },
         {
           "id": "ML-050-02",
-          "status": "PARCIAL",
-          "reviewed": 4
+          "status": "CONCLUIDO",
+          "reviewed": 6
         },
         {
           "id": "ML-050-03",
@@ -2141,7 +2123,7 @@
           "reviewed": 1
         }
       ],
-      "scope": "Revisão documental estática; dois PNG aguardam inspeção visual; hashes declarados não recalculados."
+      "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
     }
   }
 }
