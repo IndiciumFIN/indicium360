@@ -1,5 +1,5 @@
 {
-  "version": "0.73.0",
+  "version": "0.74.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1862,6 +1862,24 @@
         ]
       ],
       "closure": "NAO_CONCLUIDO"
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "decision": "REUSE",
+      "execution": "EXEC-000065",
+      "prior_ci": 51714870833,
+      "artifacts": 507,
+      "pilots": 75,
+      "linked_pilots": 58,
+      "unlinked_pilots": 17,
+      "source_count_mismatches": 0,
+      "explicit_contract_refs": 0,
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Reconcile planned 137 pilot universe",
+        "Verify existing contract relationships before adding fields",
+        "No functional homologation inferred"
+      ]
     }
   ],
   "overlap_findings": [
