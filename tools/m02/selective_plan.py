@@ -75,15 +75,15 @@ def stage_additions(repo, plan, target, source):
                 continue
             additions[row['path_b64']] = item
             run('update-index', '-z', '--index-info',
-                data=item['mode'].encode()+b' '+item['sha'].encode()+b'\\t'+path+b'\\0')
+                data=item['mode'].encode()+b' '+item['sha'].encode()+b'\t'+path+b'\0')
         tree = run('write-tree').decode().strip()
         # Compare the complete tree, not just the newly staged paths.
         expected = {r['path_b64']: (r['mode'], r['sha']) for r in inventory(repo,target)['entries'] if r['type'] != 'tree'}
         expected.update({p:(r['mode'],r['sha']) for p,r in additions.items()})
         actual = {}
-        for entry in run('ls-tree','-r','-z',tree).split(b'\\0'):
+        for entry in run('ls-tree','-r','-z',tree).split(b'\0'):
             if entry:
-                meta,path = entry.split(b'\\t',1)
+                meta,path = entry.split(b'\t',1)
                 mode,kind,oid = meta.decode().split()
                 actual[base64.b64encode(path).decode()] = (mode,oid)
         if expected != actual:
