@@ -1,5 +1,5 @@
 {
-  "version": "0.12.0",
+  "version": "0.13.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,15 +1042,12 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar CI do endurecimento; reconciliar domínio e demais consumidores.",
+    "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000034",
-      "run_id": 51701615111,
-      "job_id": 159824117141,
-      "conclusion": "success",
-      "tests": 43,
-      "regression_subcases": 9
+      "execution_id": "EXEC-000035",
+      "run_id": 51701743307,
+      "conclusion": "success"
     },
     "dictionary_discovery": {
       "scope": "MAIN-INVENTORY.json (inventário de origem, não árvore atual da branch)",
@@ -1095,6 +1092,24 @@
       "test_commit": "43e14192c1ff5f304597546853265122a783b83a",
       "finding": "A aprovação humana aceitava estados desconhecidos; restringida a PENDING/PENDENTE no ambiente candidato.",
       "additional_subcases": 4,
+      "validation": "PENDING_CI"
+    },
+    "stage_vocabulary": {
+      "decision": "EXTEND",
+      "validator_commit": "73d364289af3b9cd2a70b2e32bccf43408683d3a",
+      "observed_counts": {
+        "DONE": 507,
+        "CANDIDATE": 1014,
+        "PENDING": 2534,
+        "PARTIAL": 1
+      },
+      "aliases": {
+        "DONE": "CONCLUIDO",
+        "CANDIDATE": "CANDIDATO",
+        "PENDING": "PENDENTE",
+        "PARTIAL": "PARCIAL"
+      },
+      "scope": "Vocabulário candidato global; não constitui domínio definitivo por etapa.",
       "validation": "PENDING_CI"
     }
   }
