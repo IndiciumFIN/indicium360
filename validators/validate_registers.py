@@ -22,6 +22,21 @@ STAGE_ALLOWED = {
 # Provisional transition check for unchanged artifact identities.
 STATE_ALIASES = {"DONE":"CONCLUIDO", "CANDIDATE":"CANDIDATO", "PENDING":"PENDENTE", "PARTIAL":"PARCIAL"}
 
+
+def validate_preliminary_manifest(manifest, raw, commit, run_id, attempt):
+    """Validate transport integrity, not independent auditor provenance."""
+    import hashlib
+    expected = {"commit": commit, "run_id": run_id, "run_attempt": attempt,
+                "kind": "PRELIMINARY_NOT_INDEPENDENT",
+                "sha256": hashlib.sha256(raw).hexdigest()}
+    if manifest != expected:
+        return False
+    try:
+        result = json.loads(raw)
+        return isinstance(result, dict) and result.get("status") == "PASS_CANDIDATE_RECONCILIATION" and result.get("errors") == [] and result.get("approval") == "NOT_INFERRED"
+    except (ValueError, TypeError):
+        return False
+
 def validate_transitions(previous, current):
     errors = []
     old = {(x["path"], x["blob_sha"]): x for x in previous["artifacts"]}
