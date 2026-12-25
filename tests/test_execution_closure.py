@@ -213,3 +213,16 @@ class ExecutionClosureTests(unittest.TestCase):
         successor["formal_closure_check"]["status"]="CONCLUIDO"
         errors=validate_execution_closure(d)
         self.assertEqual(sum(e.startswith("OPEN_INHERITED_CRITERION:EXEC-000063:EXEC-000062:") for e in errors),13)
+
+    def test_merger_reports_nested_inherited_subactivities(self):
+        d=fixture()
+        original=d["entries"][-1]
+        successor=copy.deepcopy(original)
+        successor.update(id="EXEC-000063", merged_from=[original["id"]])
+        original.update(status="MERGED", merger={"successor":successor["id"],"previous_status":"PLANEJADO","reason":"consolidation"})
+        original["completion_plan"]={"items":[{"id":original["id"],"status":"MERGED","subactivities":[{"id":"EXEC-000062-A01","status":"PARCIAL","remaining_activities":[{"id":"EXEC-000062-A01-T01","status":"PENDENTE"}]}]}]}
+        d["entries"].append(successor)
+        successor["formal_closure_check"]["status"]="CONCLUIDO"
+        errors=validate_execution_closure(d)
+        self.assertIn("OPEN_INHERITED_SUBACTIVITY:EXEC-000063:EXEC-000062-A01",errors)
+        self.assertIn("OPEN_INHERITED_SUBACTIVITY:EXEC-000063:EXEC-000062-A01-T01",errors)
