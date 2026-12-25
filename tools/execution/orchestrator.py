@@ -16,6 +16,39 @@ CHECKS = (
     ("EXEC-000065", ("validators.lab_activity_mapping",)),
 )
 
+def branch_inventory(ledger, plan):
+    """Enumerate complete pinned Git trees; disposition remains subject to review."""
+    checkpoint = next(x for x in plan["items"] if x["id"] == "EXEC-000069").get("implementation_checkpoint", {})
+    heads = checkpoint.get("branch_census", {}).get("heads", {})
+    if not heads:
+        return {"status": "HOLD_NO_BRANCH_CENSUS"}
+    trees, missing = {}, []
+    for branch, sha in sorted(heads.items()):
+        try:
+            raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "--full-tree", sha], cwd=ROOT, stderr=subprocess.PIPE)
+        except subprocess.CalledProcessError:
+            missing.append(branch)
+            continue
+        rows = {}
+        for entry in raw.split(b"\x00"):
+            if not entry:
+                continue
+            meta, path = entry.split(b"\t", 1)
+            mode, kind, oid = meta.decode("ascii").split()
+            rows[path.decode("utf-8", "surrogateescape")] = {"mode": mode, "type": kind, "oid": oid}
+        trees[branch] = rows
+    main = trees.get("main", {})
+    occurrences = []
+    for branch, rows in trees.items():
+        for path, identity in sorted(rows.items()):
+            disposition = ("PRESERVE_MAIN" if branch == "main" else
+                           "HOLD_MAIN_UNAVAILABLE" if "main" not in trees else
+                           "DUPLICATE_CANDIDATE" if main.get(path) == identity else
+                           "HOLD_DIVERGENT" if path in main else "HOLD_EXCLUSIVE")
+            occurrences.append({"branch": branch, "path": path, **identity, "disposition": disposition})
+    return {"heads": heads, "missing": missing, "counts": {k: len(v) for k,v in trees.items()},
+            "occurrences": occurrences, "status": "HOLD_MISSING_TREE" if missing else "INVENTORY_COMPLETE_REVIEW_REQUIRED"}
+
 def inventory_diagnostics():
     """Compare pinned source and candidate trees without mutating either."""
     source = json.loads((ROOT / "MAIN-INVENTORY.json").read_text(encoding="utf-8"))["commit"]
@@ -477,6 +510,7 @@ def run_checks():
                                 "stderr": "TIMEOUT"})
     try:
         inventory = inventory_diagnostics()
+        inventory["all_branches"] = branch_inventory(ledger, plan)
         results.append({"execution":"EXEC-000069","returncode":0,"diagnostics":inventory})
         results.append({"execution":"EXEC-000070","returncode":0,"diagnostics_ref":"EXEC-000069"})
         results.append({"execution":"EXEC-000090","returncode":0,"diagnostics_ref":"EXEC-000069","implementation":"PINNED_CURRENT_POSITION"})
