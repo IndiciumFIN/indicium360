@@ -1,5 +1,5 @@
 {
-  "version": "0.82.0",
+  "version": "0.83.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.81.0",
+  "previous_version": "0.82.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -18936,6 +18936,28 @@
         "Artifact digest and run identity are not independent auditor authentication",
         "No semantic audit or branch protection verified",
         "Negative integration tests for tampered artifacts pending"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    "execution_closure_manifest_regression": {
+      "status": "PARCIAL",
+      "verified_run": 51711028387,
+      "verified_jobs": [
+        159854988921,
+        159855134040,
+        159855218355
+      ],
+      "tests_passed": 72,
+      "validator_commit": "cdf34e8e9c90ba4ffb1a55fd99ed4993fed41903",
+      "workflow_commit": "17ffdf4601d785e370ef27a0151e9a8abc2e6d20",
+      "test_commit": "54fa36d132b98f8f78fc160aaf42de8bd30648a1",
+      "new_tests": 2,
+      "total_closure_tests": 25,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Unit tests not yet homologated; negative end-to-end workflow tests pending",
+        "Manifest integrity does not authenticate independent auditor",
+        "Semantic audit and required branch checks pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
