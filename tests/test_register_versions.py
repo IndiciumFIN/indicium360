@@ -52,3 +52,23 @@ class VersionTests(unittest.TestCase):
         p.write_text('{"version":"0.23.0"}')
         with self.assertRaisesRegex(ValueError, "STALE_CANONICAL_VERSION"):
             latest(self.root, "artifact-work-status")
+
+    def test_legacy_mismatch(self):
+        p = self.add("status.v0.1.0.json")
+        p.write_text('{"version":"0.2.0"}')
+        with self.assertRaisesRegex(ValueError, "LEGACY_VERSION_MISMATCH"):
+            latest(self.root, "status")
+
+    def test_single_noncanonical_legacy_version(self):
+        self.add("status.v0.01.0.json")
+        with self.assertRaisesRegex(ValueError, "INVALID_LEGACY_VERSION"):
+            latest(self.root, "status")
+
+    def test_duplicate_keys_in_legacy_with_canonical(self):
+        p = self.add("artifact-work-status.v0.22.0.json")
+        p.write_text('{"version":"0.22.0","version":"0.22.0"}')
+        canonical = self.root / "registers/work-status/r.w.artifact-work-status.register.json"
+        canonical.parent.mkdir()
+        canonical.write_text('{"version":"0.23.0"}')
+        with self.assertRaisesRegex(ValueError, "DUPLICATE_JSON_KEY"):
+            latest(self.root, "artifact-work-status")
