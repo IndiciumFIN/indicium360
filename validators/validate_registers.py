@@ -202,6 +202,12 @@ def validate_execution_mergers(rows):
             if original.get("status") != "MERGED" or original.get("merger", {}).get("successor") != eid:
                 errors.append("INVALID_MERGER_SOURCE:" + eid + ":" + source)
         if sources and row.get("formal_closure_check", {}).get("status") == "CONCLUIDO":
+            for source in sources:
+                original = by_id.get(source, {})
+                for criterion in original.get("formal_closure_check", {}).get("criteria", []):
+                    if criterion.get("status") not in {"APROVADO", "NAO_APLICAVEL"}:
+                        errors.append("OPEN_INHERITED_CRITERION:" + eid + ":" + source + ":" + criterion["id"])
+            # Fail closed until inherited subactivities and audit provenance are verified.
             errors.append("MERGER_INHERITED_CLOSURE_GATE_PENDING:" + eid)
     return errors
 
