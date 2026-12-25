@@ -1,5 +1,5 @@
 {
-  "version": "0.49.0",
+  "version": "0.50.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1305,6 +1305,21 @@
       "commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
       "test_commit": "c626e4007bb7615f8d23d2baf63af89a8e407730",
       "status": "PENDING_CI"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "validator_commit": "067f243539ff2fb95a8ab50c56c3ade0b44cae73",
+      "test_commit": "937f6f029d889484698295bd30a8ddc04b3fa3f7",
+      "tests": 9,
+      "status": "PARCIAL",
+      "limitations": [
+        "CI ainda não confirmada",
+        "Exceção histórica EXEC-047–049 exige reconciliação",
+        "Autenticidade de evidências, transições, subatividades e agente auditor não implementados",
+        "Proteção obrigatória de branch não verificada"
+      ],
+      "next": "Confirmar CI e ampliar gate sem duplicar controles.",
+      "decision": "EXTEND"
     }
   ],
   "overlap_findings": [
