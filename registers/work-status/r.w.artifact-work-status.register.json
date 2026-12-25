@@ -1,5 +1,5 @@
 {
-  "version": "0.106.0",
+  "version": "0.107.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.105.0",
+  "previous_version": "0.106.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19385,9 +19385,9 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.112.0",
-      "blob_sha": "8f90039c9c175f569a38b322b9baba23d8d4ecdc",
-      "commit": "0a7474ee03fc882fbf121a8520e66a904ce98722",
+      "version": "0.113.0",
+      "blob_sha": "0293f1d664d8fd04395be7565e00ae00a1b37e6d",
+      "commit": "e71e148592e499a15654f5abdaa7e429213ccae7",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
         "EXEC-000047",
@@ -19478,6 +19478,21 @@
         ],
         "commit": "4c84b44be8a724ca14fa002081b2f8aee081a914",
         "ci": "PENDENTE_VERIFICACAO"
+      },
+      "verified_ci": {
+        "run_id": 51718260975,
+        "commit": "0246b7cabddc8fa93e1c57b4c36240df3a3e0f85",
+        "jobs": [
+          159878428225,
+          159878428641,
+          159878530035,
+          159878603935
+        ],
+        "conclusion": "success",
+        "scope": "CANDIDATE_ONLY",
+        "independent_audit": "HOLD",
+        "subsequent_ci": "PENDING",
+        "failure_diagnostics_fix": "37d59039a9cd626e28778dce7a4fdabccc6eba26"
       }
     },
     "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
