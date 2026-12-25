@@ -58,3 +58,35 @@ class ExecutionClosureTests(unittest.TestCase):
         d=fixture()
         d["entries"][0]["id"]="EXEC-1"
         self.assertIn("INVALID_EXECUTION_ID", validate_execution_closure(d))
+
+    def test_evidence_digest(self):
+        import hashlib
+        import tempfile
+        from pathlib import Path
+        from validators.validate_registers import validate_evidence_reference
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"proof.txt").write_bytes(b"proof")
+            digest=hashlib.sha256(b"proof").hexdigest()
+            ref="file:proof.txt#sha256:"+digest
+            self.assertTrue(validate_evidence_reference(ref, root))
+            (root/"proof.txt").write_bytes(b"changed")
+            self.assertFalse(validate_evidence_reference(ref, root))
+    def test_evidence_missing_or_escape(self):
+        import tempfile
+        from pathlib import Path
+        from validators.validate_registers import validate_evidence_reference
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for ref in ["plain text", "file:missing#sha256:"+"0"*64,
+                        "file:../outside#sha256:"+"0"*64]:
+                self.assertFalse(validate_evidence_reference(ref, root))
+    def test_approved_criterion_requires_verified_reference(self):
+        import tempfile
+        from pathlib import Path
+        d=fixture()
+        c=d["entries"][0]["formal_closure_check"]["criteria"][0]
+        c.update(status="APROVADO", evidence=["unverified claim"])
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertIn("UNVERIFIED_CRITERION_EVIDENCE:EXEC-000001:CHK-01",
+                          validate_execution_closure(d, Path(tmp)))
