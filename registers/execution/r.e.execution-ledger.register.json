@@ -1,5 +1,5 @@
 {
-  "version": "0.123.0",
+  "version": "0.124.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11980,7 +11980,7 @@
           {
             "id": "EXEC-000095",
             "activity": "Integrar resolução de dependências e checkpoint_resume com invalidação transitiva",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "dependencies": [
               "EXEC-000090"
             ],
@@ -12078,6 +12078,12 @@
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            },
+            "implementation_checkpoint": {
+              "commit": "dde89066db702dfe45b37eaef7d64e70f0618599",
+              "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
+              "ci": "PENDENTE_VERIFICACAO",
+              "scope": "Dependency graph diagnostics; no scheduling or formal closure"
             }
           },
           {
@@ -13622,6 +13628,52 @@
             "ci": "PENDENTE_VERIFICACAO",
             "qualification": "Inventory only; real evidence and architectural coverage pending"
           }
+        },
+        "exec38_candidate_review": {
+          "package": "EFX_EXEC38_Candidato_v0.1.0.zip",
+          "sha256": "98d9a8177d0249d7e2730d4acb305d0feba8d7380c15111f539ae4a764b57fc5",
+          "hashes_verified": 4,
+          "synthetic_tests_passed": 9,
+          "scope": 38,
+          "status": "PARTIALLY_ADAPTED",
+          "integration": {
+            "commit": "dde89066db702dfe45b37eaef7d64e70f0618599",
+            "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
+            "ci": "PENDENTE_VERIFICACAO",
+            "scope": "Dependency graph diagnostics; no scheduling or formal closure"
+          },
+          "qualifications": [
+            {
+              "reason": "Fixed scope and baseline not enforced",
+              "refs": [
+                76,
+                90
+              ]
+            },
+            {
+              "reason": "No real CI verification",
+              "refs": [
+                94,
+                95
+              ]
+            },
+            {
+              "reason": "Existing criteria and evidence validators must be reused",
+              "refs": [
+                63,
+                75,
+                88
+              ]
+            },
+            {
+              "reason": "Scheduling and publication not implemented",
+              "refs": [
+                95,
+                96,
+                97
+              ]
+            }
+          ]
         }
       },
       "control_review": {
