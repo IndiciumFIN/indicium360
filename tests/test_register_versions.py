@@ -30,3 +30,17 @@ class VersionTests(unittest.TestCase):
         self.add("other.v9.9.9.json")
         self.add("status.v9.9.9.json.bak")
         self.assertEqual(latest(self.root, "status"), expected)
+
+    def test_canonical_precedence(self):
+        self.add("artifact-work-status.v0.22.0.json")
+        p = self.root / "registers/work-status/r.w.artifact-work-status.register.json"
+        p.parent.mkdir()
+        p.write_text('{"version":"0.23.0"}')
+        self.assertEqual(latest(self.root, "artifact-work-status"), p)
+    def test_invalid_canonical_no_fallback(self):
+        self.add("artifact-work-status.v0.22.0.json")
+        p = self.root / "registers/work-status/r.w.artifact-work-status.register.json"
+        p.parent.mkdir()
+        p.write_text('{"version":"bad"}')
+        with self.assertRaisesRegex(ValueError, "INVALID_CANONICAL_VERSION"):
+            latest(self.root, "artifact-work-status")
