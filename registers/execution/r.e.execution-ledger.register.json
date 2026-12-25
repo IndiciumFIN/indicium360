@@ -1,5 +1,5 @@
 {
-  "version": "0.76.0",
+  "version": "0.77.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6418,7 +6418,24 @@
                       "status": "PARCIAL"
                     }
                   ],
-                  "closure": "HOLD_CI_E_AUDITORIA"
+                  "closure": "HOLD_CI_E_AUDITORIA",
+                  "round_review": {
+                    "planned": 7,
+                    "completed": 5,
+                    "pending": 2,
+                    "completed_items": [
+                      "Confirm prior CI logs",
+                      "Confirm prior remediation",
+                      "Implement ledger order gate",
+                      "Implement two regression tests",
+                      "Update three canonical registers"
+                    ],
+                    "pending_items": [
+                      "Confirm new CI",
+                      "Independent auditor review"
+                    ],
+                    "status": "NAO_CONCLUIDO"
+                  }
                 },
                 "ci_failure_reconciliation": {
                   "status": "PARCIAL",
@@ -6429,12 +6446,63 @@
                   "test_commit": "f64a0a1207a647c7d030144a71878ae7b7091446",
                   "new_tests": 2,
                   "total_closure_tests": 11,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Latest plan selection assumes chronological ledger order; historical transition validation pending",
                     "Evidence authenticity and auditor not implemented"
+                  ],
+                  "verified_runs": [
+                    51710026447,
+                    51710058936
                   ]
-                }
+                },
+                "order_gate_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_runs": [
+                    51710026447,
+                    51710058936
+                  ],
+                  "verified_jobs": [
+                    159851724305,
+                    159851812554,
+                    159851830897,
+                    159851914912
+                  ],
+                  "tests_passed": 60,
+                  "fingerprints": 507,
+                  "mismatches": 0,
+                  "validator_commit": "8a7bf2c23d47b6b79e456315b1a3a928d4f23a51",
+                  "test_commit": "9272306c5a660c085c04b5f5a546594824e745ff",
+                  "new_tests": 2,
+                  "total_closure_tests": 13,
+                  "verification": "PENDING_CI",
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000050-A02-T01",
+                    "status": "PENDENTE",
+                    "activity": "Confirm CI for ledger order and identity gate"
+                  },
+                  {
+                    "id": "EXEC-000050-A02-T02",
+                    "status": "PENDENTE",
+                    "activity": "Validate evidence authenticity and subactivity closure",
+                    "target": "EXEC-000059"
+                  },
+                  {
+                    "id": "EXEC-000050-A02-T03",
+                    "status": "PENDENTE",
+                    "activity": "Implement auditor and CI-02 verification",
+                    "target": "EXEC-000060"
+                  },
+                  {
+                    "id": "EXEC-000050-A02-T04",
+                    "status": "PENDENTE",
+                    "activity": "Verify required checks and historical exceptions",
+                    "target": "EXEC-000061"
+                  }
+                ]
               }
             ]
           },
