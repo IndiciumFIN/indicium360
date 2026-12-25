@@ -6,12 +6,40 @@ import subprocess
 from pathlib import Path
 from disposition import build, prove, files
 
-def execute(source, output):
+def retirement_queue(mirror, branches, target, rows):
+    """Conservative triage; never delete or infer approval from content similarity."""
+    from collections import Counter
+    result = []
+    for name, commit in sorted(branches.items()):
+        if name == target:
+            continue
+        counts = Counter(row['classification'] for row in rows if row['branch'] == name)
+        ancestor = subprocess.run(['git', '-C', str(mirror), 'merge-base',
+            '--is-ancestor', commit, branches[target]], timeout=120).returncode
+        if ancestor not in (0, 1):
+            raise ValueError('ANCESTRY_CHECK_FAILED')
+        protected = name in ('main', 'test/efx-pilots', 'ChuchuBeleza')
+        holds = ['EXTERNAL_BACKUP_AND_METADATA_UNVERIFIED', 'EXPLICIT_AUTHORIZATION_REQUIRED']
+        if protected:
+            holds.append('PROTECTED_SCOPE')
+        if ancestor:
+            holds.append('HISTORY_NOT_ABSORBED')
+        if any(k != 'PRESERVE' for k in counts):
+            holds.append('NONEXACT_PATH_MODE_CONTENT')
+        result.append({'branch': name, 'source_commit': commit,
+            'target_commit': branches[target], 'classification_counts': dict(sorted(counts.items())),
+            'ancestry_verified': ancestor == 0, 'holds': holds,
+            'priority': 'REVIEW_FIRST' if not protected and ancestor == 0 and
+                set(counts) <= {'PRESERVE'} else 'HOLD_RECONCILIATION',
+            'deletion_authorized': False})
+    return result
+
+
+def execute(source, output, target='claude/efx-m02'):
     source, output = Path(source), Path(output)
     report = json.loads((source / 'report.json').read_text())
     branches = report['branches']
     mirror = source / 'mirror.git'
-    target = 'claude/efx-m02'
     base = branches[target]
     output.mkdir(parents=True, exist_ok=False)
     rows = build(mirror, branches, target=target)
@@ -22,6 +50,7 @@ def execute(source, output):
         (output / name).write_text(json.dumps(data, sort_keys=True, ensure_ascii=True, indent=2) + '\n')
     save('disposition.json', rows)
     save('coverage.json', proof)
+    save('retirement-queue.json', retirement_queue(mirror, branches, target, rows))
     diffs = []
     for name, sha in sorted(branches.items()):
         if name == target:
@@ -49,5 +78,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source')
     parser.add_argument('output')
+    parser.add_argument('--target', default='claude/efx-m02')
     args = parser.parse_args()
-    execute(args.source, args.output)
+    execute(args.source, args.output, args.target)
