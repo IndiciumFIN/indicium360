@@ -1,5 +1,5 @@
 {
-  "version": "0.161.0",
+  "version": "0.161.1",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9067,11 +9067,13 @@
                     },
                     {
                       "run_id": 51737521170,
-                      "status": "in_progress"
+                      "status": "completed",
+                      "conclusion": "success"
                     },
                     {
                       "run_id": 51737619736,
-                      "status": "pending"
+                      "status": "completed",
+                      "conclusion": "success"
                     }
                   ],
                   "new_regression_scenarios": 17,
@@ -9088,6 +9090,28 @@
                     "scope": "Checkpoint references only; no formal EXEC closure or human approval"
                   },
                   "next": "I03"
+                },
+                "i03_progress": {
+                  "status": "PENDENTE_RECONCILIACAO",
+                  "commits": [
+                    "ebc1dbad55f1791e16fdd6514e6ca7ae53d251da",
+                    "77c90ba20efe02063e237ec7bfd02d24dbce6726",
+                    "2e69e3be08159b661596d81b68eebf88fdfff084"
+                  ],
+                  "ci_observations": [
+                    {
+                      "run_id": 51739356069,
+                      "conclusion": "success"
+                    },
+                    {
+                      "run_id": 51739644809,
+                      "status": "queued",
+                      "conclusion": null
+                    }
+                  ],
+                  "new_regression_tests": 3,
+                  "approval": "NOT_INFERRED",
+                  "next": "VERIFY_CI_AND_RECONCILE"
                 }
               }
             }
