@@ -95,6 +95,15 @@ def run_checks():
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
+    from collections import Counter
+    open_ids = {k for k,v in states.items() if v in {"PARCIAL","PLANEJADO","PENDENTE","EM_EXECUCAO"}}
+    mapped = Counter(ref for row in plan.get("qualification_mapping", []) for ref in row["execution_refs"])
+    gaps = sorted(open_ids - mapped.keys())
+    duplicates = sorted(k for k,v in mapped.items() if v > 1)
+    unknown = sorted(mapped.keys() - states.keys())
+    results.append({"execution":"EXEC-000076","returncode":int(bool(gaps or duplicates or unknown)),
+                    "diagnostics":{"open_count":len(open_ids),"mapped_open":len(open_ids & mapped.keys()),
+                                   "unmapped":gaps,"duplicate_mappings":duplicates,"unknown":unknown}})
     covered = {r["execution"] for r in results}
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
