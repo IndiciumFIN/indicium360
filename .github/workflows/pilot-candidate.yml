@@ -2,6 +2,7 @@ name: Pilot candidate checks
 on:
   push:
     branches: ['test/efx-pilots']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
