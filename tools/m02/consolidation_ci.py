@@ -51,6 +51,23 @@ def execute(source, output, target='claude/efx-m02'):
     save('disposition.json', rows)
     save('coverage.json', proof)
     save('retirement-queue.json', retirement_queue(mirror, branches, target, rows))
+    # Reuse the existing selective planner, pinned to the same census.
+    from selective_plan import propose, verify
+    from collections import Counter
+    plans = []
+    for name, commit in sorted(branches.items()):
+        if name == target:
+            continue
+        plan = propose(mirror, base, commit)
+        if not verify(mirror, plan, base, commit):
+            raise ValueError('NONDETERMINISTIC_SELECTIVE_PLAN')
+        filename = hashlib.sha256(name.encode()).hexdigest() + '.plan.json'
+        save(filename, plan)
+        plans.append({'branch': name, 'source_commit': commit, 'target_commit': base,
+                      'file': filename, 'plan_sha256': plan['sha256'],
+                      'actions': dict(sorted(Counter(r['action'] for r in plan['rows']).items())),
+                      'apply_authorized': False})
+    save('selective-plan-index.json', plans)
     diffs = []
     for name, sha in sorted(branches.items()):
         if name == target:
