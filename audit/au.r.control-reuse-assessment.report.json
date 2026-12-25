@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -594,13 +594,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_git_policy.py",
       "sha": "432cafa33591dd93e00d2cc6de78bb7682a0f388",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five policy scenarios; not a separate control",
+      "reviewed_blob_sha": "432cafa33591dd93e00d2cc6de78bb7682a0f388"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_inventory.py",
       "sha": "20b78160a5c405b70658239e04d8097177be887b",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Six inventory reconciliation scenarios including mode and duplicates",
+      "reviewed_blob_sha": "20b78160a5c405b70658239e04d8097177be887b"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -615,7 +621,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_live_governance.py",
       "sha": "37e62ad693fbd06701b29327d1db8e8c75c2d01f",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Four live governance scenarios; not a separate control",
+      "reviewed_blob_sha": "37e62ad693fbd06701b29327d1db8e8c75c2d01f"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -642,7 +651,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_register.py",
       "sha": "987a802762f48fb5b3ed5107951661313444cc53",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five structural tests; no chain or content execution in this suite",
+      "reviewed_blob_sha": "987a802762f48fb5b3ed5107951661313444cc53"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -705,7 +717,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tools/normalizacao/validate_git_policy.py",
       "sha": "eaa3d5d757db8d7ebc85619682bbb25312bc55ea",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Project isolation and regression evidence; duplicate PR numbers silently collapse, approval authority not established",
+      "reviewed_blob_sha": "eaa3d5d757db8d7ebc85619682bbb25312bc55ea"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -729,7 +744,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tools/normalizacao/validate_register.py",
       "sha": "ddfa69316ef781fb08020510b67b594a331418a2",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Existing identity, SHA256, Git baseline, certification freshness and historical chain; legacy path and version assumptions require adaptation",
+      "reviewed_blob_sha": "ddfa69316ef781fb08020510b67b594a331418a2"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -910,7 +928,7 @@
   ],
   "ci_observations": [
     {
-      "id": 51699366083,
+      "id": 51699544928,
       "status": "completed",
       "conclusion": "success"
     }
@@ -942,6 +960,17 @@
       ],
       "decision": "REUSE_SHARED_IDENTITY_CONTRACT",
       "status": "PENDING_SCOPE_RECONCILIATION"
+    },
+    {
+      "id": "OVERLAP-003",
+      "paths": [
+        "efx/tools/normalizacao/validate_register.py",
+        "validators/validate_registers.py",
+        "validators/inventory_checkpoints.py"
+      ],
+      "decision": "REUSE_SHARED_IDENTITY_AND_CHAIN_CONTRACT",
+      "status": "PENDING_COMPATIBILITY_TESTS"
     }
-  ]
+  ],
+  "validation_scope": "Prior lab CI only; pinned main source reviewed statically, not executed"
 }
