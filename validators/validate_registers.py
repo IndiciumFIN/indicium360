@@ -19,6 +19,27 @@ STAGE_ALLOWED = {
     "human_approval": {"PENDING", "PENDENTE"},
 }
 
+# Provisional transition check for unchanged artifact identities.
+STATE_ALIASES = {"DONE":"CONCLUIDO", "CANDIDATE":"CANDIDATO", "PENDING":"PENDENTE", "PARTIAL":"PARCIAL"}
+
+def validate_transitions(previous, current):
+    errors = []
+    old = {(x["path"], x["blob_sha"]): x for x in previous["artifacts"]}
+    for row in current["artifacts"]:
+        prior = old.get((row["path"], row["blob_sha"]))
+        if prior is None:
+            continue
+        for stage, value in row["stages"].items():
+            before = prior["stages"].get(stage)
+            if not isinstance(before, str) or not isinstance(value, str):
+                errors.append("INVALID_TRANSITION_STATE:"+row["path"]+":"+stage)
+                continue
+            before = STATE_ALIASES.get(before, before)
+            after = STATE_ALIASES.get(value, value)
+            if before == "CONCLUIDO" and after != before:
+                errors.append("COMPLETION_REGRESSION:"+row["path"]+":"+stage)
+    return sorted(errors)
+
 def validate(inventory, status, pilots):
     errors = []
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
