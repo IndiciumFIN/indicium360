@@ -86,6 +86,47 @@ jobs:
           (root / 'macrolot-coverage.json').write_text(json.dumps(output, indent=2) + chr(10))
           print(json.dumps(output['counts']))
           PY
+      - name: Validate all active EXEC acceptance criteria concurrently
+        run: |
+          python3 -B - <<'PY'
+          import json, os, hashlib
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from tools.execution.orchestrator import candidate_closure_criteria
+          root = Path(os.environ['RUNNER_TEMP']) / 'program'
+          ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+          coverage = json.loads((root / 'macrolot-coverage.json').read_text())
+          functional = json.loads((root / 'wave-02-functional-execution.json').read_text())
+          if any(x['source_commit'] != os.environ['GITHUB_SHA'] or x['ledger_version'] != ledger['version'] for x in (coverage,functional)):
+              raise SystemExit('EXEC_VALIDATION_IDENTITY_MISMATCH')
+          diagnostics = {r['id']:r for group in coverage['macrolots'].values() for r in group}
+          criteria = candidate_closure_criteria(ledger,plan)
+          if len(criteria)!=len(diagnostics) or {r['id'] for r in criteria}!=set(diagnostics):
+              raise SystemExit('EXEC_ACCEPTANCE_COVERAGE_MISMATCH')
+          def validate(row):
+              diagnostic = diagnostics[row['id']]
+              holds = []
+              for key in ('missing','duplicates','open','unsubstantiated'):
+                  if row[key]:
+                      holds.append('CRITERIA_'+key.upper())
+              if diagnostic['status']!='DIAGNOSTIC_PASS_NOT_CLOSED':
+                  holds.append('DIAGNOSTIC_NOT_PASS')
+              if functional['status']=='FAIL':
+                  holds.append('FUNCTIONAL_SUITE_FAILED')
+              holds.append('EXEC_SPECIFIC_FUNCTIONAL_EVIDENCE_UNVERIFIED')
+              return {**row,'diagnostic':diagnostic['status'],'holds':holds,
+                      'status':'HOLD','formal_closure':False}
+          with ThreadPoolExecutor(max_workers=8) as pool:
+              results = list(pool.map(validate, sorted(criteria,key=lambda r:r['id'])))
+          report = {'source_commit':os.environ['GITHUB_SHA'],'ledger_version':ledger['version'],
+                    'workers':8,'validated_count':len(results),'results':results,
+                    'input_sha256':{name:hashlib.sha256((root/name).read_bytes()).hexdigest()
+                                    for name in ('macrolot-coverage.json','wave-02-functional-execution.json')},
+                    'formal_closure':False,'canonical_mutation':False}
+          (root/'wave-02-exec-acceptance.json').write_text(json.dumps(report,indent=2)+chr(10))
+          print(json.dumps({'validated_count':len(results),'held':sum(r['status']=='HOLD' for r in results)}))
+          PY
       - name: Evaluate wave 02 functional readiness and wave 03 release gates
         run: |
           python3 -B - <<'PY'
