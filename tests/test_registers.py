@@ -18,6 +18,31 @@ class RegisterTests(unittest.TestCase):
         self.assertTrue(any(e.startswith(prefix) for e in validate(self.i,self.s,self.p)))
     def test_baseline(self):
         self.assertEqual(validate(self.i,self.s,self.p), [])
+    def test_inventory_guard(self):
+        for key, value, expected in (
+            ("entries", [], "EMPTY_OR_INVALID_REGISTER"),
+            ("truncated", True, "TRUNCATED_INVENTORY"),
+            ("commit", "invalid", "INVALID_SOURCE_COMMIT"),
+        ):
+            with self.subTest(key=key):
+                inventory = copy.deepcopy(self.i)
+                inventory[key] = value
+                self.assertIn(expected, validate(inventory, self.s, self.p))
+
+    def test_duplicate_inventory_path(self):
+        self.i["entries"].append(copy.deepcopy(self.i["entries"][0]))
+        self.check("DUPLICATE_INVENTORY_PATH")
+
+    def test_invalid_inventory_blob(self):
+        row = next(x for x in self.i["entries"] if x["type"] == "blob")
+        row["sha"] = "invalid"
+        self.check("INVALID_BLOB_SHA")
+
+    def test_invalid_inventory_path(self):
+        row = next(x for x in self.i["entries"] if x["type"] == "blob")
+        row["path"] = "../invalid"
+        self.check("INVALID_INVENTORY_PATH")
+
     def test_duplicate_path(self):
         self.s["artifacts"].append(copy.deepcopy(self.s["artifacts"][0]))
         self.check("DUPLICATE_PATH")
