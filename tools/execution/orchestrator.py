@@ -601,6 +601,19 @@ def run_checks():
                         "external_provenance_verified":False})
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         results.append({"execution":"EXEC-000088","returncode":1,"stderr":str(exc)})
+    # Reuse existing architectural inventory and kernel contract, without granting approval.
+    try:
+        from tools.program.program_run import kernel_integration_inventory
+        from tools.program.ci_impact import kernel_contract
+        inventory = kernel_integration_inventory(ROOT)
+        contract = kernel_contract(ROOT)
+        results.append({"execution":"EXEC-000067","returncode":0,"diagnostic_only":True,
+                        "inventory":inventory,"integration_verified":False})
+        results.append({"execution":"EXEC-000096","returncode":0,"diagnostic_only":True,
+                        "contract":contract,"executor_auditor_separation_verified":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        for eid in ("EXEC-000067","EXEC-000096"):
+            results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
