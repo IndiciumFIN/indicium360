@@ -1,8 +1,0 @@
-# Preencha com usuários ou equipes que tenham permissão de escrita. Nome inválido faz o GitHub ignorar a linha.
-# Exigir a revisão do proprietário depende de "Require review from Code Owners" na regra de proteção da branch efx.
-# /gestao/ @USUARIO-OU-EQUIPE
-# /gestao/registros/ @USUARIO-OU-EQUIPE
-# /.github/ @USUARIO-OU-EQUIPE
-# /tools/atividades.py @USUARIO-OU-EQUIPE
-# /tests/atividades.py @USUARIO-OU-EQUIPE
-# /AGENTS.md @USUARIO-OU-EQUIPE
