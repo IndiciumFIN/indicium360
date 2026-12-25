@@ -1,5 +1,5 @@
 {
-  "version": "0.59.0",
+  "version": "0.60.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.58.0",
+  "previous_version": "0.59.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17910,15 +17910,14 @@
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "3ef214f7424db0ed0d35ca756f0bd3f43ecec948",
+      "assessment_commit": "94d65c884da3d29f79e9df7227a0400b708f65dc",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Continuar EXEC-000050: revisar 68 candidatos restantes e quatro sobreposições.",
+      "next_action": "Continuar microlotes: 62 candidatos e quatro sobreposições.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000050",
-        "run_id": 51705535771,
+        "run_id": 51705725187,
         "status": "completed",
         "conclusion": "success"
       },
@@ -18098,75 +18097,55 @@
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
             "status": "PARCIAL",
             "evidence": {
-              "reviewed_this_execution": 10,
-              "reviewed_total": 72,
-              "pending": 68,
+              "reviewed_this_execution": 6,
+              "reviewed_total": 78,
+              "pending": 62,
               "existing_overlap_resolved": 0,
-              "identical_pairs_this_execution": 2,
-              "variant_pairs": 3,
               "reviews": [
                 [
-                  "efx/tests/browser.py",
-                  "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
+                  "00.Template/assets/js/auditoria-calculo.js",
                   "EXTEND",
-                  "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+                  "Registro local e exportação; campos sobrescrevem identidade gerada, HTML interpolado sem escape e dados pessoais exigem proteção e retenção."
                 ],
                 [
-                  "efx-audit-catalog/tests/browser.py",
-                  "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+                  "00.Template/assets/js/floating-buttons-controller.js",
                   "EXTEND",
-                  "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+                  "Polling 100ms, teclado registrado antes da inicialização, falta verificar foco e movimento reduzido."
                 ],
                 [
-                  "efx/tests/dom.cjs",
-                  "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-                  "CONSOLIDATE_CANDIDATE",
-                  "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
-                ],
-                [
-                  "efx-audit-catalog/tests/dom.cjs",
-                  "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-                  "CONSOLIDATE_CANDIDATE",
-                  "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
-                ],
-                [
-                  "efx/tests/python_examples.py",
-                  "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
+                  "00.Template/assets/js/sidebar-menu-controller.js",
                   "EXTEND",
-                  "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+                  "Estado local e aria-live; HTML interpolado, despacho global por data-action e ausência de atualização aria-expanded."
                 ],
                 [
-                  "efx-audit-catalog/tests/python_examples.py",
-                  "6a60adeb4365a597eb704f8f622cceeb1b69326e",
-                  "EXTEND",
-                  "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+                  "efx-audit-catalog/tools/verify_session.py",
+                  "REUSE",
+                  "Valida sessão externa, identidade, duplicidade, ambiente, status, campos e anexos sem homologar."
                 ],
                 [
-                  "efx/tests/queries.json",
-                  "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-                  "CONSOLIDATE_CANDIDATE",
-                  "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
+                  "efx-audit-catalog/tools/package_preview.py",
+                  "REUSE",
+                  "ZIP determinístico, reconstrução, hashes e exclusão de observações privadas; depende de dist prévio."
                 ],
                 [
-                  "efx-audit-catalog/tests/queries.json",
-                  "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-                  "CONSOLIDATE_CANDIDATE",
-                  "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
-                ],
-                [
-                  "efx/tests/atividades.py",
-                  "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
-                  "EXTEND",
-                  "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
-                ],
-                [
-                  "efx-audit-catalog/tests/atividades.py",
-                  "460a1b838f9a01424f9f57593d58134696d41904",
-                  "EXTEND",
-                  "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
+                  "efx-audit-catalog/tools/release.py",
+                  "REUSE",
+                  "Pré-validação de quatro gates, 346 casos, anexos externos e aceites E01–E10; não publica."
                 ]
               ],
-              "scope": "Comparação estática de cinco pares; sem execução de testes."
+              "microlotes": [
+                {
+                  "id": "ML-050-01",
+                  "status": "CONCLUIDO",
+                  "reviewed": 3
+                },
+                {
+                  "id": "ML-050-06",
+                  "status": "PARCIAL",
+                  "reviewed": 3
+                }
+              ],
+              "scope": "Revisão estática paralela; sem execução funcional."
             }
           },
           {
@@ -18573,75 +18552,55 @@
         }
       ],
       "control_review": {
-        "reviewed_this_execution": 10,
-        "reviewed_total": 72,
-        "pending": 68,
+        "reviewed_this_execution": 6,
+        "reviewed_total": 78,
+        "pending": 62,
         "existing_overlap_resolved": 0,
-        "identical_pairs_this_execution": 2,
-        "variant_pairs": 3,
         "reviews": [
           [
-            "efx/tests/browser.py",
-            "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
+            "00.Template/assets/js/auditoria-calculo.js",
             "EXTEND",
-            "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+            "Registro local e exportação; campos sobrescrevem identidade gerada, HTML interpolado sem escape e dados pessoais exigem proteção e retenção."
           ],
           [
-            "efx-audit-catalog/tests/browser.py",
-            "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+            "00.Template/assets/js/floating-buttons-controller.js",
             "EXTEND",
-            "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+            "Polling 100ms, teclado registrado antes da inicialização, falta verificar foco e movimento reduzido."
           ],
           [
-            "efx/tests/dom.cjs",
-            "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-            "CONSOLIDATE_CANDIDATE",
-            "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
-          ],
-          [
-            "efx-audit-catalog/tests/dom.cjs",
-            "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-            "CONSOLIDATE_CANDIDATE",
-            "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
-          ],
-          [
-            "efx/tests/python_examples.py",
-            "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
+            "00.Template/assets/js/sidebar-menu-controller.js",
             "EXTEND",
-            "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+            "Estado local e aria-live; HTML interpolado, despacho global por data-action e ausência de atualização aria-expanded."
           ],
           [
-            "efx-audit-catalog/tests/python_examples.py",
-            "6a60adeb4365a597eb704f8f622cceeb1b69326e",
-            "EXTEND",
-            "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+            "efx-audit-catalog/tools/verify_session.py",
+            "REUSE",
+            "Valida sessão externa, identidade, duplicidade, ambiente, status, campos e anexos sem homologar."
           ],
           [
-            "efx/tests/queries.json",
-            "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-            "CONSOLIDATE_CANDIDATE",
-            "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
+            "efx-audit-catalog/tools/package_preview.py",
+            "REUSE",
+            "ZIP determinístico, reconstrução, hashes e exclusão de observações privadas; depende de dist prévio."
           ],
           [
-            "efx-audit-catalog/tests/queries.json",
-            "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-            "CONSOLIDATE_CANDIDATE",
-            "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
-          ],
-          [
-            "efx/tests/atividades.py",
-            "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
-            "EXTEND",
-            "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
-          ],
-          [
-            "efx-audit-catalog/tests/atividades.py",
-            "460a1b838f9a01424f9f57593d58134696d41904",
-            "EXTEND",
-            "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
+            "efx-audit-catalog/tools/release.py",
+            "REUSE",
+            "Pré-validação de quatro gates, 346 casos, anexos externos e aceites E01–E10; não publica."
           ]
         ],
-        "scope": "Comparação estática de cinco pares; sem execução de testes."
+        "microlotes": [
+          {
+            "id": "ML-050-01",
+            "status": "CONCLUIDO",
+            "reviewed": 3
+          },
+          {
+            "id": "ML-050-06",
+            "status": "PARCIAL",
+            "reviewed": 3
+          }
+        ],
+        "scope": "Revisão estática paralela; sem execução funcional."
       }
     }
   }
