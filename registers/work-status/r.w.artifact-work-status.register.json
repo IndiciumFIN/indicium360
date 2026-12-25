@@ -1,5 +1,5 @@
 {
-  "version": "0.90.0",
+  "version": "0.91.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.89.0",
+  "previous_version": "0.90.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19169,6 +19169,44 @@
         "status": "PASS_CANDIDATE",
         "approval": "NOT_INFERRED"
       }
+    },
+    "parallel_source_inspection": {
+      "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+      "ci_run": 51712738528,
+      "ci_result": "success",
+      "findings": [
+        {
+          "execution_id": "EXEC-000051",
+          "status": "PARCIAL",
+          "source": "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+          "blob": "0e78b87a748446b099a16ec9c18a465c43364acd",
+          "result": "DRAFT; NOT_ASSESSED; nine normative candidates",
+          "next": "Validate semantic coverage and reuse existing contract"
+        },
+        {
+          "execution_id": "EXEC-000057",
+          "status": "PARCIAL",
+          "source": "efx/gestao/registros/fontes.json",
+          "blob": "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
+          "result": "Microsoft official documentation references; volatile locators not snapshots",
+          "next": "Verify licensing, applicability and source persistence"
+        },
+        {
+          "execution_id": "EXEC-000058",
+          "status": "PARCIAL",
+          "source": [
+            "teste/Index.html",
+            "teste/index.html"
+          ],
+          "blobs": [
+            "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
+            "408ea08550a3ef697a1020aa08a905d65f0ac675"
+          ],
+          "result": "Distinct contents; both nursing domain; possible CE/EFX boundary issue",
+          "next": "Trace dependencies and ownership before rename or deletion"
+        }
+      ],
+      "closure": "NAO_CONCLUIDO"
     }
   }
 }
