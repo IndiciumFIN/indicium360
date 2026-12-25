@@ -1,5 +1,5 @@
 {
-  "version": "0.153.0",
+  "version": "0.154.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8096,6 +8096,55 @@
                   "run_id": 51730602162,
                   "status": "in_progress"
                 }
+              },
+              "m01_g02_original_ledger_recovery": {
+                "rows": [
+                  {
+                    "version": "0.30.0",
+                    "commit": "2aeec30d203e9d5d562a7c0a753133ff13d785d8",
+                    "blob": "f51ee001c2d68a03d1fde3efdd56097ba94bd7ad",
+                    "entries": 30,
+                    "pass": true
+                  },
+                  {
+                    "version": "0.31.0",
+                    "commit": "5e5dfa2f38d3a59f724de90a04a69a5703e5c5c0",
+                    "blob": "32d706d298d64d6ed344d0823816c8a8d35c6773",
+                    "entries": 31,
+                    "pass": true
+                  },
+                  {
+                    "version": "0.32.0",
+                    "commit": "b3982796cd49fdec1972cfdc18f3e99daa50f63a",
+                    "blob": "3e54b189bbd14d0aa68ec1e686fdd8417b19d476",
+                    "entries": 32,
+                    "pass": true
+                  },
+                  {
+                    "version": "0.50.0",
+                    "commit": "cceee221a25d45ad402f011443ed7d82860156c6",
+                    "blob": "617f3549c5985430a6630752c74a6c4fadf69cc4",
+                    "entries": 49,
+                    "pass": true
+                  },
+                  {
+                    "version": "0.51.0",
+                    "commit": "8a76d6163090a8e28bb9100ec908d9fa5c88b098",
+                    "blob": "9790391e64cbfc95fddd77df28bade8eb512de8a",
+                    "entries": 50,
+                    "pass": true
+                  },
+                  {
+                    "version": "0.52.0",
+                    "commit": "5612599eb1ff1a9b6ded7d5d07a4dad72ab007ff",
+                    "blob": "a404b63b2403fdafb58663152dae01a7c6e4d412",
+                    "entries": 50,
+                    "pass": true
+                  }
+                ],
+                "source_zip_sha256": "6546a8010faae557d68734cda1b14b65a39a4cc9c72c9eb24eeafa64cf24bca4",
+                "status": "PASS_IDENTITY_AND_PARSE",
+                "qualification": "Ledger versions only; checkpoint artifact semantic equivalence and CI remain separate."
               }
             }
           },
