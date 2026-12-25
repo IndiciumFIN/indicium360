@@ -46,6 +46,35 @@ def tree_identities(mirror, tree):
     return result
 
 
+def stage_reconciliation(register, observed):
+    """Diagnostic only: never infer reusable approval from blob equality alone."""
+    from collections import Counter, defaultdict
+    stages = register['stages']
+    by_path = defaultdict(list)
+    for row in register['artifacts']:
+        by_path[row['path']].append(row)
+    counts = {stage: Counter() for stage in stages}
+    rows = []
+    for path, oid in sorted(observed):
+        matches = [r for r in by_path[path] if r['blob_sha'] == oid]
+        identity = ('DUPLICATE' if len(matches)>1 else 'EXACT' if matches else
+                    'CHANGED' if by_path[path] else 'NEW')
+        prior = matches[0] if len(matches)==1 else {}
+        decisions = {}
+        for stage in stages:
+            previous = prior.get('stages', {}).get(stage)
+            decision = ('OBSERVED_CANDIDATE' if stage == 'inventory' else
+                        'HOLD_POLICY_CONTRACT_EVIDENCE' if identity == 'EXACT' else
+                        'HOLD_IDENTITY_RECONCILIATION')
+            decisions[stage] = {'previous':previous,'decision':decision,
+                                'reuse_authorized':False}
+            counts[stage][decision] += 1
+        rows.append({'path':path,'blob_sha':oid,'identity':identity,'stages':decisions})
+    return {'rows':rows,'stage_counts':{k:dict(v) for k,v in counts.items()},
+            'identity_counts':dict(Counter(r['identity'] for r in rows)),
+            'canonical_mutation':False,'formal_closure':False}
+
+
 def consolidate_candidates(mirror, base, staged):
     """Combine verified additions only; conflicts never overwrite the base."""
     import base64, os, tempfile
@@ -162,6 +191,7 @@ def execute(source, output, target='claude/efx-m02'):
     registered = Counter((row['path'],row['blob_sha']) for row in register['artifacts'])
     # A candidate is a tree object, not a commit; preserve inventory's commit-only gate.
     observed = tree_identities(mirror, consolidated['tree'])
+    save('artifact-stage-reconciliation.json', stage_reconciliation(register, observed))
     missing = sorted(observed-set(registered))
     absent = sorted(set(registered)-observed)
     duplicates = sorted(key for key,count in registered.items() if count>1)
