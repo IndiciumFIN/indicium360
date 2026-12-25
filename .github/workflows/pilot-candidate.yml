@@ -3,6 +3,9 @@ on:
   push:
     branches: ['test/efx-pilots']
   workflow_dispatch:
+concurrency:
+  group: efx-pilot-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -130,3 +133,34 @@ jobs:
           name: execution-batch-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/execution-batch.json
           if-no-files-found: error
+
+  register_writeback:
+    name: Preparar reconciliacao automatica de registros (EXEC-091)
+    needs: [registros, execution_batch]
+    if: github.ref == 'refs/heads/test/efx-pilots'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: execution-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/execution-proof
+      - name: Conferir proposta e preservar gate de publicacao
+        env:
+          REPORT: ${{ runner.temp }}/execution-proof/execution-batch.json
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report = json.loads(Path(os.environ["REPORT"]).read_text())
+          if report["commit"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("STALE_EXECUTION_REPORT")
+          if any(r["returncode"] != 0 for r in report["results"]):
+              raise SystemExit("FAILED_EXECUTION_CHECK")
+          print("WRITEBACK_PERMISSION_SCOPED; HOLD_AUTHENTICATED_AUDIT_REQUIRED")
+          print("No repository mutation or formal closure performed.")
+          PY
