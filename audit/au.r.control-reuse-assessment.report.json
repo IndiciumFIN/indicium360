@@ -1,5 +1,5 @@
 {
-  "version": "0.39.0",
+  "version": "0.40.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -255,7 +255,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/gestao/registros/g2_casos.json",
       "sha": "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "54 IDs únicos, dois ambientes, todos pendentes; preservar evidências nulas. Revisão estrutural agregada; sem validação semântica individual.",
+      "reviewed_blob_sha": "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -270,13 +273,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/gestao/registros/g3_casos.json",
       "sha": "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "146 IDs únicos, 73 atalhos, dois ambientes nativos, referências documentais. Revisão estrutural agregada; sem validação semântica individual.",
+      "reviewed_blob_sha": "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/gestao/registros/g4_casos.json",
       "sha": "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "146 IDs únicos, 73 atalhos, ambientes cruzados E03/E04. Revisão estrutural agregada; sem validação semântica individual.",
+      "reviewed_blob_sha": "08d6061a1ea86ced5e2147b943ad3b0251e23b9f"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -291,13 +300,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/gestao/registros/matriz_g1.json",
       "sha": "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "146 IDs únicos, 73 atalhos em dois idiomas, quatro estados documentais; nenhum ensaio real. Revisão estrutural agregada; sem validação semântica individual.",
+      "reviewed_blob_sha": "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/gestao/registros/riscos.json",
       "sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "11 IDs únicos, dez atalhos, todos HOLD_HUMAN; preservar revisão técnica sem inferir aceite. Revisão estrutural agregada; sem validação semântica individual.",
+      "reviewed_blob_sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1255,10 +1270,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar ML-050-03: 47 candidatos e quatro sobreposições.",
+    "next_action": "Continuar ML-050-03: 42 candidatos e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51706436560,
+      "run_id": 51706604883,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1445,28 +1460,40 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 3,
-            "reviewed_total": 93,
-            "pending": 47,
+            "reviewed_this_execution": 5,
+            "reviewed_total": 98,
+            "pending": 42,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "efx-audit-catalog/gestao/entregas.json",
-                "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+                "efx-audit-catalog/gestao/registros/g2_casos.json",
+                "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
                 "REUSE",
-                "Baseline histórico: 12 entregas, pesos somam 100, quatro concluídas (30% ponderado), duas em curso, quatro bloqueadas, duas pendentes; preservar dependências e evidências."
+                "54 IDs únicos, dois ambientes, todos pendentes; preservar evidências nulas. Revisão estrutural agregada; sem validação semântica individual."
               ],
               [
-                "efx-audit-catalog/gestao/registros/fontes.json",
-                "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
-                "EXTEND",
-                "Quatro URLs documentais consultadas em 2026-10-10; localizadores voláteis, sem snapshot; complementar identidade versionada da fonte."
+                "efx-audit-catalog/gestao/registros/g3_casos.json",
+                "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+                "REUSE",
+                "146 IDs únicos, 73 atalhos, dois ambientes nativos, referências documentais. Revisão estrutural agregada; sem validação semântica individual."
               ],
               [
-                "efx-audit-catalog/gestao/revisao-r4.json",
-                "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
+                "efx-audit-catalog/gestao/registros/g4_casos.json",
+                "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
                 "REUSE",
-                "Reserva CTX-004, seis verificações visuais de faixa e alternativas documentais em dois atalhos; preservar pendência Excel."
+                "146 IDs únicos, 73 atalhos, ambientes cruzados E03/E04. Revisão estrutural agregada; sem validação semântica individual."
+              ],
+              [
+                "efx-audit-catalog/gestao/registros/matriz_g1.json",
+                "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+                "REUSE",
+                "146 IDs únicos, 73 atalhos em dois idiomas, quatro estados documentais; nenhum ensaio real. Revisão estrutural agregada; sem validação semântica individual."
+              ],
+              [
+                "efx-audit-catalog/gestao/registros/riscos.json",
+                "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+                "REUSE",
+                "11 IDs únicos, dez atalhos, todos HOLD_HUMAN; preservar revisão técnica sem inferir aceite. Revisão estrutural agregada; sem validação semântica individual."
               ]
             ],
             "microlotes": [
@@ -1488,10 +1515,10 @@
               {
                 "id": "ML-050-03",
                 "status": "PARCIAL",
-                "reviewed": 6
+                "reviewed": 11
               }
             ],
-            "scope": "Revisão estática da origem fixada; sem execução funcional."
+            "scope": "Revisão estrutural agregada de 503 linhas; sem validação semântica individual ou execução funcional."
           }
         },
         {
@@ -1898,28 +1925,40 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 3,
-      "reviewed_total": 93,
-      "pending": 47,
+      "reviewed_this_execution": 5,
+      "reviewed_total": 98,
+      "pending": 42,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "efx-audit-catalog/gestao/entregas.json",
-          "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+          "efx-audit-catalog/gestao/registros/g2_casos.json",
+          "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
           "REUSE",
-          "Baseline histórico: 12 entregas, pesos somam 100, quatro concluídas (30% ponderado), duas em curso, quatro bloqueadas, duas pendentes; preservar dependências e evidências."
+          "54 IDs únicos, dois ambientes, todos pendentes; preservar evidências nulas. Revisão estrutural agregada; sem validação semântica individual."
         ],
         [
-          "efx-audit-catalog/gestao/registros/fontes.json",
-          "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
-          "EXTEND",
-          "Quatro URLs documentais consultadas em 2026-10-10; localizadores voláteis, sem snapshot; complementar identidade versionada da fonte."
+          "efx-audit-catalog/gestao/registros/g3_casos.json",
+          "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+          "REUSE",
+          "146 IDs únicos, 73 atalhos, dois ambientes nativos, referências documentais. Revisão estrutural agregada; sem validação semântica individual."
         ],
         [
-          "efx-audit-catalog/gestao/revisao-r4.json",
-          "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
+          "efx-audit-catalog/gestao/registros/g4_casos.json",
+          "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
           "REUSE",
-          "Reserva CTX-004, seis verificações visuais de faixa e alternativas documentais em dois atalhos; preservar pendência Excel."
+          "146 IDs únicos, 73 atalhos, ambientes cruzados E03/E04. Revisão estrutural agregada; sem validação semântica individual."
+        ],
+        [
+          "efx-audit-catalog/gestao/registros/matriz_g1.json",
+          "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+          "REUSE",
+          "146 IDs únicos, 73 atalhos em dois idiomas, quatro estados documentais; nenhum ensaio real. Revisão estrutural agregada; sem validação semântica individual."
+        ],
+        [
+          "efx-audit-catalog/gestao/registros/riscos.json",
+          "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+          "REUSE",
+          "11 IDs únicos, dez atalhos, todos HOLD_HUMAN; preservar revisão técnica sem inferir aceite. Revisão estrutural agregada; sem validação semântica individual."
         ]
       ],
       "microlotes": [
@@ -1941,10 +1980,10 @@
         {
           "id": "ML-050-03",
           "status": "PARCIAL",
-          "reviewed": 6
+          "reviewed": 11
         }
       ],
-      "scope": "Revisão estática da origem fixada; sem execução funcional."
+      "scope": "Revisão estrutural agregada de 503 linhas; sem validação semântica individual ou execução funcional."
     }
   }
 }
