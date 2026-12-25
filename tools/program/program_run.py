@@ -514,6 +514,28 @@ def execute(m02, output):
     modules['M04'] = m04_governance(plan)
     modules['M05'] = m05_identity(plan)
     modules['M06'] = m06_functional(main_tree)
+    # Execute actual candidate-side functional suites, not synthetic diagnostic
+    # probes or tests of main alone. Missing suites remain explicit HOLD.
+    functional_runs = []
+    for directory, pattern in [('tests','test*.py'),('tools/m02','test*.py'),
+                               ('tools/program','test*.py'),('efx/tests','normalizacao_*.py')]:
+        folder = ROOT / directory
+        if not folder.is_dir() or not any(folder.glob(pattern)):
+            functional_runs.append({'directory':directory,'pattern':pattern,'status':'HOLD_NO_SUITE'})
+            continue
+        cwd = ROOT / 'efx' if directory == 'efx/tests' else ROOT
+        start = 'tests' if directory == 'efx/tests' else directory
+        run = run_module(['-m','unittest','discover','-s',start,'-p',pattern],cwd)
+        functional_runs.append({'directory':directory,'pattern':pattern,**run,
+                                'status':'PASS' if run['returncode']==0 and run['tests'] else 'FAIL'})
+    functional_failed = any(r['status']=='FAIL' for r in functional_runs)
+    save('wave-02-functional-execution.json', {
+        'source_commit':head,'ledger_version':ledger['version'],'runs':functional_runs,
+        'tests_executed':sum(r.get('tests') or 0 for r in functional_runs),
+        'status':'FAIL' if functional_failed else 'HOLD_OFFICIAL_ACCEPTANCE',
+        'native_excel_verified':False,'formal_closure':False})
+    if functional_failed:
+        modules['M06']['status'] = 'FAIL'
     modules['M07'] = m07_integrity()
     modules['M08'] = m08_dossiers(output, direct, planned, ledger['version'], head)
     consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
