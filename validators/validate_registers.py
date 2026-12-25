@@ -2,7 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path
-from register_versions import latest
+from validators.register_versions import latest
 
 def validate(inventory, status, pilots):
     errors = []
