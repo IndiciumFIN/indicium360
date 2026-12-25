@@ -120,6 +120,42 @@ def validate_execution_hierarchy(active_plan, rows):
         visit(plan["id"], plan.get("subactivities", []), closed)
     return sorted(errors)
 
+
+def validate_audit_opinion(row, root=None):
+    """Candidate audit contract; independent provenance is not yet authenticated."""
+    import re
+    eid = row["id"]
+    check = row["formal_closure_check"]
+    opinion = check.get("audit_opinion")
+    if opinion is None:
+        return ["MISSING_AUDIT_OPINION:" + eid] if check["status"] == "CONCLUIDO" else []
+    errors = []
+    if not isinstance(opinion, dict):
+        return ["INVALID_AUDIT_OPINION:" + eid]
+    if opinion.get("execution_id") != eid or opinion.get("contract_version") != "0.1.0":
+        errors.append("AUDIT_IDENTITY_MISMATCH:" + eid)
+    if not re.fullmatch(r"[0-9a-f]{40}", str(opinion.get("audited_commit", ""))):
+        errors.append("INVALID_AUDITED_COMMIT:" + eid)
+    executor, auditor = opinion.get("executor_id"), opinion.get("auditor_id")
+    if not isinstance(executor, str) or not executor.strip() or not isinstance(auditor, str) or not auditor.strip() or executor == auditor:
+        errors.append("AUDIT_ROLE_CONFLICT:" + eid)
+    expected = {c["id"] for c in check["criteria"]}
+    covered = opinion.get("criterion_ids", [])
+    if not isinstance(covered, list) or len(covered) != len(set(covered)) or set(covered) != expected:
+        errors.append("AUDIT_COVERAGE_MISMATCH:" + eid)
+    result = opinion.get("result")
+    if result not in {"PASS", "FAIL", "HOLD"}:
+        errors.append("INVALID_AUDIT_RESULT:" + eid)
+    refs = opinion.get("evidence_refs", [])
+    if result == "PASS" and (not isinstance(refs, list) or not refs or
+            (root is not None and not all(validate_evidence_reference(x, root) for x in refs))):
+        errors.append("AUDIT_EVIDENCE_UNVERIFIED:" + eid)
+    if check["status"] == "CONCLUIDO":
+        if result != "PASS" or opinion.get("blocking_findings") != []:
+            errors.append("AUDIT_CLOSURE_BLOCKED:" + eid)
+        errors.append("AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:" + eid)
+    return sorted(errors)
+
 def validate_execution_closure(ledger, root=None):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
@@ -156,6 +192,7 @@ def validate_execution_closure(ledger, root=None):
         if not isinstance(check, dict):
             errors.append("MISSING_CLOSURE_CHECK:" + eid)
             continue
+        errors += validate_audit_opinion(row, root)
         criteria = check.get("criteria", [])
         keys = [c["id"] for c in criteria]
         if len(keys) != len(set(keys)) or not required <= set(keys):
