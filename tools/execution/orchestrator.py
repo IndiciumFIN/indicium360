@@ -153,6 +153,18 @@ def materialize_candidate_batch(root, proposals):
         if not evidence["changed"]:
             continue
         encoded = (json.dumps(updated, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        # Re-derive the permitted operations from the resulting document.
+        # Every requested final value must already be present after application.
+        for op in proposal["operations"]:
+            if op["op"] not in {"add", "replace"}:
+                continue
+            value = updated
+            for part in op["path"].strip("/").split("/"):
+                value = value[part]
+            if value != op["value"]:
+                raise ValueError("CANDIDATE_POSTCONDITION_FAILED")
+        if json.loads(encoded) != updated:
+            raise ValueError("CANDIDATE_SERIALIZATION_FAILED")
         outputs.append({"path": proposal["path"],
                         "input_sha256": evidence["input_sha256"],
                         "output_sha256": digest_bytes(encoded),
