@@ -1,0 +1,105 @@
+{
+  "version": "0.1.0",
+  "status": "PARTIAL_CANDIDATE_AUDIT",
+  "scope": "Pinned main inventory and selected lab registers; not source code content audit",
+  "checks": [
+    {
+      "id": "FORWARD_ARTIFACT",
+      "examined": 507,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "REVERSE_ARTIFACT",
+      "examined": 507,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "REVERSE_INVENTORY",
+      "examined": 507,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "PILOT_FORWARD",
+      "examined": 137,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "PILOT_REVERSE",
+      "examined": 137,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "NORMATIVE_REFERENCES",
+      "examined": 137,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "ACTIVITY_FRONT",
+      "examined": 48,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "APPROVAL",
+      "examined": 137,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "UNIQUE_ARTIFACT",
+      "examined": 507,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    },
+    {
+      "id": "UNIQUE_PILOT",
+      "examined": 137,
+      "errors": [],
+      "status": "PASS_CANDIDATE"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "status": "OPEN",
+      "description": "62 new pilots lack normative mappings"
+    },
+    {
+      "id": "F02",
+      "status": "OPEN",
+      "description": "Activity dependency crosswalk not yet reconciled"
+    },
+    {
+      "id": "F03",
+      "status": "OPEN",
+      "description": "Current lab inventory and complete register census pending"
+    },
+    {
+      "id": "F04",
+      "status": "OPEN",
+      "description": "Vertical field-to-evidence and code content audit not yet executable; criteria pending owner discussion"
+    }
+  ],
+  "planned_dimensions": [
+    "forward",
+    "reverse",
+    "vertical_down",
+    "vertical_up",
+    "horizontal",
+    "transversal",
+    "relationships",
+    "dependencies",
+    "temporal",
+    "architecture",
+    "documentation",
+    "inventory_reverse",
+    "governance",
+    "historical"
+  ]
+}
