@@ -293,6 +293,9 @@ def reconcile_controls(root, ledger):
     batch = materialize_candidate_batch(root, proposals)
     staged = stage_candidate_batch(root, batch)
     return {'diagnostics': diagnostics, 'proposals': proposals,
+            'source_commit': git(root, 'rev-parse', 'HEAD')[1].strip(),
+            'ledger_version': ledger['version'],
+            'materialized_candidates': batch,
             'staging': staged, 'publication': 'DISABLED',
             'approval_inferred': False}
 
