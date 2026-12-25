@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -337,7 +337,20 @@
     "approval": "Owner only; technical candidate checks do not imply governed PASS",
     "automation": "Per artifact type plan generator, validator, updater, reconciler; dry-run, no recursive commits, preserve history",
     "migration": "Preserve legacy names until approved migration; main read-only",
-    "execution_registration": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global."
+    "execution_registration": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
+    "audited_automation": {
+      "status": "CONDICIONAL_NAO_ATIVADA",
+      "policy": "Auditoria independente autenticada de todas as alterações antes e depois da publicação; executor não altera política de confiança; ausência de parecer bloqueia escrita.",
+      "execution_refs": [
+        "EXEC-000078",
+        "EXEC-000079",
+        "EXEC-000080",
+        "EXEC-000081",
+        "EXEC-000082",
+        "EXEC-000083"
+      ],
+      "write_enabled": false
+    }
   },
   "pilots": [
     {
@@ -34688,9 +34701,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.105.0",
-    "blob_sha": "1995c57be6de44520a5c3d0fd1d065fec0590e54",
-    "commit": "d29de1d5416beaa60bd851a26c4a3516eb8805eb",
+    "version": "0.106.0",
+    "blob_sha": "13c3deb5c3ffdc36a16a51c1ef36f2eca7da110e",
+    "commit": "7f5758c385c5149a16e87569093243d169ae28fb",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34723,15 +34736,34 @@
       "EXEC-000074",
       "EXEC-000075",
       "EXEC-000076",
-      "EXEC-000077"
+      "EXEC-000077",
+      "EXEC-000078",
+      "EXEC-000079",
+      "EXEC-000080",
+      "EXEC-000081",
+      "EXEC-000082",
+      "EXEC-000083"
     ],
     "status_counts": {
       "PARCIAL": 7,
       "MERGED": 13,
-      "PLANEJADO": 11
+      "PLANEJADO": 17
     },
-    "declared_remaining": 22,
-    "remaining_reconciliation": "PENDENTE: contador histórico não equivale necessariamente à contagem por estado",
-    "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global."
+    "declared_remaining": 28,
+    "remaining_reconciliation": "EXEC-000073: reconcile historical counter",
+    "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
+    "automation_authorization": {
+      "status": "CONDICIONAL_NAO_ATIVADA",
+      "policy": "Auditoria independente autenticada de todas as alterações antes e depois da publicação; executor não altera política de confiança; ausência de parecer bloqueia escrita.",
+      "execution_refs": [
+        "EXEC-000078",
+        "EXEC-000079",
+        "EXEC-000080",
+        "EXEC-000081",
+        "EXEC-000082",
+        "EXEC-000083"
+      ],
+      "write_enabled": false
+    }
   }
 }
