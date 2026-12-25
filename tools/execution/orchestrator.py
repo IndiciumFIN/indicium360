@@ -57,6 +57,17 @@ def reconciliation_diagnostics(ledger, plan):
             "unknown_execution_refs": unknown,
             "disposition": "CANDIDATE_ONLY", "ledger_version": ledger["version"]}
 
+def candidate_remaining_patch(plan, diagnostics):
+    """Return a guarded proposal; never rewrite historical counts automatically."""
+    if any(diagnostics[k] for k in ("duplicate_execution_ids", "unknown_execution_refs", "unmapped_findings")):
+        return {"status": "HOLD_INVALID_REFERENCES", "operations": []}
+    if diagnostics["remaining_delta"] == 0:
+        return {"status": "NO_CHANGE", "operations": []}
+    return {"status": "REVIEW_REQUIRED", "operations": [
+        {"op": "test", "path": "/remaining", "value": plan["remaining"]},
+        {"op": "replace", "path": "/remaining", "value": diagnostics["open_by_status"]}
+    ], "target": "active completion_plan", "reason": "Historical counter semantics require reconciliation under EXEC-073"}
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -83,6 +94,7 @@ def run_checks():
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
+    reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
     covered = {r["execution"] for r in results}
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
