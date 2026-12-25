@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path
+from register_versions import latest
 
 def validate(inventory, status, pilots):
     errors = []
@@ -28,7 +29,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     def load(path): return json.loads((root / path).read_text(encoding="utf-8"))
     try:
-        errors = validate(load("MAIN-INVENTORY.json"), load("registers/artifact-work-status.v0.3.0.json"), load("registers/pilot-registry.v0.1.0.json"))
+        errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
         errors = ["INVALID_REGISTER:"+str(exc)]
     print(json.dumps({"status":"FAIL" if errors else "PASS_CANDIDATE_RECONCILIATION","errors":errors,"approval":"NOT_INFERRED"}))
