@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.11.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Testar regressão de aprovação humana e reconciliar demais consumidores antes de migrar estados.",
+    "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000032",
-      "run_id": 51701323593,
+      "execution_id": "EXEC-000033",
+      "run_id": 51701459398,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1076,6 +1076,14 @@
         "Rejeitar DONE e CONCLUIDO em aprovação humana",
         "Aceitar PENDING e PENDENTE na aprovação pendente dos pilotos"
       ],
+      "validation": "PENDING_CI"
+    },
+    "regression_tests": {
+      "path": "tests/test_approval_localization.py",
+      "commit": "efb18095ff830ef34b26c01b8d289a79902d6076",
+      "decision": "EXTEND",
+      "test_methods": 3,
+      "subcases": 9,
       "validation": "PENDING_CI"
     }
   }
