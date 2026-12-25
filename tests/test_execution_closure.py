@@ -1,0 +1,37 @@
+import copy
+import unittest
+from validators.validate_registers import validate_execution_closure
+
+def fixture():
+    return {"entries": [{"id": f"EXEC-{n:06d}", "status": "PLANEJADO",
+        "formal_closure_check": {"status": "PENDENTE_VALIDACAO", "criteria": [
+            {"id": f"CHK-{i:02d}", "status": "PENDENTE", "evidence": []}
+            for i in range(1,14)]}} for n in range(1,63)]}
+
+class ExecutionClosureTests(unittest.TestCase):
+    def test_pending_is_valid(self):
+        self.assertEqual(validate_execution_closure(fixture()), [])
+    def test_missing_execution(self):
+        d=fixture(); d["entries"].pop()
+        self.assertIn("MISSING_BASELINE_EXECUTION", validate_execution_closure(d))
+    def test_missing_check(self):
+        d=fixture(); del d["entries"][0]["formal_closure_check"]
+        self.assertIn("MISSING_CLOSURE_CHECK:EXEC-000001", validate_execution_closure(d))
+    def test_missing_criterion(self):
+        d=fixture(); d["entries"][0]["formal_closure_check"]["criteria"].pop()
+        self.assertIn("INVALID_CRITERIA_COVERAGE:EXEC-000001", validate_execution_closure(d))
+    def test_premature_closure(self):
+        d=fixture(); d["entries"][0]["status"]="CONCLUIDO"
+        self.assertIn("PREMATURE_EXECUTION_CLOSURE:EXEC-000001", validate_execution_closure(d))
+    def test_missing_evidence(self):
+        d=fixture(); d["entries"][0]["formal_closure_check"]["criteria"][0]["status"]="APROVADO"
+        self.assertIn("MISSING_CRITERION_EVIDENCE:EXEC-000001:CHK-01", validate_execution_closure(d))
+    def test_na_without_justification(self):
+        d=fixture(); d["entries"][0]["formal_closure_check"]["criteria"][0]["status"]="NAO_APLICAVEL"
+        self.assertIn("MISSING_NA_JUSTIFICATION:EXEC-000001:CHK-01", validate_execution_closure(d))
+    def test_duplicate_execution(self):
+        d=fixture(); d["entries"].append(copy.deepcopy(d["entries"][0]))
+        self.assertIn("DUPLICATE_EXECUTION", validate_execution_closure(d))
+    def test_formal_closure_pending(self):
+        d=fixture(); d["entries"][0]["formal_closure_check"]["status"]="CONCLUIDO"
+        self.assertIn("PREMATURE_FORMAL_CLOSURE:EXEC-000001", validate_execution_closure(d))
