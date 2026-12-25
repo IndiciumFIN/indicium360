@@ -1,5 +1,5 @@
 {
-  "version": "0.76.0",
+  "version": "0.77.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.75.0",
+  "previous_version": "0.76.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -18814,6 +18814,28 @@
         "Latest plan selection assumes chronological ledger order; historical transition validation pending",
         "Evidence authenticity and auditor not implemented"
       ]
+    },
+    "execution_closure_order_gate": {
+      "status": "PARCIAL",
+      "verified_runs": [
+        51710026447,
+        51710058936
+      ],
+      "verified_jobs": [
+        159851724305,
+        159851812554,
+        159851830897,
+        159851914912
+      ],
+      "tests_passed": 60,
+      "fingerprints": 507,
+      "mismatches": 0,
+      "validator_commit": "8a7bf2c23d47b6b79e456315b1a3a928d4f23a51",
+      "test_commit": "9272306c5a660c085c04b5f5a546594824e745ff",
+      "new_tests": 2,
+      "total_closure_tests": 13,
+      "verification": "PENDING_CI",
+      "closure": "HOLD_CI_E_AUDITORIA"
     }
   }
 }
