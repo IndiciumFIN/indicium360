@@ -1,5 +1,5 @@
 {
-  "version": "0.38.0",
+  "version": "0.39.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.37.0",
+  "previous_version": "0.38.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,19 +17906,19 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000036",
+      "execution_id": "EXEC-000037",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "8a13eedd62a368c2e0d3855944c79aaa2d5c812a",
+      "assessment_commit": "4e81ac26b9045a77760c47c001cbc8fb105e5614",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores.",
+      "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000035",
-        "run_id": 51701743307,
+        "execution_id": "EXEC-000036",
+        "run_id": 51701877735,
         "conclusion": "success"
       },
       "historical_status_evidence": {
@@ -17975,6 +17975,14 @@
           "PARTIAL": "PARCIAL"
         },
         "scope": "Vocabulário candidato global; não constitui domínio definitivo por etapa.",
+        "validation": "PENDING_CI"
+      },
+      "vocabulary_tests": {
+        "decision": "EXTEND",
+        "test_commit": "93fdec6a0dc3ac4d908c3d11b3e44b7c865821ad",
+        "additional_methods": 2,
+        "additional_subcases": 6,
+        "scope": "Distinguir vocabulário inválido de estado reconhecido mas não autorizado na aprovação humana.",
         "validation": "PENDING_CI"
       }
     }
