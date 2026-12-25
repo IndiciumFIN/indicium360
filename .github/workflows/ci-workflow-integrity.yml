@@ -1,0 +1,31 @@
+name: EFX | Workflow Integrity
+on:
+  push:
+    branches: [ChuchuBeleza]
+    paths: ['.github/workflows/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  workflow_integrity:
+    name: Validate workflow syntax and job dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate workflow structure
+        run: |
+          ruby -ryaml -e '
+            Dir.glob(".github/workflows/*.{yml,yaml}").sort.each do |path|
+              doc = YAML.safe_load(File.read(path), aliases: true)
+              abort("INVALID_WORKFLOW: #{path}") unless doc.is_a?(Hash) && doc["jobs"].is_a?(Hash) && !doc["jobs"].empty?
+              doc["jobs"].each do |id, job|
+                abort("INVALID_JOB: #{path}:#{id}") unless job.is_a?(Hash) && (job.key?("runs-on") || job.key?("uses"))
+                Array(job["needs"]).each do |dep|
+                  abort("UNKNOWN_JOB_DEPENDENCY: #{path}:#{id}:#{dep}") unless doc["jobs"].key?(dep)
+                end
+              end
+            end
+          '
