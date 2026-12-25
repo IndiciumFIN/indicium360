@@ -1,5 +1,5 @@
 {
-  "version": "0.106.0",
+  "version": "0.107.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8838,6 +8838,14 @@
                 "Diagnostic only; no inference of missing external contracts",
                 "Canonical pilot universe and contract relationships pending"
               ]
+            },
+            "latest_ci_observation": {
+              "control": "PILOT_RELATIONSHIP_COVERAGE",
+              "status": "HOLD",
+              "pilots": 137,
+              "unlinked": 79,
+              "without_explicit_contract_ref": 137,
+              "execution_ref": "EXEC-000065"
             }
           },
           {
@@ -9046,6 +9054,15 @@
                 "Candidate files may have separate governance registers; reconcile before adding",
                 "Do not mix source baseline with generated governance artifacts"
               ]
+            },
+            "latest_ci_observation": {
+              "control": "PATH_CASE_COLLISION",
+              "status": "HOLD",
+              "paths": [
+                "teste/Index.html",
+                "teste/index.html"
+              ],
+              "execution_ref": "EXEC-000066"
             }
           },
           {
@@ -10694,6 +10711,47 @@
             "EXEC-000083"
           ],
           "write_enabled": false
+        },
+        "ci_regression_observation": {
+          "run_id": 51716919127,
+          "commit": "3d053a7205bb6998a998cc2f5e715e54e5ae98cf",
+          "conclusion": "failure",
+          "artifact_job": "success",
+          "audit_job": 159874161884,
+          "register_job": "skipped",
+          "observations": [
+            {
+              "control": "PILOT_RELATIONSHIP_COVERAGE",
+              "status": "HOLD",
+              "pilots": 137,
+              "unlinked": 79,
+              "without_explicit_contract_ref": 137,
+              "execution_ref": "EXEC-000065"
+            },
+            {
+              "control": "PATH_CASE_COLLISION",
+              "status": "HOLD",
+              "paths": [
+                "teste/Index.html",
+                "teste/index.html"
+              ],
+              "execution_ref": "EXEC-000066"
+            }
+          ],
+          "root_cause": "Exit code 1 from validate_registers; exact causal predicate not yet verified in source",
+          "closure": "NAO_CONCLUIDO",
+          "failed_runs": [
+            51716919127,
+            51716912899,
+            51716907341,
+            51716898198,
+            51716871010,
+            51716556461,
+            51716549604,
+            51716449841,
+            51716444134,
+            51716369979
+          ]
         }
       },
       "control_review": {
