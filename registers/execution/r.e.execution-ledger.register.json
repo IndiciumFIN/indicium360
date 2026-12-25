@@ -1,5 +1,5 @@
 {
-  "version": "0.61.0",
+  "version": "0.62.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1820,7 +1820,7 @@
       "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
-        "run_id": 51706296207,
+        "run_id": 51706436560,
         "status": "completed",
         "conclusion": "success"
       },
@@ -1887,34 +1887,28 @@
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
             "status": "PARCIAL",
             "evidence": {
-              "reviewed_this_execution": 4,
-              "reviewed_total": 90,
-              "pending": 50,
+              "reviewed_this_execution": 3,
+              "reviewed_total": 93,
+              "pending": 47,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/gestao/validar.py",
-                  "b4a3c0896866966335fc85fd28135e4ac40864a8",
+                  "efx-audit-catalog/gestao/entregas.json",
+                  "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+                  "REUSE",
+                  "Baseline histórico: 12 entregas, pesos somam 100, quatro concluídas (30% ponderado), duas em curso, quatro bloqueadas, duas pendentes; preservar dependências e evidências."
+                ],
+                [
+                  "efx-audit-catalog/gestao/registros/fontes.json",
+                  "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
                   "EXTEND",
-                  "Valida 12 entregas, pesos, 146 documentos, 54 casos G2, 146 por G3/G4, evidências e gates sequenciais; reconciliar regras comuns com tools/atividades.py e evidence.py."
+                  "Quatro URLs documentais consultadas em 2026-10-10; localizadores voláteis, sem snapshot; complementar identidade versionada da fonte."
                 ],
                 [
-                  "efx-audit-catalog/gestao/registros/gates.json",
-                  "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+                  "efx-audit-catalog/gestao/revisao-r4.json",
+                  "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
                   "REUSE",
-                  "Quatro gates pendentes, aprovação e evidência nulas; preservar HOLD humano e impedir publicação."
-                ],
-                [
-                  "efx-audit-catalog/gestao/registros/ensaios.json",
-                  "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
-                  "REUSE",
-                  "Lista vazia na origem fixada; preservar ausência de resultados, validar contrato pelo consumidor."
-                ],
-                [
-                  "efx-audit-catalog/gestao/registros/g2_fontes.json",
-                  "341372504421d4e77680ebd7bc3f592191e016d0",
-                  "REUSE",
-                  "Duas referências Microsoft pt-BR/en-US, validação funcional pendente; não implica verificação externa atual."
+                  "Reserva CTX-004, seis verificações visuais de faixa e alternativas documentais em dois atalhos; preservar pendência Excel."
                 ]
               ],
               "microlotes": [
@@ -1936,10 +1930,10 @@
                 {
                   "id": "ML-050-03",
                   "status": "PARCIAL",
-                  "reviewed": 3
+                  "reviewed": 6
                 }
               ],
-              "scope": "Revisão estática, sem execução funcional."
+              "scope": "Revisão estática da origem fixada; sem execução funcional."
             }
           },
           {
@@ -2006,34 +2000,28 @@
         "remaining": 13
       },
       "control_review": {
-        "reviewed_this_execution": 4,
-        "reviewed_total": 90,
-        "pending": 50,
+        "reviewed_this_execution": 3,
+        "reviewed_total": 93,
+        "pending": 47,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/gestao/validar.py",
-            "b4a3c0896866966335fc85fd28135e4ac40864a8",
+            "efx-audit-catalog/gestao/entregas.json",
+            "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+            "REUSE",
+            "Baseline histórico: 12 entregas, pesos somam 100, quatro concluídas (30% ponderado), duas em curso, quatro bloqueadas, duas pendentes; preservar dependências e evidências."
+          ],
+          [
+            "efx-audit-catalog/gestao/registros/fontes.json",
+            "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
             "EXTEND",
-            "Valida 12 entregas, pesos, 146 documentos, 54 casos G2, 146 por G3/G4, evidências e gates sequenciais; reconciliar regras comuns com tools/atividades.py e evidence.py."
+            "Quatro URLs documentais consultadas em 2026-10-10; localizadores voláteis, sem snapshot; complementar identidade versionada da fonte."
           ],
           [
-            "efx-audit-catalog/gestao/registros/gates.json",
-            "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+            "efx-audit-catalog/gestao/revisao-r4.json",
+            "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
             "REUSE",
-            "Quatro gates pendentes, aprovação e evidência nulas; preservar HOLD humano e impedir publicação."
-          ],
-          [
-            "efx-audit-catalog/gestao/registros/ensaios.json",
-            "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
-            "REUSE",
-            "Lista vazia na origem fixada; preservar ausência de resultados, validar contrato pelo consumidor."
-          ],
-          [
-            "efx-audit-catalog/gestao/registros/g2_fontes.json",
-            "341372504421d4e77680ebd7bc3f592191e016d0",
-            "REUSE",
-            "Duas referências Microsoft pt-BR/en-US, validação funcional pendente; não implica verificação externa atual."
+            "Reserva CTX-004, seis verificações visuais de faixa e alternativas documentais em dois atalhos; preservar pendência Excel."
           ]
         ],
         "microlotes": [
@@ -2055,14 +2043,14 @@
           {
             "id": "ML-050-03",
             "status": "PARCIAL",
-            "reviewed": 3
+            "reviewed": 6
           }
         ],
-        "scope": "Revisão estática, sem execução funcional."
+        "scope": "Revisão estática da origem fixada; sem execução funcional."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar ML-050-03: 50 candidatos e quatro sobreposições.",
-      "reconciliation_commit": "b511938d5c5e5e48d2395c9462b52a1022ddfda8"
+      "next_action": "Continuar ML-050-03: 47 candidatos e quatro sobreposições.",
+      "reconciliation_commit": "681c6449167758cbdae8e00fea329df7d5285175"
     }
   ]
 }
