@@ -191,6 +191,10 @@ def validate_execution_closure(ledger, root=None):
     plan_ids = [p["id"] for p in active_plan]
     if len(plan_ids) != len(set(plan_ids)):
         errors.append("DUPLICATE_ACTIVE_PLAN_EXECUTION")
+    executed = {x["id"]: x for x in entries}
+    for p in active_plan:
+        if p["id"] in executed and p.get("status") != executed[p["id"]].get("status"):
+            errors.append("ACTIVE_PLAN_STATUS_MISMATCH:" + p["id"])
     executed_ids = {x["id"] for x in entries}
     plans = [p for p in active_plan if p["id"] not in executed_ids]
     rows = entries + plans
