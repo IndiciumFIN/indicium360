@@ -125,6 +125,24 @@ def validate_register_candidate(raw, proposal):
             raise ValueError("UNSUPPORTED_OPERATION")
     return obj
 
+def validate_candidate_batch(root, proposals):
+    """Validate all candidate patches before publication and report actual changes."""
+    validated = []
+    seen = set()
+    for proposal in proposals:
+        path = proposal["path"]
+        if path in seen:
+            raise ValueError("DUPLICATE_CANDIDATE_PATH")
+        seen.add(path)
+        raw = (root / path).read_bytes()
+        updated = validate_register_candidate(raw, proposal)
+        encoded = json.dumps(updated, sort_keys=True).encode()
+        validated.append({"path": path, "input_sha256": digest_bytes(raw),
+                          "result_sha256": digest_bytes(encoded),
+                          "changed": updated != json.loads(raw),
+                          "operation_count": len(proposal["operations"])})
+    return validated
+
 def functional_case_inventory():
     """Adapt supplied candidate inventory to immutable canonical Git data."""
     from collections import Counter
@@ -209,7 +227,7 @@ def run_checks():
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
     try:
         reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
-        reconciliation["candidate_validation"] = [{"path": p["path"], "result_sha256": digest_bytes(json.dumps(validate_register_candidate((ROOT / p["path"]).read_bytes(), p), sort_keys=True).encode())} for p in reconciliation["register_candidates"]]
+        reconciliation["candidate_validation"] = validate_candidate_batch(ROOT, reconciliation["register_candidates"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         results.append({"execution":"EXEC-000073","returncode":1,"stderr":str(exc)})
     from collections import Counter
