@@ -73,5 +73,28 @@ class Tests(unittest.TestCase):
             self.assertFalse(result['canonical_writeback'])
 
 
+    def test_evidence_fingerprint_audit(self):
+        import json
+        from program_run import evidence_fingerprint_audit
+        from validators.dependency_fingerprints import fingerprint
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            path=root/'registers/work-status/r.w.artifact-work-status.register.json'
+            path.parent.mkdir(parents=True)
+            deps={'source':'a'*64}
+            stages=['match','missing','manifest','mismatch','invalid']
+            row={'path':'a','blob_sha':'b'*40,
+                 'stage_fingerprints':{'match':fingerprint('match',deps),
+                                       'manifest':'c'*64,'mismatch':'c'*64,'invalid':'c'*64},
+                 'stage_dependencies':{'match':deps,'mismatch':deps,'invalid':{'source':'bad'}}}
+            path.write_text(json.dumps({'version':'test','stages':stages,'artifacts':[row]}))
+            result=evidence_fingerprint_audit(root)
+            self.assertEqual(result['counts'],{'MATCH_CANDIDATE':1,'HOLD_MISSING_FINGERPRINT':1,
+                'HOLD_MISSING_DEPENDENCY_MANIFEST':1,'HOLD_FINGERPRINT_MISMATCH':1,
+                'HOLD_INVALID_DEPENDENCIES':1})
+            self.assertFalse(any(r['reuse_authorized'] for r in result['rows']))
+            self.assertFalse(result['canonical_writeback'])
+
+
 if __name__ == '__main__':
     unittest.main()
