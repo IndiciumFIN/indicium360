@@ -1,5 +1,5 @@
 {
-  "version": "0.74.0",
+  "version": "0.75.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.73.0",
+  "previous_version": "0.74.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -18786,6 +18786,19 @@
         ],
         "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
       }
+    },
+    "execution_closure_gate": {
+      "validator_commit": "067f243539ff2fb95a8ab50c56c3ade0b44cae73",
+      "test_commit": "937f6f029d889484698295bd30a8ddc04b3fa3f7",
+      "tests": 9,
+      "status": "PARCIAL",
+      "limitations": [
+        "CI ainda não confirmada",
+        "Exceção histórica EXEC-047–049 exige reconciliação",
+        "Autenticidade de evidências, transições, subatividades e agente auditor não implementados",
+        "Proteção obrigatória de branch não verificada"
+      ],
+      "next": "Confirmar CI e ampliar gate sem duplicar controles."
     }
   }
 }
