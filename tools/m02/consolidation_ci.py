@@ -122,7 +122,27 @@ def execute(source, output, target='claude/efx-m02'):
                       'apply_authorized': False})
     save('selective-plan-index.json', plans)
     save('candidate-tree-index.json', staged)
-    save('consolidated-tree.json', consolidate_candidates(mirror, base, staged))
+    consolidated = consolidate_candidates(mirror, base, staged)
+    save('consolidated-tree.json', consolidated)
+    # Existing register transaction owns canonical writes; emit only pinned evidence.
+    register_paths = [
+        'planning/p.m.master-plan.plan.json',
+        'registers/work-status/r.w.artifact-work-status.register.json',
+        'registers/r.r.register-reconciliation.register.json',
+        'audit/au.r.control-reuse-assessment.report.json',
+        'registers/execution/r.e.execution-ledger.register.json']
+    original = files(mirror, base)
+    pointers = []
+    for path in register_paths:
+        item = original.get(path)
+        pointers.append({'path':path,'blob_sha':item['sha'] if item else None,
+                         'status':'PINNED' if item else 'HOLD_MISSING_REGISTER'})
+    save('register-reconciliation-input.json', {
+        'base':base,'candidate_tree':consolidated['tree'],
+        'registers':pointers,'accepted_count':len(consolidated['accepted']),
+        'conflict_count':len(consolidated['conflicts']),
+        'status':'HOLD_CANONICAL_TRANSACTION_AND_ARTIFACT_MAPPING',
+        'canonical_mutation':False,'formal_closure':False})
     diffs = []
     for name, sha in sorted(branches.items()):
         if name == target:
