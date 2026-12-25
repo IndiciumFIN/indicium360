@@ -623,6 +623,14 @@ def run_checks():
                         "architecture":architecture,"referential_contract_coverage_verified":False})
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         results.append({"execution":"EXEC-000093","returncode":1,"stderr":str(exc)})
+    # Reuse canonical plan reconciliation for activity-to-deliverable coverage.
+    try:
+        from tools.program.program_run import automation_traceability
+        trace = automation_traceability(ROOT, ledger)
+        results.append({"execution":"EXEC-000074","returncode":0,"diagnostic_only":True,
+                        "traceability":trace,"deliverable_completion_verified":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        results.append({"execution":"EXEC-000074","returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
