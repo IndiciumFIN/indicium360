@@ -58,6 +58,14 @@ def validate_transitions(previous, current):
                 errors.append("COMPLETION_REGRESSION:"+row["path"]+":"+stage)
     return sorted(errors)
 
+def path_identity_collisions(paths):
+    """Report distinct paths that collide under Unicode case folding."""
+    groups = {}
+    for path in paths:
+        groups.setdefault(path.casefold(), set()).add(path)
+    return [sorted(group) for _, group in sorted(groups.items()) if len(group) > 1]
+
+
 def validate(inventory, status, pilots):
     errors = []
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
@@ -294,6 +302,9 @@ def main():
     try:
         errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
         errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"), root)
+        import sys
+        collisions = path_identity_collisions(x["path"] for x in load("MAIN-INVENTORY.json")["entries"] if x["type"] == "blob")
+        print(json.dumps({"control":"PATH_CASE_COLLISION","status":"HOLD" if collisions else "PASS","groups":collisions}), file=sys.stderr)
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
         errors = ["INVALID_REGISTER:"+str(exc)]
     print(json.dumps({"status":"FAIL" if errors else "PASS_CANDIDATE_RECONCILIATION","errors":errors,"approval":"NOT_INFERRED"}))
