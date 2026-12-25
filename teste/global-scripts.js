@@ -292,7 +292,7 @@ function initializeApp() {
             });
         });
         window.addEventListener('click', () => {
-            document.querySelectorAll('[aria-expanded='true']').forEach(openBtn => {
+            document.querySelectorAll('[aria-expanded="true"]').forEach(openBtn => {
                 const openMenuId = openBtn.getAttribute('aria-controls');
                 const openMenu = document.getElementById(openMenuId);
                 openBtn.setAttribute('aria-expanded', 'false');
@@ -692,4 +692,7 @@ function setupFormSubmitFallback() {
         newsletterForm.setAttribute('data-fallback-setup', 'true');
     }
     
-    if (suggestionForm && !suggestion
+    if (suggestionForm && !suggestionForm.getAttribute('data-fallback-setup')) {
+        suggestionForm.setAttribute('data-fallback-setup', 'true');
+    }
+}
