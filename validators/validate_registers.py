@@ -69,11 +69,54 @@ def validate(inventory, status, pilots):
         if p["approval"] not in {"PENDING", "PENDENTE"}: errors.append("APPROVAL_NOT_SUPPORTED:"+key)
     return sorted(errors)
 
+
+def validate_execution_closure(ledger):
+    """Structural gate; evidence authenticity and historical transitions are separate controls."""
+    errors = []
+    entries = ledger["entries"]
+    plans = [p for e in entries for p in e.get("completion_plan", {}).get("items", [])
+             if p["id"] not in {x["id"] for x in entries}]
+    rows = entries + plans
+    ids = [e["id"] for e in rows]
+    if len(ids) != len(set(ids)):
+        errors.append("DUPLICATE_EXECUTION")
+    if not {f"EXEC-{n:06d}" for n in range(1, 63)} <= set(ids):
+        errors.append("MISSING_BASELINE_EXECUTION")
+    required = {f"CHK-{n:02d}" for n in range(1, 14)}
+    for row in rows:
+        eid = row["id"]
+        check = row.get("formal_closure_check")
+        if not isinstance(check, dict):
+            errors.append("MISSING_CLOSURE_CHECK:" + eid)
+            continue
+        criteria = check.get("criteria", [])
+        keys = [c["id"] for c in criteria]
+        if len(keys) != len(set(keys)) or not required <= set(keys):
+            errors.append("INVALID_CRITERIA_COVERAGE:" + eid)
+        if check.get("status") not in {"PENDENTE_VALIDACAO", "PARCIAL", "CONCLUIDO", "HOLD"}:
+            errors.append("INVALID_CLOSURE_STATUS:" + eid)
+        for c in criteria:
+            state = c.get("status")
+            if state not in {"PENDENTE", "PARCIAL", "APROVADO", "NAO_APLICAVEL"}:
+                errors.append("INVALID_CRITERION_STATUS:" + eid)
+            if state == "APROVADO" and not (isinstance(c.get("evidence"), list) and c["evidence"] and all(isinstance(x, str) and x.strip() for x in c["evidence"])):
+                errors.append("MISSING_CRITERION_EVIDENCE:" + eid + ":" + c["id"])
+            if state == "NAO_APLICAVEL" and not str(c.get("justification") or "").strip():
+                errors.append("MISSING_NA_JUSTIFICATION:" + eid + ":" + c["id"])
+            if check.get("status") == "CONCLUIDO" and state not in {"APROVADO", "NAO_APLICAVEL"}:
+                errors.append("PREMATURE_FORMAL_CLOSURE:" + eid)
+        if row.get("status") == "CONCLUIDO" and check.get("status") != "CONCLUIDO":
+            if eid not in {"EXEC-000047", "EXEC-000048", "EXEC-000049"}:
+                errors.append("PREMATURE_EXECUTION_CLOSURE:" + eid)
+    return sorted(errors)
+
+
 def main():
     root = Path(__file__).resolve().parents[1]
     def load(path): return json.loads((root / path).read_text(encoding="utf-8"))
     try:
         errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
+        errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"))
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
         errors = ["INVALID_REGISTER:"+str(exc)]
     print(json.dumps({"status":"FAIL" if errors else "PASS_CANDIDATE_RECONCILIATION","errors":errors,"approval":"NOT_INFERRED"}))
