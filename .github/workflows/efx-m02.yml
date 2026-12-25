@@ -45,6 +45,47 @@ jobs:
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
           /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/program-controls.seconds" python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
+      - name: Execute existing orchestrator and reconcile macrolot coverage
+        run: |
+          set +e
+          python3 -B -m tools.execution.orchestrator > "$RUNNER_TEMP/program/macrolot-diagnostics.json"
+          rc=$?
+          set -e
+          export ORCHESTRATOR_RC="$rc"
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          from collections import Counter
+          root = Path(os.environ['RUNNER_TEMP']) / 'program'
+          report = json.loads((root / 'macrolot-diagnostics.json').read_text())
+          ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan', {}).get('items')][-1]
+          if report['commit'] != os.environ['GITHUB_SHA'] or report['ledger_version'] != ledger['version']:
+              raise SystemExit('MACROLOT_IDENTITY_MISMATCH')
+          groups = {'ML-01': [47,48,49,63], 'ML-02': [64,65,66,69,70,71,72],
+                    'ML-03': [67,73,74,75,76,90,91,92,93,94,95],
+                    'ML-04': [78,79,80,81,82,83,96,97], 'ML-05': list(range(84,89)),
+                    'ML-06': [89], 'ML-07': [68,77]}
+          active = [r['id'] for r in plan['items'] if r['status'] in {'PARCIAL','PLANEJADO','PENDENTE','EM_EXECUCAO'}]
+          if len(active) != len(set(active)):
+              raise SystemExit('DUPLICATE_ACTIVE_EXEC')
+          mapping = {f'EXEC-{n:06}': group for group, nums in groups.items() for n in nums}
+          results = {}
+          for row in report['results']:
+              results.setdefault(row['execution'], []).append(row['returncode'])
+          lots = {}
+          for eid in active:
+              checks = results.get(eid, [])
+              status = 'HOLD_NO_HANDLER' if not checks else 'HOLD_FAILED_CHECK' if any(checks) else 'DIAGNOSTIC_PASS_NOT_CLOSED'
+              lots.setdefault(mapping.get(eid, 'HOLD_UNMAPPED'), []).append({'id': eid, 'status': status, 'returncodes': checks})
+          output = {'source_commit': report['commit'], 'ledger_version': ledger['version'],
+                    'declared_remaining': plan.get('remaining'), 'computed_open': len(active),
+                    'orchestrator_returncode': int(os.environ['ORCHESTRATOR_RC']),
+                    'counts': dict(Counter(r['status'] for rows in lots.values() for r in rows)),
+                    'macrolots': lots, 'publication_authorized': False, 'formal_closure': False}
+          (root / 'macrolot-coverage.json').write_text(json.dumps(output, indent=2) + chr(10))
+          print(json.dumps(output['counts']))
+          PY
       - name: Publish execution metrics and control summary
         if: always()
         run: |
