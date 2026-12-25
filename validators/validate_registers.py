@@ -10,12 +10,12 @@ STAGE_STATES = {"DONE", "CONCLUIDO", "CANDIDATE", "CANDIDATO", "PENDING", "PENDE
 # Provisional contextual constraints; no transition authorization inferred.
 STAGE_ALLOWED = {
     "inventory": {"DONE", "CONCLUIDO"},
-    "classification": STAGE_STATES,
+    "classification": {"PENDING", "PENDENTE", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
     "content_review": STAGE_STATES,
-    "pilot_mapping": STAGE_STATES,
+    "pilot_mapping": {"PENDING", "PENDENTE", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
     "normative_mapping": STAGE_STATES,
     "contract_validation": STAGE_STATES,
-    "technical_completion": STAGE_STATES,
+    "technical_completion": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
     "human_approval": {"PENDING", "PENDENTE"},
 }
 
