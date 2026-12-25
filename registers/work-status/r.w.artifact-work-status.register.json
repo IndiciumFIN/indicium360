@@ -1,5 +1,5 @@
 {
-  "version": "0.44.0",
+  "version": "0.45.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.43.0",
+  "previous_version": "0.44.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,19 +17906,19 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000042",
+      "execution_id": "EXEC-000043",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "f1dd10c9134e9b9c1ee49d80b20fc01dfdc86b80",
+      "assessment_commit": "e5992e27e25315572a6da45bcaeef2913dd6b669",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade.",
+      "next_action": "Confirmar CI, definir evidência de reabertura e separar os jobs de integridade.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000041",
-        "run_id": 51702863917,
+        "execution_id": "EXEC-000042",
+        "run_id": 51702963365,
         "conclusion": "success"
       },
       "historical_status_evidence": {
@@ -18003,6 +18003,13 @@
         "decision": "EXTEND",
         "workflow_commit": "c10c2403d498445346bfee912f85b7027ca1c7ac",
         "scope": "CI candidata compara registro vigente com github.event.before no push, HEAD^ na execução manual; histórico completo; falha se base indisponível. Reutiliza validate_transitions.",
+        "validation": "PENDING_CI"
+      },
+      "transition_hardening": {
+        "decision": "EXTEND",
+        "validator_commit": "f8567bda4dc93a61f59a3142d0d8f7e55f3aa337",
+        "test_commit": "769941095ba1e718e9584e444bab570dc2e4bf50",
+        "scope": "Rejeição de estados desconhecidos em ambas as versões comparadas; quatro cenários adicionais. Reabertura e identidade permanecem pendentes.",
         "validation": "PENDING_CI"
       }
     }
