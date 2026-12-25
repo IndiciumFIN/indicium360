@@ -1,5 +1,5 @@
 {
-  "version": "0.117.0",
+  "version": "0.118.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11626,7 +11626,13 @@
               "remaining": "Cross-register candidate patches, idempotence tests and audited publication",
               "patch_commit": "cabb98475f470070ab9ce564b83103b099585799",
               "test_commit": "e12bb30b51359fbe4400fa43b06aab36efff97eb",
-              "patch_status": "REVIEW_REQUIRED"
+              "patch_status": "REVIEW_REQUIRED",
+              "verified_ci": {
+                "run_id": 51719447278,
+                "commit": "1ce54c707e20a135da7e7f9652e1f04ed3f7cc4a",
+                "conclusion": "success",
+                "scope": "CANDIDATE_ONLY"
+              }
             }
           },
           {
@@ -13116,7 +13122,168 @@
           "assessment_ref": "EXEC-000094",
           "unimplemented_handler_tracking": "orchestrator.open_without_diagnostic_handler",
           "closure": "No untracked gap; reuse existing execution or create successor for distinct scope."
-        }
+        },
+        "qualification_mapping": [
+          {
+            "key": "Q-01",
+            "execution_refs": [
+              "EXEC-000047",
+              "EXEC-000048",
+              "EXEC-000049",
+              "EXEC-000063",
+              "EXEC-000068",
+              "EXEC-000077"
+            ],
+            "reason": "Evidências históricas e homologação",
+            "resolution": "Verificar evidências e critérios de encerramento",
+            "automation": "HYBRID",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-02",
+            "execution_refs": [
+              "EXEC-000064",
+              "EXEC-000094"
+            ],
+            "reason": "Cobertura de scripts, testes e CI",
+            "resolution": "Inventariar e testar cobertura",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-03",
+            "execution_refs": [
+              "EXEC-000065",
+              "EXEC-000071",
+              "EXEC-000093"
+            ],
+            "reason": "Vínculos e contratos",
+            "resolution": "Validar referências e classificar lacunas",
+            "automation": "HYBRID",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-04",
+            "execution_refs": [
+              "EXEC-000066",
+              "EXEC-000069",
+              "EXEC-000089",
+              "EXEC-000090"
+            ],
+            "reason": "Inventário e namespace",
+            "resolution": "Reconciliar árvores e testar restauração",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-05",
+            "execution_refs": [
+              "EXEC-000067",
+              "EXEC-000074",
+              "EXEC-000095"
+            ],
+            "reason": "Orquestração e dependências",
+            "resolution": "Integrar handlers e checkpoints",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-06",
+            "execution_refs": [
+              "EXEC-000070",
+              "EXEC-000072",
+              "EXEC-000092"
+            ],
+            "reason": "Duplicidades, versões e finalidade",
+            "resolution": "Classificar identidades sem excluir dados",
+            "automation": "HYBRID",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-07",
+            "execution_refs": [
+              "EXEC-000073",
+              "EXEC-000091"
+            ],
+            "reason": "Reconciliação dos registros",
+            "resolution": "Gerar patches e validar idempotência",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-08",
+            "execution_refs": [
+              "EXEC-000075",
+              "EXEC-000078",
+              "EXEC-000079",
+              "EXEC-000080",
+              "EXEC-000081",
+              "EXEC-000082",
+              "EXEC-000083",
+              "EXEC-000096",
+              "EXEC-000097"
+            ],
+            "reason": "Auditoria independente e publicação",
+            "resolution": "Autenticar parecer e testar segregação",
+            "automation": "HYBRID",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-09",
+            "execution_refs": [
+              "EXEC-000076"
+            ],
+            "reason": "Registro de novas atividades",
+            "resolution": "Validar cobertura e numeração",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-10",
+            "execution_refs": [
+              "EXEC-000084",
+              "EXEC-000085",
+              "EXEC-000086",
+              "EXEC-000087"
+            ],
+            "reason": "Normativos, fontes e licenças",
+            "resolution": "Validar fonte, direitos e aplicabilidade",
+            "automation": "HYBRID",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          },
+          {
+            "key": "Q-11",
+            "execution_refs": [
+              "EXEC-000088"
+            ],
+            "reason": "Proveniência SHA-256",
+            "resolution": "Calcular bytes e reconciliar expectativa",
+            "automation": "DETERMINISTIC",
+            "status": "OPEN",
+            "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
+            "blocks_independent_preparation": false
+          }
+        ]
       },
       "control_review": {
         "reviewed_this_execution": 2,
