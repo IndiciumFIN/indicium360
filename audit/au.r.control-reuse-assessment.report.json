@@ -1,5 +1,5 @@
 {
-  "version": "0.92.0",
+  "version": "0.93.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2901,8 +2901,8 @@
   },
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.124.0",
-    "ledger_commit": "64c7e298285c168581cb70f581b21c57f9150045",
+    "ledger_version": "0.135.0",
+    "ledger_commit": "8a8348cbb09b579d8cffea2625ad73f323407da7",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -3002,12 +3002,12 @@
       "ci": "PENDENTE_VERIFICACAO"
     },
     "status_counts": {
-      "PARCIAL": 13,
+      "PARCIAL": 14,
       "MERGED": 13,
-      "PLANEJADO": 25
+      "PLANEJADO": 24
     },
-    "open_by_status": 30,
-    "declared_remaining": 34,
+    "open_by_status": 38,
+    "declared_remaining": 42,
     "verified_ci": {
       "run_id": 51718260975,
       "commit": "0246b7cabddc8fa93e1c57b4c36240df3a3e0f85",
