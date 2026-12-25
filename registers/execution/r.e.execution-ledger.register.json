@@ -1,5 +1,5 @@
 {
-  "version": "0.93.0",
+  "version": "0.94.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6164,7 +6164,7 @@
     {
       "id": "EXEC-000050",
       "activity": "Revisão de seis workflows e identificação de pares idênticos",
-      "status": "PARCIAL",
+      "status": "MERGED",
       "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
@@ -6239,7 +6239,7 @@
           {
             "id": "EXEC-000050",
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "evidence": {
               "reviewed_this_execution": 2,
               "reviewed_total": 140,
@@ -6785,12 +6785,18 @@
                   "verified_run": 51712557135
                 }
               }
-            ]
+            ],
+            "merger": {
+              "successor": "EXEC-000063",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
+            }
           },
           {
             "id": "EXEC-000051",
             "activity": "Consolidar dicionário, contratos e consumidores de estados",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Identidade, contratos, cardinalidades e namespaces",
@@ -6938,12 +6944,18 @@
               "next": "Validate semantic coverage and reuse existing contract",
               "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
               "ci_run": 51712738528
+            },
+            "merger": {
+              "successor": "EXEC-000063",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000052",
             "activity": "Validar reabertura, identidade e transições com evidências",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Reabertura, transições e evidência",
@@ -7036,12 +7048,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000063",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000053",
             "activity": "Migrar estados para português e validar regressão",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Estados legados e tradução",
@@ -7134,12 +7152,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000063",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000054",
             "activity": "Validar instâncias e templates dos 507 artefatos",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Validação individual de contratos e templates",
@@ -7285,12 +7309,18 @@
                   }
                 ]
               }
-            ]
+            ],
+            "merger": {
+              "successor": "EXEC-000064",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
+            }
           },
           {
             "id": "EXEC-000055",
             "activity": "Validar precisão interna, semântica e evidências dos artefatos",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Precisão semântica, monetária, exemplos e divergência mobile",
@@ -7383,12 +7413,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000064",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000056",
             "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Relações, referências e pilotos",
@@ -7533,12 +7569,18 @@
                 "No validation of 5480 document relationships",
                 "Missing references do not prove missing controls"
               ]
+            },
+            "merger": {
+              "successor": "EXEC-000065",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000057",
             "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Cobertura normativa e fontes",
@@ -7694,12 +7736,18 @@
               "next": "Verify licensing, applicability and source persistence",
               "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
               "ci_run": 51712738528
+            },
+            "merger": {
+              "successor": "EXEC-000065",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000058",
             "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
-            "status": "PARCIAL",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Segregação CE/EFX, colisões de nomes, hashes, dependências e links",
@@ -7852,12 +7900,18 @@
               "next": "Trace dependencies and ownership before rename or deletion",
               "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
               "ci_run": 51712738528
+            },
+            "merger": {
+              "successor": "EXEC-000066",
+              "previous_status": "PARCIAL",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000059",
             "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Automação, rastreabilidade e evidências de CI",
@@ -7950,12 +8004,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000067",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000060",
             "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Segurança, consentimento, cache, concorrência, acessibilidade e testes de navegador",
@@ -8048,12 +8108,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000067",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000061",
             "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Auditoria sequencial e inversa e reconciliação integral das ressalvas",
@@ -8146,12 +8212,18 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000068",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
             }
           },
           {
             "id": "EXEC-000062",
             "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
-            "status": "PLANEJADO",
+            "status": "MERGED",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Homologação Excel, gates e governança de mantenedor único",
@@ -8238,6 +8310,608 @@
                 {
                   "id": "CHK-13",
                   "description": "Homologar pilotos e decisão de publicação com HOLD explícito",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "merger": {
+              "successor": "EXEC-000068",
+              "previous_status": "PLANEJADO",
+              "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+              "source_ledger_version": "0.93.0"
+            }
+          },
+          {
+            "id": "EXEC-000063",
+            "status": "PLANEJADO",
+            "activity": "Fundação e governança",
+            "merged_from": [
+              "EXEC-000050",
+              "EXEC-000051",
+              "EXEC-000052",
+              "EXEC-000053"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000050",
+                    "EXEC-000051",
+                    "EXEC-000052",
+                    "EXEC-000053"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000050, EXEC-000051, EXEC-000052, EXEC-000053",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            }
+          },
+          {
+            "id": "EXEC-000064",
+            "status": "PLANEJADO",
+            "activity": "Qualidade técnica e funcional",
+            "merged_from": [
+              "EXEC-000054",
+              "EXEC-000055"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000054",
+                    "EXEC-000055"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000054, EXEC-000055",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            }
+          },
+          {
+            "id": "EXEC-000065",
+            "status": "PLANEJADO",
+            "activity": "Relacionamentos e normativos",
+            "merged_from": [
+              "EXEC-000056",
+              "EXEC-000057"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000056",
+                    "EXEC-000057"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000056, EXEC-000057",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            }
+          },
+          {
+            "id": "EXEC-000066",
+            "status": "PLANEJADO",
+            "activity": "Integridade arquitetural",
+            "merged_from": [
+              "EXEC-000058"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000058"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000058",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            }
+          },
+          {
+            "id": "EXEC-000067",
+            "status": "PLANEJADO",
+            "activity": "Automação e integridade contínua",
+            "merged_from": [
+              "EXEC-000059",
+              "EXEC-000060"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000059",
+                    "EXEC-000060"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000059, EXEC-000060",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            }
+          },
+          {
+            "id": "EXEC-000068",
+            "status": "PLANEJADO",
+            "activity": "Auditoria e homologação",
+            "merged_from": [
+              "EXEC-000061",
+              "EXEC-000062"
+            ],
+            "inheritance_policy": "Resolve original canonical rows and active plan subactivities by ID; no copying or inferred closure; all original criteria remain mandatory.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "EXEC-000061",
+                    "EXEC-000062"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000061, EXEC-000062",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -8407,6 +9081,12 @@
         ],
         "historical_ci": null,
         "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      },
+      "merger": {
+        "successor": "EXEC-000063",
+        "previous_status": "PARCIAL",
+        "reason": "Consolidação administrativa por escopo autorizada pelo mantenedor; preservar integralmente critérios, evidências e pendências.",
+        "source_ledger_version": "0.93.0"
       }
     }
   ]
