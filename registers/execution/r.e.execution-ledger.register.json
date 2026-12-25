@@ -1,5 +1,5 @@
 {
-  "version": "0.149.0",
+  "version": "0.150.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7799,6 +7799,102 @@
                     "path": "registers/work-status/r.w.artifact-work-status.register.json",
                     "source_commit": "62ad68d3ded02017ef0822cb53bd497660f96623",
                     "blob": "135548fbf1c6b4c8fcefc338ebdc2ec977b359a7",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000024",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "30a63a38522fe8e0104411eb3a8ee53e047af87a",
+                    "blob": "4c2a96bb79325c6d70e4e0d5fe9b0eb0bf62dd62",
+                    "document_version": "0.26.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000025",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "ccbfe27564265b1d31c948ba527e166b48b644ca",
+                    "blob": "a9a540fe60e6bfb0b08935165172dbc96f22de05",
+                    "document_version": "0.27.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000026",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "2f09eebeec333db0aae7efa13616f70c63451e1c",
+                    "blob": "0b43351472a02d3205011dedb2d87162509d9f0e",
+                    "document_version": "0.28.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000027",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "9a1dfe499a5281709912894e5adfea932b734b83",
+                    "blob": "c5251f6a98197f2be59cd4643c2d10606436cfe2",
+                    "document_version": "0.29.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000028",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "1068293c91af147e3d8d0714350e56f4f4143d9f",
+                    "blob": "2b23e9f8080e5cdc3ab6e54a73816d8751efddf7",
+                    "document_version": "0.30.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000029",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+                    "blob": "7c5a5603330785e2b14336a8910f1bb3557c4d68",
+                    "document_version": "0.32.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "1b1ae7165ed8f9065b27e72e392c6b1db1773116",
+                    "blob": "305406537f7429122b462c4689305cf8cba12cb6",
+                    "document_version": "0.33.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "a5ff8ed52f5f15a2227197847ab2ec9d89dad898",
+                    "blob": "2764d519ecaa4b4b2bb93b3cc05972adcf36ecb4",
+                    "document_version": "0.34.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "74904a30b777c56abdc79a4d910e5460bb2dec07",
+                    "blob": "878a1215ca653efd45e4ba5398211e9140e91726",
+                    "document_version": "0.35.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "b300872e9a90f850dc361a320a4b5149123a64f1",
+                    "blob": "4a212876b624439258acff6b48619fdde76353b1",
+                    "document_version": "0.36.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "998f1b84bfbbecf28bbf48873cec190adf57928f",
+                    "blob": "519ea9d1a6e9f055a2a9601adf2fff99b73a0361",
+                    "document_version": "0.37.0",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "source_commit": "6b64c581c7fef458d80240d9f57cba7e0eef1357",
+                    "blob": "54c736a3ae8114c09f517f587197510f04ca73b2",
+                    "document_version": "0.38.0",
                     "status": "RECOVERED_LATER_COMMIT"
                   }
                 ],
