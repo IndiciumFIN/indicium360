@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.106.0",
-    "ledger_commit": "7f5758c385c5149a16e87569093243d169ae28fb",
+    "ledger_version": "0.109.0",
+    "ledger_commit": "1f1274a3176646cf7cd0eeb2789f9a474ef073a5",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -350,7 +350,13 @@
       "EXEC-000080",
       "EXEC-000081",
       "EXEC-000082",
-      "EXEC-000083"
+      "EXEC-000083",
+      "EXEC-000084",
+      "EXEC-000085",
+      "EXEC-000086",
+      "EXEC-000087",
+      "EXEC-000088",
+      "EXEC-000089"
     ],
     "status": "PLANEJADO",
     "automation": {
@@ -367,8 +373,8 @@
       "completeness": "EXEC-000075"
     },
     "remaining": {
-      "declared": 28,
-      "open_by_status": 24,
+      "declared": 34,
+      "open_by_status": 30,
       "delta": 4,
       "resolution": "EXEC-000073"
     },
@@ -391,6 +397,14 @@
         "EXEC-000083"
       ],
       "write_enabled": false
+    },
+    "document_review_ref": "document_review_queue",
+    "nonblocking_policy": {
+      "homologation_blocks_preparation": false,
+      "homologation_blocks_formal_acceptance": true,
+      "technical_dependencies_required": true,
+      "real_evidence_required": true,
+      "security_gates_required": true
     }
   }
 }
