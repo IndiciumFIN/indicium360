@@ -1,5 +1,5 @@
 {
-  "version": "0.147.0",
+  "version": "0.148.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7634,11 +7634,92 @@
                 ],
                 "passed": 49,
                 "total": 49,
-                "status": "PASS_RECORDED_IDENTITY",
+                "status": "PASS_SCOPE_LIMITED",
                 "limitations": [
                   "Original checkpoint recovery and semantic equivalence not certified",
                   "CI not yet verified"
-                ]
+                ],
+                "ci": {
+                  "run": 51729504374,
+                  "commit": "5e6076e963d20b44c3186e03490df166979b74ec",
+                  "jobs": [
+                    159914977444,
+                    159914977751,
+                    159915062097,
+                    159915144828,
+                    159915262538
+                  ],
+                  "conclusion": "success"
+                }
+              },
+              "m01_g02_alternate_recovery": {
+                "rows": [
+                  {
+                    "id": "EXEC-000001",
+                    "path": "registers/artifact-work-status.v0.3.0.json",
+                    "source_commit": "0f8a025a70cd2cdc633a2da087fd038d00526b87",
+                    "blob": "b09664da7e468ec3dc4a29b17bc3c287f71fc129",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000002",
+                    "path": "registers/artifact-work-status.v0.4.0.json",
+                    "source_commit": "de87b7365099e1df3454604975a248a9104942d4",
+                    "blob": "6ed9853258ef083a354ef09d65cf28425e47838f",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000003",
+                    "path": "registers/artifact-work-status.v0.5.0.json",
+                    "source_commit": "00c0c98b1fee8a47dce30a833798169f7f028f01",
+                    "blob": "b215c4a489494ce000c4d4479dd28f31741921ed",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000004",
+                    "path": "registers/artifact-work-status.v0.6.0.json",
+                    "source_commit": "722d86d7e1e1b5fcc7f4c685a598bc1f80266b1b",
+                    "blob": "649a1d688e759d74940408cd095c466009e86160",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000005",
+                    "path": "registers/artifact-work-status.v0.7.0.json",
+                    "source_commit": "f287de00b2781a6ae4f72efbea7ec61f6a72b02f",
+                    "blob": "1b7d59541726533a407e9358112337ba05696d55",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000006",
+                    "path": "registers/artifact-work-status.v0.8.0.json",
+                    "source_commit": "aaf98efa643cf2f353b12e6c2b24d63be3456473",
+                    "blob": "9f6e01909b7401227bb774ffe6180d0b9e199867",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000007",
+                    "path": "registers/artifact-work-status.v0.9.0.json",
+                    "source_commit": "fb8bdcd8667cd9dd8ebba6f76b7329aa3a8af869",
+                    "blob": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000008",
+                    "path": "registers/artifact-work-status.v0.10.0.json",
+                    "source_commit": "d8c68716044f3af739a20d1e0034d64286ec6701",
+                    "blob": "282b17aa077460f7216bed51419f8413d8dd325a",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000009",
+                    "path": "registers/artifact-work-status.v0.11.0.json",
+                    "source_commit": "920b658477426388602f5006bb69b4263db6b5e9",
+                    "blob": "e1c8d77c353357c06b46787027872f3a356f2846",
+                    "status": "RECOVERED_LATER_COMMIT"
+                  }
+                ],
+                "scope": "Original checkpoint path at next historical commit",
+                "status": "PARTIAL"
               }
             }
           },
