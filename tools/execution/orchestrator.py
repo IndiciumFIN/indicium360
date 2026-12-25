@@ -274,7 +274,9 @@ def stage_candidate_batch(root, batch):
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(snapshots[path])
-        ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+        ledger_path = Path(root) / LEDGER.relative_to(ROOT)
+        ledger_raw = ledger_path.read_bytes()
+        ledger = json.loads(ledger_raw)
         plan = [e["completion_plan"] for e in ledger["entries"]
                 if e.get("completion_plan", {}).get("items")][-1]
         replay = register_candidates(staging, ledger, plan,
@@ -282,7 +284,7 @@ def stage_candidate_batch(root, batch):
         if any(p["operations"] for p in replay):
             raise ValueError("RECONCILIATION_NOT_IDEMPOTENT")
         post_write = verify_published_batch(staging, batch)
-        if any((root / path).read_bytes() != raw for path, raw in snapshots.items()):
+        if ledger_path.read_bytes() != ledger_raw or any((root / path).read_bytes() != raw for path, raw in snapshots.items()):
             raise ValueError("CONCURRENT_INPUT_CHANGE")
         return {"mode": "TEMPORARY_STAGE", "publication": "DISABLED",
                 "files": evidence, "replay_operation_count": 0, "post_write_verification": post_write}
