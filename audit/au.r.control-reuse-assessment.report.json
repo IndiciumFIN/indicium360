@@ -1,5 +1,5 @@
 {
-  "version": "0.25.0",
+  "version": "0.26.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Concluir EXEC-000048: verificar cobertura posterior de 001–002 e escopo funcional de 003–015.",
+    "next_action": "EXEC-000049: reconciliar evidências históricas 016–045.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000047",
-      "run_id": 51703652405,
+      "execution_id": "EXEC-000048",
+      "run_id": 51703906627,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1193,12 +1193,27 @@
         {
           "id": "EXEC-000048",
           "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
-          "status": "PARCIAL",
+          "status": "CONCLUIDO",
           "evidence": {
-            "reviewed": 15,
-            "direct_ci_success": 13,
-            "no_direct_ci": 2,
-            "scope": "Reconciliação de CI direta; fechamento funcional não inferido."
+            "early": {
+              "run_id": 51692904573,
+              "job_id": 159795449231,
+              "tests": 11,
+              "validator": "PASS_CANDIDATE_RECONCILIATION",
+              "covers": [
+                "EXEC-000001",
+                "EXEC-000002"
+              ]
+            },
+            "later": {
+              "run_id": 51694422420,
+              "job_id": 159800486316,
+              "tests": 37,
+              "fingerprints": 507,
+              "mismatches": 0,
+              "mapping_errors": 0
+            },
+            "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
           }
         },
         {
@@ -1272,7 +1287,7 @@
           "status": "PLANEJADO"
         }
       ],
-      "remaining": 15
+      "remaining": 14
     },
     "historical_reconciliation": [
       {
@@ -1380,6 +1395,27 @@
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
       }
-    ]
+    ],
+    "historical_coverage": {
+      "early": {
+        "run_id": 51692904573,
+        "job_id": 159795449231,
+        "tests": 11,
+        "validator": "PASS_CANDIDATE_RECONCILIATION",
+        "covers": [
+          "EXEC-000001",
+          "EXEC-000002"
+        ]
+      },
+      "later": {
+        "run_id": 51694422420,
+        "job_id": 159800486316,
+        "tests": 37,
+        "fingerprints": 507,
+        "mismatches": 0,
+        "mapping_errors": 0
+      },
+      "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
+    }
   }
 }
