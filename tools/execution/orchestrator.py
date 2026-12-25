@@ -41,10 +41,26 @@ def inventory_diagnostics():
             "candidate_inventory_digest": digest_bytes(json.dumps(right, sort_keys=True).encode()),
             "disposition": "DIAGNOSTIC_ONLY"}
 
+def reconciliation_diagnostics(ledger, plan):
+    """Derive counts and candidate reference coverage without changing canonical records."""
+    from collections import Counter
+    ids = [row["id"] for row in plan["items"]]
+    counts = dict(Counter(row["status"] for row in plan["items"]))
+    open_count = sum(counts.get(k, 0) for k in ("PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"))
+    queue = plan.get("document_review_queue", {})
+    findings = queue.get("findings", []) + queue.get("third_round", {}).get("findings", []) + queue.get("fourth_round", {}).get("findings", [])
+    unknown = sorted({ref for f in findings for ref in f.get("candidate_refs", []) if ref not in ids})
+    return {"status_counts": counts, "open_by_status": open_count,
+            "declared_remaining": plan["remaining"], "remaining_delta": plan["remaining"] - open_count,
+            "duplicate_execution_ids": sorted(k for k,v in Counter(ids).items() if v > 1),
+            "findings_count": len(findings), "unmapped_findings": sorted(f["id"] for f in findings if not f.get("candidate_refs")),
+            "unknown_execution_refs": unknown,
+            "disposition": "CANDIDATE_ONLY", "ledger_version": ledger["version"]}
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-    plan = [e["completion_plan"]["items"] for e in ledger["entries"] if "completion_plan" in e][-1]
-    states = {e["id"]: e["status"] for e in plan}
+    plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
+    states = {e["id"]: e["status"] for e in plan["items"]}
     results = []
     for eid, modules in CHECKS:
         if states.get(eid) not in {"PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"}:
@@ -65,6 +81,8 @@ def run_checks():
         results.append({"execution":"EXEC-000090","returncode":0,"diagnostics_ref":"EXEC-000069","implementation":"PINNED_CURRENT_POSITION"})
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
+    reconciliation = reconciliation_diagnostics(ledger, plan)
+    results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     covered = {r["execution"] for r in results}
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
