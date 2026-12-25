@@ -1,5 +1,5 @@
 {
-  "version": "0.111.0",
+  "version": "0.112.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.110.0",
+  "previous_version": "0.111.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19385,9 +19385,9 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.117.0",
-      "blob_sha": "8f97caad8a561656aab39269a2affac57487ee84",
-      "commit": "d0a4c38f3e354045be8343fe97d242d4ae39455e",
+      "version": "0.119.0",
+      "blob_sha": "340e8849ae4e3816167f1d7e0d65d8b2443cc2d0",
+      "commit": "1a5b28a7d0c94398957dba17afb5ab22f7c41ccc",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
         "EXEC-000047",
@@ -19443,9 +19443,9 @@
         "EXEC-000097"
       ],
       "status_counts": {
-        "PARCIAL": 10,
+        "PARCIAL": 11,
         "MERGED": 13,
-        "PLANEJADO": 28
+        "PLANEJADO": 27
       },
       "declared_remaining": 42,
       "remaining_reconciliation": "EXEC-000073",
@@ -19530,7 +19530,10 @@
         "patch_commit": "cabb98475f470070ab9ce564b83103b099585799",
         "test_commit": "e12bb30b51359fbe4400fa43b06aab36efff97eb",
         "patch_status": "REVIEW_REQUIRED"
-      }
+      },
+      "qualification_mapping_ref": "qualification_mapping",
+      "qualification_groups": 11,
+      "mapped_open": 38
     },
     "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
   }
