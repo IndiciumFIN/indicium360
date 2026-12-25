@@ -1,5 +1,5 @@
 {
-  "version": "0.90.0",
+  "version": "0.91.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2901,8 +2901,8 @@
   },
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.122.0",
-    "ledger_commit": "6210cfda70168f9e5830c83989a215dcbc32c7d9",
+    "ledger_version": "0.123.0",
+    "ledger_commit": "2cb0a6c75a1a8b1e2caaf3ea45806ad17505a009",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -3002,9 +3002,9 @@
       "ci": "PENDENTE_VERIFICACAO"
     },
     "status_counts": {
-      "PARCIAL": 11,
+      "PARCIAL": 12,
       "MERGED": 13,
-      "PLANEJADO": 27
+      "PLANEJADO": 26
     },
     "open_by_status": 30,
     "declared_remaining": 34,
@@ -3062,6 +3062,17 @@
       "hashes_verified": 32,
       "synthetic_tests_passed": 3,
       "status": "REVIEWED_NOT_INTEGRATED"
+    },
+    "functional_inventory": {
+      "commit": "e888dca85025afb76cbdca2063ed4eb98f13c73d",
+      "scope": "Pinned functional case inventory G2/G3/G4",
+      "counts": {
+        "G2": 54,
+        "G3": 146,
+        "G4": 146
+      },
+      "ci": "PENDENTE_VERIFICACAO",
+      "qualification": "Inventory only; real evidence and architectural coverage pending"
     }
   }
 }
