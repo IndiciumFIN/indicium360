@@ -1,5 +1,5 @@
 {
-  "version": "0.98.0",
+  "version": "0.99.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.97.0",
+  "previous_version": "0.98.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19324,6 +19324,22 @@
         "Collision resolution and CE/EFX segregation pending"
       ],
       "verified_run": 51714678137
+    },
+    "pilot_relationship_review": {
+      "execution": "EXEC-000065",
+      "prior_ci": 51714870833,
+      "artifacts": 507,
+      "pilots": 75,
+      "linked_pilots": 58,
+      "unlinked_pilots": 17,
+      "source_count_mismatches": 0,
+      "explicit_contract_refs": 0,
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Reconcile planned 137 pilot universe",
+        "Verify existing contract relationships before adding fields",
+        "No functional homologation inferred"
+      ]
     }
   }
 }
