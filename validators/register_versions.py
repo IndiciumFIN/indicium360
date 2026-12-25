@@ -1,8 +1,22 @@
 """Resolve candidate register versions deterministically."""
 import re
+import json
 from pathlib import Path
 
+CANONICAL = {
+    "artifact-work-status": "work-status/r.w.artifact-work-status.register.json",
+    "execution-ledger": "execution/r.e.execution-ledger.register.json",
+}
+
 def latest(root, name):
+    canonical = Path(root) / "registers" / CANONICAL[name] if name in CANONICAL else None
+    if canonical is not None and canonical.exists():
+        data = json.loads(canonical.read_text(encoding="utf-8"))
+        version = data.get("version")
+        if not isinstance(version, str) or not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
+            raise ValueError("INVALID_CANONICAL_VERSION:" + name)
+        return canonical
+
     pattern = re.compile(re.escape(name) + r"\.v(\d+)\.(\d+)\.(\d+)\.json")
     candidates = []
     for path in (Path(root) / "registers").iterdir():
