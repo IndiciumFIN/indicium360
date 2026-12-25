@@ -45,3 +45,13 @@ class ApprovalLocalizationTests(unittest.TestCase):
                 self.assertNotIn(forbidden, STAGE_ALLOWED[stage])
                 self.assertIn("PENDENTE", STAGE_ALLOWED[stage])
                 self.assertIn("CONCLUIDO", STAGE_ALLOWED[stage])
+
+    def test_remaining_contextual_domains(self):
+        from validators.validate_registers import STAGE_ALLOWED
+        for stage in ("content_review","contract_validation"):
+            with self.subTest(stage=stage):
+                self.assertNotIn("CANDIDATO", STAGE_ALLOWED[stage])
+                self.assertNotIn("CANDIDATE", STAGE_ALLOWED[stage])
+                self.assertIn("PARCIAL", STAGE_ALLOWED[stage])
+        self.assertIn("CANDIDATO", STAGE_ALLOWED["normative_mapping"])
+        self.assertEqual(len(STAGE_ALLOWED), 8)
