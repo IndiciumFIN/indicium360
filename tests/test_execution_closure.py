@@ -149,3 +149,10 @@ class ExecutionClosureTests(unittest.TestCase):
         for raw in [b'{"status":"PASS_CANDIDATE_RECONCILIATION","errors":["failure"],"approval":"NOT_INFERRED"}',b'{"status":"PASS_CANDIDATE_RECONCILIATION","errors":[],"approval":"APPROVED"}',b'[]',b'invalid']:
             m={"commit":"a"*40,"run_id":"1","run_attempt":"1","kind":"PRELIMINARY_NOT_INDEPENDENT","sha256":hashlib.sha256(raw).hexdigest()}
             self.assertFalse(validate_preliminary_manifest(m,raw,"a"*40,"1","1"))
+
+    def test_historical_ids_have_no_closure_bypass(self):
+        for n in (47,48,49):
+            with self.subTest(execution=n):
+                d=fixture()
+                d["entries"][n-1]["status"]="CONCLUIDO"
+                self.assertIn(f"PREMATURE_EXECUTION_CLOSURE:EXEC-{n:06d}",validate_execution_closure(d))
