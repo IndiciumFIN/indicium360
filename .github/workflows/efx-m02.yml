@@ -39,12 +39,39 @@ jobs:
           for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
             test ! -f "$f" || cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
+      - name: Evidence manifest
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP'])
+          rows = []
+          for directory in ('m02', 'consolidation', 'program'):
+              base = root / directory
+              for path in sorted(base.glob('*')):
+                  if path.is_symlink() or not path.is_file():
+                      continue
+                  if directory != 'consolidation' and path.suffix not in ('.json', '.md', '.bundle'):
+                      continue
+                  digest = hashlib.sha256()
+                  with path.open('rb') as stream:
+                      for block in iter(lambda: stream.read(1048576), b''):
+                          digest.update(block)
+                  rows.append({'path': str(path.relative_to(root)), 'sha256': digest.hexdigest(), 'bytes': path.stat().st_size})
+          manifest = {'repository': os.environ['GITHUB_REPOSITORY'], 'commit': os.environ['GITHUB_SHA'],
+                      'ref': os.environ['GITHUB_REF'], 'run_id': os.environ['GITHUB_RUN_ID'],
+                      'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'files': rows,
+                      'scope': 'TOP_LEVEL_EVIDENCE', 'formal_approval': False}
+          (root / 'efx-evidence-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+          PY
       - name: Preserve evidence and backup
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/efx-evidence-manifest.json
             ${{ runner.temp }}/m02/*.json
             ${{ runner.temp }}/m02/*.md
             ${{ runner.temp }}/m02/branches.bundle
