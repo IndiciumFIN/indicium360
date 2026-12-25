@@ -1,5 +1,5 @@
 {
-  "version": "0.95.0",
+  "version": "0.96.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8445,7 +8445,21 @@
                 "Implement inherited criteria gate",
                 "Reconcile source subactivities and evidence",
                 "Authenticate auditor"
-              ]
+              ],
+              "round_review": {
+                "status": "NAO_CONCLUIDO",
+                "completed": [
+                  "Confirm previous CI",
+                  "Implement inherited criterion diagnostics",
+                  "Publish regression test",
+                  "Reconcile registers"
+                ],
+                "pending": [
+                  "Inherited subactivities and audit provenance remain pending",
+                  "Diagnostic gate retains fail-closed behavior",
+                  "Confirm new CI"
+                ]
+              }
             },
             "subactivities": [
               {
@@ -8458,7 +8472,7 @@
                 "remaining_activities": [
                   {
                     "id": "EXEC-000063-A01-T01",
-                    "status": "PENDENTE",
+                    "status": "PARCIAL",
                     "activity": "Implement inherited criteria gate"
                   },
                   {
@@ -8468,7 +8482,20 @@
                   }
                 ]
               }
-            ]
+            ],
+            "inherited_gate_checkpoint": {
+              "prior_ci": 51713684702,
+              "prior_ci_result": "success",
+              "validator_commit": "2f9dcfb0a9f2bd73fb1f233a4170d8e8844c37d6",
+              "test_commit": "0e57cb15cf5705ef32c484d2e93bdf42cba8b52e",
+              "new_tests": 1,
+              "verification": "PENDING_CI",
+              "closure": "NAO_CONCLUIDO",
+              "limitations": [
+                "Inherited subactivities and audit provenance remain pending",
+                "Diagnostic gate retains fail-closed behavior"
+              ]
+            }
           },
           {
             "id": "EXEC-000064",
