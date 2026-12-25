@@ -175,6 +175,37 @@ def validate_audit_opinion(row, root=None):
         errors.append("AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:" + eid)
     return sorted(errors)
 
+def validate_execution_mergers(rows):
+    errors = []
+    by_id = {r["id"]: r for r in rows}
+    for row in rows:
+        eid = row["id"]
+        merger = row.get("merger")
+        if row.get("status") == "MERGED":
+            if not isinstance(merger, dict):
+                errors.append("MISSING_MERGER:" + eid)
+                continue
+            target = by_id.get(merger.get("successor"))
+            if not target or target["id"] <= eid or eid not in target.get("merged_from", []):
+                errors.append("INVALID_MERGER_LINK:" + eid)
+            if merger.get("previous_status") not in {"PARCIAL", "PLANEJADO"} or not merger.get("reason"):
+                errors.append("INVALID_MERGER_HISTORY:" + eid)
+            if row.get("formal_closure_check", {}).get("status") == "CONCLUIDO":
+                errors.append("MERGER_FALSE_CLOSURE:" + eid)
+        elif merger:
+            errors.append("MERGER_STATUS_MISMATCH:" + eid)
+        sources = row.get("merged_from", [])
+        if len(sources) != len(set(sources)):
+            errors.append("DUPLICATE_MERGER_SOURCE:" + eid)
+        for source in sources:
+            original = by_id.get(source, {})
+            if original.get("status") != "MERGED" or original.get("merger", {}).get("successor") != eid:
+                errors.append("INVALID_MERGER_SOURCE:" + eid + ":" + source)
+        if sources and row.get("formal_closure_check", {}).get("status") == "CONCLUIDO":
+            errors.append("MERGER_INHERITED_CLOSURE_GATE_PENDING:" + eid)
+    return errors
+
+
 def validate_execution_closure(ledger, root=None):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
@@ -203,6 +234,7 @@ def validate_execution_closure(ledger, root=None):
     plans = [p for p in active_plan if p["id"] not in executed_ids]
     rows = entries + plans
     errors += validate_execution_hierarchy(active_plan, rows)
+    errors += validate_execution_mergers(rows)
     ids = [e["id"] for e in rows]
     if len(ids) != len(set(ids)):
         errors.append("DUPLICATE_EXECUTION")
