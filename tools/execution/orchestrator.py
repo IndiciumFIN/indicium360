@@ -614,6 +614,15 @@ def run_checks():
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         for eid in ("EXEC-000067","EXEC-000096"):
             results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
+    # Reuse canonical reconciliation and architectural discovery for candidate coverage.
+    try:
+        from tools.program.program_run import automation_inventory, aut03_inventory
+        controls = automation_inventory(ROOT)
+        architecture = aut03_inventory(ROOT, controls)
+        results.append({"execution":"EXEC-000093","returncode":0,"diagnostic_only":True,
+                        "architecture":architecture,"referential_contract_coverage_verified":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        results.append({"execution":"EXEC-000093","returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
