@@ -90,3 +90,25 @@ class ExecutionClosureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertIn("UNVERIFIED_CRITERION_EVIDENCE:EXEC-000001:CHK-01",
                           validate_execution_closure(d, Path(tmp)))
+
+    def test_open_subactivity_blocks_closed_parent(self):
+        from validators.validate_registers import validate_execution_hierarchy
+        plan=[{"id":"EXEC-000050","subactivities":[{"id":"EXEC-000050-A01","status":"PENDENTE"}]}]
+        rows=[{"id":"EXEC-000050","formal_closure_check":{"status":"CONCLUIDO"}}]
+        self.assertIn("OPEN_SUBACTIVITY:EXEC-000050-A01",validate_execution_hierarchy(plan,rows))
+    def test_nested_subactivity_blocks_closed_parent(self):
+        from validators.validate_registers import validate_execution_hierarchy
+        plan=[{"id":"EXEC-000050","subactivities":[{"id":"EXEC-000050-A01","status":"CONCLUIDO","evidence":["proof"],"remaining_activities":[{"id":"EXEC-000050-A01-T01","status":"PENDENTE"}]}]}]
+        self.assertIn("OPEN_SUBACTIVITY:EXEC-000050-A01-T01",validate_execution_hierarchy(plan,[]))
+    def test_subactivity_identity_and_evidence(self):
+        from validators.validate_registers import validate_execution_hierarchy
+        child={"id":"EXEC-000050-A01","status":"CONCLUIDO"}
+        plan=[{"id":"EXEC-000050","subactivities":[child,child,{"id":"WRONG","status":"PENDENTE"}]}]
+        errors=validate_execution_hierarchy(plan,[])
+        self.assertIn("DUPLICATE_SUBACTIVITY:EXEC-000050-A01",errors)
+        self.assertIn("MISSING_SUBACTIVITY_EVIDENCE:EXEC-000050-A01",errors)
+        self.assertIn("INVALID_SUBACTIVITY_ID:WRONG",errors)
+    def test_pending_hierarchy_is_valid(self):
+        from validators.validate_registers import validate_execution_hierarchy
+        plan=[{"id":"EXEC-000050","subactivities":[{"id":"EXEC-000050-A01","status":"PARCIAL","remaining_activities":[{"id":"EXEC-000050-A01-T01","status":"PENDENTE"}]}]}]
+        self.assertEqual(validate_execution_hierarchy(plan,[]),[])
