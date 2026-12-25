@@ -1,5 +1,5 @@
 {
-  "version": "0.29.0",
+  "version": "0.30.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.28.0",
+  "previous_version": "0.29.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17860,7 +17860,7 @@
     "pilot_pending_count": 137,
     "ci_observations": [
       {
-        "id": 51699544928,
+        "id": 51699736926,
         "status": "completed",
         "conclusion": "success"
       }
@@ -17868,9 +17868,9 @@
     "control_reuse_assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
     "control_reuse_status": "PARTIAL",
     "control_candidates": 140,
-    "control_content_reviewed": 18,
-    "control_reuse_assessment_commit": "2f09eebeec333db0aae7efa13616f70c63451e1c",
+    "control_content_reviewed": 22,
+    "control_reuse_assessment_commit": "9a1dfe499a5281709912894e5adfea932b734b83",
     "control_extension_commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
-    "control_overlap_findings": 3
+    "control_overlap_findings": 4
   }
 }
