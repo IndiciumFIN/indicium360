@@ -43,9 +43,9 @@ def consolidate_candidates(mirror, base, staged):
     def entries(tree):
         result = {}
         raw = subprocess.check_output(['git','-C',str(mirror),'ls-tree','-r','-z',tree],timeout=120)
-        for entry in raw.split(b'\\0'):
+        for entry in raw.split(b'\0'):
             if entry:
-                meta,path = entry.split(b'\\t',1)
+                meta,path = entry.split(b'\t',1)
                 mode,kind,oid = meta.decode().split()
                 result[path] = (mode,oid)
         return result
@@ -74,7 +74,7 @@ def consolidate_candidates(mirror, base, staged):
             return subprocess.check_output(['git','-C',str(mirror),*args],env=env,input=data,timeout=120)
         run('read-tree',base)
         for p,(mode,oid) in sorted(accepted.items()):
-            run('update-index','-z','--index-info',data=mode.encode()+b' '+oid.encode()+b'\\t'+p+b'\\0')
+            run('update-index','-z','--index-info',data=mode.encode()+b' '+oid.encode()+b'\t'+p+b'\0')
         tree = run('write-tree').decode().strip()
     if entries(tree) != {**original,**accepted}:
         raise ValueError('CONSOLIDATED_TREE_MISMATCH')
