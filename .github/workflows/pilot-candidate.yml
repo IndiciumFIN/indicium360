@@ -161,6 +161,30 @@ jobs:
               raise SystemExit("STALE_EXECUTION_REPORT")
           if any(r["returncode"] != 0 for r in report["results"]):
               raise SystemExit("FAILED_EXECUTION_CHECK")
+          import hashlib
+          from tools.execution.orchestrator import REGISTER_POINTERS
+          rows = [r for r in report["results"] if r["execution"] == "EXEC-000091"]
+          if len(rows) != 1:
+              raise SystemExit("MISSING_RECONCILIATION_RESULT")
+          diagnostics = rows[0]["diagnostics"]
+          batch = diagnostics["materialized_candidates"]
+          stage = diagnostics["staging_evidence"]
+          if batch["publication"] != "DISABLED" or stage["replay_operation_count"] != 0:
+              raise SystemExit("INVALID_CANDIDATE_STATE")
+          staged = {f["path"]: f["sha256"] for f in stage["files"]}
+          seen = set()
+          for item in batch["files"]:
+              path = item["path"]
+              if path not in dict(REGISTER_POINTERS) or path in seen:
+                  raise SystemExit("INVALID_CANDIDATE_PATH")
+              seen.add(path)
+              if hashlib.sha256(Path(path).read_bytes()).hexdigest() != item["input_sha256"]:
+                  raise SystemExit("STALE_CANDIDATE_INPUT")
+              if hashlib.sha256(item["content"].encode("utf-8")).hexdigest() != item["output_sha256"] or staged.get(path) != item["output_sha256"]:
+                  raise SystemExit("INVALID_CANDIDATE_OUTPUT")
+          if seen != set(staged):
+              raise SystemExit("STAGING_SCOPE_MISMATCH")
+          print("PASS_CANDIDATE_HANDOFF; files=" + str(len(seen)))
           print("WRITEBACK_PERMISSION_SCOPED; HOLD_AUTHENTICATED_AUDIT_REQUIRED")
           print("No repository mutation or formal closure performed.")
           PY
