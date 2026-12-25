@@ -1,5 +1,5 @@
 {
-  "version": "0.113.0",
+  "version": "0.114.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.112.0",
+  "previous_version": "0.113.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19385,9 +19385,9 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.120.0",
-      "blob_sha": "f5c13caa38d3e2e895d4e69b3bd726e412f3bd61",
-      "commit": "98c41e500385f1c870345f2ebc8fdde16e141dfa",
+      "version": "0.121.0",
+      "blob_sha": "2bbb0f8e269a49792aa594216dc40544250b0430",
+      "commit": "8399b4fc508c44321c9f927fbd9370a105f5f451",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
         "EXEC-000047",
@@ -19534,7 +19534,8 @@
       "qualification_mapping_ref": "qualification_mapping",
       "qualification_groups": 11,
       "mapped_open": 38,
-      "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803"
+      "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803",
+      "patch_validation_commit": "a64f17eb3e616b359df986927c51a4000b265a3d"
     },
     "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
   }
