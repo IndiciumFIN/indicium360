@@ -1,5 +1,5 @@
 {
-  "version": "0.88.0",
+  "version": "0.89.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6463,18 +6463,18 @@
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
                     "planned": 7,
-                    "completed": 6,
-                    "pending": 1,
+                    "completed": 5,
+                    "pending": 2,
                     "completed_items": [
                       "Confirm prior CI",
-                      "Inspect five snapshots",
-                      "Reconcile active plan",
-                      "Extend validator",
-                      "Publish regression test",
+                      "Review hierarchy implementation",
+                      "Extend direct hierarchy validation",
+                      "Publish regression tests",
                       "Reconcile registers and document closure"
                     ],
                     "pending_items": [
-                      "Confirm new CI"
+                      "Confirm new CI",
+                      "Implement transition authorization"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6735,7 +6735,7 @@
                 },
                 "active_plan_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51711769690,
+                  "verified_run": 51711965988,
                   "verified_jobs": [
                     159857361338,
                     159857436449,
@@ -6746,10 +6746,30 @@
                   "validator_commit": "1083dcf4acca424a83e990c7fb9f2e191feba051",
                   "test_commit": "79d5ccf73972da4252d7a6bfac01eb8ce12b855e",
                   "new_tests": 1,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Historical snapshots retained; transition authorization not yet validated",
                     "Direct-entry hierarchy support pending",
+                    "Auditor authentication and branch protection pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "direct_hierarchy_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51711965988,
+                  "verified_jobs": [
+                    159857999364,
+                    159858073139,
+                    159858154268
+                  ],
+                  "tests_passed": 76,
+                  "validator_commit": "545ad42b44bf82b1a83b6e738f830489a1a05569",
+                  "test_commit": "5bfc38e49b01a57816414d9445d5dca278956ef0",
+                  "new_tests": 2,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Historical transition authorization not implemented",
+                    "Subactivity evidence authenticity pending",
                     "Auditor authentication and branch protection pending"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
