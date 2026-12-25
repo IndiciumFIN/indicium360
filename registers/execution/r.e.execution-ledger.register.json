@@ -1,5 +1,5 @@
 {
-  "version": "0.143.0",
+  "version": "0.144.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7452,6 +7452,68 @@
                 "crc": "PASS",
                 "sequence": "PASS",
                 "qualification": "Cross-plan source recovery only; content equivalence pending"
+              },
+              "m01_dossier_primary_recovery": {
+                "source": "EFX_Dossie_001_049_v0.1.0.zip:matriz.csv",
+                "rows": [
+                  {
+                    "id": "EXEC-000016",
+                    "path": "registers/normative-matrix.v0.1.0.json",
+                    "commit": "20a2a81aa79f7c3c4ef7f808e43e75edb1e1fc3e",
+                    "blob": "4ec4f99da374873f3bdad6911e17349753cf4518",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000017",
+                    "path": "planning/p.m.master-plan.plan.json",
+                    "commit": "ab2431707d2bb0a101ea51a676ce63ae29de46c6",
+                    "blob": "011a52fdfe1a7811b840770f862e9a1b087b0bd5",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000018",
+                    "path": "registers/r.r.register-reconciliation.register.json",
+                    "commit": "9b2585e2804b2b7ab860c89b0c7b8e15556e2c5b",
+                    "blob": "63442c68059233d93a9f06759a458dfaa271efd8",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000019",
+                    "path": "audit/au.r.reconciliation-audit.report.json",
+                    "commit": "e9d69faf7e77dd4bb7acb29b8ecfd997addb3f12",
+                    "blob": "f50f63df2605d504708a1d229a3dae39ec97b9c7",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000020",
+                    "path": "registers/r.r.register-reconciliation.register.json",
+                    "commit": "14ed5cff11fe13c0fe68a2be137f97675b95e157",
+                    "blob": "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000021",
+                    "path": "governance/naming/g.n.naming-migration.register.json",
+                    "commit": "4ff4add104063598e617cebdd538e60665af0f80",
+                    "blob": "22757ea70a56997c1df964d746844a33b5231fd5",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000022",
+                    "path": "validators/register_versions.py",
+                    "commit": "9795b2fb4ab0ef9fc825696d12fa25e61d71f7e2",
+                    "blob": "60718573cc049a038db56865b10fb0709362599b",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000023",
+                    "path": "governance/naming/g.n.pilot-pending.report.json",
+                    "commit": "9b3e3412c8b16e23b70c1b067c8bbfe64893b7e9",
+                    "blob": "2b98aab4474fbc3bb3bd7694cade22f1d4098f09",
+                    "status": "RECOVERED"
+                  }
+                ],
+                "qualification": "Primary artifact lookup only; not formal closure"
               }
             }
           },
