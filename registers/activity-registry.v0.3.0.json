@@ -1,0 +1,595 @@
+{
+  "version": "0.3.0",
+  "status": "DRAFT",
+  "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+  "activities": [
+    {
+      "id": "M01-INVENTORY",
+      "title": "Inventory baseline",
+      "status": "DONE",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "MAIN-INVENTORY.json"
+      ],
+      "closure_dependencies": [],
+      "closure_criteria": [
+        {
+          "id": "M01-INVENTORY-C1",
+          "description": "Pinned complete Git inventory",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-INVENTORY-C2",
+          "description": "Unique path and blob reconciliation",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M01-CLASSIFICATION",
+      "title": "Content classification",
+      "status": "CANDIDATE",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "registers/artifact-classification.v0.1.0.json",
+        "registers/artifact-classification.v0.2.0.json"
+      ],
+      "closure_dependencies": [
+        "M01-INVENTORY"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M01-CLASSIFICATION-C1",
+          "description": "Content review for every source artifact",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-CLASSIFICATION-C2",
+          "description": "Classification evidence",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M01-PILOTS",
+      "title": "Pilot mapping",
+      "status": "CANDIDATE",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "registers/pilot-registry.v0.1.0.json"
+      ],
+      "closure_dependencies": [
+        "M01-CLASSIFICATION"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M01-PILOTS-C1",
+          "description": "Every artifact mapped to a suitable pilot",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-PILOTS-C2",
+          "description": "No unresolved type",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M01-CHECKPOINTS",
+      "title": "Inventory fingerprints",
+      "status": "TECHNICALLY_VERIFIED_CANDIDATE",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "tests/test_checkpoint_resume.py",
+        "tests/test_dependency_fingerprints.py",
+        "tests/test_inventory_checkpoints.py",
+        "validators/checkpoint_resume.py",
+        "validators/dependency_fingerprints.py",
+        "validators/inventory_checkpoints.py"
+      ],
+      "closure_dependencies": [
+        "M01-INVENTORY"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M01-CHECKPOINTS-C1",
+          "description": "Recomputed fingerprints match",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-CHECKPOINTS-C2",
+          "description": "Historical evidence preserved",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M01-LAB-INVENTORY",
+      "title": "Lab artifact inventory",
+      "status": "SNAPSHOT_RECORDED",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "registers/activity-registry.v0.1.0.json",
+        "registers/artifact-work-status.v0.1.0.json",
+        "registers/artifact-work-status.v0.10.0.json",
+        "registers/artifact-work-status.v0.11.0.json",
+        "registers/artifact-work-status.v0.12.0.json",
+        "registers/artifact-work-status.v0.13.0.json",
+        "registers/artifact-work-status.v0.2.0.json",
+        "registers/artifact-work-status.v0.3.0.json",
+        "registers/artifact-work-status.v0.4.0.json",
+        "registers/artifact-work-status.v0.5.0.json",
+        "registers/artifact-work-status.v0.6.0.json",
+        "registers/artifact-work-status.v0.7.0.json",
+        "registers/artifact-work-status.v0.8.0.json",
+        "registers/artifact-work-status.v0.9.0.json",
+        "registers/execution-ledger.v0.1.0.json",
+        "registers/execution-ledger.v0.10.0.json",
+        "registers/execution-ledger.v0.11.0.json",
+        "registers/execution-ledger.v0.2.0.json",
+        "registers/execution-ledger.v0.3.0.json",
+        "registers/execution-ledger.v0.4.0.json",
+        "registers/execution-ledger.v0.5.0.json",
+        "registers/execution-ledger.v0.6.0.json",
+        "registers/execution-ledger.v0.7.0.json",
+        "registers/execution-ledger.v0.8.0.json",
+        "registers/execution-ledger.v0.9.0.json",
+        "validators/register_versions.py",
+        "validators/validate_registers.py"
+      ],
+      "closure_dependencies": [],
+      "closure_criteria": [
+        {
+          "id": "M01-LAB-INVENTORY-C1",
+          "description": "Pinned complete lab snapshot",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-LAB-INVENTORY-C2",
+          "description": "Bidirectional activity mapping",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M01-LAB-INVENTORY-C3",
+          "description": "Snapshot reconciliation",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M02-NORMS",
+      "title": "Normative mapping",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [],
+      "closure_dependencies": [
+        "M01-PILOTS"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M02-NORMS-C1",
+          "description": "Applicable editions and clauses identified",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M02-NORMS-C2",
+          "description": "Atomic requirements traced",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M02-NORMS-C3",
+          "description": "Unavailable sources explicitly held",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M03-FOUNDATION",
+      "title": "Canonical foundation",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [],
+      "closure_dependencies": [],
+      "closure_criteria": [
+        {
+          "id": "M03-FOUNDATION-C1",
+          "description": "Canonical identity and metamodel contracts",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M03-FOUNDATION-C2",
+          "description": "Dictionary and schema tests",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M04-CONTRACTS",
+      "title": "Pilot contracts",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [],
+      "closure_dependencies": [
+        "M02-NORMS",
+        "M03-FOUNDATION"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M04-CONTRACTS-C1",
+          "description": "Pilot contracts and examples",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M04-CONTRACTS-C2",
+          "description": "Specialized validator and evidence",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M05-KERNEL",
+      "title": "Kernel",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [],
+      "closure_dependencies": [
+        "M03-FOUNDATION",
+        "M04-CONTRACTS"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M05-KERNEL-C1",
+          "description": "Deterministic fail-closed checks",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M05-KERNEL-C2",
+          "description": "Root of trust approved by owner",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M06-CI",
+      "title": "Governed CI",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [
+        ".github/workflows/pilot-candidate.yml"
+      ],
+      "closure_dependencies": [
+        "M05-KERNEL"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M06-CI-C1",
+          "description": "Governed gates and branch protections verified",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M07-TESTS",
+      "title": "Pilot tests",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [
+        "tests/test_register_versions.py",
+        "tests/test_registers.py"
+      ],
+      "closure_dependencies": [
+        "M04-CONTRACTS"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M07-TESTS-C1",
+          "description": "Positive negative regression and adversarial evidence",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    },
+    {
+      "id": "M08-AUDIT",
+      "title": "Final audit",
+      "status": "PENDING",
+      "approval": "PENDING",
+      "artifact_refs": [],
+      "closure_dependencies": [
+        "M01-CHECKPOINTS",
+        "M01-LAB-INVENTORY",
+        "M06-CI",
+        "M07-TESTS"
+      ],
+      "closure_criteria": [
+        {
+          "id": "M08-AUDIT-C1",
+          "description": "Reconciled evidence package",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        },
+        {
+          "id": "M08-AUDIT-C2",
+          "description": "Owner homologation and release decision",
+          "status": "NOT_ASSESSED",
+          "evidence_refs": []
+        }
+      ]
+    }
+  ],
+  "previous_version": "0.2.0",
+  "mapping": {
+    "source_commit": "d03c1b02070b5cc6ab674a0d59c5a510709992cd",
+    "source_ref": "registers/lab-inventory.v0.1.0.json",
+    "status": "CANDIDATE_PATH_BASED",
+    "entries": [
+      {
+        "path": ".github/workflows/pilot-candidate.yml",
+        "blob_sha": "25e1f962baaf0585863dfe94adfb87ca7c1282e2",
+        "activity_ref": "M06-CI",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "MAIN-INVENTORY.json",
+        "blob_sha": "5e159ff1640b0532cd39de316c1f6e0b3bfab18f",
+        "activity_ref": "M01-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/activity-registry.v0.1.0.json",
+        "blob_sha": "c7e5406e579dc6cad79ae0041167d6d365a46558",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-classification.v0.1.0.json",
+        "blob_sha": "d49b039aa66b8279ab5a3c88cb70e663032eaac0",
+        "activity_ref": "M01-CLASSIFICATION",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-classification.v0.2.0.json",
+        "blob_sha": "1e2fe4d070766043cb048b27094ed56c9e18752e",
+        "activity_ref": "M01-CLASSIFICATION",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.1.0.json",
+        "blob_sha": "9d248d392e9d3dad08189a6565648e986f07d7d7",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.10.0.json",
+        "blob_sha": "282b17aa077460f7216bed51419f8413d8dd325a",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.11.0.json",
+        "blob_sha": "e1c8d77c353357c06b46787027872f3a356f2846",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.12.0.json",
+        "blob_sha": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.13.0.json",
+        "blob_sha": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.2.0.json",
+        "blob_sha": "ed76ed944a412be81f6d56ba75c2f0e1a63ea97d",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.3.0.json",
+        "blob_sha": "b09664da7e468ec3dc4a29b17bc3c287f71fc129",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.4.0.json",
+        "blob_sha": "6ed9853258ef083a354ef09d65cf28425e47838f",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.5.0.json",
+        "blob_sha": "b215c4a489494ce000c4d4479dd28f31741921ed",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.6.0.json",
+        "blob_sha": "649a1d688e759d74940408cd095c466009e86160",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.7.0.json",
+        "blob_sha": "1b7d59541726533a407e9358112337ba05696d55",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.8.0.json",
+        "blob_sha": "9f6e01909b7401227bb774ffe6180d0b9e199867",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/artifact-work-status.v0.9.0.json",
+        "blob_sha": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.1.0.json",
+        "blob_sha": "ca44709ec60fff4297c2430f878e6affd56d2b93",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.10.0.json",
+        "blob_sha": "d5ba0266d7235bf1010c9a512d199d7045c9611d",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.11.0.json",
+        "blob_sha": "868ea304e10e6f97331b409cf6bde1a621bc7e35",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.2.0.json",
+        "blob_sha": "00294517372d55f6fc475b6732cbd210a636549d",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.3.0.json",
+        "blob_sha": "2e970d907a3e5a8a2566a3f732beff8a42230b7d",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.4.0.json",
+        "blob_sha": "abaa25cc8ea0a4797b2ae9dac52e51599bca796f",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.5.0.json",
+        "blob_sha": "7d6d863001536914573f331bd21c7f835defa17e",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.6.0.json",
+        "blob_sha": "1609027a5019a6e72d99e28ac1de8b50a9cc7527",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.7.0.json",
+        "blob_sha": "0026ee7923ca203662a863d0443bf69371f0e7f8",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.8.0.json",
+        "blob_sha": "07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/execution-ledger.v0.9.0.json",
+        "blob_sha": "9b284bfe74b57660bcfc49030e5066bbc5f982ca",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "registers/pilot-registry.v0.1.0.json",
+        "blob_sha": "1f6af0b5af58ac1af5f329bf63bbd458d0a8ea1c",
+        "activity_ref": "M01-PILOTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "tests/test_checkpoint_resume.py",
+        "blob_sha": "de1a4089b78c6b49d1204af361b94e979893d3fa",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "tests/test_dependency_fingerprints.py",
+        "blob_sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "tests/test_inventory_checkpoints.py",
+        "blob_sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "tests/test_register_versions.py",
+        "blob_sha": "2e9b668b32b4c27e0fd94ad1ebec5ae4f92932be",
+        "activity_ref": "M07-TESTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "tests/test_registers.py",
+        "blob_sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+        "activity_ref": "M07-TESTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "validators/checkpoint_resume.py",
+        "blob_sha": "76bff224a95054b929f0a67d6be3c004dab113ed",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "validators/dependency_fingerprints.py",
+        "blob_sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "validators/inventory_checkpoints.py",
+        "blob_sha": "d8df43da9d1979c31a147863616346e9be7d4898",
+        "activity_ref": "M01-CHECKPOINTS",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "validators/register_versions.py",
+        "blob_sha": "98bafeb99009ad211187482b9d6fd46e1f68edbe",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      },
+      {
+        "path": "validators/validate_registers.py",
+        "blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
+        "activity_ref": "M01-LAB-INVENTORY",
+        "status": "CANDIDATE"
+      }
+    ]
+  },
+  "dependency_policy": {
+    "status": "CANDIDATE",
+    "technical_preparation": "May proceed independently; dependencies gate closure only",
+    "formal_approval": "Owner only",
+    "unavailable_sources": "HOLD_NO_SOURCE on affected closure, not unrelated preparation"
+  }
+}
