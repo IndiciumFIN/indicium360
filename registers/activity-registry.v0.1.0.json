@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+  "activities": [
+    {
+      "id": "M01-INVENTORY",
+      "title": "Inventory baseline",
+      "status": "DONE",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M01-CLASSIFICATION",
+      "title": "Content classification",
+      "status": "CANDIDATE",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M01-PILOTS",
+      "title": "Pilot mapping",
+      "status": "CANDIDATE",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M01-CHECKPOINTS",
+      "title": "Inventory fingerprints",
+      "status": "PENDING_CI_VERIFICATION",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M01-LAB-INVENTORY",
+      "title": "Lab artifact inventory",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M02-NORMS",
+      "title": "Normative mapping",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M03-FOUNDATION",
+      "title": "Canonical foundation",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M04-CONTRACTS",
+      "title": "Pilot contracts",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M05-KERNEL",
+      "title": "Kernel",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M06-CI",
+      "title": "Governed CI",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M07-TESTS",
+      "title": "Pilot tests",
+      "status": "PENDING",
+      "approval": "PENDING"
+    },
+    {
+      "id": "M08-AUDIT",
+      "title": "Final audit",
+      "status": "PENDING",
+      "approval": "PENDING"
+    }
+  ]
+}
