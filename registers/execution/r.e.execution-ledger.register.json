@@ -1,5 +1,5 @@
 {
-  "version": "0.27.0",
+  "version": "0.28.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -279,6 +279,15 @@
       "id": "EXEC-000027",
       "activity": "Review existing register and governance controls",
       "commit": "2f09eebeec333db0aae7efa13616f70c63451e1c",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000028",
+      "activity": "Review existing editorial batch master and regression tests",
+      "commit": "9a1dfe499a5281709912894e5adfea932b734b83",
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
