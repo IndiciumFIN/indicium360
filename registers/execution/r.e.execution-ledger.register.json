@@ -1,5 +1,5 @@
 {
-  "version": "0.146.0",
+  "version": "0.147.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7429,6 +7429,216 @@
                   }
                 ],
                 "qualification": "Primary artifact is not replacement for historical checkpoint; no formal closure"
+              },
+              "m01_primary_identity_gate": {
+                "source_version": "0.146.0",
+                "source_blob": "b8267d1d23192060b3be8e7752a7b3e2ab9721b0",
+                "scope": "Recorded primary artifact identity only",
+                "checks": [
+                  {
+                    "id": "EXEC-000001",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000002",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000003",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000004",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000005",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000006",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000007",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000008",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000009",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000010",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000011",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000012",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000013",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000014",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000015",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000016",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000017",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000018",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000019",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000020",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000021",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000022",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000023",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000024",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000025",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000026",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000027",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000028",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000029",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000036",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000037",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000038",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000039",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000040",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000041",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000042",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000043",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000044",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000045",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000046",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000047",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000048",
+                    "pass": true
+                  },
+                  {
+                    "id": "EXEC-000049",
+                    "pass": true
+                  }
+                ],
+                "passed": 49,
+                "total": 49,
+                "status": "PASS_RECORDED_IDENTITY",
+                "limitations": [
+                  "Original checkpoint recovery and semantic equivalence not certified",
+                  "CI not yet verified"
+                ]
               }
             }
           },
