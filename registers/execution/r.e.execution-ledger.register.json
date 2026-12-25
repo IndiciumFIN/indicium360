@@ -1,5 +1,5 @@
 {
-  "version": "0.84.0",
+  "version": "0.85.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -5129,7 +5129,7 @@
     {
       "id": "EXEC-000047",
       "activity": "Confirmação da CI do metamodelo e dos dois jobs",
-      "status": "CONCLUIDO",
+      "status": "PARCIAL",
       "commit": "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
       "assessment_commit": "6b33a5b37a416972864a198dc4877f1712059b32",
       "prior_ci": {
@@ -5331,12 +5331,28 @@
         ],
         "historical_ci": null,
         "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      },
+      "historical_closure_reconciliation": {
+        "original_status": "CONCLUIDO",
+        "reason": "Historical CI evidence does not establish formal closure",
+        "prior_ci": {
+          "execution_id": "EXEC-000046",
+          "run_id": 51703508968,
+          "conclusion": "success",
+          "jobs": [
+            159830303326,
+            159830386179
+          ],
+          "metamodel_step": 5,
+          "scope": "Contratos de primeiro nível da origem fixada"
+        },
+        "review": "PENDENTE_VALIDACAO"
       }
     },
     {
       "id": "EXEC-000048",
       "activity": "Reconciliação histórica de CI direta das execuções 001–015",
-      "status": "CONCLUIDO",
+      "status": "PARCIAL",
       "commit": "d8a285b29cb2a31176eb06a79fe04d28e9bf329a",
       "assessment_commit": "2c5abf1b254abd950cacd06a2576921625164300",
       "prior_ci": {
@@ -5683,12 +5699,22 @@
         ],
         "historical_ci": null,
         "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      },
+      "historical_closure_reconciliation": {
+        "original_status": "CONCLUIDO",
+        "reason": "Historical CI evidence does not establish formal closure",
+        "prior_ci": {
+          "execution_id": "EXEC-000048",
+          "run_id": 51703906627,
+          "conclusion": "success"
+        },
+        "review": "PENDENTE_VALIDACAO"
       }
     },
     {
       "id": "EXEC-000049",
       "activity": "Reconciliação de evidências históricas 016–045",
-      "status": "CONCLUIDO",
+      "status": "PARCIAL",
       "commit": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
       "assessment_commit": "92be4ebed06a7a7c61d00fb1f10caea6f1aad4df",
       "prior_ci": {
@@ -6123,6 +6149,16 @@
         ],
         "historical_ci": null,
         "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      },
+      "historical_closure_reconciliation": {
+        "original_status": "CONCLUIDO",
+        "reason": "Historical CI evidence does not establish formal closure",
+        "prior_ci": {
+          "execution_id": "EXEC-000048",
+          "run_id": 51704040274,
+          "conclusion": "success"
+        },
+        "review": "PENDENTE_VALIDACAO"
       }
     },
     {
@@ -6518,7 +6554,7 @@
                   },
                   {
                     "id": "EXEC-000050-A02-T04",
-                    "status": "PENDENTE",
+                    "status": "PARCIAL",
                     "activity": "Verify required checks and historical exceptions",
                     "target": "EXEC-000061"
                   }
@@ -6670,6 +6706,15 @@
                     "Required checks and bypass policy verified independently"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "historical_exception_checkpoint": {
+                  "status": "PARCIAL",
+                  "ids": [
+                    "EXEC-000047",
+                    "EXEC-000048",
+                    "EXEC-000049"
+                  ],
+                  "next": "Remove validator exception and test; reconcile historical plan snapshots and verify CI"
                 }
               }
             ]
