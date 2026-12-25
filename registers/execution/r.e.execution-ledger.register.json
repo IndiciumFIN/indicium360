@@ -1,5 +1,5 @@
 {
-  "version": "0.113.0",
+  "version": "0.114.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11398,9 +11398,855 @@
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
             }
+          },
+          {
+            "id": "EXEC-000090",
+            "activity": "Integrar inventário dinâmico ao orquestrador reutilizando current_position e Kernel",
+            "status": "PLANEJADO",
+            "dependencies": [],
+            "reuse_execution_refs": [
+              "EXEC-000066",
+              "EXEC-000067",
+              "EXEC-000069"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M01",
+            "priority": "P0",
+            "candidate_control_refs": [
+              "INT-001",
+              "INT-009",
+              "INT-010"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000091",
+            "activity": "Integrar reconciliação automática de registers em modo candidato, com idempotência e proveniência",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000090"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000073",
+              "EXEC-000075"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M02",
+            "priority": "P0",
+            "candidate_control_refs": [
+              "INT-007",
+              "INT-008",
+              "INT-024"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000092",
+            "activity": "Integrar identidade de artefato, versões e aliases históricos sem renumeração",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000090"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000063",
+              "EXEC-000087"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M03",
+            "priority": "P0",
+            "candidate_control_refs": [
+              "INT-002",
+              "INT-003",
+              "INT-004",
+              "INT-005"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000093",
+            "activity": "Integrar validação referencial e contratos aplicáveis, incluindo lacuna EXEC",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000092"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000065",
+              "EXEC-000071",
+              "EXEC-000087"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M04",
+            "priority": "P0",
+            "candidate_control_refs": [
+              "INT-006",
+              "INT-017",
+              "INT-018",
+              "INT-019"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000094",
+            "activity": "Integrar descoberta de scripts, testes, workflows e cobertura CI",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000090"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000064",
+              "EXEC-000067"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M05",
+            "priority": "P0",
+            "candidate_control_refs": [
+              "INT-013",
+              "INT-014",
+              "INT-015",
+              "INT-016",
+              "INT-020",
+              "INT-021",
+              "INT-022"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000095",
+            "activity": "Integrar resolução de dependências e checkpoint_resume com invalidação transitiva",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000090"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000067",
+              "EXEC-000074"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M06",
+            "priority": "P1",
+            "candidate_control_refs": [
+              "INT-012"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000096",
+            "activity": "Integrar contratos do executor e auditor independente ao orquestrador",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000095"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000078",
+              "EXEC-000079",
+              "EXEC-000080"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M07",
+            "priority": "P1",
+            "candidate_control_refs": [
+              "INT-011",
+              "INT-023"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
+          },
+          {
+            "id": "EXEC-000097",
+            "activity": "Integrar publicação condicionada e auditoria pós-commit sem autorreferência",
+            "status": "PLANEJADO",
+            "dependencies": [
+              "EXEC-000091",
+              "EXEC-000093",
+              "EXEC-000094",
+              "EXEC-000096"
+            ],
+            "reuse_execution_refs": [
+              "EXEC-000081",
+              "EXEC-000082",
+              "EXEC-000083"
+            ],
+            "origin_ref": "Quarta reauditoria EFX — macrolote M08",
+            "priority": "P1",
+            "candidate_control_refs": [
+              "INT-024"
+            ],
+            "scope_policy": "Integração e testes ponta a ponta; não duplicar controles ou encerrar EXECs de origem; HOLD localizado somente para dependência impeditiva.",
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            }
           }
         ],
-        "remaining": 34,
+        "remaining": 42,
         "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
         "automation_authorization": {
           "status": "CONDICIONAL_NAO_ATIVADA",
@@ -11712,6 +12558,105 @@
               "security_gates_required": true
             },
             "status": "DOCUMENTARY_PENDING_VERIFICATION"
+          },
+          "fourth_round": {
+            "source": "Markdown colado(20261225-033951).md",
+            "baseline": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+            "findings": [
+              {
+                "id": "ACH-028",
+                "candidate_refs": [
+                  "EXEC-000090",
+                  "EXEC-000091"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-029",
+                "candidate_refs": [
+                  "EXEC-000090",
+                  "EXEC-000094"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-030",
+                "candidate_refs": [
+                  "EXEC-000092"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-031",
+                "candidate_refs": [
+                  "EXEC-000092"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-032",
+                "candidate_refs": [
+                  "EXEC-000093"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-033",
+                "candidate_refs": [
+                  "EXEC-000091",
+                  "EXEC-000092"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-034",
+                "candidate_refs": [
+                  "EXEC-000093"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-035",
+                "candidate_refs": [
+                  "EXEC-000094"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              },
+              {
+                "id": "ACH-036",
+                "candidate_refs": [
+                  "EXEC-000092"
+                ],
+                "status": "PENDENTE_VALIDACAO"
+              }
+            ],
+            "candidate_controls": [
+              "INT-001",
+              "INT-002",
+              "INT-003",
+              "INT-004",
+              "INT-005",
+              "INT-006",
+              "INT-007",
+              "INT-008",
+              "INT-009",
+              "INT-010",
+              "INT-011",
+              "INT-012",
+              "INT-013",
+              "INT-014",
+              "INT-015",
+              "INT-016",
+              "INT-017",
+              "INT-018",
+              "INT-019",
+              "INT-020",
+              "INT-021",
+              "INT-022",
+              "INT-023",
+              "INT-024"
+            ],
+            "policy": "Referências provisórias; reconciliar com controles existentes antes de criar novos."
           }
         },
         "criteria_regression_repair": {
