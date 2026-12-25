@@ -35,6 +35,56 @@ def retirement_queue(mirror, branches, target, rows):
     return result
 
 
+def consolidate_candidates(mirror, base, staged):
+    """Combine verified additions only; conflicts never overwrite the base."""
+    import base64, os, tempfile
+    from collections import defaultdict
+    from tree_inventory import inventory
+    def entries(tree):
+        result = {}
+        raw = subprocess.check_output(['git','-C',str(mirror),'ls-tree','-r','-z',tree],timeout=120)
+        for entry in raw.split(b'\\0'):
+            if entry:
+                meta,path = entry.split(b'\\t',1)
+                mode,kind,oid = meta.decode().split()
+                result[path] = (mode,oid)
+        return result
+    original = entries(base)
+    proposed = defaultdict(list)
+    for candidate in staged:
+        actual = entries(candidate['tree'])
+        if any(actual.get(p) != v for p,v in original.items()):
+            raise ValueError('BASE_TREE_CHANGED')
+        additions = {base64.b64decode(p,validate=True) for p in candidate['additions']}
+        if set(actual)-set(original) != additions:
+            raise ValueError('UNDECLARED_ADDITIONS')
+        for p in additions:
+            proposed[p].append((candidate['branch'],actual[p]))
+    conflicts = {}
+    all_paths = set(original)|set(proposed)
+    for p, claims in proposed.items():
+        if len({v for _,v in claims}) != 1:
+            conflicts[p] = 'DIVERGENT_ORIGINS'
+        elif any(p.startswith(q+b'/') or q.startswith(p+b'/') for q in all_paths if q!=p):
+            conflicts[p] = 'PATH_COLLISION'
+    accepted = {p:claims[0][1] for p,claims in proposed.items() if p not in conflicts}
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(os.environ,GIT_INDEX_FILE=str(Path(tmp)/'index'))
+        def run(*args,data=None):
+            return subprocess.check_output(['git','-C',str(mirror),*args],env=env,input=data,timeout=120)
+        run('read-tree',base)
+        for p,(mode,oid) in sorted(accepted.items()):
+            run('update-index','-z','--index-info',data=mode.encode()+b' '+oid.encode()+b'\\t'+p+b'\\0')
+        tree = run('write-tree').decode().strip()
+    if entries(tree) != {**original,**accepted}:
+        raise ValueError('CONSOLIDATED_TREE_MISMATCH')
+    return {'base':base,'tree':tree,'accepted':[{'path_b64':base64.b64encode(p).decode(),
+            'origins':sorted(b for b,_ in proposed[p])} for p in sorted(accepted)],
+            'conflicts':[{'path_b64':base64.b64encode(p).decode(),'reason':reason,
+            'origins':sorted(b for b,_ in proposed[p])} for p,reason in sorted(conflicts.items())],
+            'base_preserved':True,'publication_authorized':False,'deletion_authorized':False}
+
+
 def execute(source, output, target='claude/efx-m02'):
     source, output = Path(source), Path(output)
     report = json.loads((source / 'report.json').read_text())
@@ -72,6 +122,7 @@ def execute(source, output, target='claude/efx-m02'):
                       'apply_authorized': False})
     save('selective-plan-index.json', plans)
     save('candidate-tree-index.json', staged)
+    save('consolidated-tree.json', consolidate_candidates(mirror, base, staged))
     diffs = []
     for name, sha in sorted(branches.items()):
         if name == target:
