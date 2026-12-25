@@ -292,6 +292,13 @@ def reconcile_controls(root, ledger):
     proposals = register_candidates(root, ledger, plan, diagnostics)
     batch = materialize_candidate_batch(root, proposals)
     staged = stage_candidate_batch(root, batch)
+    # Re-derive from the same canonical inputs before accepting candidate evidence.
+    replay = register_candidates(root, ledger, plan,
+                                 reconciliation_diagnostics(ledger, plan))
+    if replay != proposals or materialize_candidate_batch(root, replay) != batch:
+        raise ValueError('NONDETERMINISTIC_RECONCILIATION')
+    if staged['replay_operation_count'] != 0:
+        raise ValueError('NON_IDEMPOTENT_RECONCILIATION')
     return {'diagnostics': diagnostics, 'proposals': proposals,
             'source_commit': git(root, 'rev-parse', 'HEAD')[1].strip(),
             'ledger_version': ledger['version'],
