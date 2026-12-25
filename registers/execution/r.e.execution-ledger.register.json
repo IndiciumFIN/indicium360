@@ -1,5 +1,5 @@
 {
-  "version": "0.44.0",
+  "version": "0.45.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -612,6 +612,29 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar os dois jobs e ampliar validação estrutural e semântica de artefatos; reconciliar contratos de reabertura."
+    },
+    {
+      "id": "EXEC-000045",
+      "activity": "Reutilização do validador de contratos de objetos na CI 01",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "e50f6f5e61ba9118b98491c0f3c9c892a7bbebe0",
+      "assessment_commit": "3631c8148e60ffea26a9d9a5903e357da13efa24",
+      "prior_ci": {
+        "execution_id": "EXEC-000044",
+        "run_id": 51703173790,
+        "conclusion": "success"
+      },
+      "artifact_contract_ci": {
+        "decision": "REUSE",
+        "workflow_commit": "871c7cffda6496f912d550610b51cda041e9135d",
+        "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+        "validator_path": "efx/tools/normalizacao/validate_objects.py",
+        "validator_blob": "6507dd548237f61eb74d112fe2f21587e445e0b4",
+        "scope": "CI 01 executa validação do catálogo de contratos da origem fixada em worktree isolada; não valida instâncias dos pilotos nem precisão integral. Metamodelo identificado mas ainda não integrado.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo."
     }
   ]
 }
