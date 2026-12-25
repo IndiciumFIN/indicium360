@@ -1,5 +1,5 @@
 {
-  "version": "0.99.0",
+  "version": "0.100.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8874,12 +8874,35 @@
               "validator_commit": "20b1bc3455fc99aaa1bd960124c7c7c433c77000",
               "test_commit": "2ed5bb32ee507fada67483989d8ea68350956dfd",
               "new_tests": 2,
-              "verification": "PENDING_CI",
+              "verification": "PASS_CANDIDATE",
               "closure": "NAO_CONCLUIDO",
               "limitations": [
                 "Diagnostic HOLD only; does not fail candidate CI",
                 "Collision resolution and CE/EFX segregation pending"
-              ]
+              ],
+              "run": 51714678137,
+              "tests": 85,
+              "fingerprints": 507,
+              "collision_status": "HOLD",
+              "groups": [
+                [
+                  "teste/Index.html",
+                  "teste/index.html"
+                ]
+              ],
+              "round_review": {
+                "completed": [
+                  "Verify CI logs",
+                  "Confirm collision detection",
+                  "Close diagnostic verification task",
+                  "Reconcile registers"
+                ],
+                "pending": [
+                  "Resolve collision and CE/EFX boundary",
+                  "Verify new register CI"
+                ],
+                "status": "NAO_CONCLUIDO"
+              }
             },
             "subactivities": [
               {
@@ -8889,8 +8912,11 @@
                 "remaining_activities": [
                   {
                     "id": "EXEC-000066-A01-T01",
-                    "status": "PARCIAL",
-                    "activity": "Validate diagnostic in CI"
+                    "status": "CONCLUIDO",
+                    "activity": "Validate diagnostic in CI",
+                    "evidence": [
+                      "https://github.com/IndiciumFIN/indicium360/actions/runs/51714678137"
+                    ]
                   },
                   {
                     "id": "EXEC-000066-A01-T02",
