@@ -86,6 +86,45 @@ jobs:
           (root / 'macrolot-coverage.json').write_text(json.dumps(output, indent=2) + chr(10))
           print(json.dumps(output['counts']))
           PY
+      - name: Evaluate wave 02 functional readiness and wave 03 release gates
+        run: |
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP'])
+          coverage = json.loads((root / 'program/macrolot-coverage.json').read_text())
+          wave = json.loads((root / 'consolidation/wave-01-batch-execution.json').read_text())
+          reconciliation = json.loads((root / 'consolidation/artifact-register-reconciliation.json').read_text())
+          ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+          plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+          if coverage['source_commit'] != os.environ['GITHUB_SHA'] or wave['target_commit'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('WAVE_SOURCE_IDENTITY_MISMATCH')
+          rows = [r for group in coverage['macrolots'].values() for r in group]
+          status = {r['id']:r['status'] for r in rows}
+          if len(status)!=len(rows):
+              raise SystemExit('DUPLICATE_WAVE_EXEC')
+          partial = [r['id'] for r in plan['items'] if r['status']=='PARCIAL']
+          planned = [r['id'] for r in plan['items'] if r['status'] in ('PLANEJADO','PENDENTE','EM_EXECUCAO')]
+          if set(partial+planned)!=set(status):
+              raise SystemExit('WAVE_EXEC_COVERAGE_MISMATCH')
+          holds = ['WAVE01_FORMAL_CLOSURE_UNVERIFIED']
+          if wave['conflict_count']:
+              holds.append('CANDIDATE_CONFLICTS')
+          if not reconciliation['scope_equivalence_verified']:
+              holds.append('REGISTER_SCOPE_UNVERIFIED')
+          if coverage['declared_remaining'] != coverage['computed_open']:
+              holds.append('LEDGER_COUNTER_DIVERGENCE')
+          output = {'source_commit':os.environ['GITHUB_SHA'],'ledger_version':ledger['version'],
+                    'wave01':{'status':'HOLD','holds':holds},
+                    'wave02':{'status':'PRECHECK_ONLY','partial':[{'id':i,'diagnostic':status[i]} for i in partial],
+                              'planned':[{'id':i,'diagnostic':status[i]} for i in planned],
+                              'functional_completion_verified':False,'execution_authorized':False},
+                    'wave03':{'status':'HOLD','holds':['WAVE02_FUNCTIONAL_COMPLETION_UNVERIFIED',
+                              'AUTHENTICATED_AUDIT_REQUIRED','FINAL_HOMOLOGATION_REQUIRED','PUBLICATION_AUTHORIZATION_REQUIRED'],
+                              'publication_authorized':False,'deletion_authorized':False}}
+          (root / 'program/wave-pipeline-readiness.json').write_text(json.dumps(output,indent=2)+chr(10))
+          print(json.dumps({'wave01':output['wave01'],'wave02':output['wave02']['status'],'wave03':output['wave03']}))
+          PY
       - name: Discover reusable executor candidates in bounded batches
         run: |
           python3 -B - <<'PY'
