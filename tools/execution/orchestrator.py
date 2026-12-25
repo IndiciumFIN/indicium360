@@ -319,6 +319,39 @@ def candidate_closure_criteria(ledger, plan):
                        "unsubstantiated": [c["id"] for c in criteria if c.get("status") == "APROVADO" and not c.get("evidence")]})
     return output
 
+def validate_functional_evidence_batch(expected, rows, folder):
+    """Adapt 27-activity candidate evidence checks; no certification inferred."""
+    from pathlib import Path
+    import re
+    root = Path(folder).resolve()
+    ids = [row["id"] for row in rows]
+    if len(ids) != len(set(ids)) or set(ids) != set(expected):
+        raise ValueError("FUNCTIONAL_CASE_COVERAGE_MISMATCH")
+    for row in rows:
+        for key in ("executor", "build", "observed", "file", "sha256"):
+            if not isinstance(row.get(key), str) or not row[key].strip():
+                raise ValueError("MISSING_EVIDENCE_FIELD:" + key)
+        target = (root / row["file"]).resolve()
+        if not target.is_relative_to(root) or not target.is_file():
+            raise ValueError("INVALID_EVIDENCE_PATH")
+        if not re.fullmatch(r"[a-f0-9]{64}", row["sha256"]) or digest_bytes(target.read_bytes()) != row["sha256"]:
+            raise ValueError("EVIDENCE_HASH_MISMATCH")
+        if row.get("status") not in {"PASSOU", "FALHOU"}:
+            raise ValueError("INVALID_FUNCTIONAL_RESULT")
+    return {"total": len(rows), "passed": sum(r["status"] == "PASSOU" for r in rows),
+            "status": "EVIDENCE_CHECKED_NOT_CERTIFIED"}
+
+def validate_candidate_review_structure(row, executors):
+    """Structural review check only; does not authenticate reviewer identity."""
+    for key in ("reviewer", "decision", "evidence"):
+        if not isinstance(row.get(key), str) or not row[key].strip():
+            raise ValueError("INCOMPLETE_REVIEW:" + key)
+    if row["reviewer"].strip().casefold() in {x.strip().casefold() for x in executors}:
+        raise ValueError("REVIEWER_NOT_INDEPENDENT")
+    if row["decision"] not in {"APPROVED", "REJECTED", "HOLD"}:
+        raise ValueError("INVALID_REVIEW_DECISION")
+    return "STRUCTURE_CHECKED_NOT_AUTHENTICATED"
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
