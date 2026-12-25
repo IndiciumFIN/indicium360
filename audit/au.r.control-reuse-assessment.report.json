@@ -1,5 +1,5 @@
 {
-  "version": "0.14.0",
+  "version": "0.15.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles.",
+    "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000036",
-      "run_id": 51701877735,
+      "execution_id": "EXEC-000037",
+      "run_id": 51701998345,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1118,6 +1118,13 @@
       "additional_methods": 2,
       "additional_subcases": 6,
       "scope": "Distinguir vocabulário inválido de estado reconhecido mas não autorizado na aprovação humana.",
+      "validation": "PENDING_CI"
+    },
+    "contextual_domain": {
+      "decision": "EXTEND",
+      "validator_commit": "332ac4ee416cdb8d29b28b06b2075b8c45bb5a51",
+      "test_commit": "8afc2d0b8d8e4326f15624204b296f8e0e686c07",
+      "scope": "Oito etapas reconhecidas; inventário e aprovação humana restritos; seis etapas mantêm vocabulário global provisório.",
       "validation": "PENDING_CI"
     }
   }
