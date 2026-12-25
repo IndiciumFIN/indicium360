@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -588,7 +588,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_editorial.py",
       "sha": "321d20fc2b3e3d7a4fc4a2370993f48a00551791",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Pinned digest, allowed field changes, preservation and duplicate checks; product-specific scope",
+      "reviewed_blob_sha": "321d20fc2b3e3d7a4fc4a2370993f48a00551791"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -630,13 +633,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_lote.py",
       "sha": "28eea0afbe94d5e9c8d4a51ae0df115317c903eb",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "346 structured cases, export integrity, release guard; no actual Excel execution; independent reviewer wording conflicts with sole maintainer",
+      "reviewed_blob_sha": "28eea0afbe94d5e9c8d4a51ae0df115317c903eb"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_master.py",
       "sha": "aa44ed2ed83dbdfe8de334d1701f5689bf74597b",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Pinned source identity, selectors and counts; legacy filename version assumption and hardcoded domains",
+      "reviewed_blob_sha": "aa44ed2ed83dbdfe8de334d1701f5689bf74597b"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -660,7 +669,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_regression.py",
       "sha": "5f7b3d340eb1bb91ac55a361c339cf5ac5ebd57c",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five regression scenarios including missing and empty test universe; underlying implementation pending review",
+      "reviewed_blob_sha": "5f7b3d340eb1bb91ac55a361c339cf5ac5ebd57c"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -928,7 +940,7 @@
   ],
   "ci_observations": [
     {
-      "id": 51699544928,
+      "id": 51699736926,
       "status": "completed",
       "conclusion": "success"
     }
@@ -969,6 +981,16 @@
         "validators/inventory_checkpoints.py"
       ],
       "decision": "REUSE_SHARED_IDENTITY_AND_CHAIN_CONTRACT",
+      "status": "PENDING_COMPATIBILITY_TESTS"
+    },
+    {
+      "id": "OVERLAP-004",
+      "paths": [
+        "efx/tests/normalizacao_master.py",
+        "validators/validate_registers.py",
+        "validators/lab_activity_mapping.py"
+      ],
+      "decision": "SHARE_SOURCE_IDENTITY_AND_CARDINALITY_CONTRACT",
       "status": "PENDING_COMPATIBILITY_TESTS"
     }
   ],
