@@ -129,10 +129,13 @@ def validate_execution_hierarchy(active_plan, rows):
                 errors.append("MISSING_SUBACTIVITY_EVIDENCE:" + cid)
             visit(cid, child.get("subactivities", []) + child.get("remaining_activities", []),
                   closed or state == "CONCLUIDO")
-    for plan in active_plan:
-        row = canonical.get(plan["id"], plan)
+    plans = {p["id"]: p for p in active_plan}
+    for eid, row in canonical.items():
         closed = row.get("formal_closure_check", {}).get("status") == "CONCLUIDO"
-        visit(plan["id"], plan.get("subactivities", []), closed)
+        direct = row.get("subactivities", []) + row.get("remaining_activities", [])
+        plan = plans.get(eid)
+        planned = [] if plan is None or plan is row else plan.get("subactivities", []) + plan.get("remaining_activities", [])
+        visit(eid, direct + planned, closed)
     return sorted(errors)
 
 
