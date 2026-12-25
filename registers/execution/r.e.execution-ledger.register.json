@@ -1,5 +1,5 @@
 {
-  "version": "0.30.0",
+  "version": "0.31.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -312,6 +312,21 @@
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "assessment_commit": "2ced90f62d57f9fe98299bc39084b083cdcf2e3f",
       "next_action": "Reconciliar dicionário, contratos e testes; verificar CI."
+    },
+    {
+      "id": "EXEC-000031",
+      "activity": "Reconciliação da CI anterior e busca nominal inicial de dicionário",
+      "commit": "1b1ae7165ed8f9065b27e72e392c6b1db1773116",
+      "status": "CANDIDATE_PARTIAL",
+      "prior_ci": {
+        "execution_id": "EXEC-000030",
+        "run_id": 51701139802,
+        "job_id": 159822571724,
+        "conclusion": "success"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "assessment_commit": "43280b51b9e87dbca2ff289d1a75a1d71412871d",
+      "next_action": "Inspecionar árvore atual e contratos; verificar CI."
     }
   ]
 }
