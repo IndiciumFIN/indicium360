@@ -1,4 +1,4 @@
-name: EFX M02 candidate run
+name: EFX M01-M12 candidate run
 on:
   push:
     branches: ['claude/efx-m02']
@@ -16,13 +16,21 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Unit tests
-        run: python3 -B -m unittest discover -s tools/m02
+        run: |
+          python3 -B -m unittest discover -s tools/m02
+          python3 -B -m unittest discover -s tools/program
       - name: Run M02 over every branch
         run: python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
+      - name: Run M01 and M03-M12
+        run: python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
       - name: Job summary
         if: always()
-        run: test ! -f "$RUNNER_TEMP/m02/summary.md" || cat "$RUNNER_TEMP/m02/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
+            test ! -f "$f" || cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Preserve evidence and backup
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -32,5 +40,8 @@ jobs:
             ${{ runner.temp }}/m02/*.json
             ${{ runner.temp }}/m02/*.md
             ${{ runner.temp }}/m02/branches.bundle
+            ${{ runner.temp }}/program/*.json
+            ${{ runner.temp }}/program/*.md
+            ${{ runner.temp }}/program/dossiers/*.md
           if-no-files-found: error
           retention-days: 90

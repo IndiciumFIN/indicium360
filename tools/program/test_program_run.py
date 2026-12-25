@@ -1,0 +1,54 @@
+import tempfile, unittest
+from pathlib import Path
+from program_run import (ABSORPTION, exec_id, m01_requirements, m03_absorption, m05_identity, m08_dossiers,
+                         rows_by_id)
+
+
+class Tests(unittest.TestCase):
+    def linked(self):
+        planned = {}
+        for successor, originals in ABSORPTION.items():
+            sid = exec_id(successor)
+            planned[sid] = {'merged_from': [exec_id(n) for n in originals]}
+            for n in originals:
+                planned[exec_id(n)] = {'merger': {'successor': sid}}
+        return planned
+
+    def test_absorption_links_but_stays_on_hold(self):
+        matrix, out = m03_absorption({}, self.linked())
+        self.assertEqual((out['evidence']['originals'], out['evidence']['structurally_linked']), (13, 13))
+        self.assertEqual(out['status'], 'HOLD')
+        self.assertEqual({r['semantic_absorption'] for r in matrix}, {'PENDING_REVIEW'})
+
+    def test_absorption_reports_broken_link(self):
+        planned = self.linked()
+        planned['EXEC-000063']['merged_from'].remove('EXEC-000051')
+        out = m03_absorption({}, planned)[1]
+        self.assertEqual(out['evidence']['structurally_linked'], 12)
+        self.assertIn('EXEC-000051', out['remaining'][0])
+
+    def test_duplicate_identity_fails(self):
+        plan = {'pilots': [{'id': 'a'}, {'id': 'a'}], 'activities': []}
+        self.assertEqual(m05_identity(plan)['status'], 'FAIL')
+
+    def test_latest_plan_item_wins(self):
+        ledger = {'entries': [{'id': 'A', 'completion_plan': {'items': [{'id': 'B', 'v': 1}]}},
+                              {'id': 'C', 'completion_plan': {'items': [{'id': 'B', 'v': 2}]}}]}
+        self.assertEqual(rows_by_id(ledger)[1]['B']['v'], 2)
+
+    def test_dossiers_never_close_and_report_gaps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = m08_dossiers(Path(tmp), {}, {}, '0', 'x')
+            self.assertEqual(len(list((Path(tmp) / 'dossiers').glob('*.md'))), 97)
+            self.assertEqual(len(out['evidence']['without_any_record']), 97)
+            self.assertEqual(out['status'], 'HOLD')
+
+    def test_unpinned_checkpoint_is_listed(self):
+        root = Path(__file__).resolve().parents[2]
+        ledger = {'entries': [{'id': 'EXEC-999999', 'activity': 'x', 'checkpoint_ref': 'none.json'}]}
+        out = m01_requirements(root, ledger)[1]
+        self.assertEqual(out['evidence']['pinned'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

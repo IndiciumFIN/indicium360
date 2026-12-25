@@ -1,0 +1,295 @@
+"""Evidence runner for M01 and M03-M12. Writes reports only; approves, merges and deletes nothing."""
+import argparse, hashlib, json, os, re, subprocess, sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools' / 'm02'))
+from dependency_extraction import extract
+from format_validation import validate
+
+LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
+WORK = 'registers/work-status/r.w.artifact-work-status.register.json'
+PLAN = 'planning/p.m.master-plan.plan.json'
+# Absorption declared in the v1.0 closure plan.
+ABSORPTION = {63: range(50, 54), 64: range(54, 56), 65: range(56, 58), 66: range(58, 59),
+              67: range(59, 61), 68: range(61, 63)}
+FIELDS = ('identification', 'scope', 'dependencies', 'implementation', 'validation', 'evidence',
+          'reservations', 'closure', 'provenance')
+
+
+def exec_id(number):
+    return f'EXEC-{number:06d}'
+
+
+def git(repo, *args, ok=(0,)):
+    done = subprocess.run(['git', '-C', str(repo), *args], capture_output=True, text=True, errors='replace', timeout=300)
+    if done.returncode not in ok:
+        raise RuntimeError(done.stderr)
+    return done.returncode, done.stdout
+
+
+def load(path):
+    return json.loads((ROOT / path).read_text(encoding='utf-8'))
+
+
+def rows_by_id(ledger):
+    """Canonical entry per EXEC, plus the latest active-plan item when present."""
+    direct = {e['id']: e for e in ledger['entries']}
+    planned = {}
+    for entry in ledger['entries']:
+        for item in entry.get('completion_plan', {}).get('items', []):
+            planned[item['id']] = item
+    return direct, planned
+
+
+def result(status, evidence, remaining):
+    return {'status': status, 'evidence': evidence, 'remaining': remaining}
+
+
+def m01_requirements(repo, ledger):
+    """Pin each checkpoint to the commit that first recorded the EXEC, so it cannot drift."""
+    matrix = []
+    for entry in ledger['entries']:
+        first = git(repo, 'log', '--reverse', '--format=%H', f"-S\"id\": \"{entry['id']}\"", 'HEAD', '--',
+                    'registers')[1].split()
+        pin = first[0] if first else None
+        ref = entry['checkpoint_ref']
+        blob = None
+        if pin:
+            code, out = git(repo, 'rev-parse', '--verify', '-q', f'{pin}:{ref}', ok=(0, 1, 128))
+            blob = out.strip() if code == 0 else None
+        check = entry.get('formal_closure_check', {})
+        matrix.append({'id': entry['id'], 'activity': entry['activity'], 'implementation_commit': entry.get('commit'),
+                       'recorded_in_commit': pin, 'checkpoint_ref': ref, 'checkpoint_blob': blob,
+                       'criteria': check.get('criteria', [])})
+    unpinned = [r['id'] for r in matrix if not r['checkpoint_blob']]
+    pending = sum(c['status'] != 'APROVADO' for r in matrix for c in r['criteria'])
+    return matrix, result('HOLD', {'executions': len(matrix), 'pinned': len(matrix) - len(unpinned),
+                                   'criteria_not_approved': pending},
+                          [f'sem checkpoint fixado: {unpinned}'] * bool(unpinned)
+                          + ['comparação semântica de escopo e requisitos originais (revisão humana)'])
+
+
+def m03_absorption(direct, planned):
+    matrix, broken = [], []
+    for successor, originals in ABSORPTION.items():
+        sid = exec_id(successor)
+        declared = set(planned.get(sid, {}).get('merged_from', []))
+        criteria = planned.get(sid, {}).get('formal_closure_check', {}).get('criteria', [])
+        for number in originals:
+            oid = exec_id(number)
+            item = planned.get(oid)
+            row = {'original': oid, 'successor': sid, 'original_found': bool(item or oid in direct),
+                   'declared_by_successor': oid in declared,
+                   'recorded_successor': (item or {}).get('merger', {}).get('successor'),
+                   'inherited_criterion': any(oid in c.get('evidence', []) or oid in c.get('description', '')
+                                              for c in criteria),
+                   'semantic_absorption': 'PENDING_REVIEW'}
+            matrix.append(row)
+            if not (row['original_found'] and row['declared_by_successor'] and row['recorded_successor'] == sid):
+                broken.append(oid)
+    return matrix, result('HOLD', {'originals': len(matrix), 'structurally_linked': len(matrix) - len(broken)},
+                          [f'vínculo estrutural incompleto: {broken}'] * bool(broken)
+                          + ['comparar requisito a requisito; MERGED não comprova absorção'])
+
+
+def m04_governance(plan):
+    workflows = sorted((ROOT / '.github' / 'workflows').glob('*.yml'))
+    unpinned, writers = [], []
+    for path in workflows:
+        text = path.read_text(encoding='utf-8')
+        unpinned += [f'{path.name}:{ref}' for ref in re.findall(r'uses:\s*(\S+)', text)
+                     if not re.search(r'@[0-9a-f]{40}$', ref)]
+        if re.search(r'^\s*[\w-]+:\s*write\s*$', text, re.M):
+            writers.append(path.name)
+    missing = [p['id'] for p in plan['pilots'] if not p.get('contract_ref')]
+    owners = any((ROOT / p).is_file() for p in ('CODEOWNERS', '.github/CODEOWNERS', 'docs/CODEOWNERS'))
+    return result('HOLD', {'policies': sorted(plan['policies']), 'pilots_without_contract': len(missing),
+                           'unpinned_actions': unpinned, 'workflows_with_write': writers, 'codeowners': owners},
+                  ['vincular contrato a cada piloto', 'homologar contratos de governança (pessoa autorizada)',
+                   'proteger a main (configuração do GitHub)'])
+
+
+def m05_identity(plan):
+    def repeated(items):
+        return sorted(k for k, n in Counter(i['id'] for i in items).items() if n > 1)
+    licences = [n for n in ('LICENSE', 'LICENSE.md', 'COPYING') if (ROOT / n).is_file()]
+    duplicated = repeated(plan['pilots']) + repeated(plan['activities'])
+    return result('FAIL' if duplicated else 'HOLD',
+                  {'pilots': len(plan['pilots']), 'activities': len(plan['activities']),
+                   'duplicated_ids': duplicated, 'licence_files': licences},
+                  ['definir a licença (decisão do titular)', 'verificar vigência das normas em fontes oficiais'])
+
+
+def run_module(arguments, cwd):
+    env = {'PATH': os.environ['PATH'], 'HOME': os.environ.get('HOME', '/tmp'), 'PYTHONDONTWRITEBYTECODE': '1'}
+    done = subprocess.run([sys.executable, *arguments], cwd=cwd, capture_output=True, text=True,
+                          env=env, timeout=600)
+    found = re.search(r'Ran (\d+) tests', done.stderr)
+    return {'command': ' '.join(arguments), 'returncode': done.returncode,
+            'tests': int(found.group(1)) if found else None}
+
+
+def m06_functional(main_tree):
+    runs = [run_module(['-m', 'unittest', 'discover', '-s', 'tests'], ROOT),
+            run_module(['-m', 'unittest', 'discover', '-s', 'tools/m02'], ROOT),
+            run_module(['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'normalizacao_*.py'], main_tree / 'efx')]
+    failed = any(r['returncode'] for r in runs)
+    return result('FAIL' if failed else 'HOLD', {'runs': runs},
+                  ['fornecer resultados esperados oficiais e tolerâncias', 'validação nativa em Excel'])
+
+
+def m07_integrity():
+    runs = [run_module(['-m', name], ROOT) for name in
+            ('validators.validate_registers', 'validators.inventory_checkpoints',
+             'validators.lab_activity_mapping', 'tools.execution.orchestrator')]
+    failed = any(r['returncode'] for r in runs)
+    return result('FAIL' if failed else 'PASS_CANDIDATE', {'runs': runs},
+                  ['liberação automática da próxima atividade depende de auditor autenticado'])
+
+
+def m08_dossiers(output, direct, planned, ledger_version, commit):
+    folder = output / 'dossiers'
+    folder.mkdir()
+    gaps = Counter()
+    for number in range(1, 98):
+        key = exec_id(number)
+        entry, item = direct.get(key, {}), planned.get(key, {})
+        check = entry.get('formal_closure_check') or item.get('formal_closure_check') or {}
+        values = {
+            'identification': {'id': key, 'activity': item.get('activity') or entry.get('activity'),
+                               'status': item.get('status') or entry.get('status')},
+            'scope': item.get('scope') or item.get('subactivities') or entry.get('activity'),
+            'dependencies': item.get('dependencies'),
+            'implementation': entry.get('commit') or item.get('implementation_checkpoint'),
+            'validation': entry.get('historical_reconciliation') or item.get('completion_review'),
+            'evidence': item.get('evidence') or entry.get('checkpoint_ref'),
+            'reservations': [c for c in check.get('criteria', []) if c['status'] != 'APROVADO'],
+            'closure': {'formal': False, 'recorded': check.get('status', 'PENDENTE_VALIDACAO')},
+            'provenance': {'ledger_version': ledger_version, 'commit': commit},
+        }
+        lines = [f'# Dossiê candidato — {key}', '']
+        for field in FIELDS:
+            value = values[field]
+            if value in (None, [], {}):
+                gaps[field] += 1
+                value = 'NÃO REGISTRADO'
+            lines += [f'## {field}', '', '```json', json.dumps(value, ensure_ascii=False, indent=1), '```', '']
+        (folder / f'{key}.md').write_text('\n'.join(lines), encoding='utf-8')
+    absent = [exec_id(n) for n in range(1, 98) if exec_id(n) not in direct and exec_id(n) not in planned]
+    return result('HOLD', {'dossiers': 97, 'fields_not_recorded': dict(gaps), 'without_any_record': absent},
+                  ['dossiês são candidatos; definitivos exigem critérios aprovados com evidência'])
+
+
+def m09_consolidation(mirror, branches, rows):
+    merges = {}
+    for name, sha in branches.items():
+        if name == 'main':
+            continue
+        code, out = git(mirror, 'merge-tree', '--write-tree', '--name-only', '--no-messages',
+                        branches['main'], sha, ok=(0, 1, 128))
+        lines = out.split('\n')
+        merges[name] = {'result': {0: 'CLEAN', 1: 'CONFLICT'}.get(code, 'UNRELATED_OR_ERROR'),
+                        'conflicts': [l for l in lines[1:] if l] if code == 1 else []}
+    pending = [r for r in rows if r['classification'] in ('INCORPORATE', 'HOLD') and r['branch'] != 'main']
+    plan = {'target_commit': branches['main'], 'merge_simulation': merges, 'pending_rows': pending,
+            'applied': False}
+    return plan, result('HOLD', {'occurrences_to_decide': len(pending),
+                                 'unique_contents': len({r['blob_sha'] for r in pending}),
+                                 'branches_with_conflict': [n for n, m in merges.items() if m['result'] != 'CLEAN']},
+                        ['escolher implementação por caso e autorizar publicação na main'])
+
+
+def m10_bidirectional(mirror, branches, direct, planned, head):
+    work = load(WORK)
+    source = work['source_commit']
+    tree = {}
+    for line in git(mirror, 'ls-tree', '-r', '-z', source)[1].split('\0'):
+        if line:
+            meta, path = line.split('\t', 1)
+            tree[path] = meta.split()[2]
+    registered = {a['path']: a['blob_sha'] for a in work['artifacts']}
+    missing_file = sorted(p for p in registered if tree.get(p) != registered[p])
+    missing_record = sorted(p for p in tree if p not in registered)
+    edges = extract(ROOT, head)['edges']
+    tests = {a for a, _ in edges if a.startswith('tests/')}
+    covered = {b for a, b in edges if a in tests}
+    modules = sorted(str(p.relative_to(ROOT)) for d in ('validators', 'tools/execution')
+                     for p in (ROOT / d).glob('*.py') if p.name != '__init__.py')
+    untested = [m for m in modules if m not in covered]
+    lag = git(mirror, 'rev-list', '--count', f"{source}..{branches['main']}")[1].strip()
+    broken = missing_file or missing_record
+    return result('FAIL' if broken else 'HOLD',
+                  {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
+                   'main_commits_after_register': int(lag), 'modules_without_importing_test': untested,
+                   'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
+                  ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
+
+
+def m12_retirement(mirror, branches, rows, backup):
+    main_objects = set(git(mirror, 'rev-list', '--objects', '--no-object-names', branches['main'])[1].split())
+    report = {}
+    for name, sha in branches.items():
+        if name == 'main':
+            continue
+        blobs = {r['blob_sha'] for r in rows if r['branch'] == name}
+        report[name] = {'exclusive_blobs': len(blobs - main_objects),
+                        'exclusive_commits': int(git(mirror, 'rev-list', '--count', f"{branches['main']}..{sha}")[1]),
+                        'in_restored_backup': backup['branches'].get('refs/heads/' + name) == sha,
+                        'eligible_for_deletion': False}
+    return report, result('HOLD', {'branches': report, 'bundle_sha256': backup['sha256']},
+                          ['guardar o bundle fora do GitHub', 'autorização expressa por branch antes de excluir'])
+
+
+def execute(m02, output):
+    m02, output = Path(m02).resolve(), Path(output).resolve()
+    report = json.loads((m02 / 'report.json').read_text())
+    branches, mirror = report['branches'], m02 / 'mirror.git'
+    rows = json.loads((m02 / 'g04-disposition.json').read_text())
+    backup = json.loads((m02 / 'g09-backup.json').read_text())
+    output.mkdir(parents=True, exist_ok=False)
+    head = git(ROOT, 'rev-parse', 'HEAD')[1].strip()
+    ledger, plan = load(LEDGER), load(PLAN)
+    direct, planned = rows_by_id(ledger)
+    main_tree = output / 'main-tree'
+    git(mirror, 'worktree', 'add', '--detach', str(main_tree), branches['main'])
+
+    def save(name, document):
+        (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+    modules = {}
+    matrix, modules['M01'] = m01_requirements(ROOT, ledger)
+    save('m01-requirements.json', matrix)
+    matrix, modules['M03'] = m03_absorption(direct, planned)
+    save('m03-absorption.json', matrix)
+    modules['M04'] = m04_governance(plan)
+    modules['M05'] = m05_identity(plan)
+    modules['M06'] = m06_functional(main_tree)
+    modules['M07'] = m07_integrity()
+    modules['M08'] = m08_dossiers(output, direct, planned, ledger['version'], head)
+    consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
+    save('m09-consolidation-plan.json', consolidation)
+    modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head)
+    retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)
+    blocking = sorted(n for n, m in modules.items() if n != 'M12' and m['status'] != 'PASS_CANDIDATE')
+    modules['M11'] = result('HOLD', {'decision': 'NO_GO', 'blocking_modules': blocking},
+                            ['homologação e autorização de publicação (pessoa autorizada)'])
+    git(mirror, 'worktree', 'remove', '--force', str(main_tree))
+    final = {'commit': head, 'modules': dict(sorted(modules.items())), 'formal_closure': False,
+             'publication_authorized': False, 'deletion_authorized': False}
+    save('program-report.json', final)
+    lines = ['# EFX program run (M01, M03-M12)', '', '| Module | Status | Remaining |', '|---|---|---|']
+    lines += [f"| {n} | {m['status']} | {'; '.join(m['remaining'])[:300]} |" for n, m in final['modules'].items()]
+    (output / 'summary.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    return final
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('m02_output')
+    parser.add_argument('output')
+    args = parser.parse_args()
+    final = execute(args.m02_output, args.output)
+    print((Path(args.output) / 'summary.md').read_text(encoding='utf-8'))
+    raise SystemExit(1 if any(m['status'] == 'FAIL' for m in final['modules'].values()) else 0)
