@@ -35,3 +35,17 @@ class ExecutionClosureTests(unittest.TestCase):
     def test_formal_closure_pending(self):
         d=fixture(); d["entries"][0]["formal_closure_check"]["status"]="CONCLUIDO"
         self.assertIn("PREMATURE_FORMAL_CLOSURE:EXEC-000001", validate_execution_closure(d))
+
+    def test_historical_plan_snapshots(self):
+        d=fixture()
+        planned=d["entries"][50:]
+        d["entries"]=d["entries"][:50]
+        d["entries"][0]["completion_plan"]={"items":[{"id":p["id"]} for p in planned]}
+        d["entries"][-1]["completion_plan"]={"items":planned}
+        self.assertEqual(validate_execution_closure(d), [])
+    def test_duplicate_active_plan(self):
+        d=fixture()
+        planned=d["entries"][50:]
+        d["entries"]=d["entries"][:50]
+        d["entries"][-1]["completion_plan"]={"items":planned+[copy.deepcopy(planned[0])]}
+        self.assertIn("DUPLICATE_ACTIVE_PLAN_EXECUTION", validate_execution_closure(d))
