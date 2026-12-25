@@ -1,5 +1,5 @@
 {
-  "version": "0.53.0",
+  "version": "0.54.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1381,6 +1381,28 @@
         "SHA256 verifies content integrity, not semantic sufficiency or provenance",
         "Only local file evidence supported; CI/commit evidence adapters pending",
         "Subactivity validation and auditor pending"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_run": 51710366130,
+      "verified_jobs": [
+        159852833107,
+        159852935131
+      ],
+      "tests_passed": 65,
+      "validator_commit": "4d2b630b35d0dfcbd3d16bcf712e982f99e2e85b",
+      "test_commit": "0c9dfa2aaee941cc13631920420cdf81d3c6c633",
+      "new_tests": 4,
+      "total_closure_tests": 20,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Hierarchy checks active plan only; historical and direct-entry subordinate reconciliation pending",
+        "Subactivity evidence presence not authenticity",
+        "Auditor and required branch checks pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
