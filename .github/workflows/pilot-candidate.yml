@@ -19,6 +19,8 @@ jobs:
           git fetch origin 6dfec93cadf69ff8f872e324518e23db3871dea5
           git worktree add --detach "$RUNNER_TEMP/efx-source" 6dfec93cadf69ff8f872e324518e23db3871dea5
           python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_objects.py"
+      - name: Validar metamodelo da origem fixada
+        run: python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_metamodel.py"
       - run: python -m unittest discover -s tests -v
   registros:
     name: Integridade dos Registros (candidata)
