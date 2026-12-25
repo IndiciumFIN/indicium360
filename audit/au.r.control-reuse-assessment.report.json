@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Inspecionar árvore atual e contratos antes de criar ou alterar domínio.",
+    "next_action": "Reconciliar domínio canônico e consumidores; testar migração antes de substituir códigos.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51701139802,
-      "job_id": 159822571724,
+      "execution_id": "EXEC-000031",
+      "run_id": 51701243607,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1055,6 +1055,18 @@
         "efx/gestao/normalizacao/register/work-status.v0.1.0.json"
       ],
       "conclusion": "Busca nominal parcial; ausência de dicionário não comprovada."
+    },
+    "historical_status_evidence": {
+      "source": "efx/gestao/normalizacao/register/work-status.v0.1.0.json",
+      "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+      "observed": [
+        "CONCLUIDO",
+        "PENDENTE",
+        "EM_CURSO",
+        "BLOQUEADO"
+      ],
+      "decision": "REUSE",
+      "limitation": "Registro histórico não constitui dicionário canônico; equivalência EM_CURSO/EM_EXECUCAO candidata."
     }
   }
 }
