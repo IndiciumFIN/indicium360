@@ -1,5 +1,5 @@
 {
-  "version": "0.137.0",
+  "version": "0.138.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9466,6 +9466,36 @@
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
+            },
+            "implementation_checkpoint": {
+              "branch_census": {
+                "source": "GitHub branch search and commit lookup",
+                "baseline": "0.137.0",
+                "heads": {
+                  "auto/efx/a-e12-01-limitacoes": "49df6a2a6a7d6e3df6ad711efe61009508528a80",
+                  "auto/efx/governanca-register": "2f903838a0b8883837bbc78022d881450c49b263",
+                  "efx": "b96cf86c88fc708ff604fca3e6808ad4fc1133ca",
+                  "indicium360": "d9c82fbb1199ea3cdd743d277d6193fa4d00f5f9",
+                  "main": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+                  "plano/efx-controle-atividades-r7": "05f6702001221a282083aa06323060611c207f2e",
+                  "plano/efx-homologacao": "51770c9822edc39f90c3911108b32f18b57207f6",
+                  "plano/efx-testes-nativos": "ed8b1ad5999f89cd7416934e9bb1a0901cd0e5d8",
+                  "plano/indicium360-recuperacao": "df3496935e357856d544136fea0fe4bcd8343d5d",
+                  "revert-3-plano/efx-controle-atividades-r7": "a19a243d5ac961da6d83b08216cf0b8da5b58d7e",
+                  "test/efx-pilots": "37a5b5d2a5c660d2fa61e586a724f7798c67fbb1"
+                },
+                "complete_pagination": true,
+                "status": "HEAD_CENSUS_ONLY",
+                "target": "main",
+                "preserve_all_branches": true,
+                "remaining": [
+                  "full trees",
+                  "exclusive commits",
+                  "artifact disposition",
+                  "restorable backup",
+                  "publication approval"
+                ]
+              }
             }
           },
           {
