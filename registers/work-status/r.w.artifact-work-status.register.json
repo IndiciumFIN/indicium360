@@ -1,5 +1,5 @@
 {
-  "version": "0.62.0",
+  "version": "0.63.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.61.0",
+  "previous_version": "0.62.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17910,14 +17910,14 @@
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "8084a3875ebeec868a757e1e08d513ee70f8a4ec",
+      "assessment_commit": "10556f29e6f0455efd811147ec6adc9389288889",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Continuar ML-050-09 e ML-050-03: 54 candidatos e quatro sobreposições.",
+      "next_action": "Continuar ML-050-03: 50 candidatos e quatro sobreposições.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "run_id": 51706157372,
+        "run_id": 51706296207,
         "status": "completed",
         "conclusion": "success"
       },
@@ -18098,33 +18098,33 @@
             "status": "PARCIAL",
             "evidence": {
               "reviewed_this_execution": 4,
-              "reviewed_total": 86,
-              "pending": 54,
+              "reviewed_total": 90,
+              "pending": 50,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/tools/bench.py",
-                  "3994391221fa56c7b3a35533f39e2236f2066808",
-                  "REUSE",
-                  "Seis grupos, 346 IDs únicos, escape de payload e hash CSP; não comprova execução desktop."
-                ],
-                [
-                  "efx-audit-catalog/tools/matrix.py",
-                  "35a9ab5c867b3f9b831655445942d07787055c7d",
+                  "efx-audit-catalog/gestao/validar.py",
+                  "b4a3c0896866966335fc85fd28135e4ac40864a8",
                   "EXTEND",
-                  "Gera definições G3/G4; sobrescreve arquivos de definição, requer diff e proteção de observações."
+                  "Valida 12 entregas, pesos, 146 documentos, 54 casos G2, 146 por G3/G4, evidências e gates sequenciais; reconciliar regras comuns com tools/atividades.py e evidence.py."
                 ],
                 [
-                  "efx-audit-catalog/tools/build.py",
-                  "012c96cffca1115091524dc3babbd2cb95ff9837",
+                  "efx-audit-catalog/gestao/registros/gates.json",
+                  "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
                   "REUSE",
-                  "Build offline, 38 exemplos, fontes permitidas, CSP e orçamento de 400000 bytes."
+                  "Quatro gates pendentes, aprovação e evidência nulas; preservar HOLD humano e impedir publicação."
                 ],
                 [
-                  "efx-audit-catalog/tools/atividades.py",
-                  "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
-                  "EXTEND",
-                  "Pesos, ciclos, escopo, evidências e restrições IA; reconciliar estados e política de aprovador distinto sem relaxar homologação."
+                  "efx-audit-catalog/gestao/registros/ensaios.json",
+                  "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+                  "REUSE",
+                  "Lista vazia na origem fixada; preservar ausência de resultados, validar contrato pelo consumidor."
+                ],
+                [
+                  "efx-audit-catalog/gestao/registros/g2_fontes.json",
+                  "341372504421d4e77680ebd7bc3f592191e016d0",
+                  "REUSE",
+                  "Duas referências Microsoft pt-BR/en-US, validação funcional pendente; não implica verificação externa atual."
                 ]
               ],
               "microlotes": [
@@ -18137,9 +18137,19 @@
                   "id": "ML-050-06",
                   "status": "CONCLUIDO",
                   "reviewed": 11
+                },
+                {
+                  "id": "ML-050-09",
+                  "status": "CONCLUIDO",
+                  "reviewed": 1
+                },
+                {
+                  "id": "ML-050-03",
+                  "status": "PARCIAL",
+                  "reviewed": 3
                 }
               ],
-              "scope": "Conclusão da revisão estática do microlote, sem execução funcional."
+              "scope": "Revisão estática, sem execução funcional."
             }
           },
           {
@@ -18547,33 +18557,33 @@
       ],
       "control_review": {
         "reviewed_this_execution": 4,
-        "reviewed_total": 86,
-        "pending": 54,
+        "reviewed_total": 90,
+        "pending": 50,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/tools/bench.py",
-            "3994391221fa56c7b3a35533f39e2236f2066808",
-            "REUSE",
-            "Seis grupos, 346 IDs únicos, escape de payload e hash CSP; não comprova execução desktop."
-          ],
-          [
-            "efx-audit-catalog/tools/matrix.py",
-            "35a9ab5c867b3f9b831655445942d07787055c7d",
+            "efx-audit-catalog/gestao/validar.py",
+            "b4a3c0896866966335fc85fd28135e4ac40864a8",
             "EXTEND",
-            "Gera definições G3/G4; sobrescreve arquivos de definição, requer diff e proteção de observações."
+            "Valida 12 entregas, pesos, 146 documentos, 54 casos G2, 146 por G3/G4, evidências e gates sequenciais; reconciliar regras comuns com tools/atividades.py e evidence.py."
           ],
           [
-            "efx-audit-catalog/tools/build.py",
-            "012c96cffca1115091524dc3babbd2cb95ff9837",
+            "efx-audit-catalog/gestao/registros/gates.json",
+            "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
             "REUSE",
-            "Build offline, 38 exemplos, fontes permitidas, CSP e orçamento de 400000 bytes."
+            "Quatro gates pendentes, aprovação e evidência nulas; preservar HOLD humano e impedir publicação."
           ],
           [
-            "efx-audit-catalog/tools/atividades.py",
-            "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
-            "EXTEND",
-            "Pesos, ciclos, escopo, evidências e restrições IA; reconciliar estados e política de aprovador distinto sem relaxar homologação."
+            "efx-audit-catalog/gestao/registros/ensaios.json",
+            "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+            "REUSE",
+            "Lista vazia na origem fixada; preservar ausência de resultados, validar contrato pelo consumidor."
+          ],
+          [
+            "efx-audit-catalog/gestao/registros/g2_fontes.json",
+            "341372504421d4e77680ebd7bc3f592191e016d0",
+            "REUSE",
+            "Duas referências Microsoft pt-BR/en-US, validação funcional pendente; não implica verificação externa atual."
           ]
         ],
         "microlotes": [
@@ -18586,9 +18596,19 @@
             "id": "ML-050-06",
             "status": "CONCLUIDO",
             "reviewed": 11
+          },
+          {
+            "id": "ML-050-09",
+            "status": "CONCLUIDO",
+            "reviewed": 1
+          },
+          {
+            "id": "ML-050-03",
+            "status": "PARCIAL",
+            "reviewed": 3
           }
         ],
-        "scope": "Conclusão da revisão estática do microlote, sem execução funcional."
+        "scope": "Revisão estática, sem execução funcional."
       }
     }
   }
