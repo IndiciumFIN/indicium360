@@ -201,6 +201,27 @@ def execute(source, output, target='claude/efx-m02'):
                       'actions': dict(sorted(Counter(r['action'] for r in plan['rows']).items())),
                       'apply_authorized': False})
     save('selective-plan-index.json', plans)
+    # Prioritize existing selective plans without changing their authorization.
+    history_by_branch = {row['branch']: row for row in history}
+    queue = []
+    for item in plans:
+        name = item['branch']
+        h = history_by_branch[name]
+        priority = 0 if name == 'claude/efx-m02' else 1 if name == 'auto/efx/governanca-register' else 2
+        queue.append({'branch':name,'priority':priority,'source_commit':item['source_commit'],
+                      'target_commit':item['target_commit'],'plan_file':item['file'],
+                      'plan_sha256':item['plan_sha256'],'actions':item['actions'],
+                      'unmatched_patch_count':len(h['patch_unmatched_candidates']),
+                      'unclassified_commit_count':len(h['unclassified_commits']),
+                      'disposition':'CANDIDATE_REVIEW_REQUIRED',
+                      'apply_authorized':False})
+    queue.sort(key=lambda row:(row['priority'],row['branch']))
+    if len(queue) != len(branches)-1 or len({row['branch'] for row in queue}) != len(queue):
+        raise ValueError('BRANCH_QUEUE_COVERAGE_MISMATCH')
+    save('prioritized-absorption-queue.json', {
+        'target_commit':base,'branch_count':len(branches),'queue':queue,
+        'batches':[queue[i:i+3] for i in range(0,len(queue),3)],
+        'canonical_mutation':False,'formal_closure':False})
     save('candidate-tree-index.json', staged)
     consolidated = consolidate_candidates(mirror, base, staged)
     save('consolidated-tree.json', consolidated)
