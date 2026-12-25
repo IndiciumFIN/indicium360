@@ -82,8 +82,8 @@ jobs:
           p = Path(os.environ["RUNNER_TEMP"]) / "audit-proof"
           m = json.loads((p / "audit-manifest.json").read_text())
           raw = (p / "audit-preliminary.json").read_bytes()
-          expected = {"commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "kind": "PRELIMINARY_NOT_INDEPENDENT", "sha256": hashlib.sha256(raw).hexdigest()}
-          if m != expected or json.loads(raw).get("status") != "PASS_CANDIDATE_RECONCILIATION":
+          from validators.validate_registers import validate_preliminary_manifest
+          if not validate_preliminary_manifest(m, raw, os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]):
               raise SystemExit("Invalid preliminary audit evidence")
           print("PASS_PRELIMINARY_EVIDENCE; independent audit remains HOLD")
           PY
