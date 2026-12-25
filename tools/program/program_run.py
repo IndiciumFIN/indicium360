@@ -4,6 +4,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools' / 'm02'))
 from dependency_extraction import extract
 from format_validation import validate
@@ -277,6 +278,25 @@ def automation_inventory(root):
             'functional_coverage_inferred': False}
 
 
+def reconcile_controls(root, ledger):
+    """Reuse canonical guarded proposals; never infer approval or publish changes."""
+    from tools.execution.orchestrator import (
+        reconciliation_diagnostics, register_candidates,
+        materialize_candidate_batch, stage_candidate_batch)
+    plans = [entry['completion_plan'] for entry in ledger['entries']
+             if entry.get('completion_plan', {}).get('items')]
+    if not plans:
+        raise ValueError('MISSING_ACTIVE_PLAN')
+    plan = plans[-1]
+    diagnostics = reconciliation_diagnostics(ledger, plan)
+    proposals = register_candidates(root, ledger, plan, diagnostics)
+    batch = materialize_candidate_batch(root, proposals)
+    staged = stage_candidate_batch(root, batch)
+    return {'diagnostics': diagnostics, 'proposals': proposals,
+            'staging': staged, 'publication': 'DISABLED',
+            'approval_inferred': False}
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
@@ -294,6 +314,7 @@ def execute(m02, output):
         (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
     save('automation-inventory.json', automation_inventory(ROOT))
+    save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     modules = {}
     matrix, modules['M01'] = m01_requirements(ROOT, ledger)
     save('m01-requirements.json', matrix)
