@@ -1,5 +1,5 @@
 {
-  "version": "0.132.0",
+  "version": "0.133.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11434,7 +11434,7 @@
           {
             "id": "EXEC-000089",
             "activity": "Validar restauração Git e namespace dos diretórios sem duplicar controles",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "dependencies": [
               "EXEC-000069"
             ],
@@ -11523,6 +11523,19 @@
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            },
+            "implementation_checkpoint": {
+              "restore_candidate": {
+                "commit": "291bfca426e7fabdfc4cb2b52a048619d0b25bf4",
+                "runs": [
+                  {
+                    "id": 51725180899,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ],
+                "scope": "Isolated Git archive restoration; RPO and formal recovery validation pending"
+              }
             }
           },
           {
