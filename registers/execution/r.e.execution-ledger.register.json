@@ -1,5 +1,5 @@
 {
-  "version": "0.52.0",
+  "version": "0.53.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1821,7 +1821,7 @@
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
         "execution_id": "EXEC-000050",
-        "run_id": 51704489936,
+        "run_id": 51704610240,
         "conclusion": "success"
       },
       "completion_plan": {
@@ -1887,67 +1887,55 @@
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
             "status": "PARCIAL",
             "evidence": {
-              "reviewed_this_execution": 9,
-              "reviewed_total": 37,
-              "pending": 103,
+              "reviewed_this_execution": 7,
+              "reviewed_total": 44,
+              "pending": 96,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  ".github/workflows/pilot-candidate.yml",
-                  "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
+                  "efx-audit-catalog/.gitattributes",
+                  "b890a7f6ac534d87773281ef15f38a83f324f3ac",
                   "REUSE",
-                  "Orquestra validação, testes, inventário e mapeamento; versão histórica, não workflow atual."
+                  "Normalização LF do catálogo Python."
                 ],
                 [
-                  "audit/au.r.reconciliation-audit.report.json",
-                  "f50f63df2605d504708a1d229a3dae39ec97b9c7",
-                  "REUSE",
-                  "Evidência de dez verificações e quatro achados abertos; não é validador executável."
+                  "efx-audit-catalog/.github/CODEOWNERS",
+                  "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+                  "EXTEND",
+                  "Somente comentários; não comprova proprietários ativos."
                 ],
                 [
-                  "registers/r.r.register-reconciliation.register.json",
-                  "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+                  "efx-audit-catalog/.github/ISSUE_TEMPLATE/atividade.yml",
+                  "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
                   "REUSE",
-                  "Registro de vigência e versões históricas; atualizar censo e validação, sem duplicar."
+                  "ID, critério, executor e evidência obrigatórios."
                 ],
                 [
-                  "tests/test_checkpoint_resume.py",
-                  "de1a4089b78c6b49d1204af361b94e979893d3fa",
+                  "efx-audit-catalog/.github/pull_request_template.md",
+                  "20782f63bd7c86fe89b205e1822e385b73512b7e",
                   "REUSE",
-                  "Sete testes de retomada, alteração de identidade/dependência, evidência e imutabilidade."
+                  "Escopo, evidência e declaração IA."
                 ],
                 [
-                  "tests/test_dependency_fingerprints.py",
-                  "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+                  "efx-audit-catalog/.gitignore",
+                  "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
                   "REUSE",
-                  "Cinco testes de determinismo, alteração, domínio e entradas inválidas."
+                  "Exclusão de ambiente e derivados; não substitui scanner de segredos."
                 ],
                 [
-                  "tests/test_inventory_checkpoints.py",
-                  "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
-                  "REUSE",
-                  "Cinco testes de determinismo, ausência, duplicidade, blob e documento alterado."
+                  "efx-audit-catalog/AGENTS.md",
+                  "d609a7f1be06f72c3663ed3949c636252ac90dd9",
+                  "EXTEND",
+                  "Regras de escopo e evidência; conflito de revisor distinto com mantenedor único requer decisão formal, sem dispensar homologação."
                 ],
                 [
-                  "tests/test_lab_activity_mapping.py",
-                  "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+                  "efx-audit-catalog/CLAUDE.md",
+                  "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
                   "REUSE",
-                  "Cinco testes de identidade, relação inversa, aprovação e origem."
-                ],
-                [
-                  "tests/test_register_versions.py",
-                  "33494941c6fa7b714980984fd5bf177690ae1538",
-                  "REUSE",
-                  "Seis testes de ordenação, ausência, ambiguidade e precedência canônica."
-                ],
-                [
-                  "tests/test_registers.py",
-                  "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
-                  "REUSE",
-                  "Onze testes de inventário, identidade, cardinalidade, estados e aprovação."
+                  "Remissão a AGENTS.md, sem regra duplicada."
                 ]
               ],
-              "scope": "Conteúdo da origem LAB fixada; testes identificados, não executados nesta revisão."
+              "scope": "Origem fixada; decisões candidatas, sem alteração de políticas."
             }
           },
           {
@@ -2014,71 +2002,59 @@
         "remaining": 13
       },
       "control_review": {
-        "reviewed_this_execution": 9,
-        "reviewed_total": 37,
-        "pending": 103,
+        "reviewed_this_execution": 7,
+        "reviewed_total": 44,
+        "pending": 96,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            ".github/workflows/pilot-candidate.yml",
-            "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
+            "efx-audit-catalog/.gitattributes",
+            "b890a7f6ac534d87773281ef15f38a83f324f3ac",
             "REUSE",
-            "Orquestra validação, testes, inventário e mapeamento; versão histórica, não workflow atual."
+            "Normalização LF do catálogo Python."
           ],
           [
-            "audit/au.r.reconciliation-audit.report.json",
-            "f50f63df2605d504708a1d229a3dae39ec97b9c7",
-            "REUSE",
-            "Evidência de dez verificações e quatro achados abertos; não é validador executável."
+            "efx-audit-catalog/.github/CODEOWNERS",
+            "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+            "EXTEND",
+            "Somente comentários; não comprova proprietários ativos."
           ],
           [
-            "registers/r.r.register-reconciliation.register.json",
-            "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+            "efx-audit-catalog/.github/ISSUE_TEMPLATE/atividade.yml",
+            "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
             "REUSE",
-            "Registro de vigência e versões históricas; atualizar censo e validação, sem duplicar."
+            "ID, critério, executor e evidência obrigatórios."
           ],
           [
-            "tests/test_checkpoint_resume.py",
-            "de1a4089b78c6b49d1204af361b94e979893d3fa",
+            "efx-audit-catalog/.github/pull_request_template.md",
+            "20782f63bd7c86fe89b205e1822e385b73512b7e",
             "REUSE",
-            "Sete testes de retomada, alteração de identidade/dependência, evidência e imutabilidade."
+            "Escopo, evidência e declaração IA."
           ],
           [
-            "tests/test_dependency_fingerprints.py",
-            "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+            "efx-audit-catalog/.gitignore",
+            "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
             "REUSE",
-            "Cinco testes de determinismo, alteração, domínio e entradas inválidas."
+            "Exclusão de ambiente e derivados; não substitui scanner de segredos."
           ],
           [
-            "tests/test_inventory_checkpoints.py",
-            "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
-            "REUSE",
-            "Cinco testes de determinismo, ausência, duplicidade, blob e documento alterado."
+            "efx-audit-catalog/AGENTS.md",
+            "d609a7f1be06f72c3663ed3949c636252ac90dd9",
+            "EXTEND",
+            "Regras de escopo e evidência; conflito de revisor distinto com mantenedor único requer decisão formal, sem dispensar homologação."
           ],
           [
-            "tests/test_lab_activity_mapping.py",
-            "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+            "efx-audit-catalog/CLAUDE.md",
+            "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
             "REUSE",
-            "Cinco testes de identidade, relação inversa, aprovação e origem."
-          ],
-          [
-            "tests/test_register_versions.py",
-            "33494941c6fa7b714980984fd5bf177690ae1538",
-            "REUSE",
-            "Seis testes de ordenação, ausência, ambiguidade e precedência canônica."
-          ],
-          [
-            "tests/test_registers.py",
-            "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
-            "REUSE",
-            "Onze testes de inventário, identidade, cardinalidade, estados e aprovação."
+            "Remissão a AGENTS.md, sem regra duplicada."
           ]
         ],
-        "scope": "Conteúdo da origem LAB fixada; testes identificados, não executados nesta revisão."
+        "scope": "Origem fixada; decisões candidatas, sem alteração de políticas."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar EXEC-000050: revisar 103 candidatos MAIN_BASELINE e testar sobreposições.",
-      "reconciliation_commit": "d2dd77111f3693ad2758a4ac303374d8795039fe"
+      "next_action": "Continuar EXEC-000050: revisar 96 candidatos restantes e quatro sobreposições.",
+      "reconciliation_commit": "e280a4c7789dab4701f05b47ba80fc71e3d93aa8"
     }
   ]
 }
