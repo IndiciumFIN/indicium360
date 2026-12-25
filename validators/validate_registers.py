@@ -70,7 +70,27 @@ def validate(inventory, status, pilots):
     return sorted(errors)
 
 
-def validate_execution_closure(ledger):
+
+def validate_evidence_reference(reference, root):
+    """Verify repository-local file content against an explicit SHA-256 digest."""
+    import hashlib
+    import re
+    if not isinstance(reference, str):
+        return False
+    match = re.fullmatch(r"file:([^#]+)#sha256:([0-9a-f]{64})", reference)
+    if not match:
+        return False
+    relative, digest = match.groups()
+    try:
+        base = root.resolve()
+        candidate = (base / relative).resolve()
+        if Path(relative).is_absolute() or not candidate.is_relative_to(base) or not candidate.is_file():
+            return False
+        return hashlib.sha256(candidate.read_bytes()).hexdigest() == digest
+    except (OSError, ValueError):
+        return False
+
+def validate_execution_closure(ledger, root=None):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
     entries = ledger["entries"]
@@ -117,6 +137,10 @@ def validate_execution_closure(ledger):
                 errors.append("INVALID_CRITERION_STATUS:" + eid)
             if state == "APROVADO" and not (isinstance(c.get("evidence"), list) and c["evidence"] and all(isinstance(x, str) and x.strip() for x in c["evidence"])):
                 errors.append("MISSING_CRITERION_EVIDENCE:" + eid + ":" + c["id"])
+            if state == "APROVADO" and root is not None and not (
+                    isinstance(c.get("evidence"), list) and c["evidence"] and
+                    all(validate_evidence_reference(x, root) for x in c["evidence"])):
+                errors.append("UNVERIFIED_CRITERION_EVIDENCE:" + eid + ":" + c["id"])
             if state == "NAO_APLICAVEL" and not str(c.get("justification") or "").strip():
                 errors.append("MISSING_NA_JUSTIFICATION:" + eid + ":" + c["id"])
             if check.get("status") == "CONCLUIDO" and state not in {"APROVADO", "NAO_APLICAVEL"}:
@@ -132,7 +156,7 @@ def main():
     def load(path): return json.loads((root / path).read_text(encoding="utf-8"))
     try:
         errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
-        errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"))
+        errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"), root)
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
         errors = ["INVALID_REGISTER:"+str(exc)]
     print(json.dumps({"status":"FAIL" if errors else "PASS_CANDIDATE_RECONCILIATION","errors":errors,"approval":"NOT_INFERRED"}))
