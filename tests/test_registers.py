@@ -3,6 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from validators.validate_registers import validate
+from validators.register_versions import latest
 
 ROOT = Path(__file__).resolve().parents[1]
 def load(p):
@@ -11,8 +12,8 @@ def load(p):
 class RegisterTests(unittest.TestCase):
     def setUp(self):
         self.i = load("MAIN-INVENTORY.json")
-        self.s = load("registers/artifact-work-status.v0.3.0.json")
-        self.p = load("registers/pilot-registry.v0.1.0.json")
+        self.s = load(latest(ROOT, "artifact-work-status"))
+        self.p = load(latest(ROOT, "pilot-registry"))
     def check(self, prefix):
         self.assertTrue(any(e.startswith(prefix) for e in validate(self.i,self.s,self.p)))
     def test_baseline(self):
