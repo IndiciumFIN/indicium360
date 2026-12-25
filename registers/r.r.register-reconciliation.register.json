@@ -1,5 +1,5 @@
 {
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.114.0",
-    "ledger_commit": "76f37b4f7cf672661cb80750b9505ebf9b108636",
+    "ledger_version": "0.115.0",
+    "ledger_commit": "9fa9faa35d9b2d40ac5336aec834dea4394db2d8",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -432,9 +432,9 @@
       "ci": "PENDENTE_VERIFICACAO"
     },
     "status_counts": {
-      "PARCIAL": 8,
+      "PARCIAL": 9,
       "MERGED": 13,
-      "PLANEJADO": 22
+      "PLANEJADO": 29
     },
     "open_by_status": 30,
     "declared_remaining": 34,
@@ -453,6 +453,12 @@
       "subsequent_ci": "PENDING",
       "failure_diagnostics_fix": "37d59039a9cd626e28778dce7a4fdabccc6eba26"
     },
-    "fourth_round_ref": "document_review_queue.fourth_round"
+    "fourth_round_ref": "document_review_queue.fourth_round",
+    "audit_assessment": {
+      "findings": 36,
+      "verified_closed": 0,
+      "ref": "document_review_queue",
+      "exec090": "PARCIAL"
+    }
   }
 }
