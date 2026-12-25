@@ -62,3 +62,14 @@ class PlanTests(unittest.TestCase):
         candidate=stage_additions(self.p,self.plan(),self.target,self.source)
         with self.assertRaisesRegex(ValueError,'UNDECLARED_ADDITIONS'):
             consolidate_candidates(self.p,self.target,[dict(candidate,branch='a',additions=[])])
+
+    def test_candidate_tree_identity_reconciliation(self):
+        from consolidation_ci import tree_identities
+        from disposition import files
+        candidate=stage_additions(self.p,self.plan(),self.target,self.source)
+        observed=tree_identities(self.p,candidate['tree'])
+        expected={(path,row['sha']) for path,row in files(self.p,self.target).items()}
+        expected.add(('added',self.git('rev-parse',self.source+':added')))
+        self.assertEqual(observed,expected)
+        with self.assertRaisesRegex(ValueError,'NOT_COMMIT'):
+            files(self.p,candidate['tree'])
