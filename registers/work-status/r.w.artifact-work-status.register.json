@@ -1,5 +1,5 @@
 {
-  "version": "0.118.0",
+  "version": "0.119.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.116.0",
+  "previous_version": "0.118.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19561,6 +19561,22 @@
         "scope": "Dependency graph diagnostics; no scheduling or formal closure"
       }
     },
-    "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
+    "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger",
+    "m01_l09_i02": {
+      "execution_ref": "EXEC-000048",
+      "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
+      "ledger_version": "0.160.0",
+      "ledger_commit": "0d79600076446e8c09360884bf749d6b8d55633a",
+      "status": "PENDENTE_CI_E_RECONCILIACAO",
+      "validator_ref": "validators/validate_registers.py",
+      "validator_commit": "c8aff61b7b177f7af93970c4b38e8b797068be8a",
+      "test_ref": "tests/test_approval_localization.py",
+      "test_commit": "0f9e450987f1480ff433fcce2b73369c4d8bcc82",
+      "new_regression_scenarios": 17,
+      "confirmed_new_scenarios": 0,
+      "control_reuse": "EXTEND_EXISTING",
+      "source_artifact_stage_changes": 0,
+      "qualification": "Checkpoint reconciliation only; no technical completion or human approval inferred."
+    }
   }
 }
