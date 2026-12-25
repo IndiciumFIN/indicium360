@@ -1,5 +1,5 @@
 {
-  "version": "0.91.0",
+  "version": "0.92.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6780,8 +6780,9 @@
                   "tests_passed": 76,
                   "tests_failed": 2,
                   "fix_commit": "4d3d774a3675bd13d242db73ddfaeafe5b7fd71f",
-                  "verification": "PENDING_CI",
-                  "closure": "HOLD_CI_E_AUDITORIA"
+                  "verification": "PASS_CANDIDATE",
+                  "closure": "HOLD_CI_E_AUDITORIA",
+                  "verified_run": 51712557135
                 }
               }
             ]
@@ -6789,7 +6790,7 @@
           {
             "id": "EXEC-000051",
             "activity": "Consolidar dicionário, contratos e consumidores de estados",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Identidade, contratos, cardinalidades e namespaces",
@@ -6882,6 +6883,50 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "parallel_checkpoint": {
+              "execution_id": "EXEC-000051",
+              "status": "PARCIAL",
+              "activity": "Inventory existing contracts and metamodel",
+              "evidence": [
+                "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+                "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+                "efx/products/python/finance_python_command.schema.json",
+                "efx-audit-catalog/products/python/finance_python_command.schema.json"
+              ],
+              "next": "Compare contract semantics, dictionary coverage and existing validators against pinned source",
+              "limitations": "Path discovery only; no semantic approval"
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000051-A01",
+                "status": "PARCIAL",
+                "activity": "Inventory existing contracts and metamodel",
+                "evidence": [
+                  "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+                  "efx/gestao/normalizacao/register/metamodel.v0.1.0.json",
+                  "efx/products/python/finance_python_command.schema.json",
+                  "efx-audit-catalog/products/python/finance_python_command.schema.json"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000051-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Compare contract semantics, dictionary coverage and existing validators against pinned source"
+                  }
+                ]
+              }
+            ],
+            "completion_review": {
+              "status": "NAO_CONCLUIDO",
+              "completed": [
+                "Inventory existing contracts and metamodel"
+              ],
+              "pending": [
+                "Compare contract semantics, dictionary coverage and existing validators against pinned source",
+                "Path discovery only; no semantic approval",
+                "Formal audit and closure"
+              ]
             }
           },
           {
@@ -7482,7 +7527,7 @@
           {
             "id": "EXEC-000057",
             "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Cobertura normativa e fontes",
@@ -7575,12 +7620,64 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "parallel_checkpoint": {
+              "execution_id": "EXEC-000057",
+              "status": "PARCIAL",
+              "activity": "Inventory existing source and evidence registers",
+              "evidence": [
+                "efx/gestao/registros/fontes.json",
+                "efx/gestao/registros/g2_fontes.json",
+                "efx/products/shortcuts/sources.json",
+                "efx/products/shortcuts/evidence.json",
+                "efx-audit-catalog/gestao/registros/fontes.json",
+                "efx-audit-catalog/gestao/registros/g2_fontes.json",
+                "efx-audit-catalog/products/shortcuts/sources.json",
+                "efx-audit-catalog/products/shortcuts/evidence.json"
+              ],
+              "next": "Reconcile official source URLs, licensing, applicability and duplicate source records",
+              "limitations": "No external source or licensing verification yet"
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000057-A01",
+                "status": "PARCIAL",
+                "activity": "Inventory existing source and evidence registers",
+                "evidence": [
+                  "efx/gestao/registros/fontes.json",
+                  "efx/gestao/registros/g2_fontes.json",
+                  "efx/products/shortcuts/sources.json",
+                  "efx/products/shortcuts/evidence.json",
+                  "efx-audit-catalog/gestao/registros/fontes.json",
+                  "efx-audit-catalog/gestao/registros/g2_fontes.json",
+                  "efx-audit-catalog/products/shortcuts/sources.json",
+                  "efx-audit-catalog/products/shortcuts/evidence.json"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000057-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Reconcile official source URLs, licensing, applicability and duplicate source records"
+                  }
+                ]
+              }
+            ],
+            "completion_review": {
+              "status": "NAO_CONCLUIDO",
+              "completed": [
+                "Inventory existing source and evidence registers"
+              ],
+              "pending": [
+                "Reconcile official source URLs, licensing, applicability and duplicate source records",
+                "No external source or licensing verification yet",
+                "Formal audit and closure"
+              ]
             }
           },
           {
             "id": "EXEC-000058",
             "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Segregação CE/EFX, colisões de nomes, hashes, dependências e links",
@@ -7673,6 +7770,49 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+            },
+            "parallel_checkpoint": {
+              "execution_id": "EXEC-000058",
+              "status": "PARCIAL",
+              "activity": "Audit case-insensitive path identity",
+              "evidence": [
+                "teste/Index.html",
+                "teste/index.html"
+              ],
+              "total": 507,
+              "unique_exact": 507,
+              "unique_casefold": 506,
+              "next": "Compare source blobs and references; resolve collision without data loss",
+              "limitations": "No file renamed or deleted"
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000058-A01",
+                "status": "PARCIAL",
+                "activity": "Audit case-insensitive path identity",
+                "evidence": [
+                  "teste/Index.html",
+                  "teste/index.html"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000058-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Compare source blobs and references; resolve collision without data loss"
+                  }
+                ]
+              }
+            ],
+            "completion_review": {
+              "status": "NAO_CONCLUIDO",
+              "completed": [
+                "Audit case-insensitive path identity"
+              ],
+              "pending": [
+                "Compare source blobs and references; resolve collision without data loss",
+                "No file renamed or deleted",
+                "Formal audit and closure"
+              ]
             }
           },
           {
