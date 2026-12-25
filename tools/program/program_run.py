@@ -36,10 +36,15 @@ def load(path):
 def rows_by_id(ledger):
     """Canonical entry per EXEC, plus the latest active-plan item when present."""
     direct = {e['id']: e for e in ledger['entries']}
-    planned = {}
-    for entry in ledger['entries']:
-        for item in entry.get('completion_plan', {}).get('items', []):
-            planned[item['id']] = item
+    if len(direct) != len(ledger['entries']):
+        raise ValueError('Duplicate direct execution IDs')
+    plans = [entry['completion_plan'] for entry in ledger['entries'] if 'completion_plan' in entry]
+    if not plans or not plans[-1].get('items'):
+        raise ValueError('Missing active execution plan')
+    items = plans[-1]['items']
+    planned = {item['id']: item for item in items}
+    if len(planned) != len(items):
+        raise ValueError('Duplicate active execution IDs')
     return direct, planned
 
 
@@ -135,7 +140,7 @@ def m06_functional(main_tree):
     runs = [run_module(['-m', 'unittest', 'discover', '-s', 'tests'], ROOT),
             run_module(['-m', 'unittest', 'discover', '-s', 'tools/m02'], ROOT),
             run_module(['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'normalizacao_*.py'], main_tree / 'efx')]
-    failed = any(r['returncode'] for r in runs)
+    failed = any(r['returncode'] or not r['tests'] for r in runs)
     return result('FAIL' if failed else 'HOLD', {'runs': runs},
                   ['fornecer resultados esperados oficiais e tolerâncias', 'validação nativa em Excel'])
 
@@ -153,8 +158,8 @@ def m08_dossiers(output, direct, planned, ledger_version, commit):
     folder = output / 'dossiers'
     folder.mkdir()
     gaps = Counter()
-    for number in range(1, 98):
-        key = exec_id(number)
+    expected = sorted(set(direct) | set(planned))
+    for key in expected:
         entry, item = direct.get(key, {}), planned.get(key, {})
         check = entry.get('formal_closure_check') or item.get('formal_closure_check') or {}
         values = {
@@ -177,8 +182,8 @@ def m08_dossiers(output, direct, planned, ledger_version, commit):
                 value = 'NÃO REGISTRADO'
             lines += [f'## {field}', '', '```json', json.dumps(value, ensure_ascii=False, indent=1), '```', '']
         (folder / f'{key}.md').write_text('\n'.join(lines), encoding='utf-8')
-    absent = [exec_id(n) for n in range(1, 98) if exec_id(n) not in direct and exec_id(n) not in planned]
-    return result('HOLD', {'dossiers': 97, 'fields_not_recorded': dict(gaps), 'without_any_record': absent},
+    absent = [exec_id(n) for n in range(1, 1 + max(int(k.split('-')[-1]) for k in expected)) if exec_id(n) not in direct and exec_id(n) not in planned]
+    return result('HOLD', {'dossiers': len(expected), 'fields_not_recorded': dict(gaps), 'without_any_record': absent},
                   ['dossiês são candidatos; definitivos exigem critérios aprovados com evidência'])
 
 
