@@ -1,5 +1,5 @@
 {
-  "version": "0.58.0",
+  "version": "0.59.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1495,6 +1495,32 @@
         "Unit tests not yet homologated; negative end-to-end workflow tests pending",
         "Manifest integrity does not authenticate independent auditor",
         "Semantic audit and required branch checks pending"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "decision": "EXTEND",
+      "status": "HOLD",
+      "verified_run": 51711205840,
+      "verified_jobs": [
+        159855558578,
+        159855635869,
+        159855832051
+      ],
+      "tests_passed": 74,
+      "verification": "PASS_CANDIDATE",
+      "limitations": [
+        "Available GitHub connector does not expose branch protection, ruleset or environment configuration actions",
+        "No authenticated independent auditor runtime established",
+        "Negative end-to-end tests pending"
+      ],
+      "acceptance": [
+        "Auditor runs under separate authenticated principal with read-only repository access",
+        "Trusted verifier binds opinion to exact commit, CI run and attempt, contract version and criterion evidence",
+        "Executor cannot alter auditor identity or trust policy",
+        "Missing or invalid opinion blocks formal closure",
+        "Required checks and bypass policy verified independently"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
