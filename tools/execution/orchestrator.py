@@ -250,6 +250,18 @@ def functional_case_inventory():
         result[gate.upper()] = {"counts": dict(counts), "total": len(ids), "sha256": digest_bytes(raw), "path": path}
     return {"source_commit": source, "gates": result, "status": "INVENTORY_ONLY_NOT_CERTIFIED"}
 
+def candidate_activity_templates():
+    """Generate unfilled evidence templates from supplied 27-activity package."""
+    criteria = [["A-E04-02","11 riscos: decisão, parecer, responsável, evidência"],["A-E04-03","CTX-004: liberar ou descartar com justificativa"],["A-E04-04","G1: aprovação independente"],["A-E05-02","E01/E02: sistema, build, idioma, layout, arquivo sintético"],["A-E05-03","G2 E01: 27 casos"],["A-E05-04","G2 E02: 27 casos"],["A-E05-05","G2: 54 PASSOU e aprovação independente"],["A-E06-01","G3 E01: 73 casos"],["A-E06-02","G3 E02: 73 casos"],["A-E06-03","G3: 146 PASSOU e aprovação independente"],["A-E07-01","E03/E04: sistema, build, idioma, layout"],["A-E07-02","G4 E03: 73 casos"],["A-E07-03","G4 E04: 73 casos"],["A-E07-04","G4: exceções e decisão explícita"],["A-E08-02","Leitor de tela: fluxo, navegador, versão, falhas"],["A-E08-03","Contraste, zoom 200%, telas móveis e reteste"],["A-E08-04","Corrigir falhas reais e retestar; medir desempenho"],["A-E10-01","Privacidade: decisão sobre buscas sem resultado"],["A-E10-02","Versão, aprovador, canal, prazo, responsável incidentes"],["A-E10-03","Restaurar revisão aprovada, medir RTO/RPO"],["A-E10-04","Matriz derivada dos registros aprovados"],["A-E10-05","Pré-voo release.py e decisão humana"],["A-E11-01","Demanda e direitos por coleção"],["A-E11-02","FX01 FX02 PQ01 PQ02 no Excel real"],["A-E12-02","38 itens REVIEWED por revisor distinto"],["A-E12-03","38 exemplos Windows versus Linux"],["A-E12-04","Fonte única SMART/EFX/FAMILIAR e FINANCE_EXTENSION"]]
+    if len(criteria) != 27 or len({row[0] for row in criteria}) != 27:
+        raise ValueError("Candidate activity identity mismatch")
+    return {"source": "EFX_Candidato_27_Atividades_v0.1.0.zip",
+            "status": "TEMPLATES_ONLY_NOT_EVIDENCE",
+            "templates": [{"activity_id": aid, "criterion": criterion,
+                           "status": "PENDING", "executor": None, "reviewer": None,
+                           "decision": None, "evidence": [], "notes": None}
+                          for aid, criterion in criteria]}
+
 def candidate_projections():
     """Validate supplied projection contract against the pinned source."""
     import importlib.util
@@ -461,7 +473,7 @@ def run_checks():
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
     try:
-        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory(),"compatibility":candidate_compatibility(),"projections":candidate_projections()})
+        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory(),"compatibility":candidate_compatibility(),"projections":candidate_projections(),"activity_templates":candidate_activity_templates()})
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
     try:
