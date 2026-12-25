@@ -22,10 +22,27 @@ jobs:
       - name: Validar metamodelo da origem fixada
         run: python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_metamodel.py"
       - run: python -m unittest discover -s tests -v
+  auditoria_preliminar:
+    name: Auditoria preliminar automatizada (não independente)
+    needs: artefatos
+    runs-on: ubuntu-latest
+    outputs:
+      audited_sha: ${{ steps.identity.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar identidade e controles existentes
+        id: identity
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m validators.validate_registers
+          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "HOLD: agente auditor autenticado ainda não implantado"
   registros:
     name: Integridade dos Registros (candidata)
-    needs: artefatos
-    if: ${{ always() }}
+    needs: [artefatos, auditoria_preliminar]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +51,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Conferir identidade do estágio preliminar
+        env:
+          AUDITED_SHA: ${{ needs.auditoria_preliminar.outputs.audited_sha }}
+        run: test "$AUDITED_SHA" = "$GITHUB_SHA"
       - run: python -m validators.validate_registers
       - name: Validar transições históricas
         env:
