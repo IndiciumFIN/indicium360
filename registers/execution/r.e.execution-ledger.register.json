@@ -1,5 +1,5 @@
 {
-  "version": "0.37.0",
+  "version": "0.38.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -466,6 +466,27 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles."
+    },
+    {
+      "id": "EXEC-000038",
+      "activity": "Restrições contextuais candidatas por etapa e reconciliação da CI",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "f9d0299effea7d451a10d9d3e1988a9146baa407",
+      "assessment_commit": "8b8352f090a3435ab09dae4f958d6dc69eb74d43",
+      "prior_ci": {
+        "execution_id": "EXEC-000037",
+        "run_id": 51701998345,
+        "conclusion": "success"
+      },
+      "contextual_domain": {
+        "decision": "EXTEND",
+        "validator_commit": "332ac4ee416cdb8d29b28b06b2075b8c45bb5a51",
+        "test_commit": "8afc2d0b8d8e4326f15624204b296f8e0e686c07",
+        "scope": "Oito etapas reconhecidas; inventário e aprovação humana restritos; seis etapas mantêm vocabulário global provisório.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas."
     }
   ]
 }
