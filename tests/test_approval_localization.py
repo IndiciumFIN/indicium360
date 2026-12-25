@@ -55,3 +55,13 @@ class ApprovalLocalizationTests(unittest.TestCase):
                 self.assertIn("PARCIAL", STAGE_ALLOWED[stage])
         self.assertIn("CANDIDATO", STAGE_ALLOWED["normative_mapping"])
         self.assertEqual(len(STAGE_ALLOWED), 8)
+
+    def test_completion_transition(self):
+        from validators.validate_registers import validate_transitions
+        def snapshot(value, blob="blob"):
+            return {"artifacts":[{"path":"a","blob_sha":blob,"stages":{"inventory":value}}]}
+        for value in ("DONE","CONCLUIDO"):
+            self.assertEqual(validate_transitions(snapshot("DONE"),snapshot(value)),[])
+        for value in ("PENDENTE","PARCIAL","CANDIDATO"):
+            self.assertIn("COMPLETION_REGRESSION:a:inventory",validate_transitions(snapshot("DONE"),snapshot(value)))
+        self.assertEqual(validate_transitions(snapshot("DONE"),snapshot("PENDENTE","new")),[])
