@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.8.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,7 +1042,19 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Localizar dicionário canônico existente e reconciliar consumidores antes de alterar códigos.",
-    "approval": "PENDING"
+    "next_action": "Inspecionar árvore atual e contratos antes de criar ou alterar domínio.",
+    "approval": "PENDING",
+    "prior_ci": {
+      "run_id": 51701139802,
+      "job_id": 159822571724,
+      "conclusion": "success"
+    },
+    "dictionary_discovery": {
+      "scope": "MAIN-INVENTORY.json (inventário de origem, não árvore atual da branch)",
+      "matching_paths": [
+        "efx/gestao/normalizacao/register/work-status.v0.1.0.json"
+      ],
+      "conclusion": "Busca nominal parcial; ausência de dicionário não comprovada."
+    }
   }
 }
