@@ -75,6 +75,22 @@ def kernel_contract(root):
             'semantic_qualification':False,'required_execution':'FULL','skip_authorized':False}
 
 
+def evidence_cache_candidate(contract, impact):
+    """Compute a cache identity only; never restore unqualified evidence."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from validators.dependency_fingerprints import fingerprint, digest_bytes
+    if contract.get('status') != 'CANDIDATE' or not impact.get('head'):
+        return {'status':'HOLD_MISSING_IDENTITY','restore_authorized':False}
+    inputs={'kernel':contract['fingerprint'],
+            'commit':digest_bytes(impact['head'].encode()),
+            'plan':digest_bytes(json.dumps(impact['execution_plan'],sort_keys=True).encode())}
+    return {'status':'KEY_CANDIDATE','key':fingerprint('ci-evidence-cache',inputs),
+            'restore_authorized':False,'required_execution':'FULL',
+            'qualification_required':['authenticated_provenance','complete_dependency_manifest',
+                                      'environment_identity','successful_gate_evidence','equivalence_certification']}
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('base')
@@ -84,4 +100,5 @@ if __name__=='__main__':
     impact = plan(args.base,args.head)
     impact['execution_plan'] = execution_plan(impact)
     impact['kernel_contract'] = kernel_contract(Path(__file__).resolve().parents[2])
+    impact['evidence_cache'] = evidence_cache_candidate(impact['kernel_contract'],impact)
     Path(args.output).write_text(json.dumps(impact,indent=2)+'\n')
