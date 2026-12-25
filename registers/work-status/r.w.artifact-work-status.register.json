@@ -1,5 +1,5 @@
 {
-  "version": "0.48.0",
+  "version": "0.49.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.47.0",
+  "previous_version": "0.48.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,20 +17906,26 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000046",
+      "execution_id": "EXEC-000047",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "b62f1e8227933624651ad6d54a7e284a77f82dd1",
+      "assessment_commit": "6b33a5b37a416972864a198dc4877f1712059b32",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo.",
+      "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000045",
-        "run_id": 51703306206,
-        "conclusion": "success"
+        "execution_id": "EXEC-000046",
+        "run_id": 51703508968,
+        "conclusion": "success",
+        "jobs": [
+          159830303326,
+          159830386179
+        ],
+        "metamodel_step": 5,
+        "scope": "Contratos de primeiro nível da origem fixada"
       },
       "historical_status_evidence": {
         "source": "efx/gestao/normalizacao/register/work-status.v0.1.0.json",
@@ -18042,7 +18048,18 @@
           {
             "id": "EXEC-000047",
             "activity": "Confirmar CI do metamodelo e reconciliar falhas",
-            "status": "PLANEJADO"
+            "status": "CONCLUIDO",
+            "evidence": {
+              "execution_id": "EXEC-000046",
+              "run_id": 51703508968,
+              "conclusion": "success",
+              "jobs": [
+                159830303326,
+                159830386179
+              ],
+              "metamodel_step": 5,
+              "scope": "Contratos de primeiro nível da origem fixada"
+            }
           },
           {
             "id": "EXEC-000048",
@@ -18119,7 +18136,8 @@
             "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
             "status": "PLANEJADO"
           }
-        ]
+        ],
+        "remaining": 15
       }
     }
   }
