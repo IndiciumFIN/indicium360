@@ -178,7 +178,7 @@ jobs:
           path: ${{ runner.temp }}/writeback-evidence
       - name: Prepare atomic Git candidate without publication
         run: |
-          python3 - <<'PY'
+          python3 -B - <<'PY'
           import json, os, subprocess
           from pathlib import Path
           from tools.execution.orchestrator import (REGISTER_POINTERS, digest_bytes,
@@ -188,8 +188,13 @@ jobs:
           def git(*args):
               return subprocess.check_output(['git', *args], text=True).strip()
           report = json.loads((Path(os.environ['RUNNER_TEMP']) / 'writeback-evidence/program/automatic-reconciliation.json').read_text())
-          if git('rev-parse','HEAD') != os.environ['GITHUB_SHA'] or report['source_commit'] != os.environ['GITHUB_SHA'] or git('status','--porcelain'):
-              raise SystemExit('STALE_OR_DIRTY_CHECKOUT')
+          if git('rev-parse','HEAD') != os.environ['GITHUB_SHA']:
+              raise SystemExit('CHECKOUT_HEAD_MISMATCH')
+          if report['source_commit'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('REPORT_SOURCE_MISMATCH')
+          dirty = git('status','--porcelain')
+          if dirty:
+              raise SystemExit('DIRTY_CHECKOUT:\n' + dirty)
           ledger = json.loads((root / 'registers/execution/r.e.execution-ledger.register.json').read_text())
           plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
           proposals = register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan))
@@ -223,7 +228,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 - <<'PY'
+          python3 -B - <<'PY'
           import json, os, subprocess, hashlib, base64
           from pathlib import Path
           from tools.execution.orchestrator import REGISTER_POINTERS
