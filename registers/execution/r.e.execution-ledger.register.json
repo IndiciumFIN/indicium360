@@ -1,5 +1,5 @@
 {
-  "version": "0.130.0",
+  "version": "0.131.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9210,6 +9210,61 @@
                 "independent_audit": "HOLD",
                 "subsequent_ci": "PENDING",
                 "failure_diagnostics_fix": "37d59039a9cd626e28778dce7a4fdabccc6eba26"
+              },
+              "unified_automation_batch": {
+                "status": "PLANNED_NOT_EXECUTED",
+                "scope": [
+                  "EXEC-000067",
+                  "EXEC-000073",
+                  "EXEC-000075",
+                  "EXEC-000079",
+                  "EXEC-000080",
+                  "EXEC-000081",
+                  "EXEC-000082",
+                  "EXEC-000090",
+                  "EXEC-000091",
+                  "EXEC-000094",
+                  "EXEC-000095",
+                  "EXEC-000096",
+                  "EXEC-000097"
+                ],
+                "ordered_groups": [
+                  [
+                    "EXEC-000090",
+                    "EXEC-000094"
+                  ],
+                  [
+                    "EXEC-000073",
+                    "EXEC-000091"
+                  ],
+                  [
+                    "EXEC-000095",
+                    "EXEC-000067"
+                  ],
+                  [
+                    "EXEC-000079",
+                    "EXEC-000080",
+                    "EXEC-000096"
+                  ],
+                  [
+                    "EXEC-000081",
+                    "EXEC-000097",
+                    "EXEC-000082"
+                  ],
+                  [
+                    "EXEC-000075"
+                  ]
+                ],
+                "acceptance": [
+                  "CI evidence for each capability",
+                  "canonical register reconciliation",
+                  "checkpoint replay and invalidation",
+                  "authenticated pre/post publication audit",
+                  "no unsupported formal closure"
+                ],
+                "preserve_main": true,
+                "preserve_trust_policy": true,
+                "continue_unblocked": true
               }
             }
           },
