@@ -1,5 +1,5 @@
 {
-  "version": "0.82.0",
+  "version": "0.83.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6420,18 +6420,19 @@
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
-                    "planned": 7,
-                    "completed": 5,
+                    "planned": 8,
+                    "completed": 6,
                     "pending": 2,
                     "completed_items": [
-                      "Confirm three-job CI",
-                      "Implement evidence manifest",
-                      "Implement downstream digest verification",
+                      "Confirm artifact transfer CI",
+                      "Centralize manifest validation",
+                      "Reuse validator in CI-02",
+                      "Publish regression tests",
                       "Reconcile registers",
                       "Document closure decision"
                     ],
                     "pending_items": [
-                      "Confirm artifact transfer CI",
+                      "Confirm new CI",
                       "Authenticate independent auditor"
                     ],
                     "status": "NAO_CONCLUIDO"
@@ -6505,9 +6506,9 @@
                     "activity": "Implement auditor and CI-02 verification",
                     "target": "EXEC-000060",
                     "limitations": [
-                      "Artifact digest and run identity are not independent auditor authentication",
-                      "No semantic audit or branch protection verified",
-                      "Negative integration tests for tampered artifacts pending"
+                      "Unit tests not yet homologated; negative end-to-end workflow tests pending",
+                      "Manifest integrity does not authenticate independent auditor",
+                      "Semantic audit and required branch checks pending"
                     ]
                   },
                   {
@@ -6603,7 +6604,7 @@
                 },
                 "workflow_evidence_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51710879785,
+                  "verified_run": 51711028387,
                   "verified_jobs": [
                     159854503876,
                     159854597007,
@@ -6611,11 +6612,33 @@
                   ],
                   "tests_passed": 72,
                   "workflow_commit": "d24c112952dce503fdc47be191ba4eba9084602c",
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Artifact digest and run identity are not independent auditor authentication",
                     "No semantic audit or branch protection verified",
                     "Negative integration tests for tampered artifacts pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "manifest_regression_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51711028387,
+                  "verified_jobs": [
+                    159854988921,
+                    159855134040,
+                    159855218355
+                  ],
+                  "tests_passed": 72,
+                  "validator_commit": "cdf34e8e9c90ba4ffb1a55fd99ed4993fed41903",
+                  "workflow_commit": "17ffdf4601d785e370ef27a0151e9a8abc2e6d20",
+                  "test_commit": "54fa36d132b98f8f78fc160aaf42de8bd30648a1",
+                  "new_tests": 2,
+                  "total_closure_tests": 25,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Unit tests not yet homologated; negative end-to-end workflow tests pending",
+                    "Manifest integrity does not authenticate independent auditor",
+                    "Semantic audit and required branch checks pending"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
