@@ -1,5 +1,5 @@
 {
-  "version": "0.112.0",
+  "version": "0.113.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9195,6 +9195,21 @@
                 ],
                 "commit": "4c84b44be8a724ca14fa002081b2f8aee081a914",
                 "ci": "PENDENTE_VERIFICACAO"
+              },
+              "verified_ci": {
+                "run_id": 51718260975,
+                "commit": "0246b7cabddc8fa93e1c57b4c36240df3a3e0f85",
+                "jobs": [
+                  159878428225,
+                  159878428641,
+                  159878530035,
+                  159878603935
+                ],
+                "conclusion": "success",
+                "scope": "CANDIDATE_ONLY",
+                "independent_audit": "HOLD",
+                "subsequent_ci": "PENDING",
+                "failure_diagnostics_fix": "37d59039a9cd626e28778dce7a4fdabccc6eba26"
               }
             }
           },
