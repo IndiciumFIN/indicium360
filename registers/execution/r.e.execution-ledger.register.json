@@ -1,5 +1,5 @@
 {
-  "version": "0.156.0",
+  "version": "0.157.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8406,6 +8406,388 @@
                     ]
                   }
                 ]
+              },
+              "m01_g02_batch_reconciliation": {
+                "source_version": "0.156.0",
+                "work_status_gaps": [
+                  {
+                    "version": "0.31.0",
+                    "previous": "0.30.0",
+                    "commit": "2ced90f62d57f9fe98299bc39084b083cdcf2e3f",
+                    "blob": "76383c2b52fdaa0d719c5cd7e8eadca96d0f0948"
+                  },
+                  {
+                    "version": "0.51.0",
+                    "previous": "0.50.0",
+                    "commit": "92be4ebed06a7a7c61d00fb1f10caea6f1aad4df",
+                    "blob": "5df1fd6f67bb86b8eb20658951ab7ec865b86766"
+                  }
+                ],
+                "historical_ci": [
+                  {
+                    "id": 51701139802,
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 51701243607,
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 51704040274,
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 51704198761,
+                    "status": "completed",
+                    "conclusion": "success"
+                  },
+                  {
+                    "id": 51704489936,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ],
+                "candidate_ci": {
+                  "id": 51734027128,
+                  "status": "completed",
+                  "conclusion": "success"
+                },
+                "checks": [
+                  {
+                    "id": "EXEC-000001",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000002",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000003",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000004",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000005",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000006",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000007",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000008",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000009",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000012",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000013",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000014",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000015",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000016",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000017",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000018",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000019",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000020",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000021",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000022",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000023",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000024",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000025",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000026",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000027",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000028",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000029",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000036",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000037",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000038",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000039",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000040",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000041",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000042",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000043",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000044",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000045",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000046",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000047",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000048",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  },
+                  {
+                    "id": "EXEC-000049",
+                    "path_match": true,
+                    "blob_valid": true,
+                    "source_commit_valid": true,
+                    "source_relation": "NEXT_EXEC_COMMIT"
+                  }
+                ],
+                "qualification": "Path and recorded identity reconciliation only; full content semantics and job scope remain pending.",
+                "status": "PARTIAL"
               }
             }
           },
