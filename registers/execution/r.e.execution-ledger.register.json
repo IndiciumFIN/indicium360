@@ -1,5 +1,5 @@
 {
-  "version": "0.133.0",
+  "version": "0.134.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -12246,6 +12246,19 @@
                     "conclusion": "success"
                   }
                 ]
+              },
+              "candidate_regression": {
+                "commit": "3139e6f94b7b606aaa4601afe28f6c5a8f943a81",
+                "runs": [
+                  {
+                    "id": 51726123894,
+                    "status": "queued",
+                    "conclusion": null
+                  }
+                ],
+                "test_count": 12,
+                "scope": "Synthetic evidence integrity, review structure and restore input validation",
+                "qualification": "Not functional certification; workflow conclusion does not independently prove individual test outcomes"
               }
             }
           },
