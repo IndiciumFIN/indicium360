@@ -1,5 +1,5 @@
 {
-  "version": "0.109.0",
+  "version": "0.110.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.108.0",
+  "previous_version": "0.109.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19385,9 +19385,9 @@
     },
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
-      "version": "0.115.0",
-      "blob_sha": "629b8e96a373bddff12d27e1a11d199fa0c9ea35",
-      "commit": "9fa9faa35d9b2d40ac5336aec834dea4394db2d8",
+      "version": "0.116.0",
+      "blob_sha": "a01a71cd89677c1ddb7af66b149f9b292deed05d",
+      "commit": "1bb9dc1fdeef8b0dc37ea6a4134f4920e59688aa",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
         "EXEC-000047",
@@ -19443,9 +19443,9 @@
         "EXEC-000097"
       ],
       "status_counts": {
-        "PARCIAL": 9,
+        "PARCIAL": 10,
         "MERGED": 13,
-        "PLANEJADO": 29
+        "PLANEJADO": 28
       },
       "declared_remaining": 42,
       "remaining_reconciliation": "EXEC-000073",
@@ -19509,6 +19509,12 @@
         "verified_closed": 0,
         "ref": "document_review_queue",
         "exec090": "PARCIAL"
+      },
+      "automation_coverage_policy": {
+        "rule": "Every open execution must have an automation disposition; deterministic work uses existing kernel or tested handlers; semantic and external evidence work may require agent or human; publication remains gated.",
+        "assessment_ref": "EXEC-000094",
+        "unimplemented_handler_tracking": "orchestrator.open_without_diagnostic_handler",
+        "closure": "No untracked gap; reuse existing execution or create successor for distinct scope."
       }
     },
     "active_plan_history_policy": "completion_plan anterior preservado como checkpoint histórico; referência ativa no ledger"
