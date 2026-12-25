@@ -1,5 +1,5 @@
 {
-  "version": "0.58.0",
+  "version": "0.59.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1820,7 +1820,7 @@
       "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
-        "run_id": 51705725187,
+        "run_id": 51705951536,
         "status": "completed",
         "conclusion": "success"
       },
@@ -1887,40 +1887,34 @@
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
             "status": "PARCIAL",
             "evidence": {
-              "reviewed_this_execution": 6,
-              "reviewed_total": 78,
-              "pending": 62,
+              "reviewed_this_execution": 4,
+              "reviewed_total": 82,
+              "pending": 58,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "00.Template/assets/js/auditoria-calculo.js",
+                  "efx-audit-catalog/tools/catalog.py",
+                  "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
                   "EXTEND",
-                  "Registro local e exportação; campos sobrescrevem identidade gerada, HTML interpolado sem escape e dados pessoais exigem proteção e retenção."
+                  "Valida cardinalidades, referências, fontes e hashes de arquivo; parametrizar cardinalidades fixas por contrato versionado."
                 ],
                 [
-                  "00.Template/assets/js/floating-buttons-controller.js",
-                  "EXTEND",
-                  "Polling 100ms, teclado registrado antes da inicialização, falta verificar foco e movimento reduzido."
-                ],
-                [
-                  "00.Template/assets/js/sidebar-menu-controller.js",
-                  "EXTEND",
-                  "Estado local e aria-live; HTML interpolado, despacho global por data-action e ausência de atualização aria-expanded."
-                ],
-                [
-                  "efx-audit-catalog/tools/verify_session.py",
+                  "efx-audit-catalog/tools/evidence.py",
+                  "cd0851a1ce947281458fa8fdb76dc310638591f2",
                   "REUSE",
-                  "Valida sessão externa, identidade, duplicidade, ambiente, status, campos e anexos sem homologar."
+                  "Validação compartilhada de anexos externos, nomes, tamanho, symlinks e SHA256."
                 ],
                 [
-                  "efx-audit-catalog/tools/package_preview.py",
+                  "efx-audit-catalog/tools/check.py",
+                  "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
                   "REUSE",
-                  "ZIP determinístico, reconstrução, hashes e exclusão de observações privadas; depende de dist prévio."
+                  "Orquestra schema, build determinístico, testes e restauração; navegador opcional, sem autorização desktop."
                 ],
                 [
-                  "efx-audit-catalog/tools/release.py",
+                  "efx-audit-catalog/tools/session.py",
+                  "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
                   "REUSE",
-                  "Pré-validação de quatro gates, 346 casos, anexos externos e aceites E01–E10; não publica."
+                  "Gera roteiro JSONL por gate e ambiente, sem alterar repositório ou inferir aprovação."
                 ]
               ],
               "microlotes": [
@@ -1932,7 +1926,7 @@
                 {
                   "id": "ML-050-06",
                   "status": "PARCIAL",
-                  "reviewed": 3
+                  "reviewed": 7
                 }
               ],
               "scope": "Revisão estática paralela; sem execução funcional."
@@ -2002,40 +1996,34 @@
         "remaining": 13
       },
       "control_review": {
-        "reviewed_this_execution": 6,
-        "reviewed_total": 78,
-        "pending": 62,
+        "reviewed_this_execution": 4,
+        "reviewed_total": 82,
+        "pending": 58,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "00.Template/assets/js/auditoria-calculo.js",
+            "efx-audit-catalog/tools/catalog.py",
+            "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
             "EXTEND",
-            "Registro local e exportação; campos sobrescrevem identidade gerada, HTML interpolado sem escape e dados pessoais exigem proteção e retenção."
+            "Valida cardinalidades, referências, fontes e hashes de arquivo; parametrizar cardinalidades fixas por contrato versionado."
           ],
           [
-            "00.Template/assets/js/floating-buttons-controller.js",
-            "EXTEND",
-            "Polling 100ms, teclado registrado antes da inicialização, falta verificar foco e movimento reduzido."
-          ],
-          [
-            "00.Template/assets/js/sidebar-menu-controller.js",
-            "EXTEND",
-            "Estado local e aria-live; HTML interpolado, despacho global por data-action e ausência de atualização aria-expanded."
-          ],
-          [
-            "efx-audit-catalog/tools/verify_session.py",
+            "efx-audit-catalog/tools/evidence.py",
+            "cd0851a1ce947281458fa8fdb76dc310638591f2",
             "REUSE",
-            "Valida sessão externa, identidade, duplicidade, ambiente, status, campos e anexos sem homologar."
+            "Validação compartilhada de anexos externos, nomes, tamanho, symlinks e SHA256."
           ],
           [
-            "efx-audit-catalog/tools/package_preview.py",
+            "efx-audit-catalog/tools/check.py",
+            "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
             "REUSE",
-            "ZIP determinístico, reconstrução, hashes e exclusão de observações privadas; depende de dist prévio."
+            "Orquestra schema, build determinístico, testes e restauração; navegador opcional, sem autorização desktop."
           ],
           [
-            "efx-audit-catalog/tools/release.py",
+            "efx-audit-catalog/tools/session.py",
+            "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
             "REUSE",
-            "Pré-validação de quatro gates, 346 casos, anexos externos e aceites E01–E10; não publica."
+            "Gera roteiro JSONL por gate e ambiente, sem alterar repositório ou inferir aprovação."
           ]
         ],
         "microlotes": [
@@ -2047,14 +2035,14 @@
           {
             "id": "ML-050-06",
             "status": "PARCIAL",
-            "reviewed": 3
+            "reviewed": 7
           }
         ],
         "scope": "Revisão estática paralela; sem execução funcional."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar microlotes: 62 candidatos e quatro sobreposições.",
-      "reconciliation_commit": "c2d7f3cdd585dbc7e81469180165c343096c28cd"
+      "next_action": "Continuar microlotes: 58 candidatos e quatro sobreposições.",
+      "reconciliation_commit": "1c0bba556499cf4997a84e21e9ae8346fbe8b293"
     }
   ]
 }
