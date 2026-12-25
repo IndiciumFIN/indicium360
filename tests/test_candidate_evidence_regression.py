@@ -74,3 +74,48 @@ class CandidateEvidenceTests(unittest.TestCase):
     def test_restore_requires_full_commit(self):
         with self.assertRaisesRegex(ValueError, "FULL_COMMIT_REQUIRED"):
             candidate_restore_snapshot(self.root, "HEAD")
+
+
+class CandidateIntegrationTests(unittest.TestCase):
+    def test_templates_are_unique_and_unfilled(self):
+        from tools.execution.orchestrator import candidate_activity_templates
+        result = candidate_activity_templates()
+        rows = result["templates"]
+        self.assertEqual(len(rows), 27)
+        self.assertEqual(len({row["activity_id"] for row in rows}), 27)
+        self.assertEqual(result["status"], "TEMPLATES_ONLY_NOT_EVIDENCE")
+        for row in rows:
+            self.assertTrue(row["criterion"])
+            self.assertEqual(row["status"], "PENDING")
+            self.assertEqual(row["evidence"], [])
+            for key in ("executor", "reviewer", "decision"):
+                self.assertIsNone(row[key])
+
+    def test_compatibility_pending_gates_do_not_certify(self):
+        from unittest.mock import patch
+        import json
+        from tools.execution.orchestrator import candidate_compatibility
+        rows = [{"Gate": "G2", "Status": "PENDENTE", "Aprovação": None, "Evidência": None},
+                {"Gate": "G3", "Status": "APROVADO", "Aprovação": "review", "Evidência": None}]
+        with patch("tools.execution.orchestrator.subprocess.check_output",
+                   return_value=json.dumps(rows).encode()) as call:
+            result = candidate_compatibility()
+        self.assertEqual(result["rows"], [])
+        self.assertEqual(result["approved_gates"], [])
+        self.assertEqual(result["status"], "HOLD_NO_APPROVED_FUNCTIONAL_GATE")
+        self.assertEqual(call.call_count, 1)
+
+    def test_compatibility_duplicate_gate_rejected(self):
+        from unittest.mock import patch
+        from tools.execution.orchestrator import candidate_compatibility
+        with patch("tools.execution.orchestrator.subprocess.check_output",
+                   return_value=b'[{"Gate":"G2"},{"Gate":"G2"}]'):
+            with self.assertRaisesRegex(ValueError, "Duplicate gate"):
+                candidate_compatibility()
+
+    def test_projection_contract_on_pinned_source(self):
+        from tools.execution.orchestrator import candidate_projections
+        result = candidate_projections()
+        self.assertEqual(result["core"], 38)
+        self.assertEqual(result["modes"], 3)
+        self.assertEqual(result["status"], "CANDIDATE_CHECK_PASS_NOT_CERTIFIED")
