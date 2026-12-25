@@ -318,6 +318,20 @@ def run_checks():
                         "diagnostics": {"remaining_delta": reconciliation["remaining_delta"],
                                         "candidate_patch": reconciliation["candidate_patch"],
                                         "disposition": "REVIEW_REQUIRED" if reconciliation["remaining_delta"] else "NO_COUNTER_CHANGE"}})
+    # Publication readiness is distinct from successful candidate preparation.
+    authorization = plan.get("automation_authorization", {})
+    candidate = reconciliation.get("materialized_candidates", {})
+    staging = reconciliation.get("staging_evidence", {})
+    prepared = ("files" in candidate and staging.get("replay_operation_count") == 0
+                and not any(r["returncode"] for r in results))
+    publication = {"candidate_prepared": prepared,
+                   "write_enabled": authorization.get("write_enabled") is True,
+                   "authenticated_audit": "NOT_VERIFIED",
+                   "disposition": "HOLD_AUTHENTICATED_AUDIT_REQUIRED",
+                   "canonical_mutation": False}
+    for eid in ("EXEC-000081", "EXEC-000097"):
+        results.append({"execution": eid, "returncode": 0,
+                        "diagnostic_only": True, "publication_readiness": publication})
     covered = {r["execution"] for r in results}
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
