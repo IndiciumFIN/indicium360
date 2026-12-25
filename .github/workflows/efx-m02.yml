@@ -167,7 +167,7 @@ jobs:
     if: github.ref == 'refs/heads/claude/efx-m02'
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -218,7 +218,46 @@ jobs:
           print('Candidate Git tree:', tree, 'files:', len(paths))
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
           PY
+      - name: Publish deterministic register transaction
+        if: success() && vars.EFX_AUTOMATIC_WRITEBACK == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, hashlib, base64
+          from pathlib import Path
+          from tools.execution.orchestrator import REGISTER_POINTERS
+          proof_path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
+          proof = json.loads(proof_path.read_text())
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True).strip()
+          ref = 'refs/heads/claude/efx-m02'
+          if os.environ['GITHUB_REF'] != ref or proof['source_commit'] != git('rev-parse','HEAD') or proof['source_commit'] != os.environ['GITHUB_SHA']:
+              raise SystemExit('INVALID_PUBLICATION_IDENTITY')
+          paths = {i['path'] for i in proof['files']}
+          if not paths <= set(dict(REGISTER_POINTERS)) or paths != set(git('diff','--cached','--name-only').splitlines()) or git('write-tree') != proof['tree']:
+              raise SystemExit('INVALID_PUBLICATION_SCOPE')
+          for item in proof['files']:
+              if hashlib.sha256(subprocess.check_output(['git','show',':'+item['path']])).hexdigest() != item['sha256']:
+                  raise SystemExit('INVALID_STAGED_HASH')
+          if paths:
+              auth = base64.b64encode(('x-access-token:'+os.environ['GH_TOKEN']).encode()).decode()
+              env = dict(os.environ, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
+              def remote(*args):
+                  return subprocess.check_output(['git',*args], env=env, text=True).strip()
+              if remote('ls-remote','origin',ref).split()[0] != proof['source_commit']:
+                  raise SystemExit('REMOTE_HEAD_CHANGED')
+              commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): reconcile derived registers automatically')
+              remote('push','origin',commit+':'+ref)
+              if remote('ls-remote','origin',ref).split()[0] != commit:
+                  raise SystemExit('POST_PUBLICATION_HEAD_MISMATCH')
+              proof.update(publication='PUBLISHED', published_commit=commit)
+          else:
+              proof.update(publication='NO_CHANGES')
+          proof_path.write_text(json.dumps(proof, indent=2)+'\n')
+          PY
       - name: Preserve transaction proof
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: efx-writeback-proof-${{ github.run_id }}-${{ github.run_attempt }}
