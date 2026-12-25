@@ -263,11 +263,30 @@ jobs:
                   raw = subprocess.check_output(['git','show',commit+':'+item['path']])
                   if hashlib.sha256(raw).hexdigest() != item['sha256']:
                       raise SystemExit('POST_PUBLICATION_FILE_MISMATCH')
+              from tools.execution.orchestrator import reconciliation_diagnostics, register_candidates, materialize_candidate_batch
+              ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
+              plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+              replay = materialize_candidate_batch(Path.cwd(), register_candidates(Path.cwd(), ledger, plan, reconciliation_diagnostics(ledger, plan)))
+              if replay['files']:
+                  raise SystemExit('POST_PUBLICATION_REPLAY_NOT_EMPTY')
               proof.update(publication='PUBLISHED', published_commit=commit,
-                           remote_tree_verified=True, remote_files_verified=len(paths))
+                           remote_tree_verified=True, remote_files_verified=len(paths),
+                           replay_changes=0)
           else:
               proof.update(publication='NO_CHANGES')
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
+          PY
+      - name: Record disabled publication explicitly
+        if: success() && vars.EFX_AUTOMATIC_WRITEBACK != 'true'
+        run: |
+          python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
+          proof = json.loads(path.read_text())
+          proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
+                       formal_approval=False)
+          path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
       - name: Record failed transaction
         if: failure()
