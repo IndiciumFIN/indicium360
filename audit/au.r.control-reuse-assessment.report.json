@@ -1,5 +1,5 @@
 {
-  "version": "0.28.0",
+  "version": "0.29.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -843,55 +843,82 @@
       "scope": "LAB",
       "path": ".github/workflows/pilot-candidate.yml",
       "sha": "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Orquestra validação, testes, inventário e mapeamento; versão histórica, não workflow atual.",
+      "reviewed_blob_sha": "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75"
     },
     {
       "scope": "LAB",
       "path": "audit/au.r.reconciliation-audit.report.json",
       "sha": "f50f63df2605d504708a1d229a3dae39ec97b9c7",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Evidência de dez verificações e quatro achados abertos; não é validador executável.",
+      "reviewed_blob_sha": "f50f63df2605d504708a1d229a3dae39ec97b9c7"
     },
     {
       "scope": "LAB",
       "path": "registers/r.r.register-reconciliation.register.json",
       "sha": "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Registro de vigência e versões históricas; atualizar censo e validação, sem duplicar.",
+      "reviewed_blob_sha": "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2"
     },
     {
       "scope": "LAB",
       "path": "tests/test_checkpoint_resume.py",
       "sha": "de1a4089b78c6b49d1204af361b94e979893d3fa",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Sete testes de retomada, alteração de identidade/dependência, evidência e imutabilidade.",
+      "reviewed_blob_sha": "de1a4089b78c6b49d1204af361b94e979893d3fa"
     },
     {
       "scope": "LAB",
       "path": "tests/test_dependency_fingerprints.py",
       "sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Cinco testes de determinismo, alteração, domínio e entradas inválidas.",
+      "reviewed_blob_sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e"
     },
     {
       "scope": "LAB",
       "path": "tests/test_inventory_checkpoints.py",
       "sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Cinco testes de determinismo, ausência, duplicidade, blob e documento alterado.",
+      "reviewed_blob_sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362"
     },
     {
       "scope": "LAB",
       "path": "tests/test_lab_activity_mapping.py",
       "sha": "10c20b35e656507fd2406ebc540bf0bedd8b9944",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Cinco testes de identidade, relação inversa, aprovação e origem.",
+      "reviewed_blob_sha": "10c20b35e656507fd2406ebc540bf0bedd8b9944"
     },
     {
       "scope": "LAB",
       "path": "tests/test_register_versions.py",
       "sha": "33494941c6fa7b714980984fd5bf177690ae1538",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Seis testes de ordenação, ausência, ambiguidade e precedência canônica.",
+      "reviewed_blob_sha": "33494941c6fa7b714980984fd5bf177690ae1538"
     },
     {
       "scope": "LAB",
       "path": "tests/test_registers.py",
       "sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Onze testes de inventário, identidade, cardinalidade, estados e aprovação.",
+      "reviewed_blob_sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f"
     },
     {
       "scope": "LAB",
@@ -1060,11 +1087,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar EXEC-000050: revisar 112 candidatos e testar quatro sobreposições existentes; reconciliar pares idênticos sem excluir arquivos.",
+    "next_action": "Continuar EXEC-000050: revisar 103 candidatos MAIN_BASELINE e testar sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000049",
-      "run_id": 51704198761,
+      "execution_id": "EXEC-000050",
+      "run_id": 51704489936,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1250,49 +1277,67 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 6,
-            "reviewed_total": 28,
-            "pending": 112,
-            "identical_workflow_pairs": 2,
+            "reviewed_this_execution": 9,
+            "reviewed_total": 37,
+            "pending": 103,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                ".github/workflows/efx-integrity.yml",
-                "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+                ".github/workflows/pilot-candidate.yml",
+                "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
                 "REUSE",
-                "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+                "Orquestra validação, testes, inventário e mapeamento; versão histórica, não workflow atual."
               ],
               [
-                "efx/.github/workflows/efx-register.yml",
-                "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+                "audit/au.r.reconciliation-audit.report.json",
+                "f50f63df2605d504708a1d229a3dae39ec97b9c7",
                 "REUSE",
-                "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+                "Evidência de dez verificações e quatro achados abertos; não é validador executável."
               ],
               [
-                "efx-audit-catalog/.github/workflows/atividades.yml",
-                "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-                "CONSOLIDATE_CANDIDATE",
-                "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+                "registers/r.r.register-reconciliation.register.json",
+                "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+                "REUSE",
+                "Registro de vigência e versões históricas; atualizar censo e validação, sem duplicar."
               ],
               [
-                "efx-audit-catalog/.github/workflows/efx.yml",
-                "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-                "CONSOLIDATE_CANDIDATE",
-                "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+                "tests/test_checkpoint_resume.py",
+                "de1a4089b78c6b49d1204af361b94e979893d3fa",
+                "REUSE",
+                "Sete testes de retomada, alteração de identidade/dependência, evidência e imutabilidade."
               ],
               [
-                "efx/.github/workflows/atividades.yml",
-                "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-                "CONSOLIDATE_CANDIDATE",
-                "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+                "tests/test_dependency_fingerprints.py",
+                "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+                "REUSE",
+                "Cinco testes de determinismo, alteração, domínio e entradas inválidas."
               ],
               [
-                "efx/.github/workflows/efx.yml",
-                "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-                "CONSOLIDATE_CANDIDATE",
-                "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+                "tests/test_inventory_checkpoints.py",
+                "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+                "REUSE",
+                "Cinco testes de determinismo, ausência, duplicidade, blob e documento alterado."
+              ],
+              [
+                "tests/test_lab_activity_mapping.py",
+                "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+                "REUSE",
+                "Cinco testes de identidade, relação inversa, aprovação e origem."
+              ],
+              [
+                "tests/test_register_versions.py",
+                "33494941c6fa7b714980984fd5bf177690ae1538",
+                "REUSE",
+                "Seis testes de ordenação, ausência, ambiguidade e precedência canônica."
+              ],
+              [
+                "tests/test_registers.py",
+                "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+                "REUSE",
+                "Onze testes de inventário, identidade, cardinalidade, estados e aprovação."
               ]
-            ]
+            ],
+            "scope": "Conteúdo da origem LAB fixada; testes identificados, não executados nesta revisão."
           }
         },
         {
@@ -1699,49 +1744,67 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 6,
-      "reviewed_total": 28,
-      "pending": 112,
-      "identical_workflow_pairs": 2,
+      "reviewed_this_execution": 9,
+      "reviewed_total": 37,
+      "pending": 103,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          ".github/workflows/efx-integrity.yml",
-          "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+          ".github/workflows/pilot-candidate.yml",
+          "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
           "REUSE",
-          "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+          "Orquestra validação, testes, inventário e mapeamento; versão histórica, não workflow atual."
         ],
         [
-          "efx/.github/workflows/efx-register.yml",
-          "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+          "audit/au.r.reconciliation-audit.report.json",
+          "f50f63df2605d504708a1d229a3dae39ec97b9c7",
           "REUSE",
-          "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+          "Evidência de dez verificações e quatro achados abertos; não é validador executável."
         ],
         [
-          "efx-audit-catalog/.github/workflows/atividades.yml",
-          "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-          "CONSOLIDATE_CANDIDATE",
-          "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+          "registers/r.r.register-reconciliation.register.json",
+          "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+          "REUSE",
+          "Registro de vigência e versões históricas; atualizar censo e validação, sem duplicar."
         ],
         [
-          "efx-audit-catalog/.github/workflows/efx.yml",
-          "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-          "CONSOLIDATE_CANDIDATE",
-          "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+          "tests/test_checkpoint_resume.py",
+          "de1a4089b78c6b49d1204af361b94e979893d3fa",
+          "REUSE",
+          "Sete testes de retomada, alteração de identidade/dependência, evidência e imutabilidade."
         ],
         [
-          "efx/.github/workflows/atividades.yml",
-          "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-          "CONSOLIDATE_CANDIDATE",
-          "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+          "tests/test_dependency_fingerprints.py",
+          "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+          "REUSE",
+          "Cinco testes de determinismo, alteração, domínio e entradas inválidas."
         ],
         [
-          "efx/.github/workflows/efx.yml",
-          "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-          "CONSOLIDATE_CANDIDATE",
-          "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+          "tests/test_inventory_checkpoints.py",
+          "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+          "REUSE",
+          "Cinco testes de determinismo, ausência, duplicidade, blob e documento alterado."
+        ],
+        [
+          "tests/test_lab_activity_mapping.py",
+          "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+          "REUSE",
+          "Cinco testes de identidade, relação inversa, aprovação e origem."
+        ],
+        [
+          "tests/test_register_versions.py",
+          "33494941c6fa7b714980984fd5bf177690ae1538",
+          "REUSE",
+          "Seis testes de ordenação, ausência, ambiguidade e precedência canônica."
+        ],
+        [
+          "tests/test_registers.py",
+          "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+          "REUSE",
+          "Onze testes de inventário, identidade, cardinalidade, estados e aprovação."
         ]
-      ]
+      ],
+      "scope": "Conteúdo da origem LAB fixada; testes identificados, não executados nesta revisão."
     }
   }
 }
