@@ -39,6 +39,17 @@ def validate_preliminary_manifest(manifest, raw, commit, run_id, attempt):
 
 def validate_transitions(previous, current):
     errors = []
+    for label, register in (("PREVIOUS", previous), ("CURRENT", current)):
+        if not isinstance(register, dict) or not isinstance(register.get("artifacts"), list):
+            return ["INVALID_TRANSITION_REGISTER:" + label]
+        identities = set()
+        for row in register["artifacts"]:
+            if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in ("path", "blob_sha")) or not isinstance(row.get("stages"), dict) or not all(isinstance(k, str) for k in row["stages"]):
+                return ["INVALID_TRANSITION_ROW:" + label]
+            identity = (row["path"], row["blob_sha"])
+            if identity in identities:
+                return ["DUPLICATE_TRANSITION_IDENTITY:" + label]
+            identities.add(identity)
     old = {(x["path"], x["blob_sha"]): x for x in previous["artifacts"]}
     for row in current["artifacts"]:
         prior = old.get((row["path"], row["blob_sha"]))
@@ -87,6 +98,12 @@ def validate(inventory, status, pilots):
             errors.append("TRUNCATED_INVENTORY")
         if not re.fullmatch(r"[0-9a-f]{40}", inventory["commit"]):
             errors.append("INVALID_SOURCE_COMMIT")
+        if not all(isinstance(x, dict) and isinstance(x.get("path"), str) and isinstance(x.get("type"), str) for x in entries):
+            return ["INVALID_INVENTORY_ROW"]
+        for x in entries:
+            p = x["path"]
+            if not p or "\x00" in p or "\\" in p or any(c in ("", ".", "..") for c in p.split("/")):
+                errors.append("INVALID_INVENTORY_PATH:" + p)
         blobs = [x for x in entries if x["type"] == "blob"]
         if not blobs:
             errors.append("EMPTY_BLOB_INVENTORY")
@@ -104,7 +121,7 @@ def validate(inventory, status, pilots):
     if errors:
         return sorted(set(errors))
     # Reject malformed downstream rows before constructing indexes.
-    if not isinstance(status.get("stages"), list) or not all(isinstance(x, str) for x in status["stages"]):
+    if not isinstance(status.get("stages"), list) or not all(isinstance(x, str) for x in status["stages"]) or len(set(status["stages"])) != len(status["stages"]):
         return ["INVALID_STATUS_STAGES"]
     for row in status["artifacts"]:
         if not isinstance(row, dict) or not all(isinstance(row.get(k), str) for k in ("path", "blob_sha", "pilot_ref", "semantic_candidate")) or not isinstance(row.get("stages"), dict):
