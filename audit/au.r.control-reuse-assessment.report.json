@@ -1,5 +1,5 @@
 {
-  "version": "0.26.0",
+  "version": "0.27.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "EXEC-000049: reconciliar evidências históricas 016–045.",
+    "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
       "execution_id": "EXEC-000048",
-      "run_id": 51703906627,
+      "run_id": 51704040274,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1219,7 +1219,13 @@
         {
           "id": "EXEC-000049",
           "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
-          "status": "PLANEJADO"
+          "status": "CONCLUIDO",
+          "evidence": {
+            "reviewed": 30,
+            "direct": 14,
+            "prior_recorded": 16,
+            "scope": "Reconciliação de evidências, não fechamento funcional."
+          }
         },
         {
           "id": "EXEC-000050",
@@ -1287,7 +1293,7 @@
           "status": "PLANEJADO"
         }
       ],
-      "remaining": 14
+      "remaining": 13
     },
     "historical_reconciliation": [
       {
@@ -1416,6 +1422,218 @@
         "mapping_errors": 0
       },
       "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
-    }
+    },
+    "historical_reconciliation_016_045": [
+      {
+        "id": "EXEC-000016",
+        "run_id": 51694565391,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000017",
+        "run_id": 51697593260,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000018",
+        "run_id": 51697839869,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000019",
+        "run_id": 51698114981,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000020",
+        "run_id": 51698265345,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000021",
+        "run_id": 51698463469,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000022",
+        "run_id": 51698596570,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000023",
+        "run_id": 51698763918,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000024",
+        "run_id": 51699103152,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000025",
+        "run_id": 51699341460,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000026",
+        "run_id": 51699533112,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000027",
+        "run_id": 51699725232,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000028",
+        "run_id": 51699967834,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000029",
+        "run_id": 51700291212,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000030",
+        "run_id": 51701139802,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000031",
+        "run_id": 51701243607,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000032",
+        "run_id": 51701323593,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000033",
+        "run_id": 51701459398,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000034",
+        "run_id": 51701615111,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000035",
+        "run_id": 51701743307,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000036",
+        "run_id": 51701877735,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000037",
+        "run_id": 51701998345,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000038",
+        "run_id": 51702146454,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000039",
+        "run_id": 51702380409,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000040",
+        "run_id": 51702699771,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000041",
+        "run_id": 51702863917,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000042",
+        "run_id": 51702963365,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000043",
+        "run_id": 51703069285,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000044",
+        "run_id": 51703173790,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      },
+      {
+        "id": "EXEC-000045",
+        "run_id": 51703306206,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
+    ]
   }
 }
