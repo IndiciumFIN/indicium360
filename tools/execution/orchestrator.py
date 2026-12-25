@@ -250,6 +250,35 @@ def functional_case_inventory():
         result[gate.upper()] = {"counts": dict(counts), "total": len(ids), "sha256": digest_bytes(raw), "path": path}
     return {"source_commit": source, "gates": result, "status": "INVENTORY_ONLY_NOT_CERTIFIED"}
 
+def candidate_compatibility():
+    """Read pinned gate decisions; never infer approval or publish compatibility."""
+    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    def read(name):
+        return json.loads(subprocess.check_output(
+            ["git", "show", source + ":efx/gestao/registros/" + name], cwd=ROOT))
+    gates = read("gates.json")
+    ids = [row["Gate"] for row in gates]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate gate")
+    approved = {row["Gate"] for row in gates if row.get("Status") == "APROVADO"
+                and row.get("Aprovação") and row.get("Evidência")}
+    rows = []
+    for gate, envs, expected in (("G2", ("E01", "E02"), 27),
+                                 ("G3", ("E01", "E02"), 73),
+                                 ("G4", ("E03", "E04"), 73)):
+        if gate not in approved:
+            continue
+        cases = read(gate.lower() + "_casos.json")
+        for env in envs:
+            selected = [x for x in cases if x.get("Ambiente", x.get("ambiente")) == env]
+            case_ids = [x.get("Caso ID", x.get("id")) for x in selected]
+            if len(case_ids) != expected or len(set(case_ids)) != expected or not all(case_ids):
+                raise ValueError("Compatibility inventory mismatch")
+            rows.extend({"gate": gate, "environment": env, "id": x.get("Caso ID", x.get("id")),
+                         "shortcut": x.get("Atalho ID", x.get("atalho"))} for x in selected)
+    return {"source_commit": source, "rows": rows, "approved_gates": sorted(approved),
+            "status": "CANDIDATE_ONLY" if rows else "HOLD_NO_APPROVED_FUNCTIONAL_GATE"}
+
 def dependency_diagnostics(ledger, plan):
     """Adapt candidate graph to active and historical execution identities."""
     rows = {row["id"]: row for row in ledger["entries"] + plan["items"]}
@@ -403,7 +432,7 @@ def run_checks():
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
     try:
-        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory()})
+        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory(),"compatibility":candidate_compatibility()})
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
     try:
