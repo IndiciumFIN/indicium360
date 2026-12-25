@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -336,7 +336,8 @@
     },
     "approval": "Owner only; technical candidate checks do not imply governed PASS",
     "automation": "Per artifact type plan generator, validator, updater, reconciler; dry-run, no recursive commits, preserve history",
-    "migration": "Preserve legacy names until approved migration; main read-only"
+    "migration": "Preserve legacy names until approved migration; main read-only",
+    "execution_registration": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global."
   },
   "pilots": [
     {
@@ -34684,5 +34685,53 @@
     "Assign candidate paths, names, dependencies and acceptance criteria per deliverable",
     "Define audit criteria with owner",
     "Validate planning register and CI"
-  ]
+  ],
+  "active_execution_plan": {
+    "ref": "registers/execution/r.e.execution-ledger.register.json",
+    "version": "0.105.0",
+    "blob_sha": "1995c57be6de44520a5c3d0fd1d065fec0590e54",
+    "commit": "d29de1d5416beaa60bd851a26c4a3516eb8805eb",
+    "active_plan_selector": "latest entries[].completion_plan",
+    "execution_ids": [
+      "EXEC-000047",
+      "EXEC-000048",
+      "EXEC-000049",
+      "EXEC-000050",
+      "EXEC-000051",
+      "EXEC-000052",
+      "EXEC-000053",
+      "EXEC-000054",
+      "EXEC-000055",
+      "EXEC-000056",
+      "EXEC-000057",
+      "EXEC-000058",
+      "EXEC-000059",
+      "EXEC-000060",
+      "EXEC-000061",
+      "EXEC-000062",
+      "EXEC-000063",
+      "EXEC-000064",
+      "EXEC-000065",
+      "EXEC-000066",
+      "EXEC-000067",
+      "EXEC-000068",
+      "EXEC-000069",
+      "EXEC-000070",
+      "EXEC-000071",
+      "EXEC-000072",
+      "EXEC-000073",
+      "EXEC-000074",
+      "EXEC-000075",
+      "EXEC-000076",
+      "EXEC-000077"
+    ],
+    "status_counts": {
+      "PARCIAL": 7,
+      "MERGED": 13,
+      "PLANEJADO": 11
+    },
+    "declared_remaining": 22,
+    "remaining_reconciliation": "PENDENTE: contador histórico não equivale necessariamente à contagem por estado",
+    "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global."
+  }
 }
