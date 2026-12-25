@@ -1,5 +1,5 @@
 {
-  "version": "0.102.0",
+  "version": "0.103.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8774,15 +8774,27 @@
               "round_review": {
                 "status": "NAO_CONCLUIDO",
                 "completed": [
-                  "Reuse validator",
-                  "Publish relationship diagnostic",
-                  "Publish regression test",
-                  "Reconcile registers"
+                  "Verify 86 tests",
+                  "Resolve current pilot universe",
+                  "Close diagnostic and count reconciliation tasks"
                 ],
                 "pending": [
-                  "Verify CI",
-                  "Reconcile canonical pilot universe and contracts"
+                  "Reconcile 79 unlinked pilots and 137 explicit contract references",
+                  "Verify register CI"
                 ]
+              },
+              "current_baseline": {
+                "run": 51715288058,
+                "tests": 86,
+                "fingerprints": 507,
+                "pilots": 137,
+                "linked": 58,
+                "unlinked": 79,
+                "without_explicit_contract_ref": 137,
+                "unknown_refs": 0,
+                "verification": "PASS_CANDIDATE",
+                "closure": "NAO_CONCLUIDO",
+                "correction": "75 was historical v0.1.0; CI latest resolver confirms 137. No missing 62 pilots inferred."
               }
             },
             "subactivities": [
@@ -8793,8 +8805,11 @@
                 "remaining_activities": [
                   {
                     "id": "EXEC-000065-A01-T01",
-                    "status": "PARCIAL",
-                    "activity": "Reconcile source counts and verify canonical pilot version"
+                    "status": "CONCLUIDO",
+                    "activity": "Reconcile source counts and verify canonical pilot version",
+                    "evidence": [
+                      "https://github.com/IndiciumFIN/indicium360/actions/runs/51715288058"
+                    ]
                   },
                   {
                     "id": "EXEC-000065-A01-T02",
@@ -8803,8 +8818,11 @@
                   },
                   {
                     "id": "EXEC-000065-A01-T03",
-                    "status": "PARCIAL",
-                    "activity": "Implement and verify automated pilot relationship coverage diagnostic"
+                    "status": "CONCLUIDO",
+                    "activity": "Implement and verify automated pilot relationship coverage diagnostic",
+                    "evidence": [
+                      "https://github.com/IndiciumFIN/indicium360/actions/runs/51715288058"
+                    ]
                   }
                 ]
               }
@@ -8814,7 +8832,7 @@
               "validator_commit": "af317c7222d8702ad16603be038bd79a7ec9f560",
               "test_commit": "6e4cfd122a8a43991a2772ee0f300b517bb4a036",
               "new_tests": 1,
-              "verification": "PENDING_CI",
+              "verification": "PASS_CANDIDATE",
               "closure": "NAO_CONCLUIDO",
               "limitations": [
                 "Diagnostic only; no inference of missing external contracts",
