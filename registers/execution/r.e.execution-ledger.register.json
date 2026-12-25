@@ -1,5 +1,5 @@
 {
-  "version": "0.41.0",
+  "version": "0.42.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -551,6 +551,26 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar testes e integrar comparação histórica ao fluxo CI com versão anterior verificável."
+    },
+    {
+      "id": "EXEC-000042",
+      "activity": "Integração da comparação histórica à CI candidata",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "ff4fc141df2ae708aac0c4714b9c5e2c422ce579",
+      "assessment_commit": "f1dd10c9134e9b9c1ee49d80b20fc01dfdc86b80",
+      "prior_ci": {
+        "execution_id": "EXEC-000041",
+        "run_id": 51702863917,
+        "conclusion": "success"
+      },
+      "transition_ci": {
+        "decision": "EXTEND",
+        "workflow_commit": "c10c2403d498445346bfee912f85b7027ca1c7ac",
+        "scope": "CI candidata compara registro vigente com github.event.before no push, HEAD^ na execução manual; histórico completo; falha se base indisponível. Reutiliza validate_transitions.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade."
     }
   ]
 }
