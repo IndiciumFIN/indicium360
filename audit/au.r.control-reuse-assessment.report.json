@@ -1,5 +1,5 @@
 {
-  "version": "0.50.0",
+  "version": "0.51.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1320,6 +1320,23 @@
       ],
       "next": "Confirmar CI e ampliar gate sem duplicar controles.",
       "decision": "EXTEND"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "failed_run": 51709920416,
+      "failed_job": 159851478595,
+      "root_cause": "Historical plan snapshots incorrectly counted as independent executions",
+      "validator_commit": "576ee384c722efecdac451c7e818fd8d929ae57c",
+      "test_commit": "f64a0a1207a647c7d030144a71878ae7b7091446",
+      "new_tests": 2,
+      "total_closure_tests": 11,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Latest plan selection assumes chronological ledger order; historical transition validation pending",
+        "Evidence authenticity and auditor not implemented"
+      ]
     }
   ],
   "overlap_findings": [
