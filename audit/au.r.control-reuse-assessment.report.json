@@ -1,5 +1,5 @@
 {
-  "version": "0.77.0",
+  "version": "0.78.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2898,5 +2898,50 @@
       ],
       "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
     }
+  },
+  "active_plan_reconciliation": {
+    "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
+    "ledger_version": "0.105.0",
+    "ledger_commit": "d29de1d5416beaa60bd851a26c4a3516eb8805eb",
+    "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
+    "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
+    "execution_ids": [
+      "EXEC-000069",
+      "EXEC-000070",
+      "EXEC-000071",
+      "EXEC-000072",
+      "EXEC-000073",
+      "EXEC-000074",
+      "EXEC-000075",
+      "EXEC-000076",
+      "EXEC-000077"
+    ],
+    "status": "PLANEJADO",
+    "automation": {
+      "workflow": ".github/workflows/pilot-candidate.yml",
+      "observed_permissions": "contents: read",
+      "triggers": [
+        "push",
+        "workflow_dispatch"
+      ],
+      "validation": "IMPLEMENTED",
+      "writeback": "NOT_IMPLEMENTED_IN_INSPECTED_WORKFLOW",
+      "existing_execution": "EXEC-000067",
+      "new_activity_registration": "EXEC-000076",
+      "completeness": "EXEC-000075"
+    },
+    "remaining": {
+      "declared": 22,
+      "open_by_status": 18,
+      "delta": 4,
+      "resolution": "EXEC-000073"
+    },
+    "closure": "NAO_CONCLUIDO",
+    "decision": "REUSE_EXISTING_CONTROLS",
+    "limitations": [
+      "Historical register census preserved; full freshness audit deferred to EXEC-000073",
+      "No automatic writeback or CI success inferred",
+      "No new control implemented in this planning update"
+    ]
   }
 }
