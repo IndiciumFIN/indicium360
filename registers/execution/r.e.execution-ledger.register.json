@@ -1,5 +1,5 @@
 {
-  "version": "0.158.0",
+  "version": "0.159.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8983,6 +8983,66 @@
                 },
                 "status": "PARTIAL_SEMANTIC_RECONCILIATION",
                 "qualification": "Verified snapshot structure and localization identity; corrected links are candidates, not formal closure."
+              },
+              "m01_l09_incremental": {
+                "microexecution": "I01",
+                "status": "BASELINE_RECORDED",
+                "next": "I02",
+                "source_head": "b7d8bfb74d907dae9412a3efda49a2138249e401",
+                "package_sha256": "17c022442149efcd15a068a597ac0ec070a963bd82b1ea8524cc8b623188f298",
+                "manifest_verified": 23,
+                "crc": "PASS",
+                "baseline_ci": {
+                  "id": 51736186968,
+                  "conclusion": "success"
+                },
+                "criteria": {
+                  "partial": 16,
+                  "pending": 192,
+                  "approved": 0
+                },
+                "baseline_registers": {
+                  "ledger": [
+                    "0.158.0",
+                    "fbacea0067e12376925ff1068f76319a433931f2"
+                  ],
+                  "work_status": [
+                    "0.118.0",
+                    "b61b21d48fc69d7b316f6ea8f8d160e49a7c0feb"
+                  ],
+                  "master_plan": [
+                    "0.17.0",
+                    "8ba9f37b3e585e8167e3fe4fb51073d477b67898"
+                  ],
+                  "reconciliation": [
+                    "0.18.0",
+                    "42522a7e5d5aaee1b9c7fcc06bea103a952f43e3"
+                  ],
+                  "control_reuse": [
+                    "0.93.0",
+                    "278688f67d2fd97853a810de86c93d2d0c4f6a29"
+                  ]
+                },
+                "baseline_validators": {
+                  "validate_registers": "c475a7eed467497a14710cd765e9455167404dc3",
+                  "register_versions": "1c18caa0d2602130aa8c61c798c12f0d7e265790",
+                  "checkpoint_resume": "76bff224a95054b929f0a67d6be3c004dab113ed",
+                  "dependency_fingerprints": "a059c8516556d0f61db6a3941f12060e18a32e40",
+                  "inventory_checkpoints": "d8df43da9d1979c31a147863616346e9be7d4898",
+                  "lab_activity_mapping": "279eba824613b93599a5d0b925f518ee95d0182e"
+                },
+                "residual": {
+                  "I02": "reuse canonical guard; review malformed downstream structures and NUL paths",
+                  "I03": "canonical branch skips legacy content validation; verify symlinks and consumers",
+                  "I04": "reuse resume and evidence validator; inventory mandatory and legitimate invalidation",
+                  "I05": "reuse hashing; actual dependency graph and transitive invalidation",
+                  "I06": "atomic staging and concurrency; no simulated integration",
+                  "I07": "reuse identity guard and canonical mapping",
+                  "I08": "canonical closure and dependency evidence; no doubles",
+                  "I09": "nested refs and authenticated CI jobs",
+                  "I10": "208 criteria sequential and reverse audit"
+                },
+                "qualification": "Baseline comparison at control/function level; full per-file diffs deferred to respective microexecutions. Candidate reported 70 tests not rerun. No formal approval. Derived register pointers remain stale and require reconciliation."
               }
             }
           },
