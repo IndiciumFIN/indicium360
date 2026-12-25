@@ -1,5 +1,5 @@
 {
-  "version": "0.93.0",
+  "version": "0.94.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -3079,6 +3079,29 @@
       "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
       "ci": "PENDENTE_VERIFICACAO",
       "scope": "Dependency graph diagnostics; no scheduling or formal closure"
+    },
+    "m01_l09_i02": {
+      "execution_ref": "EXEC-000048",
+      "status": "PENDENTE_CI_E_VALIDACAO_CRUZADA",
+      "ledger_version": "0.160.0",
+      "ledger_commit": "0d79600076446e8c09360884bf749d6b8d55633a",
+      "work_status_version": "0.119.0",
+      "work_status_commit": "a37430d03ed0cc8d5a53f0b76e730c4ec23b41e7",
+      "master_plan_version": "0.18.0",
+      "master_plan_commit": "3a63cad66c899d0a18969e67fa55f276826e3645",
+      "controls": [
+        {
+          "path": "validators/validate_registers.py",
+          "decision": "EXTEND",
+          "commit": "c8aff61b7b177f7af93970c4b38e8b797068be8a"
+        },
+        {
+          "path": "tests/test_approval_localization.py",
+          "decision": "EXTEND",
+          "commit": "0f9e450987f1480ff433fcce2b73369c4d8bcc82"
+        }
+      ],
+      "approval": "NOT_INFERRED"
     }
   }
 }
