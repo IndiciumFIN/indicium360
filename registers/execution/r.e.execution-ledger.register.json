@@ -1,5 +1,5 @@
 {
-  "version": "0.122.0",
+  "version": "0.123.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11860,7 +11860,7 @@
           {
             "id": "EXEC-000094",
             "activity": "Integrar descoberta de scripts, testes, workflows e cobertura CI",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "dependencies": [
               "EXEC-000090"
             ],
@@ -11964,6 +11964,17 @@
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            },
+            "implementation_checkpoint": {
+              "commit": "e888dca85025afb76cbdca2063ed4eb98f13c73d",
+              "scope": "Pinned functional case inventory G2/G3/G4",
+              "counts": {
+                "G2": 54,
+                "G3": 146,
+                "G4": 146
+              },
+              "ci": "PENDENTE_VERIFICACAO",
+              "qualification": "Inventory only; real evidence and architectural coverage pending"
             }
           },
           {
@@ -13302,7 +13313,7 @@
           "activity_count": 27,
           "code_associated": 9,
           "template_only": 18,
-          "status": "REVIEWED_NOT_INTEGRATED",
+          "status": "PARTIALLY_ADAPTED",
           "mapping": [
             {
               "activity_id": "A-E04-02",
@@ -13599,7 +13610,18 @@
             "dynamic projection import requires trusted checkout",
             "synthetic tests cover only evidence and approval; no real repository execution"
           ],
-          "integration_policy": "Reuse existing controls; do not copy or execute candidate in CI before canonical comparison and tests."
+          "integration_policy": "Reuse existing controls; do not copy or execute candidate in CI before canonical comparison and tests.",
+          "integration_checkpoint": {
+            "commit": "e888dca85025afb76cbdca2063ed4eb98f13c73d",
+            "scope": "Pinned functional case inventory G2/G3/G4",
+            "counts": {
+              "G2": 54,
+              "G3": 146,
+              "G4": 146
+            },
+            "ci": "PENDENTE_VERIFICACAO",
+            "qualification": "Inventory only; real evidence and architectural coverage pending"
+          }
         }
       },
       "control_review": {
