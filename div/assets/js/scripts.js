@@ -1,5 +1,5 @@
 
-        {
+        window.indiciumStructuredData = {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
           "name": "Indicium360",
