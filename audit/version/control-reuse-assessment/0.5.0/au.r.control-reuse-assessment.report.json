@@ -1,0 +1,998 @@
+{
+  "version": "0.5.0",
+  "status": "CANDIDATE_DISCOVERY",
+  "approval": "PENDING",
+  "source_refs": {
+    "main": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+    "lab": "6e804d48bb101b96c991c57b7413254be119d73c"
+  },
+  "method": "Path-based screening only; no semantic equivalence asserted",
+  "policy": {
+    "before_new_control": "Search existing controls, rules, validators, tests and registers; document equivalence, gaps and reuse decision before creation",
+    "decisions": [
+      "REUSE",
+      "EXTEND",
+      "CONSOLIDATE",
+      "RECONCILE",
+      "VALIDATE",
+      "CREATE",
+      "NOT_APPLICABLE",
+      "ARCHIVE"
+    ],
+    "each_execution": "Update work status and ledger with affected artifacts, evidence, pending items, control reuse decisions and next action",
+    "approval": "Owner only"
+  },
+  "candidates": [
+    {
+      "scope": "MAIN_BASELINE",
+      "path": ".github/workflows/efx-integrity.yml",
+      "sha": "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "00.Template/assets/js/auditoria-calculo.js",
+      "sha": "e1912fd0ec234fea3047c662250d3dd20928dc36",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "00.Template/assets/js/floating-buttons-controller.js",
+      "sha": "62d153e79fa803b8ef9b8d8f0d848d4bec04fdbd",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "00.Template/assets/js/sidebar-menu-controller.js",
+      "sha": "91294bfdccc3cc3ef39f5fac450aa106ac48ec9a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "EFX-AUDIT-SNAPSHOT.json",
+      "sha": "12dd31f3d6f3c8b898765c07bb600d3bc3ea47e4",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.gitattributes",
+      "sha": "b890a7f6ac534d87773281ef15f38a83f324f3ac",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.github/CODEOWNERS",
+      "sha": "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.github/ISSUE_TEMPLATE/atividade.yml",
+      "sha": "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.github/pull_request_template.md",
+      "sha": "20782f63bd7c86fe89b205e1822e385b73512b7e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.github/workflows/atividades.yml",
+      "sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.github/workflows/efx.yml",
+      "sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/.gitignore",
+      "sha": "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/AGENTS.md",
+      "sha": "d609a7f1be06f72c3663ed3949c636252ac90dd9",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/CLAUDE.md",
+      "sha": "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/PLANO.md",
+      "sha": "fc6c7177fa71c5ef2d99f2af81eca74d29467a3b",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/README.md",
+      "sha": "74e97b3ee7593f6b5788cdb747e901afcbcfbf38",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/SHA256SUMS",
+      "sha": "105e5a0025e599fa8cc80840e14e4202c35966b5",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/design/Painel EFX - Guia de Duplicatas no Excel.png",
+      "sha": "00f68c0efa94e304b3115b31cde0186750d428e7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/design/Painel EFX Excel em Tons Neutros.png",
+      "sha": "aba3517a656ef99091df4968e54614b03422a49d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/docs/controle-atividades.md",
+      "sha": "dca7cd015e54fa873dbdba159261bd9ec65dc230",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/docs/execucao.md",
+      "sha": "8b9e0275bccdb14657f34608e65422a2d4c3472f",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/atividades.json",
+      "sha": "c43f5494f581c3d24147d04f24ee1598f9fcb02c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/entregas.json",
+      "sha": "78b191d52fae40c9cbbfa50bb28a15ca531f89bb",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/origem/microtarefas-v0.5.0.json",
+      "sha": "15640e8315c795a026115ac9ac39f96a4cb30f7e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/origem/v0.3.0.json",
+      "sha": "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/origem/v0.4.0.json",
+      "sha": "afe947029a468ee63d9c7bf77a80057446dca816",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/origem/v0.5.0.json",
+      "sha": "acdfade152391ea5f5a5eb214c74eef2feb12279",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/ensaios.json",
+      "sha": "fe51488c7066f6687ef680d6bfaa4f7768ef205c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/fontes.json",
+      "sha": "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/g2_casos.json",
+      "sha": "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/g2_fontes.json",
+      "sha": "341372504421d4e77680ebd7bc3f592191e016d0",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/g3_casos.json",
+      "sha": "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/g4_casos.json",
+      "sha": "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/gates.json",
+      "sha": "b09883dcb4c970b1ab3b31a62a210ca2c9c046c1",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/matriz_g1.json",
+      "sha": "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/registros/riscos.json",
+      "sha": "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/revisao-r4.json",
+      "sha": "f899fd2c43e367fbcfb5d2060e39d8e9fa956f52",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/gestao/validar.py",
+      "sha": "b4a3c0896866966335fc85fd28135e4ac40864a8",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/platform/app.js",
+      "sha": "7d913dbed7f495751fc43e56420aaa5917087cc7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/platform/bench.html",
+      "sha": "c799a059563b1dedf2c64c01c85ee71942248117",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/platform/bench.js",
+      "sha": "40a8f0996bb11a9991825c41271235fde2b86901",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/platform/page.html",
+      "sha": "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/learning/lessons.json",
+      "sha": "e5b71e232fe565492011b5cb46e5b16a4b806d86",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/python/finance_python_command.schema.json",
+      "sha": "a8627df8dca6ccfb99e150ec863e57474527b035",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/python/finance_python_core_catalog.v1.0.0.json",
+      "sha": "c24fba08c4c1d0269090d1fb2527a44ababc5370",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/python/finance_python_core_guide.v1.0.0.md",
+      "sha": "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/actions.json",
+      "sha": "49beb518f77c575384d1815892b20efac1146998",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/bindings.json",
+      "sha": "642ad3d42e51a5dea4f452141eb4895838cdaf3a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/engine.js",
+      "sha": "c01fe145f740307fd4f16e61f27540016f394478",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/evidence.json",
+      "sha": "69619f054ff7790ee2516c450e57eaed633d771a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/key_sequences.json",
+      "sha": "58514a8f6b4e7b3c0925edbf8f2d7a3d19c942f2",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/localized_variants.json",
+      "sha": "1881606df31bdcbdc1b5aff4ca9b8fab6e8c035a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/shortcuts.json",
+      "sha": "f12a120da081b0a9396e296c3b5536a567255ecd",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/products/shortcuts/sources.json",
+      "sha": "481828be7d8b7a25afe47168167eaa9cec63788c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/accessibility.py",
+      "sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/atividades.py",
+      "sha": "460a1b838f9a01424f9f57593d58134696d41904",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/browser.py",
+      "sha": "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/dom.cjs",
+      "sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/integrity.py",
+      "sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/matrix.cjs",
+      "sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/python_examples.py",
+      "sha": "6a60adeb4365a597eb704f8f622cceeb1b69326e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/queries.json",
+      "sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/restore.py",
+      "sha": "e6f7003f4fff6158382ebf12e002ad3a8765660a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/review.py",
+      "sha": "e26bbf17aee65f9a7109638a1eb9fa844b356054",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/roundtrip.py",
+      "sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tests/search.cjs",
+      "sha": "5e950b2102e450ebba700e4447709ff3714bc6be",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/atividades.py",
+      "sha": "3af51da6a2026d6d27bbefb491b5a0acbe18cab1",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/bench.py",
+      "sha": "3994391221fa56c7b3a35533f39e2236f2066808",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/build.py",
+      "sha": "012c96cffca1115091524dc3babbd2cb95ff9837",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/catalog.py",
+      "sha": "64b53fa31d93ded191ddf1db1147b7ba2918eff7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/check.py",
+      "sha": "0c197333ed8d721eb8b8ececcfa74321aefc9db3",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/ci-requirements.txt",
+      "sha": "94f8e9e8b9c729aff584b231f063aca39aa97dd7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/evidence.py",
+      "sha": "cd0851a1ce947281458fa8fdb76dc310638591f2",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/matrix.py",
+      "sha": "35a9ab5c867b3f9b831655445942d07787055c7d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/package_preview.py",
+      "sha": "07a06181a5c8e763eacc5bdba16b8cd20dcb8cd7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/release.py",
+      "sha": "886945e9ab9af1219b27c2af0e40716478deb855",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/session.py",
+      "sha": "0c2d073f30dc1d9eefc7e5162dbe332eda29a43f",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx-audit-catalog/tools/verify_session.py",
+      "sha": "6cfee3f9330e19da94dcc11c1178a018c177d928",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/.github/workflows/atividades.yml",
+      "sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/.github/workflows/efx-register.yml",
+      "sha": "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/.github/workflows/efx.yml",
+      "sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/docs/controle-atividades.md",
+      "sha": "dca7cd015e54fa873dbdba159261bd9ec65dc230",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
+      "sha": "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
+      "sha": "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
+      "sha": "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
+      "sha": "e0848a3b05e24164e4ad02c834471b4277820108",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/accessibility.py",
+      "sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/atividades.py",
+      "sha": "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/browser.py",
+      "sha": "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/dom.cjs",
+      "sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/integrity.py",
+      "sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/matrix.cjs",
+      "sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_authorization.py",
+      "sha": "555d43b1dc6e00f627dfa01c6a386deea78711cf",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Test suite, not independent control: activity trailer, scope and historical exceptions",
+      "reviewed_blob_sha": "555d43b1dc6e00f627dfa01c6a386deea78711cf"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_editorial.py",
+      "sha": "321d20fc2b3e3d7a4fc4a2370993f48a00551791",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Pinned digest, allowed field changes, preservation and duplicate checks; product-specific scope",
+      "reviewed_blob_sha": "321d20fc2b3e3d7a4fc4a2370993f48a00551791"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_git_policy.py",
+      "sha": "432cafa33591dd93e00d2cc6de78bb7682a0f388",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five policy scenarios; not a separate control",
+      "reviewed_blob_sha": "432cafa33591dd93e00d2cc6de78bb7682a0f388"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_inventory.py",
+      "sha": "20b78160a5c405b70658239e04d8097177be887b",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Six inventory reconciliation scenarios including mode and duplicates",
+      "reviewed_blob_sha": "20b78160a5c405b70658239e04d8097177be887b"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_lifecycle.py",
+      "sha": "b055c846bb14476bfa3f1ce89a70f9ab98b1f73c",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Test suite for transition and stale SHA, not retention automation",
+      "reviewed_blob_sha": "b055c846bb14476bfa3f1ce89a70f9ab98b1f73c"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_live_governance.py",
+      "sha": "37e62ad693fbd06701b29327d1db8e8c75c2d01f",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Four live governance scenarios; not a separate control",
+      "reviewed_blob_sha": "37e62ad693fbd06701b29327d1db8e8c75c2d01f"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_lote.py",
+      "sha": "28eea0afbe94d5e9c8d4a51ae0df115317c903eb",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "346 structured cases, export integrity, release guard; no actual Excel execution; independent reviewer wording conflicts with sole maintainer",
+      "reviewed_blob_sha": "28eea0afbe94d5e9c8d4a51ae0df115317c903eb"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_master.py",
+      "sha": "aa44ed2ed83dbdfe8de334d1701f5689bf74597b",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Pinned source identity, selectors and counts; legacy filename version assumption and hardcoded domains",
+      "reviewed_blob_sha": "aa44ed2ed83dbdfe8de334d1701f5689bf74597b"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_namespace.py",
+      "sha": "799dfbaef116a8aba1bf9b2e405f609b848eb4c9",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Scoped inventory test, not filename validation",
+      "reviewed_blob_sha": "799dfbaef116a8aba1bf9b2e405f609b848eb4c9"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_register.py",
+      "sha": "987a802762f48fb5b3ed5107951661313444cc53",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five structural tests; no chain or content execution in this suite",
+      "reviewed_blob_sha": "987a802762f48fb5b3ed5107951661313444cc53"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/normalizacao_regression.py",
+      "sha": "5f7b3d340eb1bb91ac55a361c339cf5ac5ebd57c",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Five regression scenarios including missing and empty test universe; underlying implementation pending review",
+      "reviewed_blob_sha": "5f7b3d340eb1bb91ac55a361c339cf5ac5ebd57c"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/python_examples.py",
+      "sha": "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/python_projections.py",
+      "sha": "b7b81d84730eb1853a835f5aa433dc371b41fab6",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/queries.json",
+      "sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/restore.py",
+      "sha": "2b3558fee3c767edc19fcd10972d834103fe9d39",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/review.py",
+      "sha": "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/roundtrip.py",
+      "sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tests/search.cjs",
+      "sha": "5e950b2102e450ebba700e4447709ff3714bc6be",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tools/normalizacao/kernel.py",
+      "sha": "070df27d38da5ccab729d457058778041202814d",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Existing orchestration; duplicate version resolver; authorization read from HEAD and object validator not integrated",
+      "reviewed_blob_sha": "070df27d38da5ccab729d457058778041202814d"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tools/normalizacao/validate_git_policy.py",
+      "sha": "eaa3d5d757db8d7ebc85619682bbb25312bc55ea",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Project isolation and regression evidence; duplicate PR numbers silently collapse, approval authority not established",
+      "reviewed_blob_sha": "eaa3d5d757db8d7ebc85619682bbb25312bc55ea"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tools/normalizacao/validate_metamodel.py",
+      "sha": "440a1508c70677ebf757e130132c5e0f8d410e7a",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Top-level field types, endpoint existence and source SHA; nested contracts/cardinality not covered",
+      "reviewed_blob_sha": "440a1508c70677ebf757e130132c5e0f8d410e7a"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tools/normalizacao/validate_objects.py",
+      "sha": "6507dd548237f61eb74d112fe2f21587e445e0b4",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Envelope, identifier, required payload and temporal checks; no full nested types or normative assessment",
+      "reviewed_blob_sha": "6507dd548237f61eb74d112fe2f21587e445e0b4"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "efx/tools/normalizacao/validate_register.py",
+      "sha": "ddfa69316ef781fb08020510b67b594a331418a2",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Existing identity, SHA256, Git baseline, certification freshness and historical chain; legacy path and version assumptions require adaptation",
+      "reviewed_blob_sha": "ddfa69316ef781fb08020510b67b594a331418a2"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste.html",
+      "sha": "e3c731451da1520b405c2f9bf5f6c18de5233d1e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/Index.html",
+      "sha": "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/components.js",
+      "sha": "5239355bf7479d0c564a457bf05f001d1d80474a",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/global-footer.html",
+      "sha": "8455a518cbb8cb0e9f27f7e7105bfa03388c94ae",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/global-header.html",
+      "sha": "a2a690e645340e410362888f876e6619b7eb0f82",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/global-scripts.js",
+      "sha": "a563b9311d1d278baee4f7d643d0f52f3522d66e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/global-styles.css",
+      "sha": "1ce4d643488f2136028fbc86669ff410d45fa634",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/index.html",
+      "sha": "408ea08550a3ef697a1020aa08a905d65f0ac675",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/manifest.json",
+      "sha": "2b189b4db7cee268ceb45ea7f22cd34d500ae97d",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "MAIN_BASELINE",
+      "path": "teste/service-worker.js",
+      "sha": "cdacc9044a0564352b69192917a46b9322584083",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": ".github/workflows/pilot-candidate.yml",
+      "sha": "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "audit/au.r.reconciliation-audit.report.json",
+      "sha": "f50f63df2605d504708a1d229a3dae39ec97b9c7",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "registers/r.r.register-reconciliation.register.json",
+      "sha": "1cbe16b0972e5a0456b6d1e620b3a70f65754aa2",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_checkpoint_resume.py",
+      "sha": "de1a4089b78c6b49d1204af361b94e979893d3fa",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_dependency_fingerprints.py",
+      "sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_inventory_checkpoints.py",
+      "sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_lab_activity_mapping.py",
+      "sha": "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_register_versions.py",
+      "sha": "33494941c6fa7b714980984fd5bf177690ae1538",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "tests/test_registers.py",
+      "sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+      "status": "CONTENT_REVIEW_PENDING"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/checkpoint_resume.py",
+      "sha": "76bff224a95054b929f0a67d6be3c004dab113ed",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Do not apply to live register: candidate evidence can be discarded",
+      "reviewed_blob_sha": "76bff224a95054b929f0a67d6be3c004dab113ed"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/dependency_fingerprints.py",
+      "sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Deterministic dependency digest; not a graph validator",
+      "reviewed_blob_sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/inventory_checkpoints.py",
+      "sha": "d8df43da9d1979c31a147863616346e9be7d4898",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Inventory fingerprints; identity check overlaps reconciliation but serves fingerprint precondition",
+      "reviewed_blob_sha": "d8df43da9d1979c31a147863616346e9be7d4898"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/lab_activity_mapping.py",
+      "sha": "279eba824613b93599a5d0b925f518ee95d0182e",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Bidirectional mapping for pinned lab snapshot; current snapshot coverage pending",
+      "reviewed_blob_sha": "279eba824613b93599a5d0b925f518ee95d0182e"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/register_versions.py",
+      "sha": "60718573cc049a038db56865b10fb0709362599b",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Canonical version regression check added",
+      "reviewed_blob_sha": "60718573cc049a038db56865b10fb0709362599b"
+    },
+    {
+      "scope": "LAB",
+      "path": "validators/validate_registers.py",
+      "sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Inventory identity, pilot counts, stage and approval checks",
+      "reviewed_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37"
+    }
+  ],
+  "pending": [
+    "Inspect content and control objectives",
+    "Compare inputs, conditions, outputs, coverage and evidence",
+    "Map each pilot requirement to existing controls",
+    "Assess semantic duplicates and gaps",
+    "Reconcile specialized registers",
+    "Verify CI"
+  ],
+  "ci_observations": [
+    {
+      "id": 51699736926,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "changed_controls": [
+    {
+      "path": "validators/register_versions.py",
+      "commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
+      "test_commit": "c626e4007bb7615f8d23d2baf63af89a8e407730",
+      "status": "PENDING_CI"
+    }
+  ],
+  "overlap_findings": [
+    {
+      "id": "OVERLAP-001",
+      "paths": [
+        "efx/tools/normalizacao/kernel.py",
+        "validators/register_versions.py"
+      ],
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "status": "PENDING_COMPATIBILITY_TESTS"
+    },
+    {
+      "id": "OVERLAP-002",
+      "paths": [
+        "efx/tools/normalizacao/kernel.py",
+        "validators/validate_registers.py",
+        "validators/inventory_checkpoints.py"
+      ],
+      "decision": "REUSE_SHARED_IDENTITY_CONTRACT",
+      "status": "PENDING_SCOPE_RECONCILIATION"
+    },
+    {
+      "id": "OVERLAP-003",
+      "paths": [
+        "efx/tools/normalizacao/validate_register.py",
+        "validators/validate_registers.py",
+        "validators/inventory_checkpoints.py"
+      ],
+      "decision": "REUSE_SHARED_IDENTITY_AND_CHAIN_CONTRACT",
+      "status": "PENDING_COMPATIBILITY_TESTS"
+    },
+    {
+      "id": "OVERLAP-004",
+      "paths": [
+        "efx/tests/normalizacao_master.py",
+        "validators/validate_registers.py",
+        "validators/lab_activity_mapping.py"
+      ],
+      "decision": "SHARE_SOURCE_IDENTITY_AND_CARDINALITY_CONTRACT",
+      "status": "PENDING_COMPATIBILITY_TESTS"
+    }
+  ],
+  "validation_scope": "Prior lab CI only; pinned main source reviewed statically, not executed"
+}
