@@ -1,5 +1,5 @@
 {
-  "version": "0.19.0",
+  "version": "0.20.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade.",
+    "next_action": "Confirmar CI, definir evidência de reabertura e separar os jobs de integridade.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000041",
-      "run_id": 51702863917,
+      "execution_id": "EXEC-000042",
+      "run_id": 51702963365,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1138,6 +1138,13 @@
       "decision": "EXTEND",
       "workflow_commit": "c10c2403d498445346bfee912f85b7027ca1c7ac",
       "scope": "CI candidata compara registro vigente com github.event.before no push, HEAD^ na execução manual; histórico completo; falha se base indisponível. Reutiliza validate_transitions.",
+      "validation": "PENDING_CI"
+    },
+    "transition_hardening": {
+      "decision": "EXTEND",
+      "validator_commit": "f8567bda4dc93a61f59a3142d0d8f7e55f3aa337",
+      "test_commit": "769941095ba1e718e9584e444bab570dc2e4bf50",
+      "scope": "Rejeição de estados desconhecidos em ambas as versões comparadas; quatro cenários adicionais. Reabertura e identidade permanecem pendentes.",
       "validation": "PENDING_CI"
     }
   }
