@@ -202,3 +202,14 @@ class ExecutionClosureTests(unittest.TestCase):
         d["entries"].append(successor)
         successor["formal_closure_check"]["status"]="CONCLUIDO"
         self.assertIn("MERGER_INHERITED_CLOSURE_GATE_PENDING:EXEC-000063",validate_execution_closure(d))
+
+    def test_merger_reports_each_open_inherited_criterion(self):
+        d=fixture()
+        original=d["entries"][-1]
+        successor=copy.deepcopy(original)
+        successor.update(id="EXEC-000063", merged_from=[original["id"]])
+        original.update(status="MERGED", merger={"successor":successor["id"],"previous_status":"PLANEJADO","reason":"consolidation"})
+        d["entries"].append(successor)
+        successor["formal_closure_check"]["status"]="CONCLUIDO"
+        errors=validate_execution_closure(d)
+        self.assertEqual(sum(e.startswith("OPEN_INHERITED_CRITERION:EXEC-000063:EXEC-000062:") for e in errors),13)
