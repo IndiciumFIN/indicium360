@@ -1,5 +1,5 @@
 {
-  "version": "0.15.0",
+  "version": "0.16.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,11 +1042,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas.",
+    "next_action": "Confirmar CI e reconciliar três etapas restantes e contratos de transição.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000037",
-      "run_id": 51701998345,
+      "execution_id": "EXEC-000038",
+      "run_id": 51702146454,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1122,9 +1122,10 @@
     },
     "contextual_domain": {
       "decision": "EXTEND",
-      "validator_commit": "332ac4ee416cdb8d29b28b06b2075b8c45bb5a51",
-      "test_commit": "8afc2d0b8d8e4326f15624204b296f8e0e686c07",
-      "scope": "Oito etapas reconhecidas; inventário e aprovação humana restritos; seis etapas mantêm vocabulário global provisório.",
+      "validator_commit": "2daa6909a9e9490de7b4989b147db0bdac3eefdf",
+      "test_commit": "d1b47bbef2beadae56c48692a49d28c46ea5eb64",
+      "scope": "Restrições provisórias em cinco de oito etapas; classificação e pilotos excluem PARCIAL; conclusão técnica exclui CANDIDATO.",
+      "additional_subcases": 3,
       "validation": "PENDING_CI"
     }
   }
