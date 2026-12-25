@@ -1,5 +1,5 @@
 {
-  "version": "0.78.0",
+  "version": "0.79.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6421,19 +6421,19 @@
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
                     "planned": 8,
-                    "completed": 6,
-                    "pending": 2,
+                    "completed": 7,
+                    "pending": 1,
                     "completed_items": [
                       "Confirm prior CI",
-                      "Review evidence structure",
-                      "Implement file digest verification",
-                      "Publish regression tests",
+                      "Review hierarchy",
+                      "Implement identity validation",
+                      "Implement descendant closure gate",
+                      "Publish tests",
                       "Reconcile registers",
                       "Document closure decision"
                     ],
                     "pending_items": [
-                      "Confirm new CI",
-                      "Independent auditor review"
+                      "Confirm new CI"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6493,7 +6493,12 @@
                     "id": "EXEC-000050-A02-T02",
                     "status": "PARCIAL",
                     "activity": "Validate evidence authenticity and subactivity closure",
-                    "target": "EXEC-000059"
+                    "target": "EXEC-000059",
+                    "limitations": [
+                      "Hierarchy checks active plan only; historical and direct-entry subordinate reconciliation pending",
+                      "Subactivity evidence presence not authenticity",
+                      "Auditor and required branch checks pending"
+                    ]
                   },
                   {
                     "id": "EXEC-000050-A02-T03",
@@ -6510,7 +6515,7 @@
                 ],
                 "evidence_gate_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51710206296,
+                  "verified_run": 51710366130,
                   "verified_jobs": [
                     159852306650,
                     159852393904
@@ -6520,11 +6525,31 @@
                   "test_commit": "da85f0f8dbc64ac317934077b024d7458d2cd0d5",
                   "new_tests": 3,
                   "total_closure_tests": 16,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "SHA256 verifies content integrity, not semantic sufficiency or provenance",
                     "Only local file evidence supported; CI/commit evidence adapters pending",
                     "Subactivity validation and auditor pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "hierarchy_gate_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51710366130,
+                  "verified_jobs": [
+                    159852833107,
+                    159852935131
+                  ],
+                  "tests_passed": 65,
+                  "validator_commit": "4d2b630b35d0dfcbd3d16bcf712e982f99e2e85b",
+                  "test_commit": "0c9dfa2aaee941cc13631920420cdf81d3c6c633",
+                  "new_tests": 4,
+                  "total_closure_tests": 20,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Hierarchy checks active plan only; historical and direct-entry subordinate reconciliation pending",
+                    "Subactivity evidence presence not authenticity",
+                    "Auditor and required branch checks pending"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
