@@ -1,5 +1,5 @@
 {
-  "version": "0.101.0",
+  "version": "0.102.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8770,7 +8770,20 @@
                 "Reconcile planned 137 pilot universe",
                 "Verify existing contract relationships before adding fields",
                 "No functional homologation inferred"
-              ]
+              ],
+              "round_review": {
+                "status": "NAO_CONCLUIDO",
+                "completed": [
+                  "Reuse validator",
+                  "Publish relationship diagnostic",
+                  "Publish regression test",
+                  "Reconcile registers"
+                ],
+                "pending": [
+                  "Verify CI",
+                  "Reconcile canonical pilot universe and contracts"
+                ]
+              }
             },
             "subactivities": [
               {
@@ -8787,10 +8800,27 @@
                     "id": "EXEC-000065-A01-T02",
                     "status": "PENDENTE",
                     "activity": "Resolve planned universe and existing contract relationships"
+                  },
+                  {
+                    "id": "EXEC-000065-A01-T03",
+                    "status": "PARCIAL",
+                    "activity": "Implement and verify automated pilot relationship coverage diagnostic"
                   }
                 ]
               }
-            ]
+            ],
+            "relationship_control_checkpoint": {
+              "execution": "EXEC-000065",
+              "validator_commit": "af317c7222d8702ad16603be038bd79a7ec9f560",
+              "test_commit": "6e4cfd122a8a43991a2772ee0f300b517bb4a036",
+              "new_tests": 1,
+              "verification": "PENDING_CI",
+              "closure": "NAO_CONCLUIDO",
+              "limitations": [
+                "Diagnostic only; no inference of missing external contracts",
+                "Canonical pilot universe and contract relationships pending"
+              ]
+            }
           },
           {
             "id": "EXEC-000066",
