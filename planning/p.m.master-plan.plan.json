@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.109.0",
-    "blob_sha": "dc8b5d47b2debff2cbdaf4482129676458077335",
-    "commit": "1f1274a3176646cf7cd0eeb2789f9a474ef073a5",
+    "version": "0.112.0",
+    "blob_sha": "8f90039c9c175f569a38b322b9baba23d8d4ecdc",
+    "commit": "0a7474ee03fc882fbf121a8520e66a904ce98722",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34758,9 +34758,9 @@
       "EXEC-000089"
     ],
     "status_counts": {
-      "PARCIAL": 7,
+      "PARCIAL": 8,
       "MERGED": 13,
-      "PLANEJADO": 23
+      "PLANEJADO": 22
     },
     "declared_remaining": 34,
     "remaining_reconciliation": "EXEC-000073",
@@ -34785,6 +34785,22 @@
       "technical_dependencies_required": true,
       "real_evidence_required": true,
       "security_gates_required": true
+    },
+    "kernel_alignment": {
+      "reused": [
+        "validators.dependency_fingerprints.digest_bytes",
+        "validators.inventory_checkpoints",
+        "validators.validate_registers",
+        "validators.lab_activity_mapping"
+      ],
+      "checkpoint_resume": "EXISTING_NOT_YET_INTEGRATED",
+      "agent_audit": "HOLD",
+      "new_diagnostics": [
+        "EXEC-000069",
+        "EXEC-000070"
+      ],
+      "commit": "4c84b44be8a724ca14fa002081b2f8aee081a914",
+      "ci": "PENDENTE_VERIFICACAO"
     }
   }
 }
