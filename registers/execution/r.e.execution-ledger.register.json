@@ -1,5 +1,5 @@
 {
-  "version": "0.105.0",
+  "version": "0.106.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -10100,10 +10100,601 @@
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
             }
+          },
+          {
+            "id": "EXEC-000078",
+            "activity": "Segregação de identidades e permissões",
+            "status": "PLANEJADO",
+            "scope": "Identidades distintas, auditor read-only, publicador com escrita mínima, política protegida fora do alcance do executor; reutilizar gate de confiança da EXEC-063.",
+            "dependencies": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000077"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
+          },
+          {
+            "id": "EXEC-000079",
+            "activity": "Agente auditor independente",
+            "status": "PLANEJADO",
+            "scope": "Auditar todos os diffs, contratos, registros e evidências; reutilizar validadores existentes; não confundir agente com testes determinísticos.",
+            "dependencies": [
+              "EXEC-000078"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
+          },
+          {
+            "id": "EXEC-000080",
+            "activity": "Autenticação de pareceres",
+            "status": "PLANEJADO",
+            "scope": "Vincular parecer autenticado a base, árvore candidata, run, tentativa, política e evidências; rejeitar replay e adulteração.",
+            "dependencies": [
+              "EXEC-000079"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
+          },
+          {
+            "id": "EXEC-000081",
+            "activity": "Publicação automática condicionada",
+            "status": "PLANEJADO",
+            "scope": "Publicador isolado, aprovação autenticada, compare-and-swap da base, escopo permitido, sem alteração de política ou segredos; fail closed.",
+            "dependencies": [
+              "EXEC-000080"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
+          },
+          {
+            "id": "EXEC-000082",
+            "activity": "Auditoria pós-publicação",
+            "status": "PLANEJADO",
+            "scope": "Confrontar árvore publicada com árvore aprovada, registrar evidências, bloquear novas publicações em divergência e preparar recuperação auditada.",
+            "dependencies": [
+              "EXEC-000081"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
+          },
+          {
+            "id": "EXEC-000083",
+            "activity": "Testes de segurança e homologação",
+            "status": "PLANEJADO",
+            "scope": "Testar bypass, parecer ausente, adulteração, concorrência, loops e falha de auditor; homologação humana antes de habilitar escrita.",
+            "dependencies": [
+              "EXEC-000082"
+            ],
+            "origin_ref": "Autorização condicionada do mantenedor: workflow pode alterar somente sob auditoria integral",
+            "reuse_refs": [
+              "EXEC-000063",
+              "EXEC-000067",
+              "EXEC-000075",
+              "EXEC-000076",
+              "EXEC-000077"
+            ],
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            }
           }
         ],
-        "remaining": 22,
-        "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global."
+        "remaining": 28,
+        "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
+        "automation_authorization": {
+          "status": "CONDICIONAL_NAO_ATIVADA",
+          "policy": "Auditoria independente autenticada de todas as alterações antes e depois da publicação; executor não altera política de confiança; ausência de parecer bloqueia escrita.",
+          "execution_refs": [
+            "EXEC-000078",
+            "EXEC-000079",
+            "EXEC-000080",
+            "EXEC-000081",
+            "EXEC-000082",
+            "EXEC-000083"
+          ],
+          "write_enabled": false
+        }
       },
       "control_review": {
         "reviewed_this_execution": 2,
