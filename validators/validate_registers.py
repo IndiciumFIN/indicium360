@@ -175,7 +175,14 @@ def validate_audit_opinion(row, root=None):
         errors.append("AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:" + eid)
     return sorted(errors)
 
-def validate_execution_mergers(rows):
+def validate_execution_mergers(rows, active_plan=()):
+    plans = {p["id"]: p for p in active_plan}
+    def open_children(parent):
+        for child in parent.get("subactivities", []) + parent.get("remaining_activities", []):
+            if child.get("status") != "CONCLUIDO":
+                yield child["id"]
+            yield from open_children(child)
+
     errors = []
     by_id = {r["id"]: r for r in rows}
     for row in rows:
@@ -207,7 +214,9 @@ def validate_execution_mergers(rows):
                 for criterion in original.get("formal_closure_check", {}).get("criteria", []):
                     if criterion.get("status") not in {"APROVADO", "NAO_APLICAVEL"}:
                         errors.append("OPEN_INHERITED_CRITERION:" + eid + ":" + source + ":" + criterion["id"])
-            # Fail closed until inherited subactivities and audit provenance are verified.
+                for child_id in sorted(set(open_children(original)) | set(open_children(plans.get(source, {})))):
+                    errors.append("OPEN_INHERITED_SUBACTIVITY:" + eid + ":" + child_id)
+            # Fail closed until inherited evidence and audit provenance are verified.
             errors.append("MERGER_INHERITED_CLOSURE_GATE_PENDING:" + eid)
     return errors
 
@@ -240,7 +249,7 @@ def validate_execution_closure(ledger, root=None):
     plans = [p for p in active_plan if p["id"] not in executed_ids]
     rows = entries + plans
     errors += validate_execution_hierarchy(active_plan, rows)
-    errors += validate_execution_mergers(rows)
+    errors += validate_execution_mergers(rows, active_plan)
     ids = [e["id"] for e in rows]
     if len(ids) != len(set(ids)):
         errors.append("DUPLICATE_EXECUTION")
