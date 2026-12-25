@@ -1,5 +1,5 @@
 {
-  "version": "0.83.0",
+  "version": "0.84.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6420,20 +6420,18 @@
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
-                    "planned": 8,
-                    "completed": 6,
+                    "planned": 6,
+                    "completed": 4,
                     "pending": 2,
                     "completed_items": [
-                      "Confirm artifact transfer CI",
-                      "Centralize manifest validation",
-                      "Reuse validator in CI-02",
-                      "Publish regression tests",
-                      "Reconcile registers",
+                      "Confirm regression CI",
+                      "Identify trust configuration limitations",
+                      "Record acceptance and reconcile registers",
                       "Document closure decision"
                     ],
                     "pending_items": [
-                      "Confirm new CI",
-                      "Authenticate independent auditor"
+                      "Deploy authenticated auditor",
+                      "Verify branch protection"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6506,9 +6504,16 @@
                     "activity": "Implement auditor and CI-02 verification",
                     "target": "EXEC-000060",
                     "limitations": [
-                      "Unit tests not yet homologated; negative end-to-end workflow tests pending",
-                      "Manifest integrity does not authenticate independent auditor",
-                      "Semantic audit and required branch checks pending"
+                      "Available GitHub connector does not expose branch protection, ruleset or environment configuration actions",
+                      "No authenticated independent auditor runtime established",
+                      "Negative end-to-end tests pending"
+                    ],
+                    "acceptance": [
+                      "Auditor runs under separate authenticated principal with read-only repository access",
+                      "Trusted verifier binds opinion to exact commit, CI run and attempt, contract version and criterion evidence",
+                      "Executor cannot alter auditor identity or trust policy",
+                      "Missing or invalid opinion blocks formal closure",
+                      "Required checks and bypass policy verified independently"
                     ]
                   },
                   {
@@ -6622,7 +6627,7 @@
                 },
                 "manifest_regression_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51711028387,
+                  "verified_run": 51711205840,
                   "verified_jobs": [
                     159854988921,
                     159855134040,
@@ -6634,11 +6639,35 @@
                   "test_commit": "54fa36d132b98f8f78fc160aaf42de8bd30648a1",
                   "new_tests": 2,
                   "total_closure_tests": 25,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Unit tests not yet homologated; negative end-to-end workflow tests pending",
                     "Manifest integrity does not authenticate independent auditor",
                     "Semantic audit and required branch checks pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "auditor_trust_checkpoint": {
+                  "status": "HOLD",
+                  "verified_run": 51711205840,
+                  "verified_jobs": [
+                    159855558578,
+                    159855635869,
+                    159855832051
+                  ],
+                  "tests_passed": 74,
+                  "verification": "PASS_CANDIDATE",
+                  "limitations": [
+                    "Available GitHub connector does not expose branch protection, ruleset or environment configuration actions",
+                    "No authenticated independent auditor runtime established",
+                    "Negative end-to-end tests pending"
+                  ],
+                  "acceptance": [
+                    "Auditor runs under separate authenticated principal with read-only repository access",
+                    "Trusted verifier binds opinion to exact commit, CI run and attempt, contract version and criterion evidence",
+                    "Executor cannot alter auditor identity or trust policy",
+                    "Missing or invalid opinion blocks formal closure",
+                    "Required checks and bypass policy verified independently"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
