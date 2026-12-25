@@ -1,5 +1,5 @@
 {
-  "version": "0.59.0",
+  "version": "0.60.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1521,6 +1521,26 @@
         "Executor cannot alter auditor identity or trust policy",
         "Missing or invalid opinion blocks formal closure",
         "Required checks and bypass policy verified independently"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "reopened": [
+        "EXEC-000047",
+        "EXEC-000048",
+        "EXEC-000049"
+      ],
+      "ledger_commit": "9538c7a86f35d373b43291bf72e7e882936751f2",
+      "validator_commit": "1d51b1ea9731096a08c9d7790d73b49b7873137b",
+      "test_commit": "e689e9c99867635510d534369277c594bdcd148b",
+      "new_tests": 1,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Historical plan snapshots and direct-entry subactivities not reconciled",
+        "Auditor authentication and branch protection pending"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
