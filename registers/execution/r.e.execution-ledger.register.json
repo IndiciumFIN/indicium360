@@ -1,5 +1,5 @@
 {
-  "version": "0.63.0",
+  "version": "0.64.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1820,7 +1820,7 @@
       "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
-        "run_id": 51706604883,
+        "run_id": 51706775685,
         "status": "completed",
         "conclusion": "success"
       },
@@ -1888,39 +1888,39 @@
             "status": "PARCIAL",
             "evidence": {
               "reviewed_this_execution": 5,
-              "reviewed_total": 98,
-              "pending": 42,
+              "reviewed_total": 103,
+              "pending": 37,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/gestao/registros/g2_casos.json",
-                  "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
+                  "efx-audit-catalog/gestao/atividades.json",
+                  "c43f5494f581c3d24147d04f24ee1598f9fcb02c",
                   "REUSE",
-                  "54 IDs únicos, dois ambientes, todos pendentes; preservar evidências nulas. Revisão estrutural agregada; sem validação semântica individual."
+                  "41 IDs únicos; 13 concluídos históricos aguardam ratificação, 2 em curso, 6 pendentes, 20 bloqueados; pesos em fonte única. Revisão estrutural agregada; sem conferência dos XLSX originais."
                 ],
                 [
-                  "efx-audit-catalog/gestao/registros/g3_casos.json",
-                  "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+                  "efx-audit-catalog/gestao/origem/microtarefas-v0.5.0.json",
+                  "15640e8315c795a026115ac9ac39f96a4cb30f7e",
                   "REUSE",
-                  "146 IDs únicos, 73 atalhos, dois ambientes nativos, referências documentais. Revisão estrutural agregada; sem validação semântica individual."
+                  "12 microtarefas históricas, 10 concluídas e duas pendentes, sem homologação física. Revisão estrutural agregada; sem conferência dos XLSX originais."
                 ],
                 [
-                  "efx-audit-catalog/gestao/registros/g4_casos.json",
-                  "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
+                  "efx-audit-catalog/gestao/origem/v0.3.0.json",
+                  "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
                   "REUSE",
-                  "146 IDs únicos, 73 atalhos, ambientes cruzados E03/E04. Revisão estrutural agregada; sem validação semântica individual."
+                  "Cinco abas históricas, 146 linhas de matriz, hash declarado do XLSX; não usar como painel ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
                 ],
                 [
-                  "efx-audit-catalog/gestao/registros/matriz_g1.json",
-                  "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+                  "efx-audit-catalog/gestao/origem/v0.4.0.json",
+                  "afe947029a468ee63d9c7bf77a80057446dca816",
                   "REUSE",
-                  "146 IDs únicos, 73 atalhos em dois idiomas, quatro estados documentais; nenhum ensaio real. Revisão estrutural agregada; sem validação semântica individual."
+                  "Seis abas históricas, 146 linhas de matriz, 11 riscos, hash declarado; preservar origem. Revisão estrutural agregada; sem conferência dos XLSX originais."
                 ],
                 [
-                  "efx-audit-catalog/gestao/registros/riscos.json",
-                  "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+                  "efx-audit-catalog/gestao/origem/v0.5.0.json",
+                  "acdfade152391ea5f5a5eb214c74eef2feb12279",
                   "REUSE",
-                  "11 IDs únicos, dez atalhos, todos HOLD_HUMAN; preservar revisão técnica sem inferir aceite. Revisão estrutural agregada; sem validação semântica individual."
+                  "Nove abas históricas, 35 casos G2 originais, 146 linhas G1, hash declarado; não substituir registro ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
                 ]
               ],
               "microlotes": [
@@ -1941,11 +1941,11 @@
                 },
                 {
                   "id": "ML-050-03",
-                  "status": "PARCIAL",
-                  "reviewed": 11
+                  "status": "CONCLUIDO",
+                  "reviewed": 16
                 }
               ],
-              "scope": "Revisão estrutural agregada de 503 linhas; sem validação semântica individual ou execução funcional."
+              "scope": "Revisão estrutural agregada de registros históricos, sem validação semântica individual ou conferência dos XLSX originais."
             }
           },
           {
@@ -2013,39 +2013,39 @@
       },
       "control_review": {
         "reviewed_this_execution": 5,
-        "reviewed_total": 98,
-        "pending": 42,
+        "reviewed_total": 103,
+        "pending": 37,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/gestao/registros/g2_casos.json",
-            "1d8c2ff8ff61a95ad7ae74afbca38a05ae8a6c58",
+            "efx-audit-catalog/gestao/atividades.json",
+            "c43f5494f581c3d24147d04f24ee1598f9fcb02c",
             "REUSE",
-            "54 IDs únicos, dois ambientes, todos pendentes; preservar evidências nulas. Revisão estrutural agregada; sem validação semântica individual."
+            "41 IDs únicos; 13 concluídos históricos aguardam ratificação, 2 em curso, 6 pendentes, 20 bloqueados; pesos em fonte única. Revisão estrutural agregada; sem conferência dos XLSX originais."
           ],
           [
-            "efx-audit-catalog/gestao/registros/g3_casos.json",
-            "d4b30cbc0dede2e5f123ba92c91ddf8240295f9e",
+            "efx-audit-catalog/gestao/origem/microtarefas-v0.5.0.json",
+            "15640e8315c795a026115ac9ac39f96a4cb30f7e",
             "REUSE",
-            "146 IDs únicos, 73 atalhos, dois ambientes nativos, referências documentais. Revisão estrutural agregada; sem validação semântica individual."
+            "12 microtarefas históricas, 10 concluídas e duas pendentes, sem homologação física. Revisão estrutural agregada; sem conferência dos XLSX originais."
           ],
           [
-            "efx-audit-catalog/gestao/registros/g4_casos.json",
-            "08d6061a1ea86ced5e2147b943ad3b0251e23b9f",
+            "efx-audit-catalog/gestao/origem/v0.3.0.json",
+            "3d18d5f7694dd4f96e973fb99d74a34632ffe5ae",
             "REUSE",
-            "146 IDs únicos, 73 atalhos, ambientes cruzados E03/E04. Revisão estrutural agregada; sem validação semântica individual."
+            "Cinco abas históricas, 146 linhas de matriz, hash declarado do XLSX; não usar como painel ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
           ],
           [
-            "efx-audit-catalog/gestao/registros/matriz_g1.json",
-            "4c3dec2cf3b1be5c237d8a2412a35bd523a3dfd5",
+            "efx-audit-catalog/gestao/origem/v0.4.0.json",
+            "afe947029a468ee63d9c7bf77a80057446dca816",
             "REUSE",
-            "146 IDs únicos, 73 atalhos em dois idiomas, quatro estados documentais; nenhum ensaio real. Revisão estrutural agregada; sem validação semântica individual."
+            "Seis abas históricas, 146 linhas de matriz, 11 riscos, hash declarado; preservar origem. Revisão estrutural agregada; sem conferência dos XLSX originais."
           ],
           [
-            "efx-audit-catalog/gestao/registros/riscos.json",
-            "933d4e77f1cd5db6c095833f7ddc7c725792aead",
+            "efx-audit-catalog/gestao/origem/v0.5.0.json",
+            "acdfade152391ea5f5a5eb214c74eef2feb12279",
             "REUSE",
-            "11 IDs únicos, dez atalhos, todos HOLD_HUMAN; preservar revisão técnica sem inferir aceite. Revisão estrutural agregada; sem validação semântica individual."
+            "Nove abas históricas, 35 casos G2 originais, 146 linhas G1, hash declarado; não substituir registro ativo. Revisão estrutural agregada; sem conferência dos XLSX originais."
           ]
         ],
         "microlotes": [
@@ -2066,15 +2066,15 @@
           },
           {
             "id": "ML-050-03",
-            "status": "PARCIAL",
-            "reviewed": 11
+            "status": "CONCLUIDO",
+            "reviewed": 16
           }
         ],
-        "scope": "Revisão estrutural agregada de 503 linhas; sem validação semântica individual ou execução funcional."
+        "scope": "Revisão estrutural agregada de registros históricos, sem validação semântica individual ou conferência dos XLSX originais."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar ML-050-03: 42 candidatos e quatro sobreposições.",
-      "reconciliation_commit": "41b93d087ba0cf1c7f174262fd4bb4de9be39dc2"
+      "next_action": "Continuar ML-050-07 e ML-050-04: 37 candidatos e quatro sobreposições.",
+      "reconciliation_commit": "ade3b1593461a5099c724066c07a27a038581e0c"
     }
   ]
 }
