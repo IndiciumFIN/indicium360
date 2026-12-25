@@ -24,9 +24,15 @@ jobs:
       - name: Run M02 over every branch
         run: python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
       - name: Reconcile all branches against candidate and preserve raw diffs
-        run: python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation"
+        if: ${{ !cancelled() }}
+        run: |
+          test -f "$RUNNER_TEMP/m02/report.json"
+          python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation"
       - name: Run M01 and M03-M12
-        run: python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
+        if: ${{ !cancelled() }}
+        run: |
+          test -f "$RUNNER_TEMP/m02/report.json"
+          python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
       - name: Job summary
         if: always()
         run: |
