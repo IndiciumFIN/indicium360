@@ -1,0 +1,606 @@
+{
+  "version": "0.2.0",
+  "source_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
+  "tree_sha": "43d2d9a8e458f50f8b7cf48f872653884cff98c8",
+  "scope": "Pinned pre-publication snapshot",
+  "counts": {
+    "total": 75,
+    "files": 68,
+    "directories": 7
+  },
+  "entries": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "883c0ee3778bfb70bb6a4843a1ffe67f74f8ce59",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/883c0ee3778bfb70bb6a4843a1ffe67f74f8ce59"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e2ef5360e6a41afd0c7819ca642eeb68f1f82c7",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/9e2ef5360e6a41afd0c7819ca642eeb68f1f82c7"
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f5a95fc4218783e1dcf0c05e44d87f0d5959f75",
+      "size": 498,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1f5a95fc4218783e1dcf0c05e44d87f0d5959f75"
+    },
+    {
+      "path": "MAIN-INVENTORY.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e159ff1640b0532cd39de316c1f6e0b3bfab18f",
+      "size": 111429,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/5e159ff1640b0532cd39de316c1f6e0b3bfab18f"
+    },
+    {
+      "path": "audit",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "71275a6df064ee5832d9eff0bb796153af897303",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/71275a6df064ee5832d9eff0bb796153af897303"
+    },
+    {
+      "path": "audit/au.r.reconciliation-audit.report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f50f63df2605d504708a1d229a3dae39ec97b9c7",
+      "size": 2250,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/f50f63df2605d504708a1d229a3dae39ec97b9c7"
+    },
+    {
+      "path": "planning",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1b1c879ace31583896b71db17fcad815e37709d",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/d1b1c879ace31583896b71db17fcad815e37709d"
+    },
+    {
+      "path": "planning/p.m.master-plan.plan.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "011a52fdfe1a7811b840770f862e9a1b087b0bd5",
+      "size": 867192,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/011a52fdfe1a7811b840770f862e9a1b087b0bd5"
+    },
+    {
+      "path": "registers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b27902a9f0e6a43480dfb34f17f6d25c028a086a",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/b27902a9f0e6a43480dfb34f17f6d25c028a086a"
+    },
+    {
+      "path": "registers/activity-registry.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7e5406e579dc6cad79ae0041167d6d365a46558",
+      "size": 1715,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/c7e5406e579dc6cad79ae0041167d6d365a46558"
+    },
+    {
+      "path": "registers/activity-registry.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "837df3835ad8d470c769cde503688f0d5ac47e19",
+      "size": 12831,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/837df3835ad8d470c769cde503688f0d5ac47e19"
+    },
+    {
+      "path": "registers/activity-registry.v0.3.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eadcd7cb4d99d4ffda704517f1f6cd7cbf364d59",
+      "size": 18762,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/eadcd7cb4d99d4ffda704517f1f6cd7cbf364d59"
+    },
+    {
+      "path": "registers/activity-registry.v0.4.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6557dbdd1263100bc4d77550d225fef7add455d",
+      "size": 41287,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/a6557dbdd1263100bc4d77550d225fef7add455d"
+    },
+    {
+      "path": "registers/artifact-classification.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d49b039aa66b8279ab5a3c88cb70e663032eaac0",
+      "size": 103458,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/d49b039aa66b8279ab5a3c88cb70e663032eaac0"
+    },
+    {
+      "path": "registers/artifact-classification.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e2fe4d070766043cb048b27094ed56c9e18752e",
+      "size": 147720,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1e2fe4d070766043cb048b27094ed56c9e18752e"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d248d392e9d3dad08189a6565648e986f07d7d7",
+      "size": 425884,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9d248d392e9d3dad08189a6565648e986f07d7d7"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.10.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "282b17aa077460f7216bed51419f8413d8dd325a",
+      "size": 491929,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/282b17aa077460f7216bed51419f8413d8dd325a"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.11.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1c8d77c353357c06b46787027872f3a356f2846",
+      "size": 492103,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/e1c8d77c353357c06b46787027872f3a356f2846"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.12.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+      "size": 556527,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/c15620029ab231b442ebd47a0f42dc4ce6514b7b"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.13.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+      "size": 556590,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.14.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "033208f0d9874074aca8b2b52fc658025ca86958",
+      "size": 556811,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/033208f0d9874074aca8b2b52fc658025ca86958"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.15.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "037ae42727f32d2c1005c79593b5dd75bf03ced8",
+      "size": 556908,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/037ae42727f32d2c1005c79593b5dd75bf03ced8"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.16.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d6746f895d7da4af2f921c0041725de4a45ada2",
+      "size": 557041,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/6d6746f895d7da4af2f921c0041725de4a45ada2"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.17.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e16d665017708d0b1ac14d485f34faab62d147d",
+      "size": 557169,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9e16d665017708d0b1ac14d485f34faab62d147d"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.18.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1676784936452e53b1e54bb2843f4eed01340efb",
+      "size": 557407,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1676784936452e53b1e54bb2843f4eed01340efb"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.19.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66d8d2c66d1d3beb5be59ec44190d9cb47679843",
+      "size": 557647,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/66d8d2c66d1d3beb5be59ec44190d9cb47679843"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed76ed944a412be81f6d56ba75c2f0e1a63ea97d",
+      "size": 490320,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/ed76ed944a412be81f6d56ba75c2f0e1a63ea97d"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.20.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ffb96d8cb09fdd929580d18a329eaa6ec10b150",
+      "size": 557927,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/6ffb96d8cb09fdd929580d18a329eaa6ec10b150"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.21.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d2a5f57c6604ccee959874af7cbbb84cc5437fd",
+      "size": 558156,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/3d2a5f57c6604ccee959874af7cbbb84cc5437fd"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.3.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b09664da7e468ec3dc4a29b17bc3c287f71fc129",
+      "size": 490547,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/b09664da7e468ec3dc4a29b17bc3c287f71fc129"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.4.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed9853258ef083a354ef09d65cf28425e47838f",
+      "size": 490675,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/6ed9853258ef083a354ef09d65cf28425e47838f"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.5.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b215c4a489494ce000c4d4479dd28f31741921ed",
+      "size": 490868,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/b215c4a489494ce000c4d4479dd28f31741921ed"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.6.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "649a1d688e759d74940408cd095c466009e86160",
+      "size": 491158,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/649a1d688e759d74940408cd095c466009e86160"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.7.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b7d59541726533a407e9358112337ba05696d55",
+      "size": 491406,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1b7d59541726533a407e9358112337ba05696d55"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.8.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f6e01909b7401227bb774ffe6180d0b9e199867",
+      "size": 491536,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9f6e01909b7401227bb774ffe6180d0b9e199867"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.9.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae",
+      "size": 491737,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/8d59732076c2da4ff1ac9ac0629b69c4f059aaae"
+    },
+    {
+      "path": "registers/execution-ledger.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca44709ec60fff4297c2430f878e6affd56d2b93",
+      "size": 392,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/ca44709ec60fff4297c2430f878e6affd56d2b93"
+    },
+    {
+      "path": "registers/execution-ledger.v0.10.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5ba0266d7235bf1010c9a512d199d7045c9611d",
+      "size": 4064,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/d5ba0266d7235bf1010c9a512d199d7045c9611d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.11.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "868ea304e10e6f97331b409cf6bde1a621bc7e35",
+      "size": 4419,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/868ea304e10e6f97331b409cf6bde1a621bc7e35"
+    },
+    {
+      "path": "registers/execution-ledger.v0.12.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e90963c02969f0eeeeb48b98b6c8023c5151194a",
+      "size": 4916,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/e90963c02969f0eeeeb48b98b6c8023c5151194a"
+    },
+    {
+      "path": "registers/execution-ledger.v0.13.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d87c362727557c15a68763014c1a9b994715fb4a",
+      "size": 5307,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/d87c362727557c15a68763014c1a9b994715fb4a"
+    },
+    {
+      "path": "registers/execution-ledger.v0.14.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83c882d4b36a01315096d76b34cdb8632a7c94c8",
+      "size": 5643,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/83c882d4b36a01315096d76b34cdb8632a7c94c8"
+    },
+    {
+      "path": "registers/execution-ledger.v0.15.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a734a8c39f8844fca70ae2a775d62aeb26989287",
+      "size": 6185,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/a734a8c39f8844fca70ae2a775d62aeb26989287"
+    },
+    {
+      "path": "registers/execution-ledger.v0.16.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8afedaa56e1fb61cf5bbb1b187a2eef2a264ec16",
+      "size": 6571,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/8afedaa56e1fb61cf5bbb1b187a2eef2a264ec16"
+    },
+    {
+      "path": "registers/execution-ledger.v0.17.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d772657bdeb458478e7c5cf3e3c67ec40ec36829",
+      "size": 6939,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/d772657bdeb458478e7c5cf3e3c67ec40ec36829"
+    },
+    {
+      "path": "registers/execution-ledger.v0.18.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c72cf396488d13a76594f2a0a045ea9ea4430cba",
+      "size": 7307,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/c72cf396488d13a76594f2a0a045ea9ea4430cba"
+    },
+    {
+      "path": "registers/execution-ledger.v0.19.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0a54c5fd99b047687c6df9caf3fbce96ebef1e4",
+      "size": 7676,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/b0a54c5fd99b047687c6df9caf3fbce96ebef1e4"
+    },
+    {
+      "path": "registers/execution-ledger.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00294517372d55f6fc475b6732cbd210a636549d",
+      "size": 760,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/00294517372d55f6fc475b6732cbd210a636549d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.3.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e970d907a3e5a8a2566a3f732beff8a42230b7d",
+      "size": 1100,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/2e970d907a3e5a8a2566a3f732beff8a42230b7d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.4.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abaa25cc8ea0a4797b2ae9dac52e51599bca796f",
+      "size": 1519,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/abaa25cc8ea0a4797b2ae9dac52e51599bca796f"
+    },
+    {
+      "path": "registers/execution-ledger.v0.5.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d6d863001536914573f331bd21c7f835defa17e",
+      "size": 1964,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/7d6d863001536914573f331bd21c7f835defa17e"
+    },
+    {
+      "path": "registers/execution-ledger.v0.6.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1609027a5019a6e72d99e28ac1de8b50a9cc7527",
+      "size": 2320,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1609027a5019a6e72d99e28ac1de8b50a9cc7527"
+    },
+    {
+      "path": "registers/execution-ledger.v0.7.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0026ee7923ca203662a863d0443bf69371f0e7f8",
+      "size": 2831,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/0026ee7923ca203662a863d0443bf69371f0e7f8"
+    },
+    {
+      "path": "registers/execution-ledger.v0.8.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0",
+      "size": 3351,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0"
+    },
+    {
+      "path": "registers/execution-ledger.v0.9.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b284bfe74b57660bcfc49030e5066bbc5f982ca",
+      "size": 3688,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9b284bfe74b57660bcfc49030e5066bbc5f982ca"
+    },
+    {
+      "path": "registers/lab-inventory.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c43d1f8e662dfd4a373ce4e92b246b4e2e6db697",
+      "size": 8705,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/c43d1f8e662dfd4a373ce4e92b246b4e2e6db697"
+    },
+    {
+      "path": "registers/normative-matrix.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ec4f99da374873f3bdad6911e17349753cf4518",
+      "size": 25860,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/4ec4f99da374873f3bdad6911e17349753cf4518"
+    },
+    {
+      "path": "registers/normative-matrix.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9504c911193628d80876c180cb1caf957266c825",
+      "size": 39262,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/9504c911193628d80876c180cb1caf957266c825"
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f6af0b5af58ac1af5f329bf63bbd458d0a8ea1c",
+      "size": 18078,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1f6af0b5af58ac1af5f329bf63bbd458d0a8ea1c"
+    },
+    {
+      "path": "registers/pilot-registry.v0.2.0.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a94aa624c430a1877e77b2221aa5f6c38db98506",
+      "size": 32720,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/a94aa624c430a1877e77b2221aa5f6c38db98506"
+    },
+    {
+      "path": "registers/r.r.register-reconciliation.register.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63442c68059233d93a9f06759a458dfaa271efd8",
+      "size": 2147,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/63442c68059233d93a9f06759a458dfaa271efd8"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "074bd4aac0908858b7c0eb1cc00d3da59580f17d",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/074bd4aac0908858b7c0eb1cc00d3da59580f17d"
+    },
+    {
+      "path": "tests/test_checkpoint_resume.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de1a4089b78c6b49d1204af361b94e979893d3fa",
+      "size": 1813,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/de1a4089b78c6b49d1204af361b94e979893d3fa"
+    },
+    {
+      "path": "tests/test_dependency_fingerprints.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+      "size": 825,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1c1e357acf13307cd0fd3832a5ecb518319e8d5e"
+    },
+    {
+      "path": "tests/test_inventory_checkpoints.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+      "size": 1149,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/2b236ce3f84b8ea700bc9c04d8136799fc3ed362"
+    },
+    {
+      "path": "tests/test_lab_activity_mapping.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10c20b35e656507fd2406ebc540bf0bedd8b9944",
+      "size": 1137,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/10c20b35e656507fd2406ebc540bf0bedd8b9944"
+    },
+    {
+      "path": "tests/test_register_versions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e9b668b32b4c27e0fd94ad1ebec5ae4f92932be",
+      "size": 1231,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/2e9b668b32b4c27e0fd94ad1ebec5ae4f92932be"
+    },
+    {
+      "path": "tests/test_registers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+      "size": 2010,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/1f15f49133f4b25214ebef34aaaeb75e7c89ad9f"
+    },
+    {
+      "path": "validators",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1334e3659da21a9f9129f5d7fa9e0184ad02ac08",
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/trees/1334e3659da21a9f9129f5d7fa9e0184ad02ac08"
+    },
+    {
+      "path": "validators/checkpoint_resume.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76bff224a95054b929f0a67d6be3c004dab113ed",
+      "size": 1457,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/76bff224a95054b929f0a67d6be3c004dab113ed"
+    },
+    {
+      "path": "validators/dependency_fingerprints.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388",
+      "size": 813,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/a9a155816f04a9b8a91c36ed7b5cec4ff1896388"
+    },
+    {
+      "path": "validators/inventory_checkpoints.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8df43da9d1979c31a147863616346e9be7d4898",
+      "size": 1498,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/d8df43da9d1979c31a147863616346e9be7d4898"
+    },
+    {
+      "path": "validators/lab_activity_mapping.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "279eba824613b93599a5d0b925f518ee95d0182e",
+      "size": 1736,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/279eba824613b93599a5d0b925f518ee95d0182e"
+    },
+    {
+      "path": "validators/register_versions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98bafeb99009ad211187482b9d6fd46e1f68edbe",
+      "size": 672,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/98bafeb99009ad211187482b9d6fd46e1f68edbe"
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
+      "size": 2093,
+      "url": "https://api.github.com/repos/IndiciumFIN/indicium360/git/blobs/20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37"
+    }
+  ]
+}
