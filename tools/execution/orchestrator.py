@@ -120,6 +120,16 @@ def validate_register_candidate(raw, proposal):
         for key in parts[:-1]:
             parent = parent[key]
         key = parts[-1]
+        if key == "remaining" and op["op"] != "test":
+            previous = parent.get(key)
+            proposed = op.get("value")
+            fields = {"declared", "open_by_status", "delta"}
+            if not isinstance(previous, dict) or not isinstance(proposed, dict):
+                raise ValueError("INVALID_REMAINING_STRUCTURE")
+            if {k:v for k,v in previous.items() if k not in fields} != {k:v for k,v in proposed.items() if k not in fields}:
+                raise ValueError("UNAUTHORIZED_REMAINING_METADATA")
+            if any(type(proposed.get(k)) is not int for k in fields) or proposed["declared"] < 0 or proposed["open_by_status"] < 0 or proposed["delta"] != proposed["declared"] - proposed["open_by_status"]:
+                raise ValueError("INVALID_REMAINING_COUNTERS")
         if op["op"] == "test":
             if key not in parent or parent[key] != op["value"]:
                 raise ValueError("PRECONDITION_FAILED")
