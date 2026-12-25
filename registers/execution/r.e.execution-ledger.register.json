@@ -1,5 +1,5 @@
 {
-  "version": "0.73.0",
+  "version": "0.74.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6354,6 +6354,29 @@
                   "Atualizar registros a cada execução e impedir encerramento da EXEC-050 sem inventário reconciliado; impedir homologação final com ressalvas impeditivas abertas."
                 ],
                 "closure_rule": "A reconciliação pode encaminhar correções às execuções competentes; não exige antecipar todas as correções na EXEC-050. Auditoria final EXEC-061 confirma evidências; EXEC-062 preserva HOLD."
+              },
+              {
+                "id": "EXEC-000050-A02",
+                "status": "PLANEJADO",
+                "activity": "Implantar protocolo de execução detalhada e auditoria entre CI-01 e CI-02, com adoção prospectiva e revisão retrospectiva antes da homologação do mantenedor.",
+                "acceptance": [
+                  "Reconciliar contratos, validadores e workflows existentes antes de ampliar",
+                  "Definir requisitos, tarefas, entregáveis, dependências, testes e evidências por EXEC",
+                  "CI-01 valida implementação e testes",
+                  "Agente auditor separado do executor emite parecer vinculado ao commit auditado",
+                  "CI-02 valida deterministicamente parecer, cobertura, evidências e registros; ausência de parecer implica HOLD",
+                  "Revisar as 62 execuções históricas pelo protocolo antes de solicitar revisão do mantenedor"
+                ],
+                "routing": [
+                  "EXEC-000051",
+                  "EXEC-000052",
+                  "EXEC-000054",
+                  "EXEC-000059",
+                  "EXEC-000060",
+                  "EXEC-000061",
+                  "EXEC-000062"
+                ],
+                "status_note": "Autorização de implantação não equivale a homologação técnica; nenhum gate considerado implementado."
               }
             ]
           },
