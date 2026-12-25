@@ -1,5 +1,5 @@
 {
-  "version": "0.32.0",
+  "version": "0.33.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -341,6 +341,30 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Reconciliar domínio canônico e consumidores; testar migração antes de substituir códigos."
+    },
+    {
+      "id": "EXEC-000033",
+      "activity": "Adequação inicial do validador existente para estados em português",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "74904a30b777c56abdc79a4d910e5460bb2dec07",
+      "assessment_commit": "356c41cc0e524f91b99934aa4b0114d11794da88",
+      "prior_ci": {
+        "execution_id": "EXEC-000032",
+        "run_id": 51701323593,
+        "conclusion": "success"
+      },
+      "validator_extension": {
+        "path": "validators/validate_registers.py",
+        "commit": "89e808762265a31da6037955952c6132cffd57e2",
+        "decision": "EXTEND",
+        "changes": [
+          "Rejeitar DONE e CONCLUIDO em aprovação humana",
+          "Aceitar PENDING e PENDENTE na aprovação pendente dos pilotos"
+        ],
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Testar regressão de aprovação humana e reconciliar demais consumidores antes de migrar estados."
     }
   ]
 }
