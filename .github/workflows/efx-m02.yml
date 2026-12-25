@@ -74,6 +74,36 @@ jobs:
                       'scope': 'UPLOAD_EVIDENCE_AND_DOSSIERS', 'formal_approval': False}
           (root / 'efx-evidence-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
           PY
+      - name: Verify evidence manifest
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']).resolve()
+          manifest = json.loads((root / 'efx-evidence-manifest.json').read_text())
+          for field, env in [('repository','GITHUB_REPOSITORY'), ('commit','GITHUB_SHA'),
+                             ('ref','GITHUB_REF'), ('run_id','GITHUB_RUN_ID'),
+                             ('run_attempt','GITHUB_RUN_ATTEMPT')]:
+              if manifest[field] != os.environ[env]:
+                  raise SystemExit('EVIDENCE_IDENTITY_MISMATCH:' + field)
+          seen = set()
+          for row in manifest['files']:
+              relative = Path(row['path'])
+              path = root / relative
+              if relative.is_absolute() or '..' in relative.parts or row['path'] in seen:
+                  raise SystemExit('INVALID_EVIDENCE_PATH')
+              if path.resolve() != path or not path.is_file():
+                  raise SystemExit('INVALID_EVIDENCE_FILE')
+              seen.add(row['path'])
+              with path.open('rb') as stream:
+                  digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+              if digest != row['sha256'] or path.stat().st_size != row['bytes']:
+                  raise SystemExit('EVIDENCE_HASH_MISMATCH:' + row['path'])
+          if not seen:
+              raise SystemExit('EMPTY_EVIDENCE_MANIFEST')
+          print('Verified evidence files:', len(seen))
+          PY
       - name: Preserve evidence and backup
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
