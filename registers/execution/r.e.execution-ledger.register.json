@@ -1,5 +1,5 @@
 {
-  "version": "0.129.0",
+  "version": "0.130.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -10651,6 +10651,55 @@
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
+            },
+            "implementation_checkpoint": {
+              "integrated_publication_candidate": {
+                "mode": "CANDIDATE_ONLY",
+                "evidence": [
+                  {
+                    "commit": "8f33643b1cf97219e72923bd9432001df5208ee3",
+                    "runs": [
+                      {
+                        "id": 51723084136,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a93a5202cfe89391847d915b820cb3a4f05c911",
+                    "runs": [
+                      {
+                        "id": 51723265713,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a933292768cf4349076738ce4ad1ef294c3ee42",
+                    "runs": [
+                      {
+                        "id": 51723408619,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "af9bbca413fed3715fa528aa8d685cd21243b593",
+                    "runs": [
+                      {
+                        "id": 51723565451,
+                        "status": "queued",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "scope": "Idempotence, CI handoff, readiness diagnostic, post-write byte integrity in isolated staging",
+                "remaining": "Authenticated independent audit and canonical publication not enabled"
+              }
             }
           },
           {
@@ -11729,6 +11778,53 @@
                   }
                 ],
                 "remaining": "Canonical publication, independent authenticated audit, idempotence and cross-register reconciliation"
+              },
+              "integrated_publication_candidate": {
+                "mode": "CANDIDATE_ONLY",
+                "evidence": [
+                  {
+                    "commit": "8f33643b1cf97219e72923bd9432001df5208ee3",
+                    "runs": [
+                      {
+                        "id": 51723084136,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a93a5202cfe89391847d915b820cb3a4f05c911",
+                    "runs": [
+                      {
+                        "id": 51723265713,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a933292768cf4349076738ce4ad1ef294c3ee42",
+                    "runs": [
+                      {
+                        "id": 51723408619,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "af9bbca413fed3715fa528aa8d685cd21243b593",
+                    "runs": [
+                      {
+                        "id": 51723565451,
+                        "status": "queued",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "scope": "Idempotence, CI handoff, readiness diagnostic, post-write byte integrity in isolated staging",
+                "remaining": "Authenticated independent audit and canonical publication not enabled"
               }
             }
           },
@@ -12384,6 +12480,55 @@
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            },
+            "implementation_checkpoint": {
+              "integrated_publication_candidate": {
+                "mode": "CANDIDATE_ONLY",
+                "evidence": [
+                  {
+                    "commit": "8f33643b1cf97219e72923bd9432001df5208ee3",
+                    "runs": [
+                      {
+                        "id": 51723084136,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a93a5202cfe89391847d915b820cb3a4f05c911",
+                    "runs": [
+                      {
+                        "id": 51723265713,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "7a933292768cf4349076738ce4ad1ef294c3ee42",
+                    "runs": [
+                      {
+                        "id": 51723408619,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "af9bbca413fed3715fa528aa8d685cd21243b593",
+                    "runs": [
+                      {
+                        "id": 51723565451,
+                        "status": "queued",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "scope": "Idempotence, CI handoff, readiness diagnostic, post-write byte integrity in isolated staging",
+                "remaining": "Authenticated independent audit and canonical publication not enabled"
+              }
             }
           }
         ],
