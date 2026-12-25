@@ -163,3 +163,16 @@ class ExecutionClosureTests(unittest.TestCase):
         self.assertIn("ACTIVE_PLAN_STATUS_MISMATCH:EXEC-000047",validate_execution_closure(d))
         d["entries"][-1]["completion_plan"]["items"][0]["status"]="PLANEJADO"
         self.assertEqual(validate_execution_closure(d),[])
+
+    def test_direct_subactivity_blocks_closure(self):
+        d=fixture()
+        row=d["entries"][0]
+        row["formal_closure_check"]["status"]="CONCLUIDO"
+        row["subactivities"]=[{"id":"EXEC-000001-A01","status":"PENDENTE"}]
+        self.assertIn("OPEN_SUBACTIVITY:EXEC-000001-A01",validate_execution_closure(d))
+    def test_duplicate_direct_and_planned_subactivity(self):
+        d=fixture()
+        row=d["entries"][0]
+        row["subactivities"]=[{"id":"EXEC-000001-A01","status":"PENDENTE"}]
+        d["entries"][-1]["completion_plan"]={"items":[{"id":row["id"],"status":row["status"],"subactivities":copy.deepcopy(row["subactivities"])}]}
+        self.assertIn("DUPLICATE_SUBACTIVITY:EXEC-000001-A01",validate_execution_closure(d))
