@@ -1,5 +1,5 @@
 {
-  "version": "0.24.0",
+  "version": "0.25.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17767,7 +17767,7 @@
       }
     }
   ],
-  "previous_version": "0.23.0",
+  "previous_version": "0.24.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17852,6 +17852,16 @@
     "migration_status": "PENDING_HOMOLOGATION",
     "legacy_register_resolver": "CANDIDATE_CANONICAL_SUPPORT_PENDING_CI",
     "resolver_commit": "9795b2fb4ab0ef9fc825696d12fa25e61d71f7e2",
-    "resolver_tests_commit": "5c6957c121c575ff6baeb5fb37d08619f4da86a3"
+    "resolver_tests_commit": "5c6957c121c575ff6baeb5fb37d08619f4da86a3",
+    "directory_contract_ref": "governance/naming/g.n.directory-location.contract.json",
+    "pilot_pending_ref": "governance/naming/g.n.pilot-pending.report.json",
+    "pilot_pending_count": 137,
+    "ci_observations": [
+      {
+        "id": 51698626338,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   }
 }
