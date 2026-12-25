@@ -1,5 +1,5 @@
 {
-  "version": "0.151.0",
+  "version": "0.152.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8012,6 +8012,68 @@
                 ],
                 "scope": "Original checkpoint path at next historical commit",
                 "status": "PARTIAL"
+              },
+              "m01_g02_version_gap_review": {
+                "rows": [
+                  {
+                    "id": "EXEC-000029",
+                    "source_commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+                    "blob": "7c5a5603330785e2b14336a8910f1bb3557c4d68",
+                    "version": "0.32.0",
+                    "previous_version": "0.31.0",
+                    "automation": {
+                      "workflow": ".github/workflows/pilot-candidate.yml",
+                      "commit": "d6825a3d4236a37bbee53240012436e93d41ec35",
+                      "manual_dispatch": "IMPLEMENTED_PENDING_CI",
+                      "weekly_schedule": "PLANNED_DEFAULT_BRANCH_REQUIRED",
+                      "writeback": "PLANNED",
+                      "semantic_review": "HUMAN_OR_AGENT_REVIEW_REQUIRED",
+                      "approval": "OWNER_ONLY"
+                    },
+                    "historical_coverage": null,
+                    "qualification": "Successor snapshot; previous_version is a pointer, not recovered blob"
+                  },
+                  {
+                    "id": "EXEC-000048",
+                    "source_commit": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+                    "blob": "42cf160634c111c77ee0bf917e1dba6d67b847b9",
+                    "version": "0.52.0",
+                    "previous_version": "0.51.0",
+                    "automation": {
+                      "workflow": ".github/workflows/pilot-candidate.yml",
+                      "commit": "d6825a3d4236a37bbee53240012436e93d41ec35",
+                      "manual_dispatch": "IMPLEMENTED_PENDING_CI",
+                      "weekly_schedule": "PLANNED_DEFAULT_BRANCH_REQUIRED",
+                      "writeback": "PLANNED",
+                      "semantic_review": "HUMAN_OR_AGENT_REVIEW_REQUIRED",
+                      "approval": "OWNER_ONLY"
+                    },
+                    "historical_coverage": {
+                      "early": {
+                        "run_id": 51692904573,
+                        "job_id": 159795449231,
+                        "tests": 11,
+                        "validator": "PASS_CANDIDATE_RECONCILIATION",
+                        "covers": [
+                          "EXEC-000001",
+                          "EXEC-000002"
+                        ]
+                      },
+                      "later": {
+                        "run_id": 51694422420,
+                        "job_id": 159800486316,
+                        "tests": 37,
+                        "fingerprints": 507,
+                        "mismatches": 0,
+                        "mapping_errors": 0
+                      },
+                      "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
+                    },
+                    "qualification": "Successor snapshot; previous_version is a pointer, not recovered blob"
+                  }
+                ],
+                "status": "PARTIAL",
+                "source": "Canonical historical registers; ZIP support only"
               }
             }
           },
