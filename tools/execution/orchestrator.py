@@ -125,6 +125,22 @@ def validate_register_candidate(raw, proposal):
             raise ValueError("UNSUPPORTED_OPERATION")
     return obj
 
+def functional_case_inventory():
+    """Adapt supplied candidate inventory to immutable canonical Git data."""
+    from collections import Counter
+    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    result = {}
+    for gate, environments in (("g2", {"E01", "E02"}), ("g3", {"E01", "E02"}), ("g4", {"E03", "E04"})):
+        path = "efx/gestao/registros/" + gate + "_casos.json"
+        raw = subprocess.check_output(["git", "show", source + ":" + path], cwd=ROOT)
+        rows = json.loads(raw)
+        ids = [row.get("Caso ID", row.get("id")) for row in rows]
+        counts = Counter(row.get("Ambiente", row.get("ambiente")) for row in rows)
+        if not rows or any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)) or set(counts) != environments:
+            raise ValueError("Invalid functional inventory: " + gate)
+        result[gate.upper()] = {"counts": dict(counts), "total": len(ids), "sha256": digest_bytes(raw), "path": path}
+    return {"source_commit": source, "gates": result, "status": "INVENTORY_ONLY_NOT_CERTIFIED"}
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -149,6 +165,10 @@ def run_checks():
         results.append({"execution":"EXEC-000090","returncode":0,"diagnostics_ref":"EXEC-000069","implementation":"PINNED_CURRENT_POSITION"})
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
+    try:
+        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory()})
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
+        results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
