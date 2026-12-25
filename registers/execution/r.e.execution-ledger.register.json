@@ -1,5 +1,5 @@
 {
-  "version": "0.49.0",
+  "version": "0.50.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -308,7 +308,14 @@
       "affected_source_files": 0,
       "completed_source_files": 0,
       "pilots": 75,
-      "sources": 17
+      "sources": 17,
+      "historical_reconciliation": {
+        "id": "EXEC-000016",
+        "run_id": 51694565391,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000017",
@@ -317,7 +324,14 @@
       "status": "CANDIDATE_PENDING_RECONCILIATION",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/artifact-work-status.v0.19.0.json"
+      "checkpoint_ref": "registers/artifact-work-status.v0.19.0.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000017",
+        "run_id": 51697593260,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000018",
@@ -326,7 +340,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/artifact-work-status.v0.20.0.json"
+      "checkpoint_ref": "registers/artifact-work-status.v0.20.0.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000018",
+        "run_id": 51697839869,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000019",
@@ -335,7 +356,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/artifact-work-status.v0.21.0.json"
+      "checkpoint_ref": "registers/artifact-work-status.v0.21.0.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000019",
+        "run_id": 51698114981,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000020",
@@ -344,7 +372,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/artifact-work-status.v0.22.0.json"
+      "checkpoint_ref": "registers/artifact-work-status.v0.22.0.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000020",
+        "run_id": 51698265345,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000021",
@@ -353,7 +388,14 @@
       "status": "CANDIDATE_PENDING_MIGRATION",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000021",
+        "run_id": 51698463469,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000022",
@@ -362,7 +404,14 @@
       "status": "CANDIDATE_PENDING_CI",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000022",
+        "run_id": 51698596570,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000023",
@@ -371,7 +420,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000023",
+        "run_id": 51698763918,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000024",
@@ -380,7 +436,14 @@
       "status": "CANDIDATE_DISCOVERY",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000024",
+        "run_id": 51699103152,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000025",
@@ -389,7 +452,14 @@
       "status": "CANDIDATE_PENDING_CI",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000025",
+        "run_id": 51699341460,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000026",
@@ -398,7 +468,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000026",
+        "run_id": 51699533112,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000027",
@@ -407,7 +484,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000027",
+        "run_id": 51699725232,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000028",
@@ -416,7 +500,14 @@
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000028",
+        "run_id": 51699967834,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000029",
@@ -425,7 +516,14 @@
       "status": "CANDIDATE_PENDING_CI",
       "affected_source_files": 507,
       "completed_source_files": 0,
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "historical_reconciliation": {
+        "id": "EXEC-000029",
+        "run_id": 51700291212,
+        "ci_status": "APROVADO",
+        "source": "Consulta direta do commit nesta execução",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000030",
@@ -436,7 +534,14 @@
       "completed_source_files": 0,
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "assessment_commit": "2ced90f62d57f9fe98299bc39084b083cdcf2e3f",
-      "next_action": "Reconciliar dicionário, contratos e testes; verificar CI."
+      "next_action": "Reconciliar dicionário, contratos e testes; verificar CI.",
+      "historical_reconciliation": {
+        "id": "EXEC-000030",
+        "run_id": 51701139802,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000031",
@@ -451,7 +556,14 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "assessment_commit": "43280b51b9e87dbca2ff289d1a75a1d71412871d",
-      "next_action": "Inspecionar árvore atual e contratos; verificar CI."
+      "next_action": "Inspecionar árvore atual e contratos; verificar CI.",
+      "historical_reconciliation": {
+        "id": "EXEC-000031",
+        "run_id": 51701243607,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000032",
@@ -465,7 +577,14 @@
         "conclusion": "success"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Reconciliar domínio canônico e consumidores; testar migração antes de substituir códigos."
+      "next_action": "Reconciliar domínio canônico e consumidores; testar migração antes de substituir códigos.",
+      "historical_reconciliation": {
+        "id": "EXEC-000032",
+        "run_id": 51701323593,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000033",
@@ -489,7 +608,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Testar regressão de aprovação humana e reconciliar demais consumidores antes de migrar estados."
+      "next_action": "Testar regressão de aprovação humana e reconciliar demais consumidores antes de migrar estados.",
+      "historical_reconciliation": {
+        "id": "EXEC-000033",
+        "run_id": 51701459398,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000034",
@@ -511,7 +637,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico."
+      "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico.",
+      "historical_reconciliation": {
+        "id": "EXEC-000034",
+        "run_id": 51701615111,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000035",
@@ -536,7 +669,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI do endurecimento; reconciliar domínio e demais consumidores."
+      "next_action": "Confirmar CI do endurecimento; reconciliar domínio e demais consumidores.",
+      "historical_reconciliation": {
+        "id": "EXEC-000035",
+        "run_id": 51701743307,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000036",
@@ -568,7 +708,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores."
+      "next_action": "Testar estados inválidos e restringir transições por etapa; reconciliar demais consumidores.",
+      "historical_reconciliation": {
+        "id": "EXEC-000036",
+        "run_id": 51701877735,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000037",
@@ -590,7 +737,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles."
+      "next_action": "Confirmar regressão e definir contratos de transição por etapa sem duplicar controles.",
+      "historical_reconciliation": {
+        "id": "EXEC-000037",
+        "run_id": 51701998345,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000038",
@@ -611,7 +765,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas."
+      "next_action": "Confirmar CI, reconciliar contratos das seis etapas restantes e transições históricas.",
+      "historical_reconciliation": {
+        "id": "EXEC-000038",
+        "run_id": 51702146454,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000039",
@@ -633,7 +794,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI e reconciliar três etapas restantes e contratos de transição."
+      "next_action": "Confirmar CI e reconciliar três etapas restantes e contratos de transição.",
+      "historical_reconciliation": {
+        "id": "EXEC-000039",
+        "run_id": 51702380409,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000040",
@@ -654,7 +822,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI e implementar comparação de transições com versão anterior, sem inferir homologação."
+      "next_action": "Confirmar CI e implementar comparação de transições com versão anterior, sem inferir homologação.",
+      "historical_reconciliation": {
+        "id": "EXEC-000040",
+        "run_id": 51702699771,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000041",
@@ -675,7 +850,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar testes e integrar comparação histórica ao fluxo CI com versão anterior verificável."
+      "next_action": "Confirmar testes e integrar comparação histórica ao fluxo CI com versão anterior verificável.",
+      "historical_reconciliation": {
+        "id": "EXEC-000041",
+        "run_id": 51702863917,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000042",
@@ -695,7 +877,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade."
+      "next_action": "Confirmar execução do novo passo, testar regressões no fluxo e reconciliar política de reabertura e identidade.",
+      "historical_reconciliation": {
+        "id": "EXEC-000042",
+        "run_id": 51702963365,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000043",
@@ -716,7 +905,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI, definir evidência de reabertura e separar os jobs de integridade."
+      "next_action": "Confirmar CI, definir evidência de reabertura e separar os jobs de integridade.",
+      "historical_reconciliation": {
+        "id": "EXEC-000043",
+        "run_id": 51703069285,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000044",
@@ -736,7 +932,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar os dois jobs e ampliar validação estrutural e semântica de artefatos; reconciliar contratos de reabertura."
+      "next_action": "Confirmar os dois jobs e ampliar validação estrutural e semântica de artefatos; reconciliar contratos de reabertura.",
+      "historical_reconciliation": {
+        "id": "EXEC-000044",
+        "run_id": 51703173790,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000045",
@@ -759,7 +962,14 @@
         "validation": "PENDING_CI"
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo."
+      "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo.",
+      "historical_reconciliation": {
+        "id": "EXEC-000045",
+        "run_id": 51703306206,
+        "ci_status": "APROVADO",
+        "source": "Evidência de CI anterior registrada no ledger",
+        "closure": "NAO_INFERIDA"
+      }
     },
     {
       "id": "EXEC-000046",
@@ -1250,6 +1460,358 @@
         },
         "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
       }
+    },
+    {
+      "id": "EXEC-000049",
+      "activity": "Reconciliação de evidências históricas 016–045",
+      "status": "CONCLUIDO",
+      "commit": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+      "assessment_commit": "92be4ebed06a7a7c61d00fb1f10caea6f1aad4df",
+      "prior_ci": {
+        "execution_id": "EXEC-000048",
+        "run_id": 51704040274,
+        "conclusion": "success"
+      },
+      "completion_plan": {
+        "status": "PLANEJADO",
+        "estimate": true,
+        "scope": "Macrolotes candidatos, não execuções realizadas; contagens históricas a reconfirmar.",
+        "items": [
+          {
+            "id": "EXEC-000047",
+            "activity": "Confirmar CI do metamodelo e reconciliar falhas",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "execution_id": "EXEC-000046",
+              "run_id": 51703508968,
+              "conclusion": "success",
+              "jobs": [
+                159830303326,
+                159830386179
+              ],
+              "metamodel_step": 5,
+              "scope": "Contratos de primeiro nível da origem fixada"
+            }
+          },
+          {
+            "id": "EXEC-000048",
+            "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "early": {
+                "run_id": 51692904573,
+                "job_id": 159795449231,
+                "tests": 11,
+                "validator": "PASS_CANDIDATE_RECONCILIATION",
+                "covers": [
+                  "EXEC-000001",
+                  "EXEC-000002"
+                ]
+              },
+              "later": {
+                "run_id": 51694422420,
+                "job_id": 159800486316,
+                "tests": 37,
+                "fingerprints": 507,
+                "mismatches": 0,
+                "mapping_errors": 0
+              },
+              "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
+            }
+          },
+          {
+            "id": "EXEC-000049",
+            "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
+            "status": "CONCLUIDO",
+            "evidence": {
+              "reviewed": 30,
+              "direct": 14,
+              "prior_recorded": 16,
+              "scope": "Reconciliação de evidências, não fechamento funcional."
+            }
+          },
+          {
+            "id": "EXEC-000050",
+            "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000051",
+            "activity": "Consolidar dicionário, contratos e consumidores de estados",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000052",
+            "activity": "Validar reabertura, identidade e transições com evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000053",
+            "activity": "Migrar estados para português e validar regressão",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000054",
+            "activity": "Validar instâncias e templates dos 507 artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000055",
+            "activity": "Validar precisão interna, semântica e evidências dos artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000056",
+            "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000057",
+            "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000058",
+            "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000059",
+            "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000060",
+            "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000061",
+            "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000062",
+            "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
+            "status": "PLANEJADO"
+          }
+        ],
+        "remaining": 13
+      },
+      "historical_reconciliation": [
+        {
+          "id": "EXEC-000016",
+          "run_id": 51694565391,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000017",
+          "run_id": 51697593260,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000018",
+          "run_id": 51697839869,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000019",
+          "run_id": 51698114981,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000020",
+          "run_id": 51698265345,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000021",
+          "run_id": 51698463469,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000022",
+          "run_id": 51698596570,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000023",
+          "run_id": 51698763918,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000024",
+          "run_id": 51699103152,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000025",
+          "run_id": 51699341460,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000026",
+          "run_id": 51699533112,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000027",
+          "run_id": 51699725232,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000028",
+          "run_id": 51699967834,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000029",
+          "run_id": 51700291212,
+          "ci_status": "APROVADO",
+          "source": "Consulta direta do commit nesta execução",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000030",
+          "run_id": 51701139802,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000031",
+          "run_id": 51701243607,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000032",
+          "run_id": 51701323593,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000033",
+          "run_id": 51701459398,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000034",
+          "run_id": 51701615111,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000035",
+          "run_id": 51701743307,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000036",
+          "run_id": 51701877735,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000037",
+          "run_id": 51701998345,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000038",
+          "run_id": 51702146454,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000039",
+          "run_id": 51702380409,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000040",
+          "run_id": 51702699771,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000041",
+          "run_id": 51702863917,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000042",
+          "run_id": 51702963365,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000043",
+          "run_id": 51703069285,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000044",
+          "run_id": 51703173790,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        },
+        {
+          "id": "EXEC-000045",
+          "run_id": 51703306206,
+          "ci_status": "APROVADO",
+          "source": "Evidência de CI anterior registrada no ledger",
+          "closure": "NAO_INFERIDA"
+        }
+      ],
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições."
     }
   ]
 }
