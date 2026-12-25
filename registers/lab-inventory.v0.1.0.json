@@ -1,0 +1,323 @@
+{
+  "version": "0.1.0",
+  "source_commit": "d03c1b02070b5cc6ab674a0d59c5a510709992cd",
+  "tree_sha": "bb22632c3054e7a77bb71903c150450abb7d8651",
+  "scope": "Pinned lab snapshot before publication; excludes subsequent commits by design",
+  "counts": {
+    "total": 45,
+    "files": 40,
+    "directories": 5
+  },
+  "entries": [
+    {
+      "path": ".github",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "2fe4119fd66a207d650692158f5af2ef5ef724ee"
+    },
+    {
+      "path": ".github/workflows",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "126913e9dcb20d27e724ea1c88d8a76adaf9a5fb"
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "25e1f962baaf0585863dfe94adfb87ca7c1282e2",
+      "size": 443
+    },
+    {
+      "path": "MAIN-INVENTORY.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e159ff1640b0532cd39de316c1f6e0b3bfab18f",
+      "size": 111429
+    },
+    {
+      "path": "registers",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "b88cd8cad3bb98fa405add3268878f9234d6c528"
+    },
+    {
+      "path": "registers/activity-registry.v0.1.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c7e5406e579dc6cad79ae0041167d6d365a46558",
+      "size": 1715
+    },
+    {
+      "path": "registers/artifact-classification.v0.1.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d49b039aa66b8279ab5a3c88cb70e663032eaac0",
+      "size": 103458
+    },
+    {
+      "path": "registers/artifact-classification.v0.2.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1e2fe4d070766043cb048b27094ed56c9e18752e",
+      "size": 147720
+    },
+    {
+      "path": "registers/artifact-work-status.v0.1.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d248d392e9d3dad08189a6565648e986f07d7d7",
+      "size": 425884
+    },
+    {
+      "path": "registers/artifact-work-status.v0.10.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "282b17aa077460f7216bed51419f8413d8dd325a",
+      "size": 491929
+    },
+    {
+      "path": "registers/artifact-work-status.v0.11.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e1c8d77c353357c06b46787027872f3a356f2846",
+      "size": 492103
+    },
+    {
+      "path": "registers/artifact-work-status.v0.12.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+      "size": 556527
+    },
+    {
+      "path": "registers/artifact-work-status.v0.13.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+      "size": 556590
+    },
+    {
+      "path": "registers/artifact-work-status.v0.2.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ed76ed944a412be81f6d56ba75c2f0e1a63ea97d",
+      "size": 490320
+    },
+    {
+      "path": "registers/artifact-work-status.v0.3.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b09664da7e468ec3dc4a29b17bc3c287f71fc129",
+      "size": 490547
+    },
+    {
+      "path": "registers/artifact-work-status.v0.4.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6ed9853258ef083a354ef09d65cf28425e47838f",
+      "size": 490675
+    },
+    {
+      "path": "registers/artifact-work-status.v0.5.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b215c4a489494ce000c4d4479dd28f31741921ed",
+      "size": 490868
+    },
+    {
+      "path": "registers/artifact-work-status.v0.6.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "649a1d688e759d74940408cd095c466009e86160",
+      "size": 491158
+    },
+    {
+      "path": "registers/artifact-work-status.v0.7.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1b7d59541726533a407e9358112337ba05696d55",
+      "size": 491406
+    },
+    {
+      "path": "registers/artifact-work-status.v0.8.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9f6e01909b7401227bb774ffe6180d0b9e199867",
+      "size": 491536
+    },
+    {
+      "path": "registers/artifact-work-status.v0.9.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae",
+      "size": 491737
+    },
+    {
+      "path": "registers/execution-ledger.v0.1.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ca44709ec60fff4297c2430f878e6affd56d2b93",
+      "size": 392
+    },
+    {
+      "path": "registers/execution-ledger.v0.10.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d5ba0266d7235bf1010c9a512d199d7045c9611d",
+      "size": 4064
+    },
+    {
+      "path": "registers/execution-ledger.v0.11.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "868ea304e10e6f97331b409cf6bde1a621bc7e35",
+      "size": 4419
+    },
+    {
+      "path": "registers/execution-ledger.v0.2.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00294517372d55f6fc475b6732cbd210a636549d",
+      "size": 760
+    },
+    {
+      "path": "registers/execution-ledger.v0.3.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2e970d907a3e5a8a2566a3f732beff8a42230b7d",
+      "size": 1100
+    },
+    {
+      "path": "registers/execution-ledger.v0.4.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "abaa25cc8ea0a4797b2ae9dac52e51599bca796f",
+      "size": 1519
+    },
+    {
+      "path": "registers/execution-ledger.v0.5.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7d6d863001536914573f331bd21c7f835defa17e",
+      "size": 1964
+    },
+    {
+      "path": "registers/execution-ledger.v0.6.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1609027a5019a6e72d99e28ac1de8b50a9cc7527",
+      "size": 2320
+    },
+    {
+      "path": "registers/execution-ledger.v0.7.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0026ee7923ca203662a863d0443bf69371f0e7f8",
+      "size": 2831
+    },
+    {
+      "path": "registers/execution-ledger.v0.8.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0",
+      "size": 3351
+    },
+    {
+      "path": "registers/execution-ledger.v0.9.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9b284bfe74b57660bcfc49030e5066bbc5f982ca",
+      "size": 3688
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f6af0b5af58ac1af5f329bf63bbd458d0a8ea1c",
+      "size": 18078
+    },
+    {
+      "path": "tests",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "1bb85f9c3eecce79e1d5d2d469af12dfad487151"
+    },
+    {
+      "path": "tests/test_checkpoint_resume.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de1a4089b78c6b49d1204af361b94e979893d3fa",
+      "size": 1813
+    },
+    {
+      "path": "tests/test_dependency_fingerprints.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1c1e357acf13307cd0fd3832a5ecb518319e8d5e",
+      "size": 825
+    },
+    {
+      "path": "tests/test_inventory_checkpoints.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2b236ce3f84b8ea700bc9c04d8136799fc3ed362",
+      "size": 1149
+    },
+    {
+      "path": "tests/test_register_versions.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2e9b668b32b4c27e0fd94ad1ebec5ae4f92932be",
+      "size": 1231
+    },
+    {
+      "path": "tests/test_registers.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f15f49133f4b25214ebef34aaaeb75e7c89ad9f",
+      "size": 2010
+    },
+    {
+      "path": "validators",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "538f37ffa33c0f9ad3b1b81c02a655fcf45adb4d"
+    },
+    {
+      "path": "validators/checkpoint_resume.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "76bff224a95054b929f0a67d6be3c004dab113ed",
+      "size": 1457
+    },
+    {
+      "path": "validators/dependency_fingerprints.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388",
+      "size": 813
+    },
+    {
+      "path": "validators/inventory_checkpoints.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d8df43da9d1979c31a147863616346e9be7d4898",
+      "size": 1498
+    },
+    {
+      "path": "validators/register_versions.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "98bafeb99009ad211187482b9d6fd46e1f68edbe",
+      "size": 672
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
+      "size": 2093
+    }
+  ]
+}
