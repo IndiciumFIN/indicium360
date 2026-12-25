@@ -1,5 +1,5 @@
 {
-  "version": "0.100.0",
+  "version": "0.101.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8755,7 +8755,42 @@
               "status": "PARCIAL",
               "closure": "NAO_CONCLUIDO",
               "limitation": "Baseline reconciliation only; technical work not inferred"
-            }
+            },
+            "completion_review": {
+              "execution": "EXEC-000065",
+              "prior_ci": 51714870833,
+              "artifacts": 507,
+              "pilots": 75,
+              "linked_pilots": 58,
+              "unlinked_pilots": 17,
+              "source_count_mismatches": 0,
+              "explicit_contract_refs": 0,
+              "closure": "NAO_CONCLUIDO",
+              "limitations": [
+                "Reconcile planned 137 pilot universe",
+                "Verify existing contract relationships before adding fields",
+                "No functional homologation inferred"
+              ]
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000065-A01",
+                "status": "PARCIAL",
+                "activity": "Reconcile pilot universe and contract relationships",
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000065-A01-T01",
+                    "status": "PARCIAL",
+                    "activity": "Reconcile source counts and verify canonical pilot version"
+                  },
+                  {
+                    "id": "EXEC-000065-A01-T02",
+                    "status": "PENDENTE",
+                    "activity": "Resolve planned universe and existing contract relationships"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "EXEC-000066",
