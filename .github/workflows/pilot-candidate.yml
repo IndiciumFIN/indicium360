@@ -6,7 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
-  candidate:
+  artefatos:
+    name: Integridade dos Artefatos (candidata)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  registros:
+    name: Integridade dos Registros (candidata)
+    needs: artefatos
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +46,5 @@ jobs:
           print(json.dumps({"base":base,"errors":errors}, ensure_ascii=False))
           raise SystemExit(int(bool(errors)))
           PY
-      - run: python -m unittest discover -s tests -v
       - run: python -m validators.inventory_checkpoints
       - run: python -m validators.lab_activity_mapping
