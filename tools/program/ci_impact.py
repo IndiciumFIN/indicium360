@@ -48,10 +48,31 @@ def execution_plan(impact):
         {'id':'program-regression','command':['python3','-B','-m','unittest','discover','-s','tools/program'],
          'candidate_priority':0 if any(p.startswith(('tools/program/','validators/')) for p in paths) else 1},
     ]
+    ordered = sorted(groups,key=lambda g:(g['candidate_priority'],g['id']))
     return {'mode':'SHADOW','required_execution':'FULL',
-            'test_groups':sorted(groups,key=lambda g:(g['candidate_priority'],g['id'])),
+            'risk':'HIGH' if impact.get('mode')=='FULL' else 'UNQUALIFIED',
+            'test_groups':ordered,
+            'matrix_candidate':{'include':[{'suite':g['id'],'priority':g['candidate_priority']} for g in ordered]},
+            'mandatory_gate_candidates':['workflow-integrity','repository-regression','program-regression','repository-audit','evidence-integrity','register-transaction-proof'],
             'skip_authorized':False,'kernel_gate_authority_verified':False,
             'coverage_equivalence_verified':False}
+
+
+def kernel_contract(root):
+    """Pin existing interfaces; discovery is not authorization."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from validators.dependency_fingerprints import fingerprint_file, fingerprint
+    paths = ('validators/dependency_fingerprints.py','tools/execution/orchestrator.py',
+             'registers/execution/r.e.execution-ledger.register.json',
+             'registers/work-status/r.w.artifact-work-status.register.json',
+             'planning/p.m.master-plan.plan.json')
+    try:
+        inputs = {p:fingerprint_file(Path(root)/p) for p in paths}
+    except (ValueError,OSError):
+        return {'status':'HOLD_MISSING_INTERFACE','required_execution':'FULL','skip_authorized':False}
+    return {'status':'CANDIDATE','interfaces':inputs,'fingerprint':fingerprint('ci-kernel-contract',inputs),
+            'semantic_qualification':False,'required_execution':'FULL','skip_authorized':False}
 
 
 if __name__=='__main__':
@@ -62,4 +83,5 @@ if __name__=='__main__':
     args=parser.parse_args()
     impact = plan(args.base,args.head)
     impact['execution_plan'] = execution_plan(impact)
+    impact['kernel_contract'] = kernel_contract(Path(__file__).resolve().parents[2])
     Path(args.output).write_text(json.dumps(impact,indent=2)+'\n')
