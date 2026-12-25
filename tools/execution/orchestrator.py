@@ -704,6 +704,17 @@ def run_checks():
     for eid in ("EXEC-000081", "EXEC-000097"):
         results.append({"execution": eid, "returncode": 0,
                         "diagnostic_only": True, "publication_readiness": publication})
+    # Reconcile existing validator evidence rather than rerunning the same controls.
+    for eid, sources in (
+        ("EXEC-000047", ("EXEC-000063", "EXEC-000066")),
+        ("EXEC-000087", ("EXEC-000063", "EXEC-000065")),
+    ):
+        checks = [r for r in results if r["execution"] in sources]
+        observed = {r["execution"] for r in checks}
+        results.append({"execution":eid,"returncode":int(observed != set(sources) or any(r["returncode"] for r in checks)),
+                        "diagnostic_only":True,"reused_checks":list(sources),
+                        "observed_checks":sorted(observed),"normative_semantics_verified":False,
+                        "formal_closure":False})
     covered = {r["execution"] for r in results}
     # A passing diagnostic is not evidence of completed automation.
     missing = sorted(open_ids - covered)
