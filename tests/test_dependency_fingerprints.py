@@ -39,3 +39,30 @@ class CandidateManifestTests(unittest.TestCase):
             self.assertEqual(fingerprint_file(p), digest_bytes(p.read_bytes()))
             with self.assertRaises(ValueError):
                 fingerprint_file(Path(folder) / "missing")
+
+
+class TransitiveFingerprintTests(unittest.TestCase):
+    def test_propagation_and_isolation(self):
+        from validators.dependency_fingerprints import transitive_fingerprints
+        graph = {"a": [], "b": ["a"], "c": ["b"], "independent": []}
+        digests = {node: digest_bytes(node.encode()) for node in graph}
+        before = transitive_fingerprints(graph, digests)
+        after = transitive_fingerprints(graph, dict(digests, a=digest_bytes(b"changed")))
+        for node in ("a", "b", "c"):
+            self.assertNotEqual(before[node], after[node])
+        self.assertEqual(before["independent"], after["independent"])
+        self.assertEqual(before, transitive_fingerprints(dict(reversed(list(graph.items()))), digests))
+
+    def test_invalid_graphs(self):
+        from validators.dependency_fingerprints import transitive_fingerprints
+        d = digest_bytes(b"a")
+        for graph, digests, error in (
+            ({"a":["a"]}, {"a":d}, "DEPENDENCY_CYCLE"),
+            ({"a":["b"],"b":["a"]}, {"a":d,"b":d}, "DEPENDENCY_CYCLE"),
+            ({"a":["missing"]}, {"a":d}, "UNKNOWN_DEPENDENCY"),
+            ({"a":[],"b":["a","a"]}, {"a":d,"b":d}, "DUPLICATE_DEPENDENCY"),
+            ({"a":[]}, {"a":d,"b":d}, "INCOMPLETE_DEPENDENCY_GRAPH"),
+        ):
+            with self.subTest(error=error, graph=graph):
+                with self.assertRaisesRegex(ValueError, error):
+                    transitive_fingerprints(graph, digests)
