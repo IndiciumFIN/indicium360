@@ -1,5 +1,5 @@
 {
-  "version": "0.67.0",
+  "version": "0.68.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1763,6 +1763,29 @@
       "closure": "NOT_INFERRED",
       "verification": "PENDING_CI",
       "limitations": "Successor formal closure blocked until inherited criteria gate is implemented; original records preserved by reference."
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "REUSE",
+      "run": 51713341162,
+      "jobs": [
+        159862460356,
+        159862570668,
+        159862654958
+      ],
+      "tests": 81,
+      "fingerprints": 507,
+      "merger_validation": "PASS_CANDIDATE",
+      "inherited_criteria": {
+        "PARCIAL": 4,
+        "PENDENTE": 48
+      },
+      "closure": "NAO_CONCLUIDO",
+      "pending": [
+        "Implement inherited criteria gate",
+        "Reconcile source subactivities and evidence",
+        "Authenticate auditor"
+      ]
     }
   ],
   "overlap_findings": [
