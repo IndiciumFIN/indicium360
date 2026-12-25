@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -831,37 +831,55 @@
       "scope": "LAB",
       "path": "validators/checkpoint_resume.py",
       "sha": "76bff224a95054b929f0a67d6be3c004dab113ed",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Do not apply to live register: candidate evidence can be discarded",
+      "reviewed_blob_sha": "76bff224a95054b929f0a67d6be3c004dab113ed"
     },
     {
       "scope": "LAB",
       "path": "validators/dependency_fingerprints.py",
       "sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Deterministic dependency digest; not a graph validator",
+      "reviewed_blob_sha": "a9a155816f04a9b8a91c36ed7b5cec4ff1896388"
     },
     {
       "scope": "LAB",
       "path": "validators/inventory_checkpoints.py",
       "sha": "d8df43da9d1979c31a147863616346e9be7d4898",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Inventory fingerprints; identity check overlaps reconciliation but serves fingerprint precondition",
+      "reviewed_blob_sha": "d8df43da9d1979c31a147863616346e9be7d4898"
     },
     {
       "scope": "LAB",
       "path": "validators/lab_activity_mapping.py",
       "sha": "279eba824613b93599a5d0b925f518ee95d0182e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Bidirectional mapping for pinned lab snapshot; current snapshot coverage pending",
+      "reviewed_blob_sha": "279eba824613b93599a5d0b925f518ee95d0182e"
     },
     {
       "scope": "LAB",
       "path": "validators/register_versions.py",
       "sha": "60718573cc049a038db56865b10fb0709362599b",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Canonical version regression check added",
+      "reviewed_blob_sha": "60718573cc049a038db56865b10fb0709362599b"
     },
     {
       "scope": "LAB",
       "path": "validators/validate_registers.py",
       "sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Inventory identity, pilot counts, stage and approval checks",
+      "reviewed_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37"
     }
   ],
   "pending": [
@@ -871,5 +889,20 @@
     "Assess semantic duplicates and gaps",
     "Reconcile specialized registers",
     "Verify CI"
+  ],
+  "ci_observations": [
+    {
+      "id": 51699131629,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "changed_controls": [
+    {
+      "path": "validators/register_versions.py",
+      "commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
+      "test_commit": "c626e4007bb7615f8d23d2baf63af89a8e407730",
+      "status": "PENDING_CI"
+    }
   ]
 }
