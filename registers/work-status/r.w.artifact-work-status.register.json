@@ -1,5 +1,5 @@
 {
-  "version": "0.30.0",
+  "version": "0.31.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.29.0",
+  "previous_version": "0.30.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17869,8 +17869,41 @@
     "control_reuse_status": "PARTIAL",
     "control_candidates": 140,
     "control_content_reviewed": 22,
-    "control_reuse_assessment_commit": "9a1dfe499a5281709912894e5adfea932b734b83",
+    "control_reuse_assessment_commit": "1068293c91af147e3d8d0714350e56f4f4143d9f",
     "control_extension_commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
-    "control_overlap_findings": 4
+    "control_overlap_findings": 4,
+    "control_template_assessment": {
+      "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+      "path": "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+      "object_type": "CONTROL",
+      "groups": 25,
+      "required_payload": [
+        "rule_refs"
+      ],
+      "status": "DRAFT",
+      "decision": "EXTEND_EXISTING_TEMPLATE",
+      "gaps": [
+        "objective",
+        "trigger",
+        "inputs",
+        "outputs",
+        "evidence",
+        "implementation_refs",
+        "test_refs",
+        "duplicate_semantics",
+        "field_rationale"
+      ],
+      "validator": "efx/tools/normalizacao/validate_objects.py",
+      "validator_status": "CANDIDATE_PARTIAL"
+    },
+    "ci_automation": {
+      "workflow": ".github/workflows/pilot-candidate.yml",
+      "commit": "d6825a3d4236a37bbee53240012436e93d41ec35",
+      "manual_dispatch": "IMPLEMENTED_PENDING_CI",
+      "weekly_schedule": "PLANNED_DEFAULT_BRANCH_REQUIRED",
+      "writeback": "PLANNED",
+      "semantic_review": "HUMAN_OR_AGENT_REVIEW_REQUIRED",
+      "approval": "OWNER_ONLY"
+    }
   }
 }
