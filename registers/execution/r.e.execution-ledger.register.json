@@ -1,5 +1,5 @@
 {
-  "version": "0.81.0",
+  "version": "0.82.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6424,15 +6424,15 @@
                     "completed": 5,
                     "pending": 2,
                     "completed_items": [
-                      "Confirm prior CI",
-                      "Extend existing workflow",
-                      "Read back workflow and verify dependencies",
-                      "Update canonical registers",
+                      "Confirm three-job CI",
+                      "Implement evidence manifest",
+                      "Implement downstream digest verification",
+                      "Reconcile registers",
                       "Document closure decision"
                     ],
                     "pending_items": [
-                      "Confirm three-job CI",
-                      "Deploy authenticated semantic auditor"
+                      "Confirm artifact transfer CI",
+                      "Authenticate independent auditor"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6505,10 +6505,9 @@
                     "activity": "Implement auditor and CI-02 verification",
                     "target": "EXEC-000060",
                     "limitations": [
-                      "Preliminary stage reuses deterministic validator; not independent agent",
-                      "SHA output binds jobs within same workflow, not authenticated opinion",
+                      "Artifact digest and run identity are not independent auditor authentication",
                       "No semantic audit or branch protection verified",
-                      "Formal closure remains blocked"
+                      "Negative integration tests for tampered artifacts pending"
                     ]
                   },
                   {
@@ -6586,19 +6585,37 @@
                 },
                 "workflow_gate_checkpoint": {
                   "status": "PARCIAL",
-                  "verified_run": 51710711948,
+                  "verified_run": 51710879785,
                   "verified_jobs": [
                     159853957309,
                     159854034228
                   ],
                   "tests_passed": 72,
                   "workflow_commit": "1f27e3d40006bbea63850cb11a0fc40e8fbaed27",
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Preliminary stage reuses deterministic validator; not independent agent",
                     "SHA output binds jobs within same workflow, not authenticated opinion",
                     "No semantic audit or branch protection verified",
                     "Formal closure remains blocked"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "workflow_evidence_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51710879785,
+                  "verified_jobs": [
+                    159854503876,
+                    159854597007,
+                    159854672079
+                  ],
+                  "tests_passed": 72,
+                  "workflow_commit": "d24c112952dce503fdc47be191ba4eba9084602c",
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Artifact digest and run identity are not independent auditor authentication",
+                    "No semantic audit or branch protection verified",
+                    "Negative integration tests for tampered artifacts pending"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
