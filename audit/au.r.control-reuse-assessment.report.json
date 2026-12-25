@@ -1,5 +1,5 @@
 {
-  "version": "0.78.0",
+  "version": "0.79.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2901,8 +2901,8 @@
   },
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.105.0",
-    "ledger_commit": "d29de1d5416beaa60bd851a26c4a3516eb8805eb",
+    "ledger_version": "0.106.0",
+    "ledger_commit": "7f5758c385c5149a16e87569093243d169ae28fb",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -2914,7 +2914,13 @@
       "EXEC-000074",
       "EXEC-000075",
       "EXEC-000076",
-      "EXEC-000077"
+      "EXEC-000077",
+      "EXEC-000078",
+      "EXEC-000079",
+      "EXEC-000080",
+      "EXEC-000081",
+      "EXEC-000082",
+      "EXEC-000083"
     ],
     "status": "PLANEJADO",
     "automation": {
@@ -2931,8 +2937,8 @@
       "completeness": "EXEC-000075"
     },
     "remaining": {
-      "declared": 22,
-      "open_by_status": 18,
+      "declared": 28,
+      "open_by_status": 24,
       "delta": 4,
       "resolution": "EXEC-000073"
     },
@@ -2942,6 +2948,19 @@
       "Historical register census preserved; full freshness audit deferred to EXEC-000073",
       "No automatic writeback or CI success inferred",
       "No new control implemented in this planning update"
-    ]
+    ],
+    "automation_authorization": {
+      "status": "CONDICIONAL_NAO_ATIVADA",
+      "policy": "Auditoria independente autenticada de todas as alterações antes e depois da publicação; executor não altera política de confiança; ausência de parecer bloqueia escrita.",
+      "execution_refs": [
+        "EXEC-000078",
+        "EXEC-000079",
+        "EXEC-000080",
+        "EXEC-000081",
+        "EXEC-000082",
+        "EXEC-000083"
+      ],
+      "write_enabled": false
+    }
   }
 }
