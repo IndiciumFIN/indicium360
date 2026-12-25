@@ -108,3 +108,23 @@ jobs:
           PY
       - run: python -m validators.inventory_checkpoints
       - run: python -m validators.lab_activity_mapping
+  execution_batch:
+    name: Diagnosticos em lote (EXEC-067)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Executar controles existentes
+        run: python -m tools.execution.orchestrator > "$RUNNER_TEMP/execution-batch.json"
+      - name: Preservar diagnostico inclusive em falha
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: execution-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/execution-batch.json
+          if-no-files-found: error
