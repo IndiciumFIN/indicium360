@@ -371,15 +371,18 @@ def candidate_compatibility():
     approved = {row["Gate"] for row in gates if row.get("Status") == "APROVADO"
                 and row.get("Aprovação") and row.get("Evidência")}
     rows = []
-    for gate, envs, expected in (("G2", ("E01", "E02"), 27),
-                                 ("G3", ("E01", "E02"), 73),
-                                 ("G4", ("E03", "E04"), 73)):
+    inventory = functional_case_inventory()
+    if inventory["source_commit"] != source:
+        raise ValueError("Compatibility source mismatch")
+    for gate, record in inventory["gates"].items():
+        envs = sorted(record["counts"])
         if gate not in approved:
             continue
         cases = read(gate.lower() + "_casos.json")
         for env in envs:
             selected = [x for x in cases if x.get("Ambiente", x.get("ambiente")) == env]
             case_ids = [x.get("Caso ID", x.get("id")) for x in selected]
+            expected = record["counts"][env]
             if len(case_ids) != expected or len(set(case_ids)) != expected or not all(case_ids):
                 raise ValueError("Compatibility inventory mismatch")
             rows.extend({"gate": gate, "environment": env, "id": x.get("Caso ID", x.get("id")),
