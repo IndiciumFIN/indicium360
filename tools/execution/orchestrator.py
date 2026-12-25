@@ -171,6 +171,32 @@ def materialize_candidate_batch(root, proposals):
                         "content": encoded.decode("utf-8")})
     return {"mode": "CANDIDATE_ONLY", "publication": "DISABLED", "files": outputs}
 
+def stage_candidate_batch(root, batch):
+    """Exercise actual file writes in an isolated temporary directory."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    evidence = []
+    with TemporaryDirectory(prefix="efx-reconciliation-") as directory:
+        staging = Path(directory)
+        for item in batch["files"]:
+            path = item["path"]
+            if path not in dict(REGISTER_POINTERS):
+                raise ValueError("UNAUTHORIZED_STAGE_PATH")
+            if digest_bytes((root / path).read_bytes()) != item["input_sha256"]:
+                raise ValueError("STALE_INPUT")
+            payload = item["content"].encode("utf-8")
+            if digest_bytes(payload) != item["output_sha256"]:
+                raise ValueError("INVALID_OUTPUT_HASH")
+            target = staging / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as stream:
+                stream.write(payload)
+            actual = digest_bytes(target.read_bytes())
+            if actual != item["output_sha256"]:
+                raise ValueError("STAGED_HASH_MISMATCH")
+            evidence.append({"path": path, "sha256": actual, "bytes": len(payload)})
+        return {"mode": "TEMPORARY_STAGE", "publication": "DISABLED", "files": evidence}
+
 def functional_case_inventory():
     """Adapt supplied candidate inventory to immutable canonical Git data."""
     from collections import Counter
@@ -257,6 +283,7 @@ def run_checks():
         reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
         reconciliation["candidate_validation"] = validate_candidate_batch(ROOT, reconciliation["register_candidates"])
         reconciliation["materialized_candidates"] = materialize_candidate_batch(ROOT, reconciliation["register_candidates"])
+        reconciliation["staging_evidence"] = stage_candidate_batch(ROOT, reconciliation["materialized_candidates"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         results.append({"execution":"EXEC-000073","returncode":1,"stderr":str(exc)})
     from collections import Counter
