@@ -1,5 +1,5 @@
 {
-  "version": "0.76.0",
+  "version": "0.77.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1909,6 +1909,25 @@
       "verification": "PASS_CANDIDATE",
       "closure": "NAO_CONCLUIDO",
       "correction": "75 was historical v0.1.0; CI latest resolver confirms 137. No missing 62 pilots inferred."
+    },
+    {
+      "path": "MAIN-INVENTORY.json",
+      "decision": "EXTEND",
+      "finding": "INVENTORY_SCOPE_GAP",
+      "main_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+      "candidate_commit": "9112523e2ad170f766c4a6e0f87c93f34a24dd09",
+      "main_files": 507,
+      "candidate_files": 100,
+      "overlap_paths": 0,
+      "combined_paths": 607,
+      "registered_scope_paths": 507,
+      "coverage_pct": 83.53,
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Two pinned trees only; no inference of global universe",
+        "Candidate files may have separate governance registers; reconcile before adding",
+        "Do not mix source baseline with generated governance artifacts"
+      ]
     }
   ],
   "overlap_findings": [
