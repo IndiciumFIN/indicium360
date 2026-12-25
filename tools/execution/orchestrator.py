@@ -208,8 +208,23 @@ def stage_candidate_batch(root, batch):
                                      reconciliation_diagnostics(ledger, plan))
         if any(p["operations"] for p in replay):
             raise ValueError("RECONCILIATION_NOT_IDEMPOTENT")
+        post_write = verify_published_batch(staging, batch)
         return {"mode": "TEMPORARY_STAGE", "publication": "DISABLED",
-                "files": evidence, "replay_operation_count": 0}
+                "files": evidence, "replay_operation_count": 0, "post_write_verification": post_write}
+
+def verify_published_batch(root, batch):
+    """Verify exact published bytes against the approved candidate manifest."""
+    expected = {}
+    for item in batch["files"]:
+        path = item["path"]
+        if path not in dict(REGISTER_POINTERS) or path in expected:
+            raise ValueError("INVALID_PUBLICATION_SCOPE")
+        expected[path] = item["output_sha256"]
+    actual = {path: digest_bytes((root / path).read_bytes()) for path in expected}
+    if actual != expected:
+        raise ValueError("POST_PUBLICATION_HASH_MISMATCH")
+    return {"verified_files": actual, "scope": "BYTE_INTEGRITY_ONLY",
+            "independent_audit": "NOT_INFERRED"}
 
 def functional_case_inventory():
     """Adapt supplied candidate inventory to immutable canonical Git data."""
