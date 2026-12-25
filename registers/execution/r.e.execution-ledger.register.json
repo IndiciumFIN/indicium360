@@ -1,5 +1,5 @@
 {
-  "version": "0.114.0",
+  "version": "0.115.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11402,7 +11402,7 @@
           {
             "id": "EXEC-000090",
             "activity": "Integrar inventário dinâmico ao orquestrador reutilizando current_position e Kernel",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "dependencies": [],
             "reuse_execution_refs": [
               "EXEC-000066",
@@ -11501,6 +11501,12 @@
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
+            },
+            "implementation_checkpoint": {
+              "commit": "e012a16dd15ab8d40b0c5d56007d291486c6cb8c",
+              "reused": "efx/tools/normalizacao/current_position.py",
+              "ci": "PENDENTE_VERIFICACAO",
+              "mode": "READ_ONLY"
             }
           },
           {
@@ -12320,7 +12326,21 @@
                 "EXEC-000069",
                 "EXEC-000070"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000069",
+                    "status": "PLANEJADO"
+                  },
+                  {
+                    "id": "EXEC-000070",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-002",
@@ -12328,56 +12348,140 @@
                 "EXEC-000070",
                 "EXEC-000073"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000070",
+                    "status": "PLANEJADO"
+                  },
+                  {
+                    "id": "EXEC-000073",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-003",
               "candidate_refs": [
                 "EXEC-000073"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000073",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-004",
               "candidate_refs": [
                 "EXEC-000077"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000077",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-005",
               "candidate_refs": [
                 "EXEC-000067"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000067",
+                    "status": "PARCIAL"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-006",
               "candidate_refs": [
                 "EXEC-000067"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000067",
+                    "status": "PARCIAL"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-007",
               "candidate_refs": [
                 "EXEC-000085"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000085",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-008",
               "candidate_refs": [
                 "EXEC-000064"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000064",
+                    "status": "PARCIAL"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-009",
               "candidate_refs": [
                 "EXEC-000073"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000073",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-010",
@@ -12385,49 +12489,123 @@
                 "EXEC-000078",
                 "EXEC-000081"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000078",
+                    "status": "PLANEJADO"
+                  },
+                  {
+                    "id": "EXEC-000081",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-011",
               "candidate_refs": [
                 "EXEC-000073"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000073",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-012",
               "candidate_refs": [
                 "EXEC-000085"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000085",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-013",
               "candidate_refs": [
                 "EXEC-000086"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000086",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-014",
               "candidate_refs": [
                 "EXEC-000087"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000087",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-015",
               "candidate_refs": [
                 "EXEC-000074"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000074",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-016",
               "candidate_refs": [
                 "EXEC-000067"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000067",
+                    "status": "PARCIAL"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-017",
@@ -12435,7 +12613,21 @@
                 "EXEC-000073",
                 "EXEC-000082"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000073",
+                    "status": "PLANEJADO"
+                  },
+                  {
+                    "id": "EXEC-000082",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             },
             {
               "id": "ACH-018",
@@ -12443,7 +12635,21 @@
                 "EXEC-000078",
                 "EXEC-000081"
               ],
-              "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+              "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+              "implementation_assessment": {
+                "status": "NOT_CLOSED",
+                "reason": "No finding-specific verified closure evidence in active ledger",
+                "candidate_execution_states": [
+                  {
+                    "id": "EXEC-000078",
+                    "status": "PLANEJADO"
+                  },
+                  {
+                    "id": "EXEC-000081",
+                    "status": "PLANEJADO"
+                  }
+                ]
+              }
             }
           ],
           "reconciliation_ref": "EXEC-000084",
@@ -12458,21 +12664,55 @@
                   "EXEC-000073",
                   "EXEC-000074"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000073",
+                      "status": "PLANEJADO"
+                    },
+                    {
+                      "id": "EXEC-000074",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-020",
                 "candidate_refs": [
                   "EXEC-000074"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000074",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-021",
                 "candidate_refs": [
                   "EXEC-000074"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000074",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-022",
@@ -12480,28 +12720,72 @@
                   "EXEC-000064",
                   "EXEC-000067"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000064",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "EXEC-000067",
+                      "status": "PARCIAL"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-023",
                 "candidate_refs": [
                   "EXEC-000074"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000074",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-024",
                 "candidate_refs": [
                   "EXEC-000064"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000064",
+                      "status": "PARCIAL"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-025",
                 "candidate_refs": [
                   "EXEC-000088"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000088",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-026",
@@ -12509,14 +12793,38 @@
                   "EXEC-000064",
                   "EXEC-000067"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000064",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "EXEC-000067",
+                      "status": "PARCIAL"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-027",
                 "candidate_refs": [
                   "EXEC-000089"
                 ],
-                "status": "PENDENTE_VALIDACAO_DE_ESCOPO"
+                "status": "PENDENTE_VALIDACAO_DE_ESCOPO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000089",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               }
             ],
             "activity_deltas": {
@@ -12569,7 +12877,21 @@
                   "EXEC-000090",
                   "EXEC-000091"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000090",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "EXEC-000091",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-029",
@@ -12577,28 +12899,72 @@
                   "EXEC-000090",
                   "EXEC-000094"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000090",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "EXEC-000094",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-030",
                 "candidate_refs": [
                   "EXEC-000092"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000092",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-031",
                 "candidate_refs": [
                   "EXEC-000092"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000092",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-032",
                 "candidate_refs": [
                   "EXEC-000093"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000093",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-033",
@@ -12606,28 +12972,72 @@
                   "EXEC-000091",
                   "EXEC-000092"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000091",
+                      "status": "PLANEJADO"
+                    },
+                    {
+                      "id": "EXEC-000092",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-034",
                 "candidate_refs": [
                   "EXEC-000093"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000093",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-035",
                 "candidate_refs": [
                   "EXEC-000094"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000094",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               },
               {
                 "id": "ACH-036",
                 "candidate_refs": [
                   "EXEC-000092"
                 ],
-                "status": "PENDENTE_VALIDACAO"
+                "status": "PENDENTE_VALIDACAO",
+                "implementation_assessment": {
+                  "status": "NOT_CLOSED",
+                  "reason": "No finding-specific verified closure evidence in active ledger",
+                  "candidate_execution_states": [
+                    {
+                      "id": "EXEC-000092",
+                      "status": "PLANEJADO"
+                    }
+                  ]
+                }
               }
             ],
             "candidate_controls": [
