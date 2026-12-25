@@ -1,5 +1,5 @@
 {
-  "version": "0.34.0",
+  "version": "0.35.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -387,6 +387,31 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico."
+    },
+    {
+      "id": "EXEC-000035",
+      "activity": "Homologação técnica da regressão anterior e endurecimento da aprovação humana candidata",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "998f1b84bfbbecf28bbf48873cec190adf57928f",
+      "assessment_commit": "3dc213fe9e31d664e6bbc9e6f288fe81fe14cf5c",
+      "prior_ci": {
+        "execution_id": "EXEC-000034",
+        "run_id": 51701615111,
+        "job_id": 159824117141,
+        "conclusion": "success",
+        "tests": 43,
+        "regression_subcases": 9
+      },
+      "approval_hardening": {
+        "decision": "EXTEND",
+        "validator_commit": "a42836860c34f0675546a82720391ad1d839b30d",
+        "test_commit": "43e14192c1ff5f304597546853265122a783b83a",
+        "finding": "A aprovação humana aceitava estados desconhecidos; restringida a PENDING/PENDENTE no ambiente candidato.",
+        "additional_subcases": 4,
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar CI do endurecimento; reconciliar domínio e demais consumidores."
     }
   ]
 }
