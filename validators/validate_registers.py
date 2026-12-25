@@ -7,6 +7,18 @@ from validators.register_versions import latest
 # Candidate stage vocabulary; legacy aliases retained.
 STAGE_STATES = {"DONE", "CONCLUIDO", "CANDIDATE", "CANDIDATO", "PENDING", "PENDENTE", "PARTIAL", "PARCIAL"}
 
+# Provisional contextual constraints; no transition authorization inferred.
+STAGE_ALLOWED = {
+    "inventory": {"DONE", "CONCLUIDO"},
+    "classification": STAGE_STATES,
+    "content_review": STAGE_STATES,
+    "pilot_mapping": STAGE_STATES,
+    "normative_mapping": STAGE_STATES,
+    "contract_validation": STAGE_STATES,
+    "technical_completion": STAGE_STATES,
+    "human_approval": {"PENDING", "PENDENTE"},
+}
+
 def validate(inventory, status, pilots):
     errors = []
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
@@ -25,6 +37,8 @@ def validate(inventory, status, pilots):
         for stage, value in x["stages"].items():
             if not isinstance(value, str) or value not in STAGE_STATES:
                 errors.append("INVALID_STAGE_STATE:"+x["path"]+":"+stage)
+            elif stage not in STAGE_ALLOWED or value not in STAGE_ALLOWED[stage]:
+                errors.append("STAGE_STATE_NOT_ALLOWED:"+x["path"]+":"+stage)
         if x["stages"].get("human_approval") not in {"PENDING", "PENDENTE"}: errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
     for key, p in registry.items():
         if counts[key] != p["source_count"]: errors.append("COUNT_MISMATCH:"+key)
