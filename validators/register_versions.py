@@ -40,6 +40,8 @@ def latest(root, name):
         if not isinstance(version, str) or not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
             raise ValueError("INVALID_CANONICAL_VERSION:" + name)
         legacy = [tuple(map(int, m.groups())) for p in (Path(root) / 'registers').iterdir() if p.is_file() and (m := re.fullmatch(re.escape(name) + r'\.v(\d+)\.(\d+)\.(\d+)\.json', p.name))]
+        if len(legacy) != len(set(legacy)):
+            raise ValueError("AMBIGUOUS_VERSION:" + name)
         if legacy and tuple(map(int, version.split('.'))) < max(legacy):
             raise ValueError('STALE_CANONICAL_VERSION:' + name)
         return canonical
