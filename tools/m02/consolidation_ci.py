@@ -35,6 +35,17 @@ def retirement_queue(mirror, branches, target, rows):
     return result
 
 
+def tree_identities(mirror, tree):
+    raw = subprocess.check_output(['git','-C',str(mirror),'ls-tree','-r','-z',tree],timeout=120)
+    result = set()
+    for entry in raw.split(bytes([0])):
+        if entry:
+            meta,path = entry.split(bytes([9]),1)
+            mode,kind,oid = meta.decode().split()
+            result.add((path.decode('utf-8','surrogateescape'),oid))
+    return result
+
+
 def consolidate_candidates(mirror, base, staged):
     """Combine verified additions only; conflicts never overwrite the base."""
     import base64, os, tempfile
@@ -145,8 +156,8 @@ def execute(source, output, target='claude/efx-m02'):
     if register['identity_key'] != ['path','blob_sha']:
         raise ValueError('UNSUPPORTED_REGISTER_IDENTITY')
     registered = Counter((row['path'],row['blob_sha']) for row in register['artifacts'])
-    candidate_files = files(mirror, consolidated['tree'])
-    observed = {(path,row['sha']) for path,row in candidate_files.items()}
+    # A candidate is a tree object, not a commit; preserve inventory's commit-only gate.
+    observed = tree_identities(mirror, consolidated['tree'])
     missing = sorted(observed-set(registered))
     absent = sorted(set(registered)-observed)
     duplicates = sorted(key for key,count in registered.items() if count>1)
