@@ -1,0 +1,65 @@
+{
+  "version": "0.1.0",
+  "status": "CANDIDATE",
+  "baseline_ref": "planning/p.m.master-plan.plan.json",
+  "states": [
+    "CURRENT_SCOPE",
+    "STALE",
+    "HISTORICAL_PINNED",
+    "PARTIAL",
+    "NOT_ASSESSED"
+  ],
+  "entries": [
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "status": "HISTORICAL_PINNED",
+      "replacement": "registers/pilot-registry.v0.2.0.json"
+    },
+    {
+      "path": "registers/pilot-registry.v0.2.0.json",
+      "status": "CURRENT_SCOPE",
+      "commit": "72522d7833ea01d09f6b1d73d977f285a47e9a81"
+    },
+    {
+      "path": "registers/normative-matrix.v0.1.0.json",
+      "status": "HISTORICAL_PINNED",
+      "replacement": "registers/normative-matrix.v0.2.0.json"
+    },
+    {
+      "path": "registers/normative-matrix.v0.2.0.json",
+      "status": "PARTIAL",
+      "commit": "e105f02f44a624736ea92753874f6ece985dcd4d",
+      "reason": "137 pilot rows; 62 new rows have no source mappings; full normative catalogue pending"
+    },
+    {
+      "path": "registers/activity-registry.v0.3.0.json",
+      "status": "STALE",
+      "reason": "12 legacy activities not reconciled to 48 revised planning fronts"
+    },
+    {
+      "path": "registers/artifact-classification.v0.2.0.json",
+      "status": "HISTORICAL_PINNED",
+      "reason": "507 original source blobs; semantic taxonomy expansion pending"
+    },
+    {
+      "path": "registers/lab-inventory.v0.1.0.json",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Pinned snapshot valid for its source; current lab inventory pending"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.19.0.json",
+      "status": "HISTORICAL_PINNED",
+      "replacement": "registers/artifact-work-status.v0.20.0.json"
+    },
+    {
+      "path": "registers/execution-ledger.v0.17.0.json",
+      "status": "HISTORICAL_PINNED",
+      "replacement": "registers/execution-ledger.v0.18.0.json"
+    }
+  ],
+  "policy": {
+    "stale": "Dependency baseline changed and current-scope register not reconciled",
+    "historical": "Do not modify pinned evidence",
+    "review": "On commit and weekly; full register inventory and automated validator pending"
+  }
+}
