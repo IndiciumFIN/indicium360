@@ -85,6 +85,14 @@ def register_candidates(root, ledger, plan, diagnostics):
         for key in keys:
             pointer = pointer[key]
         desired = {"status_counts": diagnostics["status_counts"]}
+        if "open_by_status" in diagnostics and "declared_remaining" in diagnostics:
+            desired.update(open_by_status=diagnostics["open_by_status"],
+                           declared_remaining=diagnostics["declared_remaining"])
+            if isinstance(pointer.get("remaining"), dict):
+                desired["remaining"] = dict(pointer["remaining"],
+                    declared=diagnostics["declared_remaining"],
+                    open_by_status=diagnostics["open_by_status"],
+                    delta=diagnostics["declared_remaining"] - diagnostics["open_by_status"])
         desired["version" if keys[-1] == "active_execution_plan" else "ledger_version"] = ledger["version"]
         prefix = "/" + "/".join(keys)
         operations = []
@@ -106,7 +114,7 @@ def validate_register_candidate(raw, proposal):
     tested = set()
     for op in proposal["operations"]:
         parts = tuple(op["path"].strip("/").split("/"))
-        if parts[:-1] != allowed or parts[-1] not in {"status_counts", "version", "ledger_version"}:
+        if parts[:-1] != allowed or parts[-1] not in {"status_counts", "version", "ledger_version", "open_by_status", "declared_remaining", "remaining"}:
             raise ValueError("UNAUTHORIZED_FIELD")
         parent = obj
         for key in parts[:-1]:
