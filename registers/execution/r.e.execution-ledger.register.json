@@ -1,5 +1,5 @@
 {
-  "version": "0.121.0",
+  "version": "0.122.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -13292,7 +13292,315 @@
             "evidence_required": "Verified implementation, applicable tests and CI; formal approval when applicable",
             "blocks_independent_preparation": false
           }
-        ]
+        ],
+        "candidate_package_review": {
+          "name": "EFX_Candidato_27_Atividades_v0.1.0.zip",
+          "sha256": "6196aaba4c3497215727356373be8027b436d8ce685eff8b0b8ebd37279e60f3",
+          "base_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+          "hashes_verified": 32,
+          "local_synthetic_tests_passed": 3,
+          "activity_count": 27,
+          "code_associated": 9,
+          "template_only": 18,
+          "status": "REVIEWED_NOT_INTEGRATED",
+          "mapping": [
+            {
+              "activity_id": "A-E04-02",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E04-03",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E04-04",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E05-05",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E06-03",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E07-04",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E10-01",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E10-02",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E10-05",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E12-02",
+              "execution_refs": [
+                "EXEC-000063",
+                "EXEC-000068",
+                "EXEC-000079",
+                "EXEC-000080",
+                "EXEC-000096"
+              ],
+              "qualification": "approval authentication; templates only",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E05-02",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E05-03",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E05-04",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E06-01",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E06-02",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E07-01",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E07-02",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E07-03",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E11-02",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E12-03",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "real environment evidence; reuse case validators",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E08-02",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000094"
+              ],
+              "qualification": "accessibility evidence and real defect remediation",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E08-03",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000094"
+              ],
+              "qualification": "accessibility evidence and real defect remediation",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E08-04",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000094"
+              ],
+              "qualification": "accessibility evidence and real defect remediation",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E10-03",
+              "execution_refs": [
+                "EXEC-000089",
+                "EXEC-000090"
+              ],
+              "qualification": "restore candidate; RPO not measured",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E10-04",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "reuse compatibility and projections; compare canonical implementation",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E12-04",
+              "execution_refs": [
+                "EXEC-000064",
+                "EXEC-000074",
+                "EXEC-000094"
+              ],
+              "qualification": "reuse compatibility and projections; compare canonical implementation",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            },
+            {
+              "activity_id": "A-E11-01",
+              "execution_refs": [
+                "EXEC-000085",
+                "EXEC-000086"
+              ],
+              "qualification": "rights and demand evidence",
+              "status": "CANDIDATE_NOT_HOMOLOGATED"
+            }
+          ],
+          "limitations": [
+            "BASE constant not enforced",
+            "case counts hardcoded; compare canonical inventory",
+            "approval checks names not authenticated identity",
+            "evidence hash not provenance; build and observed not validated",
+            "restore does not compare restored tree or measure RPO",
+            "dynamic projection import requires trusted checkout",
+            "synthetic tests cover only evidence and approval; no real repository execution"
+          ],
+          "integration_policy": "Reuse existing controls; do not copy or execute candidate in CI before canonical comparison and tests."
+        }
       },
       "control_review": {
         "reviewed_this_execution": 2,
