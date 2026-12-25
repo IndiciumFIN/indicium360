@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1027,5 +1027,22 @@
     "writeback": "PLANNED",
     "semantic_review": "HUMAN_OR_AGENT_REVIEW_REQUIRED",
     "approval": "OWNER_ONLY"
+  },
+  "status_localization_assessment": {
+    "status": "CANDIDATE_PARTIAL",
+    "language": "pt-BR",
+    "decision": "EXTEND",
+    "scope": "Inventário inicial dos estados nos três registros; preservar códigos legados até migração coordenada.",
+    "stage_labels": {
+      "DONE": "CONCLUIDO",
+      "CANDIDATE": "CANDIDATO",
+      "PENDING": "PENDENTE",
+      "PARTIAL": "PARCIAL"
+    },
+    "validator_ref": "validators/validate_registers.py",
+    "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
+    "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
+    "next_action": "Localizar dicionário canônico existente e reconciliar consumidores antes de alterar códigos.",
+    "approval": "PENDING"
   }
 }
