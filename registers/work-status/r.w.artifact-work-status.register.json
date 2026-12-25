@@ -1,5 +1,5 @@
 {
-  "version": "0.100.0",
+  "version": "0.101.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.99.0",
+  "previous_version": "0.100.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19352,6 +19352,19 @@
         "Diagnostic only; no inference of missing external contracts",
         "Canonical pilot universe and contract relationships pending"
       ]
+    },
+    "pilot_relationship_current": {
+      "run": 51715288058,
+      "tests": 86,
+      "fingerprints": 507,
+      "pilots": 137,
+      "linked": 58,
+      "unlinked": 79,
+      "without_explicit_contract_ref": 137,
+      "unknown_refs": 0,
+      "verification": "PASS_CANDIDATE",
+      "closure": "NAO_CONCLUIDO",
+      "correction": "75 was historical v0.1.0; CI latest resolver confirms 137. No missing 62 pilots inferred."
     }
   }
 }
