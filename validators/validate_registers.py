@@ -74,8 +74,16 @@ def validate_execution_closure(ledger):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
     entries = ledger["entries"]
-    plans = [p for e in entries for p in e.get("completion_plan", {}).get("items", [])
-             if p["id"] not in {x["id"] for x in entries}]
+    # Historical plans are snapshots, not independent execution identities.
+    # The latest published plan is authoritative for not-yet-started executions.
+    snapshots = [e["completion_plan"]["items"] for e in entries
+                 if "completion_plan" in e]
+    active_plan = snapshots[-1] if snapshots else []
+    plan_ids = [p["id"] for p in active_plan]
+    if len(plan_ids) != len(set(plan_ids)):
+        errors.append("DUPLICATE_ACTIVE_PLAN_EXECUTION")
+    executed_ids = {x["id"] for x in entries}
+    plans = [p for p in active_plan if p["id"] not in executed_ids]
     rows = entries + plans
     ids = [e["id"] for e in rows]
     if len(ids) != len(set(ids)):
