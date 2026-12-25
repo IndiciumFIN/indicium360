@@ -173,10 +173,11 @@ class BranchInventoryTests(unittest.TestCase):
                 {"branch_census": {"heads": {"main": "a", "other": "b"}}}}]}
         main = b"100644 blob 111\tcommon\x00100644 blob 222\tchanged\x00"
         other = b"100644 blob 111\tcommon\x00100644 blob 333\tchanged\x00100644 blob 444\texclusive\x00"
-        with patch("tools.execution.orchestrator.subprocess.check_output", side_effect=[main, other]):
+        with patch("tools.execution.orchestrator.subprocess.check_output", side_effect=[main, other, "", "<111\n>222\n"]):
             result = branch_inventory({}, plan)
         self.assertEqual(result["counts"], {"main": 2, "other": 3})
         self.assertEqual(len(result["occurrences"]), 5)
+        self.assertEqual(result["histories"]["other"], {"main_only": ["111"], "branch_only": ["222"]})
         self.assertEqual({x["path"]: x["disposition"] for x in result["occurrences"] if x["branch"] == "other"},
                          {"common": "DUPLICATE_CANDIDATE", "changed": "HOLD_DIVERGENT", "exclusive": "HOLD_EXCLUSIVE"})
 
