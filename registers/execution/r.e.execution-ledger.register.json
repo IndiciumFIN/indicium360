@@ -1,5 +1,5 @@
 {
-  "version": "0.53.0",
+  "version": "0.54.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1821,7 +1821,8 @@
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
         "execution_id": "EXEC-000050",
-        "run_id": 51704610240,
+        "run_id": 51704805072,
+        "status": "completed",
         "conclusion": "success"
       },
       "completion_plan": {
@@ -1887,55 +1888,43 @@
             "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
             "status": "PARCIAL",
             "evidence": {
-              "reviewed_this_execution": 7,
-              "reviewed_total": 44,
-              "pending": 96,
+              "reviewed_this_execution": 5,
+              "reviewed_total": 49,
+              "pending": 91,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/.gitattributes",
-                  "b890a7f6ac534d87773281ef15f38a83f324f3ac",
-                  "REUSE",
-                  "Normalização LF do catálogo Python."
-                ],
-                [
-                  "efx-audit-catalog/.github/CODEOWNERS",
-                  "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+                  "efx-audit-catalog/docs/controle-atividades.md",
+                  "dca7cd015e54fa873dbdba159261bd9ec65dc230",
                   "EXTEND",
-                  "Somente comentários; não comprova proprietários ativos."
+                  "Fonte única de atividades, escopo, evidência e dependências; reconciliar política de revisão independente."
                 ],
                 [
-                  "efx-audit-catalog/.github/ISSUE_TEMPLATE/atividade.yml",
-                  "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
+                  "efx-audit-catalog/docs/execucao.md",
+                  "8b9e0275bccdb14657f34608e65422a2d4c3472f",
                   "REUSE",
-                  "ID, critério, executor e evidência obrigatórios."
+                  "Documenta fronteiras, evidências sintéticas, limitações de CI e homologação."
                 ],
                 [
-                  "efx-audit-catalog/.github/pull_request_template.md",
-                  "20782f63bd7c86fe89b205e1822e385b73512b7e",
-                  "REUSE",
-                  "Escopo, evidência e declaração IA."
-                ],
-                [
-                  "efx-audit-catalog/.gitignore",
-                  "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
-                  "REUSE",
-                  "Exclusão de ambiente e derivados; não substitui scanner de segredos."
-                ],
-                [
-                  "efx-audit-catalog/AGENTS.md",
-                  "d609a7f1be06f72c3663ed3949c636252ac90dd9",
+                  "efx-audit-catalog/tools/ci-requirements.txt",
+                  "94f8e9e8b9c729aff584b231f063aca39aa97dd7",
                   "EXTEND",
-                  "Regras de escopo e evidência; conflito de revisor distinto com mantenedor único requer decisão formal, sem dispensar homologação."
+                  "Nove dependências fixadas por versão; faltam hashes neste arquivo e avaliação de vulnerabilidades."
                 ],
                 [
-                  "efx-audit-catalog/CLAUDE.md",
-                  "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
+                  "efx-audit-catalog/tests/accessibility.py",
+                  "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
                   "REUSE",
-                  "Remissão a AGENTS.md, sem regra duplicada."
+                  "Axe WCAG 2.0/2.1 A/AA, quatro larguras, teclado e rede; não substitui avaliação manual."
+                ],
+                [
+                  "efx-audit-catalog/tests/restore.py",
+                  "e6f7003f4fff6158382ebf12e002ad3a8765660a",
+                  "EXTEND",
+                  "Restauração isolada de commit e dois hashes; verificar disponibilidade do objeto e caminhos no monorepo."
                 ]
               ],
-              "scope": "Origem fixada; decisões candidatas, sem alteração de políticas."
+              "scope": "Revisão estática da origem fixada; testes não executados nesta etapa."
             }
           },
           {
@@ -2002,59 +1991,47 @@
         "remaining": 13
       },
       "control_review": {
-        "reviewed_this_execution": 7,
-        "reviewed_total": 44,
-        "pending": 96,
+        "reviewed_this_execution": 5,
+        "reviewed_total": 49,
+        "pending": 91,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/.gitattributes",
-            "b890a7f6ac534d87773281ef15f38a83f324f3ac",
-            "REUSE",
-            "Normalização LF do catálogo Python."
-          ],
-          [
-            "efx-audit-catalog/.github/CODEOWNERS",
-            "9a5ff279ab4bc0e8c99ab886d6dd2ea701b49e09",
+            "efx-audit-catalog/docs/controle-atividades.md",
+            "dca7cd015e54fa873dbdba159261bd9ec65dc230",
             "EXTEND",
-            "Somente comentários; não comprova proprietários ativos."
+            "Fonte única de atividades, escopo, evidência e dependências; reconciliar política de revisão independente."
           ],
           [
-            "efx-audit-catalog/.github/ISSUE_TEMPLATE/atividade.yml",
-            "99f1f7c27281ff95b677ad2dbd4d2f5887f54c58",
+            "efx-audit-catalog/docs/execucao.md",
+            "8b9e0275bccdb14657f34608e65422a2d4c3472f",
             "REUSE",
-            "ID, critério, executor e evidência obrigatórios."
+            "Documenta fronteiras, evidências sintéticas, limitações de CI e homologação."
           ],
           [
-            "efx-audit-catalog/.github/pull_request_template.md",
-            "20782f63bd7c86fe89b205e1822e385b73512b7e",
-            "REUSE",
-            "Escopo, evidência e declaração IA."
-          ],
-          [
-            "efx-audit-catalog/.gitignore",
-            "4dc8c3a5c4bfac3a8e43da64049a0d79e562877a",
-            "REUSE",
-            "Exclusão de ambiente e derivados; não substitui scanner de segredos."
-          ],
-          [
-            "efx-audit-catalog/AGENTS.md",
-            "d609a7f1be06f72c3663ed3949c636252ac90dd9",
+            "efx-audit-catalog/tools/ci-requirements.txt",
+            "94f8e9e8b9c729aff584b231f063aca39aa97dd7",
             "EXTEND",
-            "Regras de escopo e evidência; conflito de revisor distinto com mantenedor único requer decisão formal, sem dispensar homologação."
+            "Nove dependências fixadas por versão; faltam hashes neste arquivo e avaliação de vulnerabilidades."
           ],
           [
-            "efx-audit-catalog/CLAUDE.md",
-            "cee94b07dbb36e2e7e282d0e23172efa24e52e24",
+            "efx-audit-catalog/tests/accessibility.py",
+            "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
             "REUSE",
-            "Remissão a AGENTS.md, sem regra duplicada."
+            "Axe WCAG 2.0/2.1 A/AA, quatro larguras, teclado e rede; não substitui avaliação manual."
+          ],
+          [
+            "efx-audit-catalog/tests/restore.py",
+            "e6f7003f4fff6158382ebf12e002ad3a8765660a",
+            "EXTEND",
+            "Restauração isolada de commit e dois hashes; verificar disponibilidade do objeto e caminhos no monorepo."
           ]
         ],
-        "scope": "Origem fixada; decisões candidatas, sem alteração de políticas."
+        "scope": "Revisão estática da origem fixada; testes não executados nesta etapa."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar EXEC-000050: revisar 96 candidatos restantes e quatro sobreposições.",
-      "reconciliation_commit": "e280a4c7789dab4701f05b47ba80fc71e3d93aa8"
+      "next_action": "Continuar EXEC-000050: revisar 91 candidatos restantes e quatro sobreposições.",
+      "reconciliation_commit": "371932a5176cae897ecdfc4dfc1a5881027fdb6a"
     }
   ]
 }
