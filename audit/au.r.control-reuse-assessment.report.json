@@ -1,5 +1,5 @@
 {
-  "version": "0.32.0",
+  "version": "0.33.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -582,7 +582,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/docs/controle-atividades.md",
       "sha": "dca7cd015e54fa873dbdba159261bd9ec65dc230",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/docs/controle-atividades.md; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "dca7cd015e54fa873dbdba159261bd9ec65dc230"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -612,7 +615,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/accessibility.py",
       "sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/accessibility.py; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -636,13 +642,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/integrity.py",
       "sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/integrity.py; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/matrix.cjs",
       "sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/matrix.cjs; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "4d68b8eaed46206da8596f21f7083f5dd9e00d09"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -765,25 +777,37 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/restore.py",
       "sha": "2b3558fee3c767edc19fcd10972d834103fe9d39",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Variante usa raiz Git explícita e formato tar; testar disponibilidade da revisão histórica.",
+      "reviewed_blob_sha": "2b3558fee3c767edc19fcd10972d834103fe9d39"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/review.py",
       "sha": "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Variante preserva grafo de evidências completo na cópia temporária, excluindo caches e Git.",
+      "reviewed_blob_sha": "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/roundtrip.py",
       "sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/roundtrip.py; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/search.cjs",
       "sha": "5e950b2102e450ebba700e4447709ff3714bc6be",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/search.cjs; preservar ambos até validar consumidores.",
+      "reviewed_blob_sha": "5e950b2102e450ebba700e4447709ff3714bc6be"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1138,11 +1162,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar EXEC-000050: revisar 86 candidatos restantes e quatro sobreposições.",
+    "next_action": "Continuar EXEC-000050: revisar 78 candidatos restantes e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
       "execution_id": "EXEC-000050",
-      "run_id": 51704928684,
+      "run_id": 51705087348,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1329,43 +1353,63 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 5,
-            "reviewed_total": 54,
-            "pending": 86,
+            "reviewed_this_execution": 8,
+            "reviewed_total": 62,
+            "pending": 78,
             "existing_overlap_resolved": 0,
+            "identical_pairs_this_execution": 6,
+            "variant_pairs": 2,
             "reviews": [
               [
-                "efx-audit-catalog/tests/integrity.py",
+                "efx/tests/integrity.py",
                 "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
-                "EXTEND",
-                "146 omissões de estado, cinco contratos quebrados, cinco alterações inválidas, hash CSP e anexos; busca textual de segurança não substitui análise abrangente."
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/integrity.py; preservar ambos até validar consumidores."
               ],
               [
-                "efx-audit-catalog/tests/review.py",
-                "e26bbf17aee65f9a7109638a1eb9fa844b356054",
-                "REUSE",
-                "Quatro gabaritos recalculados, pesos, evidência e rejeição de autoaprovação em cópia temporária."
-              ],
-              [
-                "efx-audit-catalog/tests/roundtrip.py",
+                "efx/tests/roundtrip.py",
                 "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
-                "REUSE",
-                "Seis registros sintéticos, exportação, SHA-256, restauração, duplicidade e rejeição atômica; não executa Excel."
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/roundtrip.py; preservar ambos até validar consumidores."
               ],
               [
-                "efx-audit-catalog/tests/search.cjs",
+                "efx/tests/search.cjs",
                 "5e950b2102e450ebba700e4447709ff3714bc6be",
-                "REUSE",
-                "Consultas positivas e negativas, desativação de registros, relações e variantes de idioma."
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/search.cjs; preservar ambos até validar consumidores."
               ],
               [
-                "efx-audit-catalog/tests/matrix.cjs",
+                "efx/tests/matrix.cjs",
                 "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/matrix.cjs; preservar ambos até validar consumidores."
+              ],
+              [
+                "efx/tests/accessibility.py",
+                "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/accessibility.py; preservar ambos até validar consumidores."
+              ],
+              [
+                "efx/docs/controle-atividades.md",
+                "dca7cd015e54fa873dbdba159261bd9ec65dc230",
+                "CONSOLIDATE_CANDIDATE",
+                "Blob idêntico ao artefato já revisado em efx-audit-catalog/docs/controle-atividades.md; preservar ambos até validar consumidores."
+              ],
+              [
+                "efx/tests/review.py",
+                "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
                 "REUSE",
-                "Busca por tecla e título para casos G2–G4; não comprova execução funcional no Excel."
+                "Variante preserva grafo de evidências completo na cópia temporária, excluindo caches e Git."
+              ],
+              [
+                "efx/tests/restore.py",
+                "2b3558fee3c767edc19fcd10972d834103fe9d39",
+                "REUSE",
+                "Variante usa raiz Git explícita e formato tar; testar disponibilidade da revisão histórica."
               ]
             ],
-            "scope": "Revisão estática da origem fixada; testes não executados nesta etapa."
+            "scope": "Comparação de blobs e revisão estática das variantes; sem exclusão ou testes de compatibilidade."
           }
         },
         {
@@ -1772,43 +1816,63 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 5,
-      "reviewed_total": 54,
-      "pending": 86,
+      "reviewed_this_execution": 8,
+      "reviewed_total": 62,
+      "pending": 78,
       "existing_overlap_resolved": 0,
+      "identical_pairs_this_execution": 6,
+      "variant_pairs": 2,
       "reviews": [
         [
-          "efx-audit-catalog/tests/integrity.py",
+          "efx/tests/integrity.py",
           "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
-          "EXTEND",
-          "146 omissões de estado, cinco contratos quebrados, cinco alterações inválidas, hash CSP e anexos; busca textual de segurança não substitui análise abrangente."
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/integrity.py; preservar ambos até validar consumidores."
         ],
         [
-          "efx-audit-catalog/tests/review.py",
-          "e26bbf17aee65f9a7109638a1eb9fa844b356054",
-          "REUSE",
-          "Quatro gabaritos recalculados, pesos, evidência e rejeição de autoaprovação em cópia temporária."
-        ],
-        [
-          "efx-audit-catalog/tests/roundtrip.py",
+          "efx/tests/roundtrip.py",
           "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
-          "REUSE",
-          "Seis registros sintéticos, exportação, SHA-256, restauração, duplicidade e rejeição atômica; não executa Excel."
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/roundtrip.py; preservar ambos até validar consumidores."
         ],
         [
-          "efx-audit-catalog/tests/search.cjs",
+          "efx/tests/search.cjs",
           "5e950b2102e450ebba700e4447709ff3714bc6be",
-          "REUSE",
-          "Consultas positivas e negativas, desativação de registros, relações e variantes de idioma."
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/search.cjs; preservar ambos até validar consumidores."
         ],
         [
-          "efx-audit-catalog/tests/matrix.cjs",
+          "efx/tests/matrix.cjs",
           "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/matrix.cjs; preservar ambos até validar consumidores."
+        ],
+        [
+          "efx/tests/accessibility.py",
+          "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/accessibility.py; preservar ambos até validar consumidores."
+        ],
+        [
+          "efx/docs/controle-atividades.md",
+          "dca7cd015e54fa873dbdba159261bd9ec65dc230",
+          "CONSOLIDATE_CANDIDATE",
+          "Blob idêntico ao artefato já revisado em efx-audit-catalog/docs/controle-atividades.md; preservar ambos até validar consumidores."
+        ],
+        [
+          "efx/tests/review.py",
+          "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
           "REUSE",
-          "Busca por tecla e título para casos G2–G4; não comprova execução funcional no Excel."
+          "Variante preserva grafo de evidências completo na cópia temporária, excluindo caches e Git."
+        ],
+        [
+          "efx/tests/restore.py",
+          "2b3558fee3c767edc19fcd10972d834103fe9d39",
+          "REUSE",
+          "Variante usa raiz Git explícita e formato tar; testar disponibilidade da revisão histórica."
         ]
       ],
-      "scope": "Revisão estática da origem fixada; testes não executados nesta etapa."
+      "scope": "Comparação de blobs e revisão estática das variantes; sem exclusão ou testes de compatibilidade."
     }
   }
 }
