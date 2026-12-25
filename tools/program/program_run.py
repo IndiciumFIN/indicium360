@@ -450,6 +450,38 @@ def reconcile_controls(root, ledger):
             'approval_inferred': False}
 
 
+def kernel_integration_inventory(root):
+    """Discover tracked integrity interfaces without assuming semantic compatibility."""
+    from validators.dependency_fingerprints import fingerprint_file
+    root = Path(root)
+    rows = []
+    for name in git(root, 'ls-files', '-z')[1].split(chr(0)):
+        if not name:
+            continue
+        path = root / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        lower = name.lower()
+        roles = []
+        if 'kernel' in lower or 'integrity' in lower:
+            roles.append('INTEGRITY_CANDIDATE')
+        if lower.startswith('validators/'):
+            roles.append('VALIDATOR')
+        if 'orchestrator' in lower:
+            roles.append('ORCHESTRATOR')
+        if lower.startswith('.github/workflows/'):
+            roles.append('WORKFLOW')
+        if name in (LEDGER, WORK, PLAN):
+            roles.append('CANONICAL_INPUT')
+        if roles:
+            rows.append({'path':name,'roles':roles,'sha256':fingerprint_file(path),
+                         'interface_verified':False})
+    return {'source_commit':git(root,'rev-parse','HEAD')[1].strip(),
+            'interfaces':rows,'counts':dict(Counter(role for row in rows for role in row['roles'])),
+            'status':'HOLD_INTERFACE_QUALIFICATION','required_execution':'FULL',
+            'canonical_writeback':False,'formal_closure':False}
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
@@ -469,6 +501,7 @@ def execute(m02, output):
     controls = automation_inventory(ROOT)
     save('automation-inventory.json', controls)
     save('ci-workflow-inventory.json', ci_workflow_inventory(ROOT))
+    save('kernel-integration-inventory.json', kernel_integration_inventory(ROOT))
     save('automation-traceability.json', automation_traceability(ROOT, ledger))
     save('evidence-fingerprint-audit.json', evidence_fingerprint_audit(ROOT))
     save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
