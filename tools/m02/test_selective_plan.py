@@ -1,6 +1,6 @@
 import unittest,tempfile,subprocess,os,base64
 from pathlib import Path
-from selective_plan import propose,verify
+from selective_plan import propose,verify,stage_additions
 
 class PlanTests(unittest.TestCase):
     def setUp(self):
@@ -26,3 +26,16 @@ class PlanTests(unittest.TestCase):
         p=self.plan();(self.p/'extra').write_text('x');new=self.commit();self.assertFalse(verify(self.p,p,self.target,new))
     def test_readonly(self):
         before=self.git('status','--porcelain');p=self.plan();self.assertEqual(before,self.git('status','--porcelain'));self.assertFalse(p['apply_authorized']);self.assertTrue(all(not r['deletion_authorized'] for r in p['rows']))
+
+    def test_stage_additions(self):
+        before=self.git('rev-parse','HEAD')
+        result=stage_additions(self.p,self.plan(),self.target,self.source)
+        self.assertEqual(result['additions'],[base64.b64encode(b'added').decode()])
+        self.assertEqual(self.git('show',result['tree']+':added'),'new file')
+        self.assertEqual(self.git('show',result['tree']+':conflict'),'old')
+        self.assertEqual(self.git('rev-parse','HEAD'),before)
+        self.assertFalse(result['publication_authorized'])
+    def test_stage_tampered_plan(self):
+        p=self.plan();p['rows'][0]['action']='CANDIDATE_ADD'
+        with self.assertRaisesRegex(ValueError,'INVALID_OR_STALE_PLAN'):
+            stage_additions(self.p,p,self.target,self.source)
