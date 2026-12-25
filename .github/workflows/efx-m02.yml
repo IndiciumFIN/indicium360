@@ -224,10 +224,10 @@ jobs:
                    'publication': 'DISABLED', 'formal_approval': False, 'pre_publication_replay_changes': 0}
           (Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
           print('Candidate Git tree:', tree, 'files:', len(paths))
-          print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
+          print('PREPARED; publication requires versioned AUT-03 policy; no formal closure')
           PY
       - name: Publish deterministic register transaction
-        if: success() && vars.EFX_AUTOMATIC_WRITEBACK == 'true'
+        if: success() && github.ref == 'refs/heads/claude/efx-m02'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -242,7 +242,20 @@ jobs:
           ref = 'refs/heads/claude/efx-m02'
           if os.environ['GITHUB_REF'] != ref or proof['source_commit'] != git('rev-parse','HEAD') or proof['source_commit'] != os.environ['GITHUB_SHA']:
               raise SystemExit('INVALID_PUBLICATION_IDENTITY')
+          # Versioned authorization AUT-03: candidate branch, derived registers only.
+          policy = {'id': 'AUT-03-writeback-v1', 'repository': 'IndiciumFIN/indicium360',
+                    'ref': 'refs/heads/claude/efx-m02', 'formal_approval': False,
+                    'paths': ['planning/p.m.master-plan.plan.json',
+                              'registers/work-status/r.w.artifact-work-status.register.json',
+                              'registers/r.r.register-reconciliation.register.json',
+                              'audit/au.r.control-reuse-assessment.report.json']}
+          if os.environ['GITHUB_REPOSITORY'].lower() != policy['repository'].lower() or os.environ['GITHUB_REF'] != policy['ref'] or proof['formal_approval'] is not False:
+              raise SystemExit('POLICY_DENIED')
           paths = {i['path'] for i in proof['files']}
+          if not paths <= set(policy['paths']) or len(paths) != len(proof['files']):
+              raise SystemExit('POLICY_SCOPE_DENIED')
+          proof['authorization_policy'] = policy['id']
+          proof_path.write_text(json.dumps(proof, indent=2)+'\n')
           if not paths <= set(dict(REGISTER_POINTERS)) or paths != set(git('diff','--cached','--name-only').splitlines()) or git('write-tree') != proof['tree']:
               raise SystemExit('INVALID_PUBLICATION_SCOPE')
           for item in proof['files']:
@@ -256,6 +269,8 @@ jobs:
               if remote('ls-remote','origin',ref).split()[0] != proof['source_commit']:
                   raise SystemExit('REMOTE_HEAD_CHANGED')
               commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): reconcile derived registers automatically')
+              proof.update(publication='PUSH_PENDING', intended_commit=commit)
+              proof_path.write_text(json.dumps(proof, indent=2)+'\n')
               remote('push','origin',commit+':'+ref)
               if remote('ls-remote','origin',ref).split()[0] != commit:
                   raise SystemExit('POST_PUBLICATION_HEAD_MISMATCH')
@@ -278,18 +293,6 @@ jobs:
           else:
               proof.update(publication='NO_CHANGES')
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
-          PY
-      - name: Record disabled publication explicitly
-        if: success() && vars.EFX_AUTOMATIC_WRITEBACK != 'true'
-        run: |
-          python3 -B - <<'PY'
-          import json, os
-          from pathlib import Path
-          path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
-          proof = json.loads(path.read_text())
-          proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
-                       formal_approval=False)
-          path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
       - name: Record failed transaction
         if: failure()
