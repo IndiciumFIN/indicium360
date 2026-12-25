@@ -1,5 +1,5 @@
 {
-  "version": "0.119.0",
+  "version": "0.120.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11637,7 +11637,9 @@
                 "commit": "1ce54c707e20a135da7e7f9652e1f04ed3f7cc4a",
                 "conclusion": "success",
                 "scope": "CANDIDATE_ONLY"
-              }
+              },
+              "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803",
+              "candidate_scope": "Four derived register pointers plus ledger remaining proposal; no automatic publication"
             }
           },
           {
