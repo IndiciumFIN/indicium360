@@ -1,5 +1,5 @@
 {
-  "version": "0.135.0",
+  "version": "0.136.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11962,6 +11962,42 @@
                 ],
                 "scope": "Idempotence, CI handoff, readiness diagnostic, post-write byte integrity in isolated staging",
                 "remaining": "Authenticated independent audit and canonical publication not enabled"
+              },
+              "integrated_candidate_regression": {
+                "evidence": [
+                  {
+                    "commit": "6f22150e0883fe5fef1ef25c38e5758e6913aac7",
+                    "runs": [
+                      {
+                        "id": 51727220247,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "ec4755166205c63b1701d44fef0850a2db72f54a",
+                    "runs": [
+                      {
+                        "id": 51727317017,
+                        "status": "queued",
+                        "conclusion": null
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "f1133071fde0e5cace0d1cc7a4072efdfed675dc",
+                    "runs": [
+                      {
+                        "id": 51727339007,
+                        "status": "pending",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "scope": "Derived counter metadata and four-register idempotence regression",
+                "qualification": "Workflow status observed; individual test logs not verified; no formal closure"
               }
             }
           },
@@ -12318,6 +12354,42 @@
                 "test_count": 12,
                 "scope": "Synthetic evidence integrity, review structure and restore input validation",
                 "qualification": "Not functional certification; workflow conclusion does not independently prove individual test outcomes"
+              },
+              "integrated_candidate_regression": {
+                "evidence": [
+                  {
+                    "commit": "6f22150e0883fe5fef1ef25c38e5758e6913aac7",
+                    "runs": [
+                      {
+                        "id": 51727220247,
+                        "status": "completed",
+                        "conclusion": "success"
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "ec4755166205c63b1701d44fef0850a2db72f54a",
+                    "runs": [
+                      {
+                        "id": 51727317017,
+                        "status": "queued",
+                        "conclusion": null
+                      }
+                    ]
+                  },
+                  {
+                    "commit": "f1133071fde0e5cace0d1cc7a4072efdfed675dc",
+                    "runs": [
+                      {
+                        "id": 51727339007,
+                        "status": "pending",
+                        "conclusion": null
+                      }
+                    ]
+                  }
+                ],
+                "scope": "Projection, compatibility and template regression",
+                "qualification": "Workflow status observed; individual test logs not verified; no formal closure"
               }
             }
           },
