@@ -50,5 +50,28 @@ class Tests(unittest.TestCase):
         self.assertEqual(out['evidence']['pinned'], 0)
 
 
+    def test_automation_traceability_is_tracked_and_conservative(self):
+        import subprocess
+        from program_run import automation_traceability
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def git(*args):
+                subprocess.check_call(['git','-C',tmp,*args],stdout=subprocess.DEVNULL)
+            git('init','-q')
+            git('config','user.email','test@example.invalid')
+            git('config','user.name','Test')
+            (root/'tracked.md').write_text('AUT-03.01 EXEC-000063 AUT-03.01')
+            (root/'untracked.md').write_text('AUT-22')
+            git('add','tracked.md')
+            git('commit','-qm','fixture')
+            result=automation_traceability(root,{'version':'test'})
+            self.assertEqual(len(result['groups']),22)
+            self.assertEqual(result['references']['AUT-03.01'],['tracked.md'])
+            self.assertEqual(result['references']['EXEC-000063'],['tracked.md'])
+            self.assertNotIn('AUT-22',result['references'])
+            self.assertFalse(any(g['implementation_verified'] for g in result['groups']))
+            self.assertFalse(result['canonical_writeback'])
+
+
 if __name__ == '__main__':
     unittest.main()
