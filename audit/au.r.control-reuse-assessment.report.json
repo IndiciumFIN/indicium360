@@ -1,5 +1,5 @@
 {
-  "version": "0.74.0",
+  "version": "0.75.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1879,6 +1879,20 @@
         "Reconcile planned 137 pilot universe",
         "Verify existing contract relationships before adding fields",
         "No functional homologation inferred"
+      ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "execution": "EXEC-000065",
+      "validator_commit": "af317c7222d8702ad16603be038bd79a7ec9f560",
+      "test_commit": "6e4cfd122a8a43991a2772ee0f300b517bb4a036",
+      "new_tests": 1,
+      "verification": "PENDING_CI",
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Diagnostic only; no inference of missing external contracts",
+        "Canonical pilot universe and contract relationships pending"
       ]
     }
   ],
