@@ -66,6 +66,16 @@ def path_identity_collisions(paths):
     return [sorted(group) for _, group in sorted(groups.items()) if len(group) > 1]
 
 
+def pilot_relationship_diagnostics(status, pilots):
+    """Report relationship coverage without inferring missing external contracts."""
+    counts = Counter(x["pilot_ref"] for x in status["artifacts"])
+    rows = pilots["pilots"]
+    return {"pilot_count": len(rows),
+            "unlinked_pilots": sorted(p["id"] for p in rows if not counts[p["id"]]),
+            "without_explicit_contract_ref": sorted(p["id"] for p in rows if not p.get("contract_ref")),
+            "unknown_pilot_refs": sorted(set(counts) - {p["id"] for p in rows})}
+
+
 def validate(inventory, status, pilots):
     errors = []
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
@@ -303,6 +313,8 @@ def main():
         errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
         errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"), root)
         import sys
+        relationships = pilot_relationship_diagnostics(load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
+        print(json.dumps({"control":"PILOT_RELATIONSHIP_COVERAGE", "status":"HOLD" if any(relationships[k] for k in ("unlinked_pilots", "without_explicit_contract_ref", "unknown_pilot_refs")) else "PASS", **relationships}), file=sys.stderr)
         collisions = path_identity_collisions(x["path"] for x in load("MAIN-INVENTORY.json")["entries"] if x["type"] == "blob")
         print(json.dumps({"control":"PATH_CASE_COLLISION","status":"HOLD" if collisions else "PASS","groups":collisions}), file=sys.stderr)
     except (KeyError, TypeError, ValueError, OSError, AttributeError) as exc:
