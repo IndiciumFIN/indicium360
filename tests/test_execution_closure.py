@@ -49,3 +49,12 @@ class ExecutionClosureTests(unittest.TestCase):
         d["entries"]=d["entries"][:50]
         d["entries"][-1]["completion_plan"]={"items":planned+[copy.deepcopy(planned[0])]}
         self.assertIn("DUPLICATE_ACTIVE_PLAN_EXECUTION", validate_execution_closure(d))
+
+    def test_ledger_order(self):
+        d=fixture()
+        d["entries"][0], d["entries"][1] = d["entries"][1], d["entries"][0]
+        self.assertIn("EXECUTION_LEDGER_ORDER", validate_execution_closure(d))
+    def test_invalid_execution_identity(self):
+        d=fixture()
+        d["entries"][0]["id"]="EXEC-1"
+        self.assertIn("INVALID_EXECUTION_ID", validate_execution_closure(d))
