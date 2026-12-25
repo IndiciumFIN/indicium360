@@ -550,6 +550,36 @@ def run_checks():
                         "diagnostic_only": True, "restore": candidate_restore_snapshot(ROOT, snapshot)})
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         results.append({"execution": "EXEC-000089", "returncode": 1, "stderr": str(exc)})
+    # Read-only artifact identity diagnostics; no semantic disposition or closure.
+    try:
+        from collections import Counter
+        work = json.loads((ROOT / "registers/work-status/r.w.artifact-work-status.register.json").read_text(encoding="utf-8"))
+        artifacts = work["artifacts"]
+        if not isinstance(artifacts, list):
+            raise ValueError("UNSUPPORTED_ARTIFACT_REGISTER_SHAPE")
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD"], cwd=ROOT)
+        tracked = {}
+        for entry in raw.split(bytes([0])):
+            if entry:
+                meta, path = entry.split(bytes([9]), 1)
+                mode, kind, oid = meta.decode("ascii").split()
+                if kind == "blob":
+                    tracked[path.decode("utf-8", "surrogateescape")] = oid
+        counts = Counter(row["path"] for row in artifacts)
+        missing = sorted(set(tracked) - set(counts))
+        absent = sorted(set(counts) - set(tracked))
+        duplicates = sorted(path for path, count in counts.items() if count > 1)
+        changed = sorted(row["path"] for row in artifacts if row["path"] in tracked and row.get("blob_sha") != tracked[row["path"]])
+        results.append({"execution":"EXEC-000071","returncode":0,"diagnostic_only":True,
+                        "unregistered_candidates":missing,"scope_equivalence_verified":False})
+        results.append({"execution":"EXEC-000072","returncode":0,"diagnostic_only":True,
+                        "absent_candidates":absent,"obsolescence_verified":False})
+        results.append({"execution":"EXEC-000092","returncode":int(bool(duplicates)),"diagnostic_only":True,
+                        "duplicate_paths":duplicates,"changed_identity_candidates":changed,
+                        "alias_equivalence_verified":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        for eid in ("EXEC-000071","EXEC-000072","EXEC-000092"):
+            results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
