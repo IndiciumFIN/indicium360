@@ -1,5 +1,5 @@
 {
-  "version": "0.94.0",
+  "version": "0.95.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.93.0",
+  "previous_version": "0.94.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19277,6 +19277,21 @@
       "limitations": [
         "Inherited subactivities and audit provenance remain pending",
         "Diagnostic gate retains fail-closed behavior"
+      ]
+    },
+    "inherited_subactivity_gate": {
+      "prior_ci": 51713928006,
+      "tests_passed": 82,
+      "fingerprints": 507,
+      "validator_commit": "ed1048618690e6fff61fef08a9264b930a7d6415",
+      "test_commit": "cc6ab164e1f0b9275b9d241341e5bcd5bb6b6a33",
+      "new_tests": 1,
+      "verification": "PENDING_CI",
+      "closure": "NAO_CONCLUIDO",
+      "pending": [
+        "Authenticate inherited evidence",
+        "Authenticate auditor",
+        "Confirm new CI"
       ]
     }
   }
