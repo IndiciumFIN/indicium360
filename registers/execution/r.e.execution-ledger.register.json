@@ -1,5 +1,5 @@
 {
-  "version": "0.127.0",
+  "version": "0.128.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11622,6 +11622,19 @@
                         "EXEC-000091",
                         "EXEC-000097"
                       ]
+                    },
+                    {
+                      "kind": "OPEN_RESERVATION",
+                      "status": "PENDENTE",
+                      "description": "Automacao operacional incompleta: execucao, correcoes deterministicas, testes, reconciliacao, atualizacao de registros, evidencias, reexecucao e completude devem ser comprovadas ponta a ponta. Aprovacao via conversa apenas para operacoes sensiveis; gate autenticado preservado.",
+                      "resolution_refs": [
+                        "EXEC-000067",
+                        "EXEC-000073",
+                        "EXEC-000075",
+                        "EXEC-000091",
+                        "EXEC-000097"
+                      ],
+                      "source_commit": "57134e0fcf2a890e80ab596b87106fd5a4351f7b"
                     }
                   ]
                 },
@@ -11669,7 +11682,18 @@
               "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803",
               "candidate_scope": "Four derived register pointers plus ledger remaining proposal; no automatic publication",
               "validation_commit": "a64f17eb3e616b359df986927c51a4000b265a3d",
-              "validation_test_commit": "02531c7bab41ec034f7dcffcc6cc313d359f0e51"
+              "validation_test_commit": "02531c7bab41ec034f7dcffcc6cc313d359f0e51",
+              "batch_validation": {
+                "commit": "57134e0fcf2a890e80ab596b87106fd5a4351f7b",
+                "scope": "Batch validation, duplicate path rejection and change provenance",
+                "workflow_runs": [
+                  {
+                    "id": 51722596124,
+                    "status": "queued",
+                    "conclusion": null
+                  }
+                ]
+              }
             }
           },
           {
