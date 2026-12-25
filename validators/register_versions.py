@@ -39,13 +39,13 @@ def latest(root, name):
         match = pattern.fullmatch(path.name)
         if match:
             version = tuple(map(int, match.groups()))
-            if any(str(n) != raw for n, raw in zip(version, match.groups())):
-                raise ValueError("INVALID_LEGACY_VERSION:" + name)
             candidates.append((version, path))
     versions = [v for v, _ in candidates]
     if len(versions) != len(set(versions)):
         raise ValueError("AMBIGUOUS_VERSION:" + name)
     for version, path in candidates:
+        if path.name != name + ".v" + ".".join(map(str, version)) + ".json":
+            raise ValueError("INVALID_LEGACY_VERSION:" + name)
         data = _read(path, base, name)
         if "version" in data and data["version"] != ".".join(map(str, version)):
             raise ValueError("LEGACY_VERSION_MISMATCH:" + name)
