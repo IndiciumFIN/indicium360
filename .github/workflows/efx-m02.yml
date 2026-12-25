@@ -27,7 +27,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation"
+          python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
       - name: Run M01 and M03-M12
         if: ${{ !cancelled() }}
         run: |
