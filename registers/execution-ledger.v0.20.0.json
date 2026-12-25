@@ -1,0 +1,225 @@
+{
+  "version": "0.20.0",
+  "entries": [
+    {
+      "id": "EXEC-000001",
+      "activity": "M01 register reconciliation validator",
+      "commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
+      "status": "IMPLEMENTED_PENDING_EXECUTION",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.3.0.json"
+    },
+    {
+      "id": "EXEC-000002",
+      "activity": "M01 register reconciliation tests",
+      "commit": "0f8a025a70cd2cdc633a2da087fd038d00526b87",
+      "status": "IMPLEMENTED_PENDING_EXECUTION",
+      "test_count": 11,
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.4.0.json"
+    },
+    {
+      "id": "EXEC-000003",
+      "activity": "Candidate CI and version resolution",
+      "commit": "de87b7365099e1df3454604975a248a9104942d4",
+      "status": "PENDING_CI_VERIFICATION",
+      "checkpoint_ref": "registers/artifact-work-status.v0.5.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000004",
+      "activity": "Verify candidate CI and add resolver tests",
+      "commit": "00c0c98b1fee8a47dce30a833798169f7f028f01",
+      "status": "NEW_TESTS_PENDING_CI",
+      "verified_run": 51692923966,
+      "verified_conclusion": "success",
+      "checkpoint_ref": "registers/artifact-work-status.v0.6.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000005",
+      "activity": "Verify 15-test CI and implement conservative checkpoint resume",
+      "commit": "722d86d7e1e1b5fcc7f4c685a598bc1f80266b1b",
+      "status": "IMPLEMENTED_NOT_INTEGRATED",
+      "verified_run": 51693141016,
+      "verified_conclusion": "success",
+      "checkpoint_ref": "registers/artifact-work-status.v0.7.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000006",
+      "activity": "Checkpoint resume tests",
+      "commit": "f287de00b2781a6ae4f72efbea7ec61f6a72b02f",
+      "status": "TESTS_IMPLEMENTED_PENDING_CI",
+      "test_count": 7,
+      "checkpoint_ref": "registers/artifact-work-status.v0.8.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000007",
+      "activity": "Dependency fingerprint implementation and five tests",
+      "commit": "aaf98efa643cf2f353b12e6c2b24d63be3456473",
+      "status": "PENDING_CI_AND_INTEGRATION",
+      "checkpoint_ref": "registers/artifact-work-status.v0.9.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "ci_observation": [
+        {
+          "id": 51693435184,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "EXEC-000008",
+      "activity": "Inventory checkpoint fingerprint integration preparation",
+      "commit": "fb8bdcd8667cd9dd8ebba6f76b7329aa3a8af869",
+      "status": "PENDING_FINGERPRINT_GENERATION",
+      "checkpoint_ref": "registers/artifact-work-status.v0.10.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "ci_observation": [
+        {
+          "id": 51693526212,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "EXEC-000009",
+      "activity": "Inventory checkpoint tests",
+      "commit": "d8c68716044f3af739a20d1e0034d64286ec6701",
+      "status": "TESTS_IMPLEMENTED_PENDING_CI",
+      "checkpoint_ref": "registers/artifact-work-status.v0.11.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000010",
+      "activity": "Persist inventory fingerprints",
+      "commit": "920b658477426388602f5006bb69b4263db6b5e9",
+      "status": "PENDING_PYTHON_VERIFICATION",
+      "checkpoint_ref": "registers/artifact-work-status.v0.12.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "verified_run": 51693712873
+    },
+    {
+      "id": "EXEC-000011",
+      "activity": "CI fingerprint verification and activity registry",
+      "commit": "cc4cefe6f96a457438b2a63c606021cc967cc07f",
+      "status": "PENDING_CI_VERIFICATION",
+      "checkpoint_ref": "registers/artifact-work-status.v0.13.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000012",
+      "activity": "Pinned laboratory inventory and CI observation",
+      "commit": "bf7161943e5119be14b1c9e2b4dcf05e6f771ee0",
+      "status": "SNAPSHOT_RECORDED",
+      "checkpoint_ref": "registers/artifact-work-status.v0.14.0.json",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "ci_observation": [
+        {
+          "id": 51693920918,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "EXEC-000013",
+      "activity": "Map pinned lab artifacts to candidate activities",
+      "commit": "1ba7c80119c8b5a9880d744fc5818054f06bdb0d",
+      "status": "CANDIDATE_MAPPING_RECONCILED",
+      "checkpoint_ref": "registers/artifact-work-status.v0.15.0.json",
+      "affected_source_files": 0,
+      "completed_source_files": 0,
+      "lab_artifacts_mapped": 40
+    },
+    {
+      "id": "EXEC-000014",
+      "activity": "Lab activity mapping validator and five tests",
+      "commit": "2587932de40ca8829620f545292649af50fca597",
+      "status": "PENDING_CI",
+      "checkpoint_ref": "registers/artifact-work-status.v0.16.0.json",
+      "affected_source_files": 0,
+      "completed_source_files": 0
+    },
+    {
+      "id": "EXEC-000015",
+      "activity": "Candidate activity closure dependencies and criteria",
+      "commit": "b8c581e01911754513875b89074c1de695c6c161",
+      "status": "CANDIDATE_ACYCLIC",
+      "checkpoint_ref": "registers/artifact-work-status.v0.17.0.json",
+      "affected_source_files": 0,
+      "completed_source_files": 0,
+      "criteria": 24,
+      "edges": 14,
+      "ci_observation": [
+        {
+          "id": 51694250028,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "EXEC-000016",
+      "activity": "Normative discovery matrix for 75 pilots",
+      "commit": "20a2a81aa79f7c3c4ef7f808e43e75edb1e1fc3e",
+      "status": "CANDIDATE_DISCOVERY_ONLY",
+      "checkpoint_ref": "registers/artifact-work-status.v0.18.0.json",
+      "affected_source_files": 0,
+      "completed_source_files": 0,
+      "pilots": 75,
+      "sources": 17
+    },
+    {
+      "id": "EXEC-000017",
+      "activity": "M01 reopened expanded master plan and dossier baseline",
+      "commit": "ab2431707d2bb0a101ea51a676ce63ae29de46c6",
+      "status": "CANDIDATE_PENDING_RECONCILIATION",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.19.0.json"
+    },
+    {
+      "id": "EXEC-000018",
+      "activity": "Reconcile pilot and normative registers; classify register freshness",
+      "commit": "9b2585e2804b2b7ab860c89b0c7b8e15556e2c5b",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.20.0.json"
+    },
+    {
+      "id": "EXEC-000019",
+      "activity": "Reconcile activity fronts and execute preliminary bidirectional audit",
+      "commit": "e9d69faf7e77dd4bb7acb29b8ecfd997addb3f12",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.21.0.json"
+    },
+    {
+      "id": "EXEC-000020",
+      "activity": "Pinned lab inventory and complete register file census at snapshot",
+      "commit": "14ed5cff11fe13c0fe68a2be137f97675b95e157",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.22.0.json"
+    }
+  ]
+}
