@@ -1,5 +1,5 @@
 {
-  "version": "0.140.0",
+  "version": "0.141.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6230,6 +6230,1011 @@
                 "crc": "PASS",
                 "sequence": "PASS",
                 "qualification": "Recovery only; content equivalence pending"
+              },
+              "m01_identity_reconciliation": {
+                "source_version": "0.140.0",
+                "historical": [
+                  {
+                    "id": "EXEC-000001",
+                    "status": "IMPLEMENTED_PENDING_EXECUTION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.3.0.json"
+                  },
+                  {
+                    "id": "EXEC-000002",
+                    "status": "IMPLEMENTED_PENDING_EXECUTION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.4.0.json"
+                  },
+                  {
+                    "id": "EXEC-000003",
+                    "status": "PENDING_CI_VERIFICATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.5.0.json"
+                  },
+                  {
+                    "id": "EXEC-000004",
+                    "status": "NEW_TESTS_PENDING_CI",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.6.0.json"
+                  },
+                  {
+                    "id": "EXEC-000005",
+                    "status": "IMPLEMENTED_NOT_INTEGRATED",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.7.0.json"
+                  },
+                  {
+                    "id": "EXEC-000006",
+                    "status": "TESTS_IMPLEMENTED_PENDING_CI",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.8.0.json"
+                  },
+                  {
+                    "id": "EXEC-000007",
+                    "status": "PENDING_CI_AND_INTEGRATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.9.0.json"
+                  },
+                  {
+                    "id": "EXEC-000008",
+                    "status": "PENDING_FINGERPRINT_GENERATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.10.0.json"
+                  },
+                  {
+                    "id": "EXEC-000009",
+                    "status": "TESTS_IMPLEMENTED_PENDING_CI",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.11.0.json"
+                  },
+                  {
+                    "id": "EXEC-000010",
+                    "status": "PENDING_PYTHON_VERIFICATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.12.0.json"
+                  },
+                  {
+                    "id": "EXEC-000011",
+                    "status": "PENDING_CI_VERIFICATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.13.0.json"
+                  },
+                  {
+                    "id": "EXEC-000012",
+                    "status": "SNAPSHOT_RECORDED",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.14.0.json"
+                  },
+                  {
+                    "id": "EXEC-000013",
+                    "status": "CANDIDATE_MAPPING_RECONCILED",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.15.0.json"
+                  },
+                  {
+                    "id": "EXEC-000014",
+                    "status": "PENDING_CI",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.16.0.json"
+                  },
+                  {
+                    "id": "EXEC-000015",
+                    "status": "CANDIDATE_ACYCLIC",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.17.0.json"
+                  },
+                  {
+                    "id": "EXEC-000016",
+                    "status": "CANDIDATE_DISCOVERY_ONLY",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.18.0.json"
+                  },
+                  {
+                    "id": "EXEC-000017",
+                    "status": "CANDIDATE_PENDING_RECONCILIATION",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.19.0.json"
+                  },
+                  {
+                    "id": "EXEC-000018",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.20.0.json"
+                  },
+                  {
+                    "id": "EXEC-000019",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.21.0.json"
+                  },
+                  {
+                    "id": "EXEC-000020",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/artifact-work-status.v0.22.0.json"
+                  },
+                  {
+                    "id": "EXEC-000021",
+                    "status": "CANDIDATE_PENDING_MIGRATION",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000022",
+                    "status": "CANDIDATE_PENDING_CI",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000023",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000024",
+                    "status": "CANDIDATE_DISCOVERY",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000025",
+                    "status": "CANDIDATE_PENDING_CI",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000026",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000027",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000028",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000029",
+                    "status": "CANDIDATE_PENDING_CI",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000036",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000037",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000038",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000039",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000040",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000041",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000042",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000043",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000044",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000045",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000046",
+                    "status": "CANDIDATE_PARTIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000047",
+                    "status": "PARCIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000048",
+                    "status": "PARCIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000049",
+                    "status": "PARCIAL",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  },
+                  {
+                    "id": "EXEC-000050",
+                    "status": "MERGED",
+                    "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+                  }
+                ],
+                "merged": [
+                  {
+                    "id": "EXEC-000050",
+                    "successor": "EXEC-000063",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000051",
+                    "successor": "EXEC-000063",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000052",
+                    "successor": "EXEC-000063",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000053",
+                    "successor": "EXEC-000063",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000054",
+                    "successor": "EXEC-000064",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000055",
+                    "successor": "EXEC-000064",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000056",
+                    "successor": "EXEC-000065",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000057",
+                    "successor": "EXEC-000065",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000058",
+                    "successor": "EXEC-000066",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000059",
+                    "successor": "EXEC-000067",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000060",
+                    "successor": "EXEC-000067",
+                    "target_exists": true,
+                    "target_status": "PARCIAL",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000061",
+                    "successor": "EXEC-000068",
+                    "target_exists": true,
+                    "target_status": "PLANEJADO",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  },
+                  {
+                    "id": "EXEC-000062",
+                    "successor": "EXEC-000068",
+                    "target_exists": true,
+                    "target_status": "PLANEJADO",
+                    "criteria": [
+                      {
+                        "id": "CHK-01",
+                        "status": "PARCIAL"
+                      },
+                      {
+                        "id": "CHK-02",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-03",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-04",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-05",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-06",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-07",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-08",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-09",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-10",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-11",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-12",
+                        "status": "PENDENTE"
+                      },
+                      {
+                        "id": "CHK-13",
+                        "status": "PENDENTE"
+                      }
+                    ],
+                    "disposition": "ADMINISTRATIVE_MAPPING_ONLY"
+                  }
+                ],
+                "unique_ids": 97,
+                "overlap": [
+                  "EXEC-000047",
+                  "EXEC-000048",
+                  "EXEC-000049",
+                  "EXEC-000050"
+                ],
+                "qualification": "Identity and successor existence only; requirement absorption and checkpoint verification pending"
               }
             }
           },
