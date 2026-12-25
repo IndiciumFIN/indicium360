@@ -1,0 +1,1130 @@
+{
+  "version": "0.1.0",
+  "status": "CANDIDATE_DISCOVERY_ONLY",
+  "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+  "source_catalog": [
+    {
+      "id": "SSDF",
+      "title": "NIST SP 800-218",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "QUALITY",
+      "title": "ISO/IEC 25010",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "TEST",
+      "title": "ISO/IEC/IEEE 29119",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "CONFIG",
+      "title": "ISO 10007",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "RECORD",
+      "title": "ISO 15489-1",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "META",
+      "title": "ISO/IEC 11179",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "SECURITY",
+      "title": "ISO/IEC 27001",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "PY",
+      "title": "PEP 8",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "JS",
+      "title": "ECMA-262",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "JSON",
+      "title": "RFC 8259",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "SCHEMA",
+      "title": "JSON Schema 2020-12",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "HTML",
+      "title": "WHATWG HTML Living Standard",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "CSS",
+      "title": "W3C CSS specifications",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "ACCESS",
+      "title": "WCAG 2.2",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "SUPPLY",
+      "title": "SLSA",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "PACKAGE",
+      "title": "SPDX",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    },
+    {
+      "id": "GOV",
+      "title": "COBIT 2019",
+      "edition_status": "UNVERIFIED",
+      "source_status": "NOT_RETRIEVED",
+      "clause_status": "NOT_ASSESSED"
+    }
+  ],
+  "pilots": [
+    {
+      "pilot_id": "PIL-ACTIVITY_REGISTER",
+      "pilot_type": "ACTIVITY_REGISTER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-CHECKSUM_MANIFEST",
+      "pilot_type": "CHECKSUM_MANIFEST",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-CODEOWNERS",
+      "pilot_type": "CODEOWNERS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-CSS",
+      "pilot_type": "CSS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "CSS",
+        "ACCESS"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-DELIVERY_REGISTER",
+      "pilot_type": "DELIVERY_REGISTER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-FONT_TTF",
+      "pilot_type": "FONT_TTF",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-FONT_WOFF2",
+      "pilot_type": "FONT_WOFF2",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-GITHUB_WORKFLOW",
+      "pilot_type": "GITHUB_WORKFLOW",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "SSDF",
+        "SUPPLY",
+        "PACKAGE"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-GIT_ATTRIBUTES",
+      "pilot_type": "GIT_ATTRIBUTES",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-GIT_IGNORE",
+      "pilot_type": "GIT_IGNORE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-HISTORICAL_RECORD",
+      "pilot_type": "HISTORICAL_RECORD",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-HTML",
+      "pilot_type": "HTML",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "HTML",
+        "ACCESS"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-IMAGE_JPEG",
+      "pilot_type": "IMAGE_JPEG",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-IMAGE_PNG",
+      "pilot_type": "IMAGE_PNG",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-IMAGE_WEBP",
+      "pilot_type": "IMAGE_WEBP",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-ISSUE_TEMPLATE",
+      "pilot_type": "ISSUE_TEMPLATE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-JAVASCRIPT",
+      "pilot_type": "JAVASCRIPT",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-JAVASCRIPT_COMMONJS",
+      "pilot_type": "JAVASCRIPT_COMMONJS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-JSON_OTHER",
+      "pilot_type": "JSON_OTHER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-JSON_SCHEMA",
+      "pilot_type": "JSON_SCHEMA",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-JSX",
+      "pilot_type": "JSX",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-MARKDOWN",
+      "pilot_type": "MARKDOWN",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-MATERIAL_MTL",
+      "pilot_type": "MATERIAL_MTL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-MESH_OBJ",
+      "pilot_type": "MESH_OBJ",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PRODUCT_DATA",
+      "pilot_type": "PRODUCT_DATA",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PYTHON",
+      "pilot_type": "PYTHON",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "PY",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PYTHON_TEST",
+      "pilot_type": "PYTHON_TEST",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "PY",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PYTHON_TOOL",
+      "pilot_type": "PYTHON_TOOL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "PY",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REACT_SOURCE_EXTENSIONLESS",
+      "pilot_type": "REACT_SOURCE_EXTENSIONLESS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_ARCHITECTURE",
+      "pilot_type": "REGISTER_ARCHITECTURE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_AUDIT_REMEDIATION",
+      "pilot_type": "REGISTER_AUDIT_REMEDIATION",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_AUTHORIZATION",
+      "pilot_type": "REGISTER_AUTHORIZATION",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_BASELINE",
+      "pilot_type": "REGISTER_BASELINE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_COMMITS",
+      "pilot_type": "REGISTER_COMMITS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_ENSAIOS",
+      "pilot_type": "REGISTER_ENSAIOS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_EXECUCAO_TECNICA",
+      "pilot_type": "REGISTER_EXECUCAO_TECNICA",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_FONTES",
+      "pilot_type": "REGISTER_FONTES",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_G2_CASOS",
+      "pilot_type": "REGISTER_G2_CASOS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_G2_FONTES",
+      "pilot_type": "REGISTER_G2_FONTES",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_G3_CASOS",
+      "pilot_type": "REGISTER_G3_CASOS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_G4_CASOS",
+      "pilot_type": "REGISTER_G4_CASOS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_GATES",
+      "pilot_type": "REGISTER_GATES",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_GIT_GOVERNANCE",
+      "pilot_type": "REGISTER_GIT_GOVERNANCE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_INCIDENTS_AUDITS",
+      "pilot_type": "REGISTER_INCIDENTS_AUDITS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_MASTER",
+      "pilot_type": "REGISTER_MASTER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_MATRIZ_G1",
+      "pilot_type": "REGISTER_MATRIZ_G1",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_METAMODEL",
+      "pilot_type": "REGISTER_METAMODEL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_OBJECT_CONTRACTS",
+      "pilot_type": "REGISTER_OBJECT_CONTRACTS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_PLANNING",
+      "pilot_type": "REGISTER_PLANNING",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_POSITION",
+      "pilot_type": "REGISTER_POSITION",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_RASTREABILIDADE",
+      "pilot_type": "REGISTER_RASTREABILIDADE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_REPOSITORY_INVENTORY",
+      "pilot_type": "REGISTER_REPOSITORY_INVENTORY",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_RISCOS",
+      "pilot_type": "REGISTER_RISCOS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-REGISTER_WORK_STATUS",
+      "pilot_type": "REGISTER_WORK_STATUS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-TEST_FIXTURE",
+      "pilot_type": "TEST_FIXTURE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-TEXT",
+      "pilot_type": "TEXT",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-XML",
+      "pilot_type": "XML",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-ZIP",
+      "pilot_type": "ZIP",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-NPM_PACKAGE",
+      "pilot_type": "NPM_PACKAGE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-NPM_LOCK",
+      "pilot_type": "NPM_LOCK",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JS",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PYTHON_PACKAGE",
+      "pilot_type": "PYTHON_PACKAGE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "PY",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-PYTHON_REQUIREMENTS",
+      "pilot_type": "PYTHON_REQUIREMENTS",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "PY",
+        "SSDF",
+        "TEST"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-SERVICE_ORDER",
+      "pilot_type": "SERVICE_ORDER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-NORMATIVE_ATOMIC_REQUIREMENT",
+      "pilot_type": "NORMATIVE_ATOMIC_REQUIREMENT",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-INTERNAL_REPORT",
+      "pilot_type": "INTERNAL_REPORT",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "RECORD"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-CONTROLLED_DOCUMENT",
+      "pilot_type": "CONTROLLED_DOCUMENT",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-POLICY",
+      "pilot_type": "POLICY",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-RULE",
+      "pilot_type": "RULE",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-CONTROL",
+      "pilot_type": "CONTROL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-DICTIONARY",
+      "pilot_type": "DICTIONARY",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-META_METAMODEL",
+      "pilot_type": "META_METAMODEL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-APPROVAL",
+      "pilot_type": "APPROVAL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-ROOT_OF_TRUST",
+      "pilot_type": "ROOT_OF_TRUST",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "GOV",
+        "SECURITY"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-KERNEL",
+      "pilot_type": "KERNEL",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "SSDF",
+        "SUPPLY",
+        "PACKAGE"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    },
+    {
+      "pilot_id": "PIL-WORK_STATUS_REGISTER",
+      "pilot_type": "WORK_STATUS_REGISTER",
+      "candidate_source_refs": [
+        "CONFIG",
+        "QUALITY",
+        "JSON",
+        "META",
+        "SCHEMA"
+      ],
+      "applicability": "NOT_ASSESSED",
+      "requirements": [],
+      "approval": "PENDING"
+    }
+  ]
+}
