@@ -1,5 +1,5 @@
 {
-  "version": "0.71.0",
+  "version": "0.72.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1953,67 +1953,217 @@
                 }
               ],
               "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
-            }
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000050-A01",
+                "status": "PLANEJADO",
+                "activity": "Inventariar e reconciliar todas as ressalvas, achados e limitações de cada execução histórica, sem duplicar controles.",
+                "source_of_truth": "audit/au.r.control-reuse-assessment.report.json",
+                "source_candidates": 140,
+                "decision_counts": {
+                  "REUSE": 75,
+                  "EXTEND": 51,
+                  "CONSOLIDATE_CANDIDATE": 14
+                },
+                "coverage": "Mapeamento preliminar por tema; não comprova cobertura individual de todas as ressalvas históricas.",
+                "routing": [
+                  {
+                    "execution_id": "EXEC-000050",
+                    "scope": "Sobreposições, compatibilidade e duplicidades",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000051",
+                    "scope": "Identidade, contratos, cardinalidades e namespaces",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000052",
+                    "scope": "Reabertura, transições e evidência",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000053",
+                    "scope": "Estados legados e tradução",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000054",
+                    "scope": "Validação individual de contratos e templates",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000055",
+                    "scope": "Precisão semântica, monetária, exemplos e divergência mobile",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000056",
+                    "scope": "Relações, referências e pilotos",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000057",
+                    "scope": "Cobertura normativa e fontes",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000058",
+                    "scope": "Segregação CE/EFX, colisões de nomes, hashes, dependências e links",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000059",
+                    "scope": "Automação, rastreabilidade e evidências de CI",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000060",
+                    "scope": "Segurança, consentimento, cache, concorrência, acessibilidade e testes de navegador",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000061",
+                    "scope": "Auditoria sequencial e inversa e reconciliação integral das ressalvas",
+                    "status": "A_RECONCILIAR"
+                  },
+                  {
+                    "execution_id": "EXEC-000062",
+                    "scope": "Homologação Excel, gates e governança de mantenedor único",
+                    "status": "A_RECONCILIAR"
+                  }
+                ],
+                "acceptance": [
+                  "Recuperar ressalvas de todas as execuções e checkpoints históricos, inclusive conversas e commits disponíveis.",
+                  "Identificar cada ressalva por origem e evidência, deduplicar semanticamente e vincular ao controle e atividade existente ou criar subatividade competente.",
+                  "Classificar como corrigida somente com evidência de implementação e teste aplicável; distinguir pendente, parcial, HOLD e não aplicável justificado.",
+                  "Reconciliar os 65 candidatos EXTEND/CONSOLIDATE_CANDIDATE e quatro sobreposições, sem presumir equivalência entre candidato e ressalva.",
+                  "Atualizar registros a cada execução e impedir encerramento da EXEC-050 sem inventário reconciliado; impedir homologação final com ressalvas impeditivas abertas."
+                ],
+                "closure_rule": "A reconciliação pode encaminhar correções às execuções competentes; não exige antecipar todas as correções na EXEC-050. Auditoria final EXEC-061 confirma evidências; EXEC-062 preserva HOLD."
+              }
+            ]
           },
           {
             "id": "EXEC-000051",
             "activity": "Consolidar dicionário, contratos e consumidores de estados",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Identidade, contratos, cardinalidades e namespaces",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000052",
             "activity": "Validar reabertura, identidade e transições com evidências",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Reabertura, transições e evidência",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000053",
             "activity": "Migrar estados para português e validar regressão",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Estados legados e tradução",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000054",
             "activity": "Validar instâncias e templates dos 507 artefatos",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Validação individual de contratos e templates",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000055",
             "activity": "Validar precisão interna, semântica e evidências dos artefatos",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Precisão semântica, monetária, exemplos e divergência mobile",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000056",
             "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Relações, referências e pilotos",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000057",
             "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Cobertura normativa e fontes",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000058",
             "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Segregação CE/EFX, colisões de nomes, hashes, dependências e links",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000059",
             "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Automação, rastreabilidade e evidências de CI",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000060",
             "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Segurança, consentimento, cache, concorrência, acessibilidade e testes de navegador",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000061",
             "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Auditoria sequencial e inversa e reconciliação integral das ressalvas",
+              "status": "A_RECONCILIAR"
+            }
           },
           {
             "id": "EXEC-000062",
             "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
-            "status": "PLANEJADO"
+            "status": "PLANEJADO",
+            "qualification_reconciliation": {
+              "source_activity": "EXEC-000050-A01",
+              "scope": "Homologação Excel, gates e governança de mantenedor único",
+              "status": "A_RECONCILIAR"
+            }
           }
         ],
         "remaining": 13
@@ -2087,8 +2237,8 @@
         "scope": "Inspeção visual dos dois PNG recuperados em base64 na revisão fixada; sem recálculo SHA256, sem execução funcional ou certificação."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Reconciliar quatro sobreposições com testes de compatibilidade; validar registros e CI antes de encerrar EXEC-050.",
-      "reconciliation_commit": "f58005d33ac68f5692624b16898761bc77e6f9b3"
+      "next_action": "Executar EXEC-000050-A01 e reconciliar quatro sobreposições antes do encerramento.",
+      "reconciliation_commit": "25b0221b3c064941873add4e637dd58377baba1d"
     }
   ]
 }
