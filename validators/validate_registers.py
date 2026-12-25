@@ -77,7 +77,32 @@ def pilot_relationship_diagnostics(status, pilots):
 
 
 def validate(inventory, status, pilots):
+    import re
     errors = []
+    try:
+        entries = inventory["entries"]
+        if not all(isinstance(x, list) and x for x in (entries, status["artifacts"], pilots["pilots"])):
+            return ["EMPTY_OR_INVALID_REGISTER"]
+        if inventory.get("truncated") is True:
+            errors.append("TRUNCATED_INVENTORY")
+        if not re.fullmatch(r"[0-9a-f]{40}", inventory["commit"]):
+            errors.append("INVALID_SOURCE_COMMIT")
+        blobs = [x for x in entries if x["type"] == "blob"]
+        if not blobs:
+            errors.append("EMPTY_BLOB_INVENTORY")
+        for path, count in Counter(x["path"] for x in entries).items():
+            if count > 1:
+                errors.append("DUPLICATE_INVENTORY_PATH:" + path)
+        for x in blobs:
+            p = x["path"]
+            if not p or "\\" in p or any(c in ("", ".", "..") for c in p.split("/")):
+                errors.append("INVALID_INVENTORY_PATH:" + p)
+            if not re.fullmatch(r"[0-9a-f]{40}", x["sha"]):
+                errors.append("INVALID_BLOB_SHA:" + p)
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+        return ["INVALID_REGISTER:" + str(exc)]
+    if errors:
+        return sorted(set(errors))
     expected = {x["path"]: x["sha"] for x in inventory["entries"] if x["type"] == "blob"}
     rows = status["artifacts"]
     actual = {x["path"]: x["blob_sha"] for x in rows}
