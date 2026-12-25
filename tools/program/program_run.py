@@ -393,6 +393,34 @@ def evidence_fingerprint_audit(root):
             'current_dependencies_verified':False,'canonical_writeback':False}
 
 
+def ci_workflow_inventory(root):
+    """Inventory existing workflows before introducing new execution paths."""
+    from validators.dependency_fingerprints import fingerprint_file
+    from collections import defaultdict
+    root = Path(root)
+    rows, groups = [], defaultdict(list)
+    for name in git(root,'ls-files','-z','--','.github/workflows')[1].split(chr(0)):
+        if not name or Path(name).suffix not in ('.yml','.yaml'):
+            continue
+        path = root/name
+        if path.is_symlink() or not path.is_file():
+            continue
+        digest = fingerprint_file(path)
+        groups[digest].append(name)
+        lines = path.read_text(encoding='utf-8').splitlines()
+        rows.append({'path':name,'sha256':digest,
+                     'display_name':next((l.partition(':')[2].strip() for l in lines if l.startswith('name:')),None),
+                     'uses_cache_hint':any('actions/cache' in l for l in lines),
+                     'concurrency_hint':any(l.startswith('concurrency:') for l in lines),
+                     'matrix_hint':any(l.strip().startswith('matrix:') for l in lines),
+                     'reusable_workflow_hint':any(l.strip().startswith('workflow_call:') for l in lines)})
+    return {'source_commit':git(root,'rev-parse','HEAD')[1].strip(),
+            'workflows':rows,'workflow_count':len(rows),
+            'identical_content_groups':[sorted(v) for v in groups.values() if len(v)>1],
+            'mode':'STATIC_DISCOVERY_ONLY','semantic_equivalence_verified':False,
+            'canonical_writeback':False}
+
+
 def reconcile_controls(root, ledger):
     """Reuse canonical guarded proposals; never infer approval or publish changes."""
     from tools.execution.orchestrator import (
@@ -440,6 +468,7 @@ def execute(m02, output):
 
     controls = automation_inventory(ROOT)
     save('automation-inventory.json', controls)
+    save('ci-workflow-inventory.json', ci_workflow_inventory(ROOT))
     save('automation-traceability.json', automation_traceability(ROOT, ledger))
     save('evidence-fingerprint-audit.json', evidence_fingerprint_audit(ROOT))
     save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
