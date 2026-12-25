@@ -328,6 +328,44 @@ def aut03_inventory(root, controls):
             'formal_closure': False, 'canonical_writeback': False}
 
 
+def automation_traceability(root, ledger):
+    """Discover explicit AUT/EXEC references across tracked textual artifacts."""
+    import re
+    from collections import defaultdict
+    root = Path(root)
+    refs = defaultdict(set)
+    skipped = []
+    suffixes = {'.json','.md','.py','.yml','.yaml','.toml','.sql','.js','.ts'}
+    for name in git(root,'ls-files','-z')[1].split(chr(0)):
+        if not name:
+            continue
+        path = root / name
+        if path.suffix.lower() not in suffixes or path.is_symlink() or not path.is_file():
+            continue
+        if path.stat().st_size > 4*1024*1024:
+            skipped.append(name)
+            continue
+        try:
+            content = path.read_text(encoding='utf-8')
+        except UnicodeError:
+            skipped.append(name)
+            continue
+        for ref in set(re.findall(r'\b(?:AUT-\d{2}(?:\.\d{2})?|EXEC-\d{2,})\b',content)):
+            refs[ref].add(name)
+    groups = []
+    for number in range(1,23):
+        key = f'AUT-{number:02d}'
+        paths = sorted(set().union(*(v for k,v in refs.items() if k==key or k.startswith(key+'.'))))
+        groups.append({'aut':key,'reference_paths':paths,
+                       'status':'REFERENCE_DISCOVERED' if paths else 'HOLD_NO_EXPLICIT_REFERENCE',
+                       'implementation_verified':False})
+    return {'source_commit':git(root,'rev-parse','HEAD')[1].strip(),
+            'ledger_version':ledger['version'],'groups':groups,
+            'references':{k:sorted(v) for k,v in sorted(refs.items())},
+            'skipped_paths':sorted(skipped),'formal_closure':False,
+            'canonical_writeback':False}
+
+
 def reconcile_controls(root, ledger):
     """Reuse canonical guarded proposals; never infer approval or publish changes."""
     from tools.execution.orchestrator import (
@@ -375,6 +413,7 @@ def execute(m02, output):
 
     controls = automation_inventory(ROOT)
     save('automation-inventory.json', controls)
+    save('automation-traceability.json', automation_traceability(ROOT, ledger))
     save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     modules = {}
