@@ -1,5 +1,5 @@
 {
-  "version": "0.131.0",
+  "version": "0.132.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -10746,8 +10746,8 @@
                     "runs": [
                       {
                         "id": 51723565451,
-                        "status": "queued",
-                        "conclusion": null
+                        "status": "completed",
+                        "conclusion": "success"
                       }
                     ]
                   }
@@ -11631,8 +11631,18 @@
             "implementation_checkpoint": {
               "commit": "e012a16dd15ab8d40b0c5d56007d291486c6cb8c",
               "reused": "efx/tools/normalizacao/current_position.py",
-              "ci": "PENDENTE_VERIFICACAO",
-              "mode": "READ_ONLY"
+              "ci": "SUCCESS_SCOPE_LIMITED",
+              "mode": "READ_ONLY",
+              "verified_ci": {
+                "commit": "e012a16dd15ab8d40b0c5d56007d291486c6cb8c",
+                "runs": [
+                  {
+                    "id": 51718995290,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ]
+              }
             }
           },
           {
@@ -11872,8 +11882,8 @@
                     "runs": [
                       {
                         "id": 51723565451,
-                        "status": "queued",
-                        "conclusion": null
+                        "status": "completed",
+                        "conclusion": "success"
                       }
                     ]
                   }
@@ -12212,8 +12222,18 @@
                 "G3": 146,
                 "G4": 146
               },
-              "ci": "PENDENTE_VERIFICACAO",
-              "qualification": "Inventory only; real evidence and architectural coverage pending"
+              "ci": "SUCCESS_SCOPE_LIMITED",
+              "qualification": "Inventory only; real evidence and architectural coverage pending",
+              "verified_ci": {
+                "commit": "e888dca85025afb76cbdca2063ed4eb98f13c73d",
+                "runs": [
+                  {
+                    "id": 51720319015,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ]
+              }
             }
           },
           {
@@ -12321,8 +12341,18 @@
             "implementation_checkpoint": {
               "commit": "dde89066db702dfe45b37eaef7d64e70f0618599",
               "test_commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
-              "ci": "PENDENTE_VERIFICACAO",
-              "scope": "Dependency graph diagnostics; no scheduling or formal closure"
+              "ci": "SUCCESS_SCOPE_LIMITED",
+              "scope": "Dependency graph diagnostics; no scheduling or formal closure",
+              "verified_ci": {
+                "commit": "9746c0a364de0f053fbdaa2c2d2e9f7d19163208",
+                "runs": [
+                  {
+                    "id": 51721037788,
+                    "status": "completed",
+                    "conclusion": "success"
+                  }
+                ]
+              }
             }
           },
           {
@@ -12575,8 +12605,8 @@
                     "runs": [
                       {
                         "id": 51723565451,
-                        "status": "queued",
-                        "conclusion": null
+                        "status": "completed",
+                        "conclusion": "success"
                       }
                     ]
                   }
