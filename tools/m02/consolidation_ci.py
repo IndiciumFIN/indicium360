@@ -143,6 +143,42 @@ def execute(source, output, target='claude/efx-m02'):
     def save(name, data):
         (output / name).write_text(json.dumps(data, sort_keys=True, ensure_ascii=True, indent=2) + '\n')
     save('disposition.json', rows)
+    # Complete commit census from the same pinned mirror, not the capped API diff.
+    history = []
+    for name, commit in sorted(branches.items()):
+        if name == target:
+            continue
+        raw = subprocess.check_output(
+            ['git','-C',str(mirror),'rev-list','--left-right',base+'...'+commit],
+            text=True, timeout=120)
+        target_only, source_only = [], []
+        for line in raw.splitlines():
+            if line.startswith('<'):
+                target_only.append(line[1:])
+            elif line.startswith('>'):
+                source_only.append(line[1:])
+            else:
+                raise ValueError('INVALID_HISTORY_RECORD')
+        # Patch equivalence is a candidate hint, not semantic or merge proof.
+        cherry = subprocess.check_output(
+            ['git','-C',str(mirror),'cherry',base,commit], text=True, timeout=120)
+        equivalent, unmatched = [], []
+        for line in cherry.splitlines():
+            sign, oid = line.split()
+            if sign not in ('+','-'):
+                raise ValueError('INVALID_PATCH_RECORD')
+            (equivalent if sign == '-' else unmatched).append(oid)
+        if not set(equivalent + unmatched).issubset(source_only):
+            raise ValueError('PATCH_HISTORY_SCOPE_MISMATCH')
+        history.append({'branch':name,'source_commit':commit,'target_commit':base,
+                        'target_only':target_only,'source_only':source_only,
+                        'patch_equivalent_candidates':equivalent,
+                        'patch_unmatched_candidates':unmatched,
+                        'unclassified_commits':sorted(set(source_only)-set(equivalent)-set(unmatched)),
+                        'semantic_equivalence_verified':False,'deletion_authorized':False})
+    save('branch-history-reconciliation.json', {
+        'target':target,'target_commit':base,'branch_count':len(branches),
+        'comparisons':history,'canonical_mutation':False,'formal_closure':False})
     save('coverage.json', proof)
     save('retirement-queue.json', retirement_queue(mirror, branches, target, rows))
     # Reuse the existing selective planner, pinned to the same census.
