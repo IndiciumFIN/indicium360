@@ -1,5 +1,5 @@
 {
-  "version": "0.154.0",
+  "version": "0.155.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8145,6 +8145,69 @@
                 "source_zip_sha256": "6546a8010faae557d68734cda1b14b65a39a4cc9c72c9eb24eeafa64cf24bca4",
                 "status": "PASS_IDENTITY_AND_PARSE",
                 "qualification": "Ledger versions only; checkpoint artifact semantic equivalence and CI remain separate."
+              },
+              "m01_g02_external_candidate_review": {
+                "packages": [
+                  {
+                    "name": "efx-candidate-deep.zip",
+                    "files": 30
+                  },
+                  {
+                    "name": "efx-candidate-deep-m01-m02.zip",
+                    "files": 37
+                  }
+                ],
+                "crc": "PASS",
+                "disposition": "REJECT_DIRECT_REPLACEMENT_REUSE_CONCEPTS_ONLY",
+                "findings": [
+                  [
+                    "orchestrator.py",
+                    "Unconditional can_advance True"
+                  ],
+                  [
+                    "m01_m02_closure.py",
+                    "Self-declared closure without evidence"
+                  ],
+                  [
+                    "inventory_checkpoints.py",
+                    "Synthetic LOCATED without SHA"
+                  ],
+                  [
+                    "register_versions.py",
+                    "Hardcoded version"
+                  ],
+                  [
+                    "validate_registers.py",
+                    "Wrong executions key; canonical entries"
+                  ],
+                  [
+                    "checkpoint_resume.py",
+                    "Unverified preservation"
+                  ],
+                  [
+                    "m01/checkpoints/g02-status.json",
+                    "Unsupported 100%"
+                  ],
+                  [
+                    "m01/audit/m01-final-audit.json",
+                    "Premature M02 release"
+                  ],
+                  [
+                    "scripts/map_dependencies.py",
+                    "Incomplete regex import extraction"
+                  ],
+                  [
+                    "scripts/classify_ownership.py",
+                    "Prefix heuristic only"
+                  ]
+                ],
+                "existing_reuse": [
+                  "validators/inventory_checkpoints.py",
+                  "validators/register_versions.py",
+                  "tools/execution/orchestrator.py"
+                ],
+                "gate_status": "OPEN",
+                "m02": "DEFERRED"
               }
             }
           },
