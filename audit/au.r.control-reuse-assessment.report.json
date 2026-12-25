@@ -1,5 +1,5 @@
 {
-  "version": "0.80.0",
+  "version": "0.81.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2901,8 +2901,8 @@
   },
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.109.0",
-    "ledger_commit": "1f1274a3176646cf7cd0eeb2789f9a474ef073a5",
+    "ledger_version": "0.112.0",
+    "ledger_commit": "0a7474ee03fc882fbf121a8520e66a904ce98722",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -2975,6 +2975,30 @@
       "technical_dependencies_required": true,
       "real_evidence_required": true,
       "security_gates_required": true
-    }
+    },
+    "execution_ref": "EXEC-000067",
+    "kernel_alignment": {
+      "reused": [
+        "validators.dependency_fingerprints.digest_bytes",
+        "validators.inventory_checkpoints",
+        "validators.validate_registers",
+        "validators.lab_activity_mapping"
+      ],
+      "checkpoint_resume": "EXISTING_NOT_YET_INTEGRATED",
+      "agent_audit": "HOLD",
+      "new_diagnostics": [
+        "EXEC-000069",
+        "EXEC-000070"
+      ],
+      "commit": "4c84b44be8a724ca14fa002081b2f8aee081a914",
+      "ci": "PENDENTE_VERIFICACAO"
+    },
+    "status_counts": {
+      "PARCIAL": 8,
+      "MERGED": 13,
+      "PLANEJADO": 22
+    },
+    "open_by_status": 30,
+    "declared_remaining": 34
   }
 }
