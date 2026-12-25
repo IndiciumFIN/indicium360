@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -11,55 +11,322 @@
   ],
   "entries": [
     {
-      "path": "registers/pilot-registry.v0.1.0.json",
+      "path": "registers/activity-registry.v0.1.0.json",
+      "blob_sha": "c7e5406e579dc6cad79ae0041167d6d365a46558",
       "status": "HISTORICAL_PINNED",
-      "replacement": "registers/pilot-registry.v0.2.0.json"
+      "reason": "Superseded version"
     },
     {
-      "path": "registers/pilot-registry.v0.2.0.json",
-      "status": "CURRENT_SCOPE",
-      "commit": "72522d7833ea01d09f6b1d73d977f285a47e9a81"
-    },
-    {
-      "path": "registers/normative-matrix.v0.1.0.json",
+      "path": "registers/activity-registry.v0.2.0.json",
+      "blob_sha": "837df3835ad8d470c769cde503688f0d5ac47e19",
       "status": "HISTORICAL_PINNED",
-      "replacement": "registers/normative-matrix.v0.2.0.json"
-    },
-    {
-      "path": "registers/normative-matrix.v0.2.0.json",
-      "status": "PARTIAL",
-      "commit": "e105f02f44a624736ea92753874f6ece985dcd4d",
-      "reason": "137 pilot rows; 62 new rows have no source mappings; full normative catalogue pending"
+      "reason": "Superseded version"
     },
     {
       "path": "registers/activity-registry.v0.3.0.json",
-      "status": "STALE",
-      "reason": "12 legacy activities not reconciled to 48 revised planning fronts"
+      "blob_sha": "eadcd7cb4d99d4ffda704517f1f6cd7cbf364d59",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/activity-registry.v0.4.0.json",
+      "blob_sha": "a6557dbdd1263100bc4d77550d225fef7add455d",
+      "status": "PARTIAL",
+      "reason": "48 fronts included; crosswalk and dependencies pending"
+    },
+    {
+      "path": "registers/artifact-classification.v0.1.0.json",
+      "blob_sha": "d49b039aa66b8279ab5a3c88cb70e663032eaac0",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
     },
     {
       "path": "registers/artifact-classification.v0.2.0.json",
+      "blob_sha": "1e2fe4d070766043cb048b27094ed56c9e18752e",
       "status": "HISTORICAL_PINNED",
-      "reason": "507 original source blobs; semantic taxonomy expansion pending"
+      "reason": "Pinned main baseline"
     },
     {
-      "path": "registers/lab-inventory.v0.1.0.json",
+      "path": "registers/artifact-work-status.v0.1.0.json",
+      "blob_sha": "9d248d392e9d3dad08189a6565648e986f07d7d7",
       "status": "HISTORICAL_PINNED",
-      "reason": "Pinned snapshot valid for its source; current lab inventory pending"
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.10.0.json",
+      "blob_sha": "282b17aa077460f7216bed51419f8413d8dd325a",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.11.0.json",
+      "blob_sha": "e1c8d77c353357c06b46787027872f3a356f2846",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.12.0.json",
+      "blob_sha": "c15620029ab231b442ebd47a0f42dc4ce6514b7b",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.13.0.json",
+      "blob_sha": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.14.0.json",
+      "blob_sha": "033208f0d9874074aca8b2b52fc658025ca86958",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.15.0.json",
+      "blob_sha": "037ae42727f32d2c1005c79593b5dd75bf03ced8",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.16.0.json",
+      "blob_sha": "6d6746f895d7da4af2f921c0041725de4a45ada2",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.17.0.json",
+      "blob_sha": "9e16d665017708d0b1ac14d485f34faab62d147d",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.18.0.json",
+      "blob_sha": "1676784936452e53b1e54bb2843f4eed01340efb",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
     },
     {
       "path": "registers/artifact-work-status.v0.19.0.json",
+      "blob_sha": "66d8d2c66d1d3beb5be59ec44190d9cb47679843",
       "status": "HISTORICAL_PINNED",
-      "replacement": "registers/artifact-work-status.v0.20.0.json"
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.2.0.json",
+      "blob_sha": "ed76ed944a412be81f6d56ba75c2f0e1a63ea97d",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.20.0.json",
+      "blob_sha": "6ffb96d8cb09fdd929580d18a329eaa6ec10b150",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.21.0.json",
+      "blob_sha": "3d2a5f57c6604ccee959874af7cbbb84cc5437fd",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded by planned checkpoint 0.22.0"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.3.0.json",
+      "blob_sha": "b09664da7e468ec3dc4a29b17bc3c287f71fc129",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.4.0.json",
+      "blob_sha": "6ed9853258ef083a354ef09d65cf28425e47838f",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.5.0.json",
+      "blob_sha": "b215c4a489494ce000c4d4479dd28f31741921ed",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.6.0.json",
+      "blob_sha": "649a1d688e759d74940408cd095c466009e86160",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.7.0.json",
+      "blob_sha": "1b7d59541726533a407e9358112337ba05696d55",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.8.0.json",
+      "blob_sha": "9f6e01909b7401227bb774ffe6180d0b9e199867",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.9.0.json",
+      "blob_sha": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.1.0.json",
+      "blob_sha": "ca44709ec60fff4297c2430f878e6affd56d2b93",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.10.0.json",
+      "blob_sha": "d5ba0266d7235bf1010c9a512d199d7045c9611d",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.11.0.json",
+      "blob_sha": "868ea304e10e6f97331b409cf6bde1a621bc7e35",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.12.0.json",
+      "blob_sha": "e90963c02969f0eeeeb48b98b6c8023c5151194a",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.13.0.json",
+      "blob_sha": "d87c362727557c15a68763014c1a9b994715fb4a",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.14.0.json",
+      "blob_sha": "83c882d4b36a01315096d76b34cdb8632a7c94c8",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.15.0.json",
+      "blob_sha": "a734a8c39f8844fca70ae2a775d62aeb26989287",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.16.0.json",
+      "blob_sha": "8afedaa56e1fb61cf5bbb1b187a2eef2a264ec16",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
     },
     {
       "path": "registers/execution-ledger.v0.17.0.json",
+      "blob_sha": "d772657bdeb458478e7c5cf3e3c67ec40ec36829",
       "status": "HISTORICAL_PINNED",
-      "replacement": "registers/execution-ledger.v0.18.0.json"
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.18.0.json",
+      "blob_sha": "c72cf396488d13a76594f2a0a045ea9ea4430cba",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.19.0.json",
+      "blob_sha": "b0a54c5fd99b047687c6df9caf3fbce96ebef1e4",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded by planned ledger 0.20.0"
+    },
+    {
+      "path": "registers/execution-ledger.v0.2.0.json",
+      "blob_sha": "00294517372d55f6fc475b6732cbd210a636549d",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.3.0.json",
+      "blob_sha": "2e970d907a3e5a8a2566a3f732beff8a42230b7d",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.4.0.json",
+      "blob_sha": "abaa25cc8ea0a4797b2ae9dac52e51599bca796f",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.5.0.json",
+      "blob_sha": "7d6d863001536914573f331bd21c7f835defa17e",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.6.0.json",
+      "blob_sha": "1609027a5019a6e72d99e28ac1de8b50a9cc7527",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.7.0.json",
+      "blob_sha": "0026ee7923ca203662a863d0443bf69371f0e7f8",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.8.0.json",
+      "blob_sha": "07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/execution-ledger.v0.9.0.json",
+      "blob_sha": "9b284bfe74b57660bcfc49030e5066bbc5f982ca",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/lab-inventory.v0.1.0.json",
+      "blob_sha": "c43d1f8e662dfd4a373ce4e92b246b4e2e6db697",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Pinned lab snapshot"
+    },
+    {
+      "path": "registers/normative-matrix.v0.1.0.json",
+      "blob_sha": "4ec4f99da374873f3bdad6911e17349753cf4518",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/normative-matrix.v0.2.0.json",
+      "blob_sha": "9504c911193628d80876c180cb1caf957266c825",
+      "status": "PARTIAL",
+      "reason": "62 unmapped pilots"
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "blob_sha": "1f6af0b5af58ac1af5f329bf63bbd458d0a8ea1c",
+      "status": "HISTORICAL_PINNED",
+      "reason": "Superseded version"
+    },
+    {
+      "path": "registers/pilot-registry.v0.2.0.json",
+      "blob_sha": "a94aa624c430a1877e77b2221aa5f6c38db98506",
+      "status": "CURRENT_SCOPE",
+      "reason": "137 pilot rows reconciled"
+    },
+    {
+      "path": "registers/r.r.register-reconciliation.register.json",
+      "blob_sha": "63442c68059233d93a9f06759a458dfaa271efd8",
+      "status": "NOT_ASSESSED",
+      "reason": "Content freshness not yet independently evaluated"
     }
   ],
   "policy": {
     "stale": "Dependency baseline changed and current-scope register not reconciled",
     "historical": "Do not modify pinned evidence",
     "review": "On commit and weekly; full register inventory and automated validator pending"
-  }
+  },
+  "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9"
 }
