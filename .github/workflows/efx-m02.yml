@@ -22,23 +22,30 @@ jobs:
         run: ruby tools/program/validate_workflows.rb
       - name: Validate automation engines with regression tests
         run: |
-          python3 -B -m unittest discover -s tools/m02
-          python3 -B -m unittest discover -s tools/program
+          mkdir -p "$RUNNER_TEMP/program-metrics"
+          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/m02-tests.seconds" python3 -B -m unittest discover -s tools/m02
+          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/program-tests.seconds" python3 -B -m unittest discover -s tools/program
       - name: Audit repository branches and artifact integrity
-        run: python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
+        run: /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/repository-audit.seconds" python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
       - name: Reconcile all branches against candidate and preserve raw diffs
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
+          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
       - name: Execute program controls and completion diagnostics
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
+          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/program-controls.seconds" python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
       - name: Publish execution metrics and control summary
         if: always()
         run: |
+          if test -d "$RUNNER_TEMP/program-metrics"; then
+            printf "\n### Execution benchmark (wall seconds)\n" >> "$GITHUB_STEP_SUMMARY"
+            for metric in "$RUNNER_TEMP"/program-metrics/*.seconds; do
+              test ! -f "$metric" || printf "%s: %s s\n" "$(basename "$metric" .seconds)" "$(cat "$metric")" >> "$GITHUB_STEP_SUMMARY"
+            done
+          fi
           for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
             test ! -f "$f" || cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
