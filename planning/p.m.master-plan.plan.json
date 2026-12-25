@@ -1,5 +1,5 @@
 {
-  "version": "0.11.0",
+  "version": "0.12.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.119.0",
-    "blob_sha": "340e8849ae4e3816167f1d7e0d65d8b2443cc2d0",
-    "commit": "1a5b28a7d0c94398957dba17afb5ab22f7c41ccc",
+    "version": "0.120.0",
+    "blob_sha": "f5c13caa38d3e2e895d4e69b3bd726e412f3bd61",
+    "commit": "98c41e500385f1c870345f2ebc8fdde16e141dfa",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34856,6 +34856,7 @@
     },
     "qualification_mapping_ref": "qualification_mapping",
     "qualification_groups": 11,
-    "mapped_open": 38
+    "mapped_open": 38,
+    "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803"
   }
 }
