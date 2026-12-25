@@ -1,5 +1,5 @@
 {
-  "version": "0.33.0",
+  "version": "0.34.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -396,19 +396,28 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/tests/atividades.py",
       "sha": "460a1b838f9a01424f9f57593d58134696d41904",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar.",
+      "reviewed_blob_sha": "460a1b838f9a01424f9f57593d58134696d41904"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/tests/browser.py",
       "sha": "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel.",
+      "reviewed_blob_sha": "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/tests/dom.cjs",
       "sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios.",
+      "reviewed_blob_sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -432,13 +441,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/tests/python_examples.py",
       "sha": "6a60adeb4365a597eb704f8f622cceeb1b69326e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação.",
+      "reviewed_blob_sha": "6a60adeb4365a597eb704f8f622cceeb1b69326e"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/tests/queries.json",
       "sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico.",
+      "reviewed_blob_sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -624,19 +639,28 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/atividades.py",
       "sha": "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar.",
+      "reviewed_blob_sha": "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/browser.py",
       "sha": "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel.",
+      "reviewed_blob_sha": "11e1163e7b842e7f0a8c998024f9ecc3f971064e"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/dom.cjs",
       "sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios.",
+      "reviewed_blob_sha": "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -759,7 +783,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/python_examples.py",
       "sha": "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação.",
+      "reviewed_blob_sha": "4ab4e33627078c7747e7c1b03983bdbe13e20a22"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -771,7 +798,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/queries.json",
       "sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico.",
+      "reviewed_blob_sha": "fc7868dc1312b364cb08df9fa343d14399ba6b6d"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1162,11 +1192,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar EXEC-000050: revisar 78 candidatos restantes e quatro sobreposições.",
+    "next_action": "Continuar EXEC-000050: revisar 68 candidatos restantes e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
       "execution_id": "EXEC-000050",
-      "run_id": 51705087348,
+      "run_id": 51705535771,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1353,63 +1383,75 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 8,
-            "reviewed_total": 62,
-            "pending": 78,
+            "reviewed_this_execution": 10,
+            "reviewed_total": 72,
+            "pending": 68,
             "existing_overlap_resolved": 0,
-            "identical_pairs_this_execution": 6,
-            "variant_pairs": 2,
+            "identical_pairs_this_execution": 2,
+            "variant_pairs": 3,
             "reviews": [
               [
-                "efx/tests/integrity.py",
-                "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+                "efx/tests/browser.py",
+                "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
+                "EXTEND",
+                "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+              ],
+              [
+                "efx-audit-catalog/tests/browser.py",
+                "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+                "EXTEND",
+                "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+              ],
+              [
+                "efx/tests/dom.cjs",
+                "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
                 "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/integrity.py; preservar ambos até validar consumidores."
+                "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
               ],
               [
-                "efx/tests/roundtrip.py",
-                "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+                "efx-audit-catalog/tests/dom.cjs",
+                "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
                 "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/roundtrip.py; preservar ambos até validar consumidores."
+                "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
               ],
               [
-                "efx/tests/search.cjs",
-                "5e950b2102e450ebba700e4447709ff3714bc6be",
+                "efx/tests/python_examples.py",
+                "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
+                "EXTEND",
+                "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+              ],
+              [
+                "efx-audit-catalog/tests/python_examples.py",
+                "6a60adeb4365a597eb704f8f622cceeb1b69326e",
+                "EXTEND",
+                "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+              ],
+              [
+                "efx/tests/queries.json",
+                "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
                 "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/search.cjs; preservar ambos até validar consumidores."
+                "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
               ],
               [
-                "efx/tests/matrix.cjs",
-                "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+                "efx-audit-catalog/tests/queries.json",
+                "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
                 "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/matrix.cjs; preservar ambos até validar consumidores."
+                "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
               ],
               [
-                "efx/tests/accessibility.py",
-                "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
-                "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/accessibility.py; preservar ambos até validar consumidores."
+                "efx/tests/atividades.py",
+                "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
+                "EXTEND",
+                "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
               ],
               [
-                "efx/docs/controle-atividades.md",
-                "dca7cd015e54fa873dbdba159261bd9ec65dc230",
-                "CONSOLIDATE_CANDIDATE",
-                "Blob idêntico ao artefato já revisado em efx-audit-catalog/docs/controle-atividades.md; preservar ambos até validar consumidores."
-              ],
-              [
-                "efx/tests/review.py",
-                "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
-                "REUSE",
-                "Variante preserva grafo de evidências completo na cópia temporária, excluindo caches e Git."
-              ],
-              [
-                "efx/tests/restore.py",
-                "2b3558fee3c767edc19fcd10972d834103fe9d39",
-                "REUSE",
-                "Variante usa raiz Git explícita e formato tar; testar disponibilidade da revisão histórica."
+                "efx-audit-catalog/tests/atividades.py",
+                "460a1b838f9a01424f9f57593d58134696d41904",
+                "EXTEND",
+                "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
               ]
             ],
-            "scope": "Comparação de blobs e revisão estática das variantes; sem exclusão ou testes de compatibilidade."
+            "scope": "Comparação estática de cinco pares; sem execução de testes."
           }
         },
         {
@@ -1816,63 +1858,75 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 8,
-      "reviewed_total": 62,
-      "pending": 78,
+      "reviewed_this_execution": 10,
+      "reviewed_total": 72,
+      "pending": 68,
       "existing_overlap_resolved": 0,
-      "identical_pairs_this_execution": 6,
-      "variant_pairs": 2,
+      "identical_pairs_this_execution": 2,
+      "variant_pairs": 3,
       "reviews": [
         [
-          "efx/tests/integrity.py",
-          "3b4c8b52bd2bfe7b924c3dbe78fb6cf3fe26ed2c",
+          "efx/tests/browser.py",
+          "11e1163e7b842e7f0a8c998024f9ecc3f971064e",
+          "EXTEND",
+          "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+        ],
+        [
+          "efx-audit-catalog/tests/browser.py",
+          "eda66dd14cfcdf846a4af56a78f6dff6b7362fb5",
+          "EXTEND",
+          "EFX acrescenta 38 cartões Python em três modos; ambos verificam 346 casos listados, não execução Excel."
+        ],
+        [
+          "efx/tests/dom.cjs",
+          "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
           "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/integrity.py; preservar ambos até validar consumidores."
+          "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
         ],
         [
-          "efx/tests/roundtrip.py",
-          "6c3fa39025e6d4051db7e1d0d20fbccdf91b2226",
+          "efx-audit-catalog/tests/dom.cjs",
+          "2d0c7f6f3369b8e1aa6b196705806196e1f8ec01",
           "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/roundtrip.py; preservar ambos até validar consumidores."
+          "Blob idêntico; DOM simulado, 12 combinações de perfil e modo, quatro exercícios."
         ],
         [
-          "efx/tests/search.cjs",
-          "5e950b2102e450ebba700e4447709ff3714bc6be",
+          "efx/tests/python_examples.py",
+          "4ab4e33627078c7747e7c1b03983bdbe13e20a22",
+          "EXTEND",
+          "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+        ],
+        [
+          "efx-audit-catalog/tests/python_examples.py",
+          "6a60adeb4365a597eb704f8f622cceeb1b69326e",
+          "EXTEND",
+          "38 verificações semânticas; diferença de hash esperado do catálogo; parametrizar identidade sem relaxar verificação."
+        ],
+        [
+          "efx/tests/queries.json",
+          "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
           "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/search.cjs; preservar ambos até validar consumidores."
+          "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
         ],
         [
-          "efx/tests/matrix.cjs",
-          "4d68b8eaed46206da8596f21f7083f5dd9e00d09",
+          "efx-audit-catalog/tests/queries.json",
+          "fc7868dc1312b364cb08df9fa343d14399ba6b6d",
           "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/matrix.cjs; preservar ambos até validar consumidores."
+          "20 consultas idênticas com estado PENDING_RUNTIME; preservar estado histórico."
         ],
         [
-          "efx/tests/accessibility.py",
-          "5c9c08446cdce1c847ee676acea59e1ea7a9fc4d",
-          "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/tests/accessibility.py; preservar ambos até validar consumidores."
+          "efx/tests/atividades.py",
+          "b09a574e1761e4cbe53b07cb6b93b8a9a653ebc3",
+          "EXTEND",
+          "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
         ],
         [
-          "efx/docs/controle-atividades.md",
-          "dca7cd015e54fa873dbdba159261bd9ec65dc230",
-          "CONSOLIDATE_CANDIDATE",
-          "Blob idêntico ao artefato já revisado em efx-audit-catalog/docs/controle-atividades.md; preservar ambos até validar consumidores."
-        ],
-        [
-          "efx/tests/review.py",
-          "f9b27c4ef86b2780ceae0e414c6ff1ed3de00967",
-          "REUSE",
-          "Variante preserva grafo de evidências completo na cópia temporária, excluindo caches e Git."
-        ],
-        [
-          "efx/tests/restore.py",
-          "2b3558fee3c767edc19fcd10972d834103fe9d39",
-          "REUSE",
-          "Variante usa raiz Git explícita e formato tar; testar disponibilidade da revisão histórica."
+          "efx-audit-catalog/tests/atividades.py",
+          "460a1b838f9a01424f9f57593d58134696d41904",
+          "EXTEND",
+          "EFX amplia testes R14/R16/R17/R19, separação técnica/formal, evidências e ponderação; validar dependências antes de consolidar."
         ]
       ],
-      "scope": "Comparação de blobs e revisão estática das variantes; sem exclusão ou testes de compatibilidade."
+      "scope": "Comparação estática de cinco pares; sem execução de testes."
     }
   }
 }
