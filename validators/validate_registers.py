@@ -229,8 +229,7 @@ def validate_execution_closure(ledger, root=None):
             if check.get("status") == "CONCLUIDO" and state not in {"APROVADO", "NAO_APLICAVEL"}:
                 errors.append("PREMATURE_FORMAL_CLOSURE:" + eid)
         if row.get("status") == "CONCLUIDO" and check.get("status") != "CONCLUIDO":
-            if eid not in {"EXEC-000047", "EXEC-000048", "EXEC-000049"}:
-                errors.append("PREMATURE_EXECUTION_CLOSURE:" + eid)
+            errors.append("PREMATURE_EXECUTION_CLOSURE:" + eid)
     return sorted(errors)
 
 
