@@ -74,6 +74,14 @@ def validate_execution_closure(ledger):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
     entries = ledger["entries"]
+    # The active snapshot resolver depends on a strictly ordered execution ledger.
+    execution_ids = [e["id"] for e in entries]
+    if any(not isinstance(eid, str) or len(eid) != 11 or
+           not eid.startswith("EXEC-") or not eid[5:].isascii() or
+           not eid[5:].isdigit() or int(eid[5:]) == 0 for eid in execution_ids):
+        return ["INVALID_EXECUTION_ID"]
+    if execution_ids != sorted(execution_ids):
+        errors.append("EXECUTION_LEDGER_ORDER")
     # Historical plans are snapshots, not independent execution identities.
     # The latest published plan is authoritative for not-yet-started executions.
     snapshots = [e["completion_plan"]["items"] for e in entries
