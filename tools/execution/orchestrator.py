@@ -37,6 +37,18 @@ def branch_inventory(ledger, plan):
             mode, kind, oid = meta.decode("ascii").split()
             rows[path.decode("utf-8", "surrogateescape")] = {"mode": mode, "type": kind, "oid": oid}
         trees[branch] = rows
+    main_sha = heads.get("main")
+    histories = {}
+    if main_sha and "main" in trees:
+        for branch, sha in sorted(heads.items()):
+            if branch in missing:
+                continue
+            try:
+                raw = subprocess.check_output(["git", "rev-list", "--left-right", main_sha + "..." + sha], cwd=ROOT, stderr=subprocess.PIPE, text=True)
+                histories[branch] = {"main_only": [x[1:] for x in raw.splitlines() if x.startswith("<")],
+                                     "branch_only": [x[1:] for x in raw.splitlines() if x.startswith(">")]}
+            except subprocess.CalledProcessError:
+                histories[branch] = {"status": "HOLD_HISTORY_UNAVAILABLE"}
     main = trees.get("main", {})
     occurrences = []
     for branch, rows in trees.items():
@@ -47,7 +59,7 @@ def branch_inventory(ledger, plan):
                            "HOLD_DIVERGENT" if path in main else "HOLD_EXCLUSIVE")
             occurrences.append({"branch": branch, "path": path, **identity, "disposition": disposition})
     return {"heads": heads, "missing": missing, "counts": {k: len(v) for k,v in trees.items()},
-            "occurrences": occurrences, "status": "HOLD_MISSING_TREE" if missing else "INVENTORY_COMPLETE_REVIEW_REQUIRED"}
+            "occurrences": occurrences, "histories": histories, "status": "HOLD_MISSING_TREE" if missing else "INVENTORY_COMPLETE_REVIEW_REQUIRED"}
 
 def inventory_diagnostics():
     """Compare pinned source and candidate trees without mutating either."""
