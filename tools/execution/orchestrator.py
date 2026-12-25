@@ -275,6 +275,50 @@ def dependency_diagnostics(ledger, plan):
     return {"cycles": cycles, "unresolved": unresolved, "active": active,
             "publication": "DISABLED", "formal_approval": "NOT_INFERRED"}
 
+def historical_candidate_evidence(ledger):
+    """Adapt EFX_Dossie_001_049 candidate; immutable Git evidence only."""
+    import re
+    reports = []
+    def refs(value, path=()):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key not in {"completion_plan", "formal_closure_check", "historical_reconciliation"}:
+                    yield from refs(item, path + (key,))
+        elif isinstance(value, str) and path and (path[-1] == "commit" or path[-1].endswith("_commit")) and re.fullmatch(r"[0-9a-f]{40}", value):
+            yield ".".join(path), value
+    entries = [e for e in ledger["entries"] if 1 <= int(e["id"].split("-")[-1]) <= 49]
+    if sorted(int(e["id"].split("-")[-1]) for e in entries) != list(range(1, 50)):
+        raise ValueError("INVALID_HISTORICAL_POPULATION")
+    for entry in entries:
+        evidence = []
+        for role, sha in refs(entry):
+            try:
+                actual = subprocess.check_output(["git", "rev-parse", sha + "^{commit}"], cwd=ROOT, timeout=60).decode().strip()
+                if actual != sha:
+                    raise ValueError("COMMIT_IDENTITY_MISMATCH")
+                raw = subprocess.check_output(["git", "diff-tree", "--root", "--no-commit-id", "--name-status", "-r", "-z", sha], cwd=ROOT, timeout=60)
+                evidence.append({"role": role, "commit": sha, "sha256": digest_bytes(raw), "changes": raw.decode().strip("\\0").split("\\0") if raw else [], "status": "LOCATED"})
+            except (subprocess.SubprocessError, ValueError) as exc:
+                evidence.append({"role": role, "commit": sha, "status": "MISSING", "error": str(exc)})
+        reports.append({"id": entry["id"], "references": evidence, "criteria": entry.get("formal_closure_check", {}).get("criteria", []), "status": "REVIEW_REQUIRED"})
+    return reports
+
+def candidate_closure_criteria(ledger, plan):
+    """Adapt EXEC38 candidate criterion census; never infer approval."""
+    historical = {e["id"]: e for e in ledger["entries"]}
+    output = []
+    for row in plan["items"]:
+        if row["status"] not in {"PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"}:
+            continue
+        source = row if "formal_closure_check" in row else historical.get(row["id"], row)
+        criteria = source.get("formal_closure_check", {}).get("criteria", [])
+        ids = [c["id"] for c in criteria]
+        output.append({"id": row["id"], "missing": sorted({f"CHK-{i:02}" for i in range(1,14)} - set(ids)),
+                       "duplicates": len(ids)-len(set(ids)),
+                       "open": [c["id"] for c in criteria if c.get("status") not in {"APROVADO","NAO_APLICAVEL"}],
+                       "unsubstantiated": [c["id"] for c in criteria if c.get("status") == "APROVADO" and not c.get("evidence")]})
+    return output
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -333,6 +377,13 @@ def run_checks():
                         "diagnostics": {"remaining_delta": reconciliation["remaining_delta"],
                                         "candidate_patch": reconciliation["candidate_patch"],
                                         "disposition": "REVIEW_REQUIRED" if reconciliation["remaining_delta"] else "NO_COUNTER_CHANGE"}})
+    try:
+        history = historical_candidate_evidence(ledger)
+        for eid, subset in (("EXEC-000048", history[:15]), ("EXEC-000049", history[15:])):
+            results.append({"execution": eid, "returncode": 0, "diagnostic_only": True, "historical_evidence": subset})
+    except (ValueError, KeyError, OSError) as exc:
+        results.append({"execution": "EXEC-000049", "returncode": 1, "stderr": str(exc)})
+    closure_criteria = candidate_closure_criteria(ledger, plan)
     # Publication readiness is distinct from successful candidate preparation.
     authorization = plan.get("automation_authorization", {})
     candidate = reconciliation.get("materialized_candidates", {})
@@ -358,7 +409,7 @@ def run_checks():
                   "unresolved_counter_delta": reconciliation["remaining_delta"],
                   "publication": publication["disposition"],
                   "status": "NOT_COMPLETE",
-                  "formal_closure": False}
+                  "formal_closure": False, "candidate_closure_criteria": closure_criteria}
     results.append({"execution": "EXEC-000075", "returncode": 0,
                     "diagnostic_only": True, "completion_gate": completion})
     covered.add("EXEC-000075")
