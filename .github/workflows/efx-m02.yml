@@ -210,6 +210,18 @@ jobs:
               if set(git('diff','--cached','--name-only').splitlines()) != set(paths):
                   raise SystemExit('UNEXPECTED_TRANSACTION_SCOPE')
           tree = git('write-tree')
+          proof = {'source_commit': os.environ['GITHUB_SHA'], 'tree': tree,
+                   'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                   'files': [{'path': i['path'], 'sha256': i['output_sha256']} for i in batch['files']],
+                   'publication': 'DISABLED', 'formal_approval': False}
+          (Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
           print('Candidate Git tree:', tree, 'files:', len(paths))
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
           PY
+      - name: Preserve transaction proof
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: efx-writeback-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/writeback-proof.json
+          if-no-files-found: error
+          retention-days: 90
