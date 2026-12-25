@@ -1,5 +1,5 @@
 {
-  "version": "0.89.0",
+  "version": "0.90.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6462,18 +6462,17 @@
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
-                    "planned": 7,
-                    "completed": 5,
+                    "planned": 6,
+                    "completed": 4,
                     "pending": 2,
                     "completed_items": [
-                      "Confirm prior CI",
-                      "Review hierarchy implementation",
-                      "Extend direct hierarchy validation",
-                      "Publish regression tests",
+                      "Inspect failed CI",
+                      "Correct plan-only hierarchy regression",
+                      "Start parallel inventory planning",
                       "Reconcile registers and document closure"
                     ],
                     "pending_items": [
-                      "Confirm new CI",
+                      "Confirm corrected CI",
                       "Implement transition authorization"
                     ],
                     "status": "NAO_CONCLUIDO"
@@ -6766,12 +6765,22 @@
                   "validator_commit": "545ad42b44bf82b1a83b6e738f830489a1a05569",
                   "test_commit": "5bfc38e49b01a57816414d9445d5dca278956ef0",
                   "new_tests": 2,
-                  "verification": "PENDING_CI",
+                  "verification": "FAIL",
                   "limitations": [
                     "Historical transition authorization not implemented",
                     "Subactivity evidence authenticity pending",
                     "Auditor authentication and branch protection pending"
                   ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "hierarchy_regression_checkpoint": {
+                  "status": "PARCIAL",
+                  "failed_run": 51712167390,
+                  "tests_total": 78,
+                  "tests_passed": 76,
+                  "tests_failed": 2,
+                  "fix_commit": "4d3d774a3675bd13d242db73ddfaeafe5b7fd71f",
+                  "verification": "PENDING_CI",
                   "closure": "HOLD_CI_E_AUDITORIA"
                 }
               }
@@ -7074,7 +7083,7 @@
           {
             "id": "EXEC-000054",
             "activity": "Validar instâncias e templates dos 507 artefatos",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "qualification_reconciliation": {
               "source_activity": "EXEC-000050-A01",
               "scope": "Validação individual de contratos e templates",
@@ -7167,7 +7176,60 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
-            }
+            },
+            "parallel_checkpoint": {
+              "status": "PARCIAL",
+              "execution_id": "EXEC-000054",
+              "activity": "Inventory-based validation batch planning",
+              "scope": 507,
+              "extensions": {
+                "yml": 8,
+                "html": 81,
+                "css": 27,
+                "ttf": 8,
+                "woff2": 13,
+                "jpeg": 3,
+                "png": 8,
+                "jpg": 20,
+                "webp": 8,
+                "json": 129,
+                "js": 48,
+                "obj": 1,
+                "mtl": 1,
+                "txt": 9,
+                "xml": 1,
+                "gitattributes": 2,
+                "github/CODEOWNERS": 2,
+                "md": 23,
+                "gitignore": 2,
+                "efx-audit-catalog/SHA256SUMS": 1,
+                "cjs": 8,
+                "zip": 4,
+                "py": 84,
+                "jsx": 14,
+                "efx/SHA256SUMS": 1,
+                "software-carbono": 1
+              },
+              "limitations": "Extension grouping is preliminary, not semantic classification or contract validation",
+              "next": "Map existing validators to artifact families and validate pinned source samples"
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000054-A01",
+                "status": "PARCIAL",
+                "activity": "Group inventory and map existing validation coverage",
+                "evidence": [
+                  "registers/work-status/r.w.artifact-work-status.register.json"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000054-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Map validators and test pinned source samples"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "EXEC-000055",
