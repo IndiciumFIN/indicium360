@@ -234,3 +234,10 @@ class ExecutionClosureTests(unittest.TestCase):
     def test_path_identity_no_collision(self):
         from validators.validate_registers import path_identity_collisions
         self.assertEqual(path_identity_collisions(["a/index.html","b/index.html","a/index.html"]), [])
+
+    def test_pilot_relationship_diagnostics(self):
+        from validators.validate_registers import pilot_relationship_diagnostics
+        result = pilot_relationship_diagnostics({"artifacts":[{"pilot_ref":"A"},{"pilot_ref":"C"}]}, {"pilots":[{"id":"A","contract_ref":"contract-a"},{"id":"B"}]})
+        self.assertEqual(result["unlinked_pilots"], ["B"])
+        self.assertEqual(result["without_explicit_contract_ref"], ["B"])
+        self.assertEqual(result["unknown_pilot_refs"], ["C"])
