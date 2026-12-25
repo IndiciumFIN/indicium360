@@ -1,5 +1,5 @@
 {
-  "version": "0.160.0",
+  "version": "0.161.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9044,7 +9044,7 @@
                 },
                 "qualification": "Baseline comparison at control/function level; full per-file diffs deferred to respective microexecutions. Candidate reported 70 tests not rerun. No formal approval. Derived register pointers remain stale and require reconciliation.",
                 "i02_progress": {
-                  "status": "PENDENTE_CI_E_RECONCILIACAO",
+                  "status": "TECHNICAL_CHECKPOINT_COMPLETE",
                   "commits": [
                     "bedaf85eb99e217b4b4d85f627312df4cab53b26",
                     "6603e31e5aea18fcc5e2c057aada75d9f958c306",
@@ -9077,7 +9077,17 @@
                   "new_regression_scenarios": 17,
                   "confirmed_new_scenarios": 0,
                   "derived_registers_reconciled": 0,
-                  "approval": "NOT_INFERRED"
+                  "approval": "NOT_INFERRED",
+                  "final_verification": {
+                    "status": "TECHNICAL_CHECKPOINT_COMPLETE",
+                    "functional_ci": 51737619736,
+                    "documentary_ci": 51738087411,
+                    "tests_passed": 120,
+                    "jobs_passed": 5,
+                    "register_checkpoints_verified": 5,
+                    "scope": "Checkpoint references only; no formal EXEC closure or human approval"
+                  },
+                  "next": "I03"
                 }
               }
             }
