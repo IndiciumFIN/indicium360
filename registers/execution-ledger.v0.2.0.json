@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "entries": [
+    {
+      "id": "EXEC-000001",
+      "activity": "M01 register reconciliation validator",
+      "commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
+      "status": "IMPLEMENTED_PENDING_EXECUTION",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.3.0.json"
+    },
+    {
+      "id": "EXEC-000002",
+      "activity": "M01 register reconciliation tests",
+      "commit": "0f8a025a70cd2cdc633a2da087fd038d00526b87",
+      "status": "IMPLEMENTED_PENDING_EXECUTION",
+      "test_count": 11,
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/artifact-work-status.v0.4.0.json"
+    }
+  ]
+}
