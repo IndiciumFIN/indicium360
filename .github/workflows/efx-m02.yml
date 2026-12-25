@@ -1,7 +1,7 @@
 name: EFX M01-M12 candidate run
 on:
   push:
-    branches: ['claude/efx-m02']
+    branches: ['ChuchuBeleza']
   workflow_dispatch:
 concurrency:
   group: efx-m02-${{ github.ref }}
@@ -167,7 +167,7 @@ jobs:
     if: github.ref == 'refs/heads/claude/efx-m02'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -227,7 +227,7 @@ jobs:
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
           PY
       - name: Publish deterministic register transaction
-        if: success() && vars.EFX_AUTOMATIC_WRITEBACK == 'true'
+        if: ${{ false }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -239,7 +239,7 @@ jobs:
           proof = json.loads(proof_path.read_text())
           def git(*args):
               return subprocess.check_output(['git', *args], text=True).strip()
-          ref = 'refs/heads/claude/efx-m02'
+          ref = 'refs/heads/ChuchuBeleza'
           if os.environ['GITHUB_REF'] != ref or proof['source_commit'] != git('rev-parse','HEAD') or proof['source_commit'] != os.environ['GITHUB_SHA']:
               raise SystemExit('INVALID_PUBLICATION_IDENTITY')
           paths = {i['path'] for i in proof['files']}
@@ -280,7 +280,7 @@ jobs:
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
           PY
       - name: Record disabled publication explicitly
-        if: success() && vars.EFX_AUTOMATIC_WRITEBACK != 'true'
+        if: success()
         run: |
           python3 -B - <<'PY'
           import json, os
