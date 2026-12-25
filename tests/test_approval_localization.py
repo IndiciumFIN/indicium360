@@ -73,3 +73,35 @@ class ApprovalLocalizationTests(unittest.TestCase):
         for before, after in (("UNKNOWN","DONE"),("DONE","UNKNOWN"),(None,"DONE"),("DONE",42)):
             with self.subTest(before=before,after=after):
                 self.assertIn("INVALID_TRANSITION_STATE:a:inventory",validate_transitions(snapshot(before),snapshot(after)))
+
+
+    def test_malformed_register_rows(self):
+        inventory = {"commit":"a"*40,"entries":[{"path":"a","sha":"b"*40,"type":"blob"}]}
+        status = {"source_commit":"a"*40,"stages":["human_approval"],"artifacts":[{"path":"a","blob_sha":"b"*40,"pilot_ref":"p","semantic_candidate":"type","stages":{"human_approval":"PENDENTE"}}]}
+        pilots = {"source_commit":"a"*40,"pilots":[{"id":"p","type":"type","source_count":1,"approval":"PENDENTE"}]}
+        from copy import deepcopy
+        for target, field, value, expected in (
+            ("inventory","entries",[None],"INVALID_INVENTORY_ROW"),
+            ("status","stages",["human_approval","human_approval"],"INVALID_STATUS_STAGES"),
+            ("status","artifacts",[{"path":"a"}],"INVALID_ARTIFACT_ROW"),
+            ("pilots","pilots",[{"id":"p"}],"INVALID_PILOT_ROW"),
+            ("pilots","pilots",[{"id":"p","type":"type","source_count":True,"approval":"PENDENTE"}],"INVALID_PILOT_ROW"),
+        ):
+            with self.subTest(target=target,field=field,value=value):
+                data = deepcopy({"inventory":inventory,"status":status,"pilots":pilots})
+                data[target][field] = value
+                self.assertIn(expected,validate(data["inventory"],data["status"],data["pilots"]))
+        for path in ("a\x00b","../a","/a","a//b"):
+            with self.subTest(path=path):
+                data = deepcopy(inventory)
+                data["entries"][0]["path"] = path
+                self.assertIn("INVALID_INVENTORY_PATH:"+path,validate(data,status,pilots))
+
+    def test_malformed_transition_registers(self):
+        from validators.validate_registers import validate_transitions
+        row = {"path":"a","blob_sha":"blob","stages":{"inventory":"DONE"}}
+        valid = {"artifacts":[row]}
+        for bad, code in ((None,"INVALID_TRANSITION_REGISTER"),({"artifacts":[None]},"INVALID_TRANSITION_ROW"),({"artifacts":[row,row]},"DUPLICATE_TRANSITION_IDENTITY")):
+            with self.subTest(bad=bad):
+                self.assertIn(code+":PREVIOUS",validate_transitions(bad,valid))
+                self.assertIn(code+":CURRENT",validate_transitions(valid,bad))
