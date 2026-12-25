@@ -1,5 +1,5 @@
 {
-  "version": "0.55.0",
+  "version": "0.56.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1431,6 +1431,26 @@
         "Commit format and role labels do not authenticate provenance",
         "Formal closure deliberately blocked until provenance gate implemented",
         "Workflow integration and historical hierarchy reconciliation pending"
+      ],
+      "closure": "HOLD_CI_E_AUDITORIA"
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "decision": "EXTEND",
+      "status": "PARCIAL",
+      "verified_run": 51710711948,
+      "verified_jobs": [
+        159853957309,
+        159854034228
+      ],
+      "tests_passed": 72,
+      "workflow_commit": "1f27e3d40006bbea63850cb11a0fc40e8fbaed27",
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Preliminary stage reuses deterministic validator; not independent agent",
+        "SHA output binds jobs within same workflow, not authenticated opinion",
+        "No semantic audit or branch protection verified",
+        "Formal closure remains blocked"
       ],
       "closure": "HOLD_CI_E_AUDITORIA"
     }
