@@ -72,6 +72,11 @@
       "efx/gestao/registros/rastreabilidade.json",
       "efx/tools/atividades.py",
       "efx/tests/atividades.py"
+    ],
+    "AUD-R00": [
+      "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+      "efx/tools/normalizacao/validate_objects.py",
+      "efx/tests/normalizacao_objects.py"
     ]
   },
   "reconciliacao_historica_proposta": {
