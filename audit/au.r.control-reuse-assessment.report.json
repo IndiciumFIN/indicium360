@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -579,7 +579,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_authorization.py",
       "sha": "555d43b1dc6e00f627dfa01c6a386deea78711cf",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Test suite, not independent control: activity trailer, scope and historical exceptions",
+      "reviewed_blob_sha": "555d43b1dc6e00f627dfa01c6a386deea78711cf"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -603,7 +606,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_lifecycle.py",
       "sha": "b055c846bb14476bfa3f1ce89a70f9ab98b1f73c",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Test suite for transition and stale SHA, not retention automation",
+      "reviewed_blob_sha": "b055c846bb14476bfa3f1ce89a70f9ab98b1f73c"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -627,7 +633,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tests/normalizacao_namespace.py",
       "sha": "799dfbaef116a8aba1bf9b2e405f609b848eb4c9",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Scoped inventory test, not filename validation",
+      "reviewed_blob_sha": "799dfbaef116a8aba1bf9b2e405f609b848eb4c9"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -687,7 +696,10 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tools/normalizacao/kernel.py",
       "sha": "070df27d38da5ccab729d457058778041202814d",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Existing orchestration; duplicate version resolver; authorization read from HEAD and object validator not integrated",
+      "reviewed_blob_sha": "070df27d38da5ccab729d457058778041202814d"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -699,13 +711,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/tools/normalizacao/validate_metamodel.py",
       "sha": "440a1508c70677ebf757e130132c5e0f8d410e7a",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Top-level field types, endpoint existence and source SHA; nested contracts/cardinality not covered",
+      "reviewed_blob_sha": "440a1508c70677ebf757e130132c5e0f8d410e7a"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/tools/normalizacao/validate_objects.py",
       "sha": "6507dd548237f61eb74d112fe2f21587e445e0b4",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "Envelope, identifier, required payload and temporal checks; no full nested types or normative assessment",
+      "reviewed_blob_sha": "6507dd548237f61eb74d112fe2f21587e445e0b4"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -892,7 +910,7 @@
   ],
   "ci_observations": [
     {
-      "id": 51699131629,
+      "id": 51699366083,
       "status": "completed",
       "conclusion": "success"
     }
@@ -903,6 +921,27 @@
       "commit": "e5d957851fd2aa095471cfceefd30160bcb184a3",
       "test_commit": "c626e4007bb7615f8d23d2baf63af89a8e407730",
       "status": "PENDING_CI"
+    }
+  ],
+  "overlap_findings": [
+    {
+      "id": "OVERLAP-001",
+      "paths": [
+        "efx/tools/normalizacao/kernel.py",
+        "validators/register_versions.py"
+      ],
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "status": "PENDING_COMPATIBILITY_TESTS"
+    },
+    {
+      "id": "OVERLAP-002",
+      "paths": [
+        "efx/tools/normalizacao/kernel.py",
+        "validators/validate_registers.py",
+        "validators/inventory_checkpoints.py"
+      ],
+      "decision": "REUSE_SHARED_IDENTITY_CONTRACT",
+      "status": "PENDING_SCOPE_RECONCILIATION"
     }
   ]
 }
