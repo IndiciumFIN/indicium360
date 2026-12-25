@@ -643,6 +643,16 @@ def run_checks():
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         for eid in ("EXEC-000068", "EXEC-000077"):
             results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
+    # Inventory licence evidence from the existing governance control.
+    try:
+        from tools.program.program_run import m05_identity
+        master = json.loads((ROOT / "planning/p.m.master-plan.plan.json").read_text())
+        identity = m05_identity(master)
+        results.append({"execution":"EXEC-000085","returncode":0,"diagnostic_only":True,
+                        "identity":identity,"source_licences_verified":False,
+                        "ingestion_authorized":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        results.append({"execution":"EXEC-000085","returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
