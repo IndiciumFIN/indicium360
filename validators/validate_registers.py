@@ -149,7 +149,9 @@ def validate(inventory, status, pilots):
                 errors.append("INVALID_STAGE_STATE:"+x["path"]+":"+stage)
             elif stage not in STAGE_ALLOWED or value not in STAGE_ALLOWED[stage]:
                 errors.append("STAGE_STATE_NOT_ALLOWED:"+x["path"]+":"+stage)
-        if x["stages"].get("human_approval") not in {"PENDING", "PENDENTE"}: errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
+        human = x["stages"].get("human_approval")
+        if not isinstance(human, str) or human not in {"PENDING", "PENDENTE"}:
+            errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
     for key, p in registry.items():
         if counts[key] != p["source_count"]: errors.append("COUNT_MISMATCH:"+key)
         if p["approval"] not in {"PENDING", "PENDENTE"}: errors.append("APPROVAL_NOT_SUPPORTED:"+key)
