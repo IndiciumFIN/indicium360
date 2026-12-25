@@ -1,5 +1,5 @@
 {
-  "version": "0.75.0",
+  "version": "0.76.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.74.0",
+  "previous_version": "0.75.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -18799,6 +18799,21 @@
         "Proteção obrigatória de branch não verificada"
       ],
       "next": "Confirmar CI e ampliar gate sem duplicar controles."
+    },
+    "execution_closure_gate_reconciliation": {
+      "status": "PARCIAL",
+      "failed_run": 51709920416,
+      "failed_job": 159851478595,
+      "root_cause": "Historical plan snapshots incorrectly counted as independent executions",
+      "validator_commit": "576ee384c722efecdac451c7e818fd8d929ae57c",
+      "test_commit": "f64a0a1207a647c7d030144a71878ae7b7091446",
+      "new_tests": 2,
+      "total_closure_tests": 11,
+      "verification": "PENDING_CI",
+      "limitations": [
+        "Latest plan selection assumes chronological ledger order; historical transition validation pending",
+        "Evidence authenticity and auditor not implemented"
+      ]
     }
   }
 }
