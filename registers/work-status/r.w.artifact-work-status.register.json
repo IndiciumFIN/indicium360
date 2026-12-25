@@ -1,5 +1,5 @@
 {
-  "version": "0.26.0",
+  "version": "0.27.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.25.0",
+  "previous_version": "0.26.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17860,14 +17860,16 @@
     "pilot_pending_count": 137,
     "ci_observations": [
       {
-        "id": 51698626338,
+        "id": 51699131629,
         "status": "completed",
         "conclusion": "success"
       }
     ],
     "control_reuse_assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-    "control_reuse_status": "CANDIDATE_DISCOVERY",
+    "control_reuse_status": "PARTIAL",
     "control_candidates": 140,
-    "control_content_reviewed": 0
+    "control_content_reviewed": 6,
+    "control_reuse_assessment_commit": "30a63a38522fe8e0104411eb3a8ee53e047af87a",
+    "control_extension_commit": "e5d957851fd2aa095471cfceefd30160bcb184a3"
   }
 }
