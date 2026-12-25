@@ -1,5 +1,5 @@
 {
-  "version": "0.159.0",
+  "version": "0.160.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9042,7 +9042,43 @@
                   "I09": "nested refs and authenticated CI jobs",
                   "I10": "208 criteria sequential and reverse audit"
                 },
-                "qualification": "Baseline comparison at control/function level; full per-file diffs deferred to respective microexecutions. Candidate reported 70 tests not rerun. No formal approval. Derived register pointers remain stale and require reconciliation."
+                "qualification": "Baseline comparison at control/function level; full per-file diffs deferred to respective microexecutions. Candidate reported 70 tests not rerun. No formal approval. Derived register pointers remain stale and require reconciliation.",
+                "i02_progress": {
+                  "status": "PENDENTE_CI_E_RECONCILIACAO",
+                  "commits": [
+                    "bedaf85eb99e217b4b4d85f627312df4cab53b26",
+                    "6603e31e5aea18fcc5e2c057aada75d9f958c306",
+                    "90335d4eeb68c89c9f112d6be1b0ddab74da4d5c",
+                    "c8aff61b7b177f7af93970c4b38e8b797068be8a",
+                    "0f9e450987f1480ff433fcce2b73369c4d8bcc82"
+                  ],
+                  "ci_observations": [
+                    {
+                      "run_id": 51737248597,
+                      "conclusion": "success"
+                    },
+                    {
+                      "run_id": 51737314770,
+                      "conclusion": "success"
+                    },
+                    {
+                      "run_id": 51737458991,
+                      "conclusion": "cancelled"
+                    },
+                    {
+                      "run_id": 51737521170,
+                      "status": "in_progress"
+                    },
+                    {
+                      "run_id": 51737619736,
+                      "status": "pending"
+                    }
+                  ],
+                  "new_regression_scenarios": 17,
+                  "confirmed_new_scenarios": 0,
+                  "derived_registers_reconciled": 0,
+                  "approval": "NOT_INFERRED"
+                }
               }
             }
           },
