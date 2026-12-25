@@ -1,5 +1,5 @@
 {
-  "version": "0.87.0",
+  "version": "0.88.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -2901,8 +2901,8 @@
   },
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.119.0",
-    "ledger_commit": "1a5b28a7d0c94398957dba17afb5ab22f7c41ccc",
+    "ledger_version": "0.120.0",
+    "ledger_commit": "98c41e500385f1c870345f2ebc8fdde16e141dfa",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -3053,6 +3053,7 @@
     },
     "qualification_mapping_ref": "qualification_mapping",
     "qualification_groups": 11,
-    "mapped_open": 38
+    "mapped_open": 38,
+    "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803"
   }
 }
