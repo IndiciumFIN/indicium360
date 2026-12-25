@@ -130,7 +130,8 @@ def validate_execution_hierarchy(active_plan, rows):
             visit(cid, child.get("subactivities", []) + child.get("remaining_activities", []),
                   closed or state == "CONCLUIDO")
     plans = {p["id"]: p for p in active_plan}
-    for eid, row in canonical.items():
+    for eid in sorted(set(canonical) | set(plans)):
+        row = canonical.get(eid, plans.get(eid))
         closed = row.get("formal_closure_check", {}).get("status") == "CONCLUIDO"
         direct = row.get("subactivities", []) + row.get("remaining_activities", [])
         plan = plans.get(eid)
