@@ -250,6 +250,35 @@ def functional_case_inventory():
         result[gate.upper()] = {"counts": dict(counts), "total": len(ids), "sha256": digest_bytes(raw), "path": path}
     return {"source_commit": source, "gates": result, "status": "INVENTORY_ONLY_NOT_CERTIFIED"}
 
+def candidate_projections():
+    """Validate supplied projection contract against the pinned source."""
+    import importlib.util
+    import tempfile
+    from pathlib import Path
+    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name in ("projections.py", "finance_python_core_catalog.v1.0.0.json"):
+            raw = subprocess.check_output(["git", "show", source + ":efx/products/python/" + name], cwd=ROOT)
+            (root / name).write_bytes(raw)
+        spec = importlib.util.spec_from_file_location("efx_pinned_projections", root / "projections.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        data = mod.load_catalog()
+        ids = [x["canonical_id"] for x in data["items"]]
+        if len(ids) != 38 or len(set(ids)) != 38:
+            raise ValueError("Core identity mismatch")
+        for mode in ("SMART", "EFX", "FAMILIAR"):
+            result = mod.project(mode, data)
+            if [x["canonical_id"] for x in result["items"]] != ids:
+                raise ValueError("Projection drift: " + mode)
+            if any(x["source_layer"] != "CORE_EXTRACTED" for x in result["items"]):
+                raise ValueError("Core layer drift: " + mode)
+            if any(x["source_layer"] != "FINANCE_EXTENSION" or x.get("status") != "BACKLOG" for x in result["extensions"]):
+                raise ValueError("Extension leak: " + mode)
+        return {"source_commit": source, "core": 38, "modes": 3,
+                "status": "CANDIDATE_CHECK_PASS_NOT_CERTIFIED"}
+
 def candidate_compatibility():
     """Read pinned gate decisions; never infer approval or publish compatibility."""
     source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
@@ -432,7 +461,7 @@ def run_checks():
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000069","returncode":1,"stderr":str(exc)})
     try:
-        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory(),"compatibility":candidate_compatibility()})
+        results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory(),"compatibility":candidate_compatibility(),"projections":candidate_projections()})
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
     try:
