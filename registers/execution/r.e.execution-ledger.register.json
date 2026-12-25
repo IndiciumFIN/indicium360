@@ -1,5 +1,5 @@
 {
-  "version": "0.94.0",
+  "version": "0.95.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -8326,7 +8326,7 @@
           },
           {
             "id": "EXEC-000063",
-            "status": "PLANEJADO",
+            "status": "PARCIAL",
             "activity": "Fundação e governança",
             "merged_from": [
               "EXEC-000050",
@@ -8425,7 +8425,50 @@
               ],
               "historical_ci": null,
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
-            }
+            },
+            "completion_review": {
+              "run": 51713341162,
+              "jobs": [
+                159862460356,
+                159862570668,
+                159862654958
+              ],
+              "tests": 81,
+              "fingerprints": 507,
+              "merger_validation": "PASS_CANDIDATE",
+              "inherited_criteria": {
+                "PARCIAL": 4,
+                "PENDENTE": 48
+              },
+              "closure": "NAO_CONCLUIDO",
+              "pending": [
+                "Implement inherited criteria gate",
+                "Reconcile source subactivities and evidence",
+                "Authenticate auditor"
+              ]
+            },
+            "subactivities": [
+              {
+                "id": "EXEC-000063-A01",
+                "status": "PARCIAL",
+                "activity": "Reconcile inherited obligations and merger CI",
+                "evidence": [
+                  "https://github.com/IndiciumFIN/indicium360/actions/runs/51713341162"
+                ],
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000063-A01-T01",
+                    "status": "PENDENTE",
+                    "activity": "Implement inherited criteria gate"
+                  },
+                  {
+                    "id": "EXEC-000063-A01-T02",
+                    "status": "PENDENTE",
+                    "activity": "Reconcile source subactivities and evidence"
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "EXEC-000064",
