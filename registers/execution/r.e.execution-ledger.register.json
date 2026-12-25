@@ -1,5 +1,5 @@
 {
-  "version": "0.126.0",
+  "version": "0.127.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9793,7 +9793,18 @@
                   "id": "CHK-10",
                   "description": "Ressalvas formalizadas",
                   "status": "PENDENTE",
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "kind": "OPEN_RESERVATION",
+                      "status": "PENDENTE",
+                      "description": "Diagnostico explicito integrado; CI run 51722268637 pendente; contador 42 versus 38 ainda nao reconciliado.",
+                      "source_commit": "0527adf2cbaf6b143c8cc69da664ca9bea0fb793",
+                      "resolution_refs": [
+                        "EXEC-000073",
+                        "EXEC-000097"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "id": "CHK-11",
@@ -11601,7 +11612,18 @@
                   "id": "CHK-10",
                   "description": "Ressalvas formalizadas",
                   "status": "PENDENTE",
-                  "evidence": []
+                  "evidence": [
+                    {
+                      "kind": "OPEN_RESERVATION",
+                      "status": "PENDENTE",
+                      "description": "Aplicacao automatica dos patches e reconciliacao dos demais registers nao comprovadas; gate autenticado preservado.",
+                      "source_commit": "0527adf2cbaf6b143c8cc69da664ca9bea0fb793",
+                      "resolution_refs": [
+                        "EXEC-000091",
+                        "EXEC-000097"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "id": "CHK-11",
