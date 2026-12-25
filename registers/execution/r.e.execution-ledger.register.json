@@ -1,5 +1,5 @@
 {
-  "version": "0.43.0",
+  "version": "0.44.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -592,6 +592,26 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar CI, definir evidência de reabertura e separar os jobs de integridade."
+    },
+    {
+      "id": "EXEC-000044",
+      "activity": "Separação inicial dos jobs de integridade",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "a9d459193c95807a70f0367b2d77b70a473aff6c",
+      "assessment_commit": "3c74178f70fe34a01fec41149959e4cdb51cc35f",
+      "prior_ci": {
+        "execution_id": "EXEC-000043",
+        "run_id": 51703069285,
+        "conclusion": "success"
+      },
+      "ci_separation": {
+        "decision": "EXTEND",
+        "workflow_commit": "5acedfe801d14ea22ecbc7f46c5b0bb00a809bf7",
+        "scope": "Dois jobs no workflow existente; artefatos executa suíte de testes, registros executa validadores existentes mesmo se primeiro falhar. Não certifica artefatos nem escreve registros automaticamente. Cobertura de precisão interna ainda pendente.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar os dois jobs e ampliar validação estrutural e semântica de artefatos; reconciliar contratos de reabertura."
     }
   ]
 }
