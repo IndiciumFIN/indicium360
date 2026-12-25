@@ -1,5 +1,5 @@
 {
-  "version": "0.139.0",
+  "version": "0.140.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6221,7 +6221,17 @@
               "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
             },
             "previous_status": "CONCLUIDO",
-            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained"
+            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained",
+            "implementation_checkpoint": {
+              "dossier_recovery": {
+                "file": "EFX_Dossie_001_049_v0.1.0.zip",
+                "sha256": "e91962adeea0873d6611d55c4f0c7ab8219ad7db68c9f68136cb017df2962fed",
+                "count": 49,
+                "crc": "PASS",
+                "sequence": "PASS",
+                "qualification": "Recovery only; content equivalence pending"
+              }
+            }
           },
           {
             "id": "EXEC-000049",
@@ -6234,7 +6244,17 @@
               "scope": "Reconciliação de evidências, não fechamento funcional."
             },
             "previous_status": "CONCLUIDO",
-            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained"
+            "reconciliation_reason": "Align active plan with reopened canonical execution; historical snapshots retained",
+            "implementation_checkpoint": {
+              "dossier_recovery": {
+                "file": "EFX_Dossie_050_097_v0.1.0.zip",
+                "sha256": "f50a2c53b1af0231152bf7f77541c440f08e461c30aec3083d16ad4f96dd0b4a",
+                "count": 48,
+                "crc": "PASS",
+                "sequence": "PASS",
+                "qualification": "Cross-plan source recovery only; content equivalence pending"
+              }
+            }
           },
           {
             "id": "EXEC-000050",
