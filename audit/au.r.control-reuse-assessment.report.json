@@ -1,5 +1,5 @@
 {
-  "version": "0.42.0",
+  "version": "0.43.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -351,25 +351,37 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/platform/app.js",
       "sha": "7d913dbed7f495751fc43e56420aaa5917087cc7",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "DOM textContent, links noopener, filtros e status; quatro perfis de teclado reduzidos a dois idiomas, validar distinção e URLs.",
+      "reviewed_blob_sha": "7d913dbed7f495751fc43e56420aaa5917087cc7"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/platform/bench.html",
       "sha": "c799a059563b1dedf2c64c01c85ee71942248117",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "CSP por hash, campos de evidência, status acessível, sessão local e segregação de gates; verificar build e acessibilidade.",
+      "reviewed_blob_sha": "c799a059563b1dedf2c64c01c85ee71942248117"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/platform/bench.js",
       "sha": "40a8f0996bb11a9991825c41271235fde2b86901",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "EXTEND",
+      "rationale": "SHA256 local, importação atômica, unicidade, limites; cardinalidade 346 fixa e restauração assíncrona sem trava durante leitura; reconciliar contrato e concorrência.",
+      "reviewed_blob_sha": "40a8f0996bb11a9991825c41271235fde2b86901"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/platform/page.html",
       "sha": "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "CSP, skip link, foco visível, layout responsivo, status e aviso de homologação pendente; validar em runtime.",
+      "reviewed_blob_sha": "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1300,10 +1312,10 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Continuar ML-050-04: 32 candidatos e quatro sobreposições.",
+    "next_action": "Continuar ML-050-05: 28 candidatos e quatro sobreposições.",
     "approval": "PENDING",
     "prior_ci": {
-      "run_id": 51706962257,
+      "run_id": 51707124081,
       "status": "completed",
       "conclusion": "success"
     },
@@ -1490,40 +1502,34 @@
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
           "status": "PARCIAL",
           "evidence": {
-            "reviewed_this_execution": 5,
-            "reviewed_total": 108,
-            "pending": 32,
+            "reviewed_this_execution": 4,
+            "reviewed_total": 112,
+            "pending": 28,
             "existing_overlap_resolved": 0,
             "reviews": [
               [
-                "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
-                "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
-                "REUSE",
-                "Histórico: 9 achados abertos, 16 lotes, 156 entradas baseline, HOLD; preservar versão."
-              ],
-              [
-                "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
-                "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
-                "REUSE",
-                "Histórico: quatro lotes PASS sem certificação, dois parciais, HOLD; preservar cadeia."
-              ],
-              [
-                "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
-                "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
-                "REUSE",
-                "Sete lotes PASS sem certificação, um com evidência, oito pendentes, nove achados abertos; HOLD."
-              ],
-              [
-                "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
-                "e0848a3b05e24164e4ad02c834471b4277820108",
+                "efx-audit-catalog/platform/app.js",
+                "7d913dbed7f495751fc43e56420aaa5917087cc7",
                 "EXTEND",
-                "Rascunho com dois audits e três incidentes, vínculos obrigatórios incompletos e IDs AUD compartilhados; reconciliar namespace e evidências."
+                "DOM textContent, links noopener, filtros e status; quatro perfis de teclado reduzidos a dois idiomas, validar distinção e URLs."
               ],
               [
-                "efx/tests/python_projections.py",
-                "b7b81d84730eb1853a835f5aa433dc371b41fab6",
+                "efx-audit-catalog/platform/bench.html",
+                "c799a059563b1dedf2c64c01c85ee71942248117",
                 "REUSE",
-                "Quatro testes de identidade de 38 itens, oito extensões, campos por modo e rejeição de modo inválido; não executados nesta etapa."
+                "CSP por hash, campos de evidência, status acessível, sessão local e segregação de gates; verificar build e acessibilidade."
+              ],
+              [
+                "efx-audit-catalog/platform/bench.js",
+                "40a8f0996bb11a9991825c41271235fde2b86901",
+                "EXTEND",
+                "SHA256 local, importação atômica, unicidade, limites; cardinalidade 346 fixa e restauração assíncrona sem trava durante leitura; reconciliar contrato e concorrência."
+              ],
+              [
+                "efx-audit-catalog/platform/page.html",
+                "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+                "REUSE",
+                "CSP, skip link, foco visível, layout responsivo, status e aviso de homologação pendente; validar em runtime."
               ]
             ],
             "microlotes": [
@@ -1533,14 +1539,9 @@
                 "reviewed": 3
               },
               {
-                "id": "ML-050-06",
-                "status": "CONCLUIDO",
-                "reviewed": 11
-              },
-              {
-                "id": "ML-050-09",
-                "status": "CONCLUIDO",
-                "reviewed": 1
+                "id": "ML-050-02",
+                "status": "PENDENTE",
+                "reviewed": 0
               },
               {
                 "id": "ML-050-03",
@@ -1548,12 +1549,37 @@
                 "reviewed": 16
               },
               {
+                "id": "ML-050-04",
+                "status": "CONCLUIDO",
+                "reviewed": 4
+              },
+              {
+                "id": "ML-050-05",
+                "status": "PENDENTE",
+                "reviewed": 0
+              },
+              {
+                "id": "ML-050-06",
+                "status": "CONCLUIDO",
+                "reviewed": 11
+              },
+              {
                 "id": "ML-050-07",
                 "status": "CONCLUIDO",
                 "reviewed": 5
+              },
+              {
+                "id": "ML-050-08",
+                "status": "PENDENTE",
+                "reviewed": 0
+              },
+              {
+                "id": "ML-050-09",
+                "status": "CONCLUIDO",
+                "reviewed": 1
               }
             ],
-            "scope": "Revisão estática e agregada; sem certificação, sem execução dos testes específicos."
+            "scope": "Revisão estática integral dos quatro arquivos; sem testes de navegador ou Excel."
           }
         },
         {
@@ -1960,40 +1986,34 @@
       }
     ],
     "control_review": {
-      "reviewed_this_execution": 5,
-      "reviewed_total": 108,
-      "pending": 32,
+      "reviewed_this_execution": 4,
+      "reviewed_total": 112,
+      "pending": 28,
       "existing_overlap_resolved": 0,
       "reviews": [
         [
-          "efx/gestao/normalizacao/register/audit-remediation.v0.1.0.json",
-          "3caca659686e7ff4d2feb4fd35e202e00ef5ebf6",
-          "REUSE",
-          "Histórico: 9 achados abertos, 16 lotes, 156 entradas baseline, HOLD; preservar versão."
-        ],
-        [
-          "efx/gestao/normalizacao/register/audit-remediation.v0.2.0.json",
-          "1d51286f4ffdc624c28a87e0f2e1a98c4249841c",
-          "REUSE",
-          "Histórico: quatro lotes PASS sem certificação, dois parciais, HOLD; preservar cadeia."
-        ],
-        [
-          "efx/gestao/normalizacao/register/audit-remediation.v0.3.0.json",
-          "ae121d15235ff7fdf41057c807cfcd6be6bbf93a",
-          "REUSE",
-          "Sete lotes PASS sem certificação, um com evidência, oito pendentes, nove achados abertos; HOLD."
-        ],
-        [
-          "efx/gestao/normalizacao/register/incidents-audits.v0.1.0.json",
-          "e0848a3b05e24164e4ad02c834471b4277820108",
+          "efx-audit-catalog/platform/app.js",
+          "7d913dbed7f495751fc43e56420aaa5917087cc7",
           "EXTEND",
-          "Rascunho com dois audits e três incidentes, vínculos obrigatórios incompletos e IDs AUD compartilhados; reconciliar namespace e evidências."
+          "DOM textContent, links noopener, filtros e status; quatro perfis de teclado reduzidos a dois idiomas, validar distinção e URLs."
         ],
         [
-          "efx/tests/python_projections.py",
-          "b7b81d84730eb1853a835f5aa433dc371b41fab6",
+          "efx-audit-catalog/platform/bench.html",
+          "c799a059563b1dedf2c64c01c85ee71942248117",
           "REUSE",
-          "Quatro testes de identidade de 38 itens, oito extensões, campos por modo e rejeição de modo inválido; não executados nesta etapa."
+          "CSP por hash, campos de evidência, status acessível, sessão local e segregação de gates; verificar build e acessibilidade."
+        ],
+        [
+          "efx-audit-catalog/platform/bench.js",
+          "40a8f0996bb11a9991825c41271235fde2b86901",
+          "EXTEND",
+          "SHA256 local, importação atômica, unicidade, limites; cardinalidade 346 fixa e restauração assíncrona sem trava durante leitura; reconciliar contrato e concorrência."
+        ],
+        [
+          "efx-audit-catalog/platform/page.html",
+          "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+          "REUSE",
+          "CSP, skip link, foco visível, layout responsivo, status e aviso de homologação pendente; validar em runtime."
         ]
       ],
       "microlotes": [
@@ -2003,14 +2023,9 @@
           "reviewed": 3
         },
         {
-          "id": "ML-050-06",
-          "status": "CONCLUIDO",
-          "reviewed": 11
-        },
-        {
-          "id": "ML-050-09",
-          "status": "CONCLUIDO",
-          "reviewed": 1
+          "id": "ML-050-02",
+          "status": "PENDENTE",
+          "reviewed": 0
         },
         {
           "id": "ML-050-03",
@@ -2018,12 +2033,37 @@
           "reviewed": 16
         },
         {
+          "id": "ML-050-04",
+          "status": "CONCLUIDO",
+          "reviewed": 4
+        },
+        {
+          "id": "ML-050-05",
+          "status": "PENDENTE",
+          "reviewed": 0
+        },
+        {
+          "id": "ML-050-06",
+          "status": "CONCLUIDO",
+          "reviewed": 11
+        },
+        {
           "id": "ML-050-07",
           "status": "CONCLUIDO",
           "reviewed": 5
+        },
+        {
+          "id": "ML-050-08",
+          "status": "PENDENTE",
+          "reviewed": 0
+        },
+        {
+          "id": "ML-050-09",
+          "status": "CONCLUIDO",
+          "reviewed": 1
         }
       ],
-      "scope": "Revisão estática e agregada; sem certificação, sem execução dos testes específicos."
+      "scope": "Revisão estática integral dos quatro arquivos; sem testes de navegador ou Excel."
     }
   }
 }
