@@ -37,3 +37,11 @@ class ApprovalLocalizationTests(unittest.TestCase):
                 self.assertNotIn("INVALID_STAGE_STATE:a:human_approval",errors)
                 self.assertIn("STAGE_STATE_NOT_ALLOWED:a:human_approval",errors)
                 self.assertIn("APPROVAL_NOT_SUPPORTED:a",errors)
+
+    def test_contextual_stage_domains(self):
+        from validators.validate_registers import STAGE_ALLOWED
+        for stage, forbidden in (("classification","PARCIAL"),("pilot_mapping","PARCIAL"),("technical_completion","CANDIDATO")):
+            with self.subTest(stage=stage):
+                self.assertNotIn(forbidden, STAGE_ALLOWED[stage])
+                self.assertIn("PENDENTE", STAGE_ALLOWED[stage])
+                self.assertIn("CONCLUIDO", STAGE_ALLOWED[stage])
