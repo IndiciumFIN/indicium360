@@ -1,5 +1,5 @@
 {
-  "version": "0.136.0",
+  "version": "0.137.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -11997,7 +11997,13 @@
                   }
                 ],
                 "scope": "Derived counter metadata and four-register idempotence regression",
-                "qualification": "Workflow status observed; individual test logs not verified; no formal closure"
+                "qualification": "Workflow status observed; individual test logs not verified; no formal closure",
+                "verified_metadata_workflow": {
+                  "run": 51727317017,
+                  "jobs_passed": 5,
+                  "jobs_total": 5,
+                  "qualification": "Idempotence regression separate and not verified"
+                }
               }
             }
           },
@@ -12389,7 +12395,20 @@
                   }
                 ],
                 "scope": "Projection, compatibility and template regression",
-                "qualification": "Workflow status observed; individual test logs not verified; no formal closure"
+                "qualification": "Workflow status observed; individual test logs not verified; no formal closure",
+                "verified_test_log": {
+                  "run": 51727220247,
+                  "job": 159907603499,
+                  "total": 107,
+                  "result": "OK",
+                  "tests": [
+                    "test_compatibility_duplicate_gate_rejected",
+                    "test_compatibility_pending_gates_do_not_certify",
+                    "test_projection_contract_on_pinned_source",
+                    "test_templates_are_unique_and_unfilled"
+                  ],
+                  "qualification": "Technical regression only"
+                }
               }
             }
           },
