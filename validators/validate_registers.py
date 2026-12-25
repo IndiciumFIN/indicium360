@@ -90,6 +90,36 @@ def validate_evidence_reference(reference, root):
     except (OSError, ValueError):
         return False
 
+
+def validate_execution_hierarchy(active_plan, rows):
+    """Validate active subordinate identities and prevent premature parent closure."""
+    errors = []
+    seen = set()
+    canonical = {r["id"]: r for r in rows}
+    def visit(parent, children, closed):
+        for child in children:
+            cid = child["id"]
+            if not isinstance(cid, str) or not cid.startswith(parent + "-") or not cid[len(parent)+1:]:
+                errors.append("INVALID_SUBACTIVITY_ID:" + str(cid))
+                continue
+            if cid in seen:
+                errors.append("DUPLICATE_SUBACTIVITY:" + cid)
+            seen.add(cid)
+            state = child.get("status")
+            if state not in {"PLANEJADO", "PENDENTE", "PARCIAL", "CONCLUIDO", "HOLD", "EM_EXECUCAO", "BLOQUEADO"}:
+                errors.append("INVALID_SUBACTIVITY_STATE:" + cid)
+            if closed and state != "CONCLUIDO":
+                errors.append("OPEN_SUBACTIVITY:" + cid)
+            if state == "CONCLUIDO" and not (isinstance(child.get("evidence"), list) and child["evidence"]):
+                errors.append("MISSING_SUBACTIVITY_EVIDENCE:" + cid)
+            visit(cid, child.get("subactivities", []) + child.get("remaining_activities", []),
+                  closed or state == "CONCLUIDO")
+    for plan in active_plan:
+        row = canonical.get(plan["id"], plan)
+        closed = row.get("formal_closure_check", {}).get("status") == "CONCLUIDO"
+        visit(plan["id"], plan.get("subactivities", []), closed)
+    return sorted(errors)
+
 def validate_execution_closure(ledger, root=None):
     """Structural gate; evidence authenticity and historical transitions are separate controls."""
     errors = []
@@ -113,6 +143,7 @@ def validate_execution_closure(ledger, root=None):
     executed_ids = {x["id"] for x in entries}
     plans = [p for p in active_plan if p["id"] not in executed_ids]
     rows = entries + plans
+    errors += validate_execution_hierarchy(active_plan, rows)
     ids = [e["id"] for e in rows]
     if len(ids) != len(set(ids)):
         errors.append("DUPLICATE_EXECUTION")
