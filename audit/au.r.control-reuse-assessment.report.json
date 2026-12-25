@@ -1,5 +1,5 @@
 {
-  "version": "0.72.0",
+  "version": "0.73.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1846,6 +1846,22 @@
         "Diagnostic HOLD only; does not fail candidate CI",
         "Collision resolution and CE/EFX segregation pending"
       ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "REUSE",
+      "run": 51714678137,
+      "tests": 85,
+      "fingerprints": 507,
+      "verification": "PASS_CANDIDATE",
+      "collision_status": "HOLD",
+      "groups": [
+        [
+          "teste/Index.html",
+          "teste/index.html"
+        ]
+      ],
+      "closure": "NAO_CONCLUIDO"
     }
   ],
   "overlap_findings": [
