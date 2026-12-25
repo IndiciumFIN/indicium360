@@ -1,5 +1,5 @@
 {
-  "version": "0.75.0",
+  "version": "0.76.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6419,6 +6419,21 @@
                     }
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
+                },
+                "ci_failure_reconciliation": {
+                  "status": "PARCIAL",
+                  "failed_run": 51709920416,
+                  "failed_job": 159851478595,
+                  "root_cause": "Historical plan snapshots incorrectly counted as independent executions",
+                  "validator_commit": "576ee384c722efecdac451c7e818fd8d929ae57c",
+                  "test_commit": "f64a0a1207a647c7d030144a71878ae7b7091446",
+                  "new_tests": 2,
+                  "total_closure_tests": 11,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Latest plan selection assumes chronological ledger order; historical transition validation pending",
+                    "Evidence authenticity and auditor not implemented"
+                  ]
                 }
               }
             ]
