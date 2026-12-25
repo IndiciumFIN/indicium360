@@ -1,5 +1,5 @@
 {
-  "version": "0.87.0",
+  "version": "0.88.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6463,18 +6463,18 @@
                   "closure": "HOLD_CI_E_AUDITORIA",
                   "round_review": {
                     "planned": 7,
-                    "completed": 5,
-                    "pending": 2,
+                    "completed": 6,
+                    "pending": 1,
                     "completed_items": [
-                      "Identify exceptions",
-                      "Reopen preserving evidence",
-                      "Remove bypass",
+                      "Confirm prior CI",
+                      "Inspect five snapshots",
+                      "Reconcile active plan",
+                      "Extend validator",
                       "Publish regression test",
                       "Reconcile registers and document closure"
                     ],
                     "pending_items": [
-                      "Confirm CI",
-                      "Reconcile historical snapshots"
+                      "Confirm new CI"
                     ],
                     "status": "NAO_CONCLUIDO"
                   }
@@ -6725,9 +6725,31 @@
                   "validator_commit": "1d51b1ea9731096a08c9d7790d73b49b7873137b",
                   "test_commit": "e689e9c99867635510d534369277c594bdcd148b",
                   "new_tests": 1,
-                  "verification": "PENDING_CI",
+                  "verification": "PASS_CANDIDATE",
                   "limitations": [
                     "Historical plan snapshots and direct-entry subactivities not reconciled",
+                    "Auditor authentication and branch protection pending"
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA",
+                  "verified_run": 51711769690
+                },
+                "active_plan_checkpoint": {
+                  "status": "PARCIAL",
+                  "verified_run": 51711769690,
+                  "verified_jobs": [
+                    159857361338,
+                    159857436449,
+                    159857509129
+                  ],
+                  "tests_passed": 75,
+                  "plan_commit": "d12b77d42ca570b3b7f3882283eabb85f495d200",
+                  "validator_commit": "1083dcf4acca424a83e990c7fb9f2e191feba051",
+                  "test_commit": "79d5ccf73972da4252d7a6bfac01eb8ce12b855e",
+                  "new_tests": 1,
+                  "verification": "PENDING_CI",
+                  "limitations": [
+                    "Historical snapshots retained; transition authorization not yet validated",
+                    "Direct-entry hierarchy support pending",
                     "Auditor authentication and branch protection pending"
                   ],
                   "closure": "HOLD_CI_E_AUDITORIA"
