@@ -366,6 +366,33 @@ def automation_traceability(root, ledger):
             'canonical_writeback':False}
 
 
+def evidence_fingerprint_audit(root):
+    """Reuse canonical fingerprint validation; do not invent missing dependencies."""
+    from validators.dependency_fingerprints import fingerprint, detect_changes
+    root = Path(root)
+    register = json.loads((root/'registers/work-status/r.w.artifact-work-status.register.json').read_text())
+    rows = []
+    for artifact in register['artifacts']:
+        for stage in register['stages']:
+            stored = artifact.get('stage_fingerprints',{}).get(stage)
+            dependencies = artifact.get('stage_dependencies',{}).get(stage)
+            status = 'HOLD_MISSING_FINGERPRINT' if not stored else 'HOLD_MISSING_DEPENDENCY_MANIFEST'
+            if stored and dependencies:
+                try:
+                    detect_changes({},dependencies)
+                    status = ('MATCH_CANDIDATE' if fingerprint(stage,dependencies)==stored
+                              else 'HOLD_FINGERPRINT_MISMATCH')
+                except (ValueError,TypeError):
+                    status = 'HOLD_INVALID_DEPENDENCIES'
+            rows.append({'path':artifact['path'],'blob_sha':artifact['blob_sha'],
+                         'stage':stage,'status':status,'reuse_authorized':False})
+    from collections import Counter
+    return {'register_version':register['version'],'rows':rows,
+            'counts':dict(Counter(r['status'] for r in rows)),
+            'validator':'validators/dependency_fingerprints.py',
+            'current_dependencies_verified':False,'canonical_writeback':False}
+
+
 def reconcile_controls(root, ledger):
     """Reuse canonical guarded proposals; never infer approval or publish changes."""
     from tools.execution.orchestrator import (
@@ -414,6 +441,7 @@ def execute(m02, output):
     controls = automation_inventory(ROOT)
     save('automation-inventory.json', controls)
     save('automation-traceability.json', automation_traceability(ROOT, ledger))
+    save('evidence-fingerprint-audit.json', evidence_fingerprint_audit(ROOT))
     save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     modules = {}
