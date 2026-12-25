@@ -16,7 +16,7 @@ class ApprovalLocalizationTests(unittest.TestCase):
                     self.assertEqual(self.check(human,approval),[])
 
     def test_unauthorized_completion(self):
-        for human in ("DONE","CONCLUIDO","HOMOLOGADO","APPROVED","UNKNOWN",None):
+        for human in ("DONE","CONCLUIDO","HOMOLOGADO","APPROVED","UNKNOWN",None,[],{}):
             with self.subTest(human=human):
                 self.assertIn("APPROVAL_NOT_SUPPORTED:a",self.check(human,"PENDENTE"))
 
