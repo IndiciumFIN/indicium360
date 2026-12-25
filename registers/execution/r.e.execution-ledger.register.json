@@ -1,5 +1,5 @@
 {
-  "version": "0.103.0",
+  "version": "0.104.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9007,8 +9007,42 @@
                     "activity": "Resolve collision without loss and reconcile CE/EFX boundary"
                   }
                 ]
+              },
+              {
+                "id": "EXEC-000066-A02",
+                "status": "PARCIAL",
+                "activity": "Reconcile complete platform inventory against independent Git trees and existing registers",
+                "remaining_activities": [
+                  {
+                    "id": "EXEC-000066-A02-T01",
+                    "status": "PENDENTE",
+                    "activity": "Reconcile 100 candidate paths with existing governance registers and classify scope"
+                  },
+                  {
+                    "id": "EXEC-000066-A02-T02",
+                    "status": "PENDENTE",
+                    "activity": "Implement CI scope completeness gate with independent tree population and explicit exclusions"
+                  }
+                ]
               }
-            ]
+            ],
+            "inventory_scope_audit": {
+              "finding": "INVENTORY_SCOPE_GAP",
+              "main_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+              "candidate_commit": "9112523e2ad170f766c4a6e0f87c93f34a24dd09",
+              "main_files": 507,
+              "candidate_files": 100,
+              "overlap_paths": 0,
+              "combined_paths": 607,
+              "registered_scope_paths": 507,
+              "coverage_pct": 83.53,
+              "closure": "NAO_CONCLUIDO",
+              "limitations": [
+                "Two pinned trees only; no inference of global universe",
+                "Candidate files may have separate governance registers; reconcile before adding",
+                "Do not mix source baseline with generated governance artifacts"
+              ]
+            }
           },
           {
             "id": "EXEC-000067",
