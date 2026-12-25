@@ -631,6 +631,18 @@ def run_checks():
                         "traceability":trace,"deliverable_completion_verified":False})
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         results.append({"execution":"EXEC-000074","returncode":1,"stderr":str(exc)})
+    # Shared evidence audit for both homologation scopes; never authenticate an opinion here.
+    try:
+        from tools.program.program_run import evidence_fingerprint_audit
+        evidence_audit = evidence_fingerprint_audit(ROOT)
+        for eid in ("EXEC-000068", "EXEC-000077"):
+            results.append({"execution":eid,"returncode":0,"diagnostic_only":True,
+                            "evidence_counts":evidence_audit["counts"],
+                            "register_version":evidence_audit["register_version"],
+                            "homologation_verified":False,"independent_review_verified":False})
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        for eid in ("EXEC-000068", "EXEC-000077"):
+            results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
