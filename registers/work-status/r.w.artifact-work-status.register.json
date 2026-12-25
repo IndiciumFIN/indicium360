@@ -1,5 +1,5 @@
 {
-  "version": "0.92.0",
+  "version": "0.93.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.91.0",
+  "previous_version": "0.92.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19244,6 +19244,27 @@
       "closure": "NOT_INFERRED",
       "verification": "PENDING_CI",
       "limitations": "Successor formal closure blocked until inherited criteria gate is implemented; original records preserved by reference."
+    },
+    "execution_merger_verification": {
+      "run": 51713341162,
+      "jobs": [
+        159862460356,
+        159862570668,
+        159862654958
+      ],
+      "tests": 81,
+      "fingerprints": 507,
+      "merger_validation": "PASS_CANDIDATE",
+      "inherited_criteria": {
+        "PARCIAL": 4,
+        "PENDENTE": 48
+      },
+      "closure": "NAO_CONCLUIDO",
+      "pending": [
+        "Implement inherited criteria gate",
+        "Reconcile source subactivities and evidence",
+        "Authenticate auditor"
+      ]
     }
   }
 }
