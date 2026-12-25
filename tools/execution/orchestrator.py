@@ -352,6 +352,24 @@ def validate_candidate_review_structure(row, executors):
         raise ValueError("INVALID_REVIEW_DECISION")
     return "STRUCTURE_CHECKED_NOT_AUTHENTICATED"
 
+def candidate_restore_snapshot(root, commit):
+    """Adapt offline restore candidate; never modifies canonical files."""
+    import re, tarfile, tempfile, time
+    from pathlib import Path
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("FULL_COMMIT_REQUIRED")
+    start = time.monotonic()
+    with tempfile.TemporaryDirectory(prefix="efx-restore-") as d:
+        archive = Path(d) / "snapshot.tar"
+        restored = Path(d) / "restored"
+        subprocess.run(["git", "-C", str(root), "archive", "--format=tar", "-o", str(archive), commit], check=True, timeout=120)
+        with tarfile.open(archive) as t:
+            t.extractall(restored, filter="data")
+        return {"commit": commit, "archive_sha256": digest_bytes(archive.read_bytes()),
+                "files": sum(x.is_file() for x in restored.rglob("*")),
+                "elapsed_seconds": round(time.monotonic()-start, 3),
+                "rpo": "NOT_MEASURED", "status": "RESTORE_CANDIDATE_NOT_APPROVED"}
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -380,6 +398,12 @@ def run_checks():
         results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory()})
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
+    try:
+        snapshot = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        results.append({"execution": "EXEC-000089", "returncode": 0,
+                        "diagnostic_only": True, "restore": candidate_restore_snapshot(ROOT, snapshot)})
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        results.append({"execution": "EXEC-000089", "returncode": 1, "stderr": str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
