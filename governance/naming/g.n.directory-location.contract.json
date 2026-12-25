@@ -1,0 +1,164 @@
+{
+  "version": "0.1.0",
+  "status": "CANDIDATE",
+  "approval": "PENDING",
+  "prefix_source": "governance/naming/g.n.naming-migration.register.json",
+  "contracts": [
+    {
+      "prefix": "f.m",
+      "path": "foundation/metamodels",
+      "filename_pattern": "f.m.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "f.d",
+      "path": "foundation/dictionaries",
+      "filename_pattern": "f.d.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.w",
+      "path": "registers/work-status",
+      "filename_pattern": "r.w.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.i",
+      "path": "registers/inventory",
+      "filename_pattern": "r.i.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.e",
+      "path": "registers/execution",
+      "filename_pattern": "r.e.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.a",
+      "path": "registers/activities",
+      "filename_pattern": "r.a.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.p",
+      "path": "registers/pilots",
+      "filename_pattern": "r.p.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.n",
+      "path": "registers/normative",
+      "filename_pattern": "r.n.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.c",
+      "path": "registers/classification",
+      "filename_pattern": "r.c.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "r.r",
+      "path": "registers/reconciliation",
+      "filename_pattern": "r.r.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "p.m",
+      "path": "planning/master",
+      "filename_pattern": "p.m.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    },
+    {
+      "prefix": "g.n",
+      "path": "governance/naming",
+      "filename_pattern": "g.n.<object>.<type>.<extension>",
+      "version_in_filename": false,
+      "history_directories": [
+        "version",
+        "archive"
+      ],
+      "allowed_types_status": "NOT_ASSESSED",
+      "allowed_extensions_status": "NOT_ASSESSED",
+      "approval": "PENDING"
+    }
+  ]
+}
