@@ -1,5 +1,5 @@
 {
-  "version": "0.42.0",
+  "version": "0.43.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.41.0",
+  "previous_version": "0.42.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,19 +17906,19 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000040",
+      "execution_id": "EXEC-000041",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "51edb2d9b8814b58bac3fbc3446fecbe6a616baa",
+      "assessment_commit": "c0acfb5cf7dda6959e45e8f0d48a4784e565a348",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Confirmar CI e implementar comparação de transições com versão anterior, sem inferir homologação.",
+      "next_action": "Confirmar testes e integrar comparação histórica ao fluxo CI com versão anterior verificável.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000039",
-        "run_id": 51702380409,
+        "execution_id": "EXEC-000040",
+        "run_id": 51702699771,
         "conclusion": "success"
       },
       "historical_status_evidence": {
@@ -17990,6 +17990,13 @@
         "validator_commit": "f2cb49759b8e45bb57ffabbbe83e8a973ee87dc3",
         "test_commit": "ab4b52735af6ebc8753d74e3897cf32343b7d971",
         "scope": "Oito domínios candidatos explícitos; sete restritos; mapeamento normativo mantém todos os estados reconhecidos. Transições ainda não implementadas.",
+        "validation": "PENDING_CI"
+      },
+      "transition_validation": {
+        "decision": "EXTEND",
+        "validator_commit": "36c3fe2241f6fa55e312edb9b5ab20b774d340da",
+        "test_commit": "6f3344c4b1b0a027aba353af98750bfdb8ef9955",
+        "scope": "Função candidata de comparação por path/blob_sha; normaliza aliases e detecta regressão de CONCLUIDO. Ainda não chamada pelo fluxo principal; mudanças de identidade exigem política separada.",
         "validation": "PENDING_CI"
       }
     }
