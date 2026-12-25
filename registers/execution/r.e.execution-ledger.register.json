@@ -1,5 +1,5 @@
 {
-  "version": "0.22.0",
+  "version": "0.23.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -235,6 +235,15 @@
       "activity": "Canonical resolver candidate and manual immutable snapshots",
       "commit": "9795b2fb4ab0ef9fc825696d12fa25e61d71f7e2",
       "status": "CANDIDATE_PENDING_CI",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000023",
+      "activity": "Candidate directory contracts and individual pilot gap census",
+      "commit": "9b3e3412c8b16e23b70c1b067c8bbfe64893b7e9",
+      "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
