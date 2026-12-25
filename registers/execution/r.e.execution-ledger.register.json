@@ -1,5 +1,5 @@
 {
-  "version": "0.45.0",
+  "version": "0.46.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -635,6 +635,113 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo."
+    },
+    {
+      "id": "EXEC-000046",
+      "activity": "Integração do metamodelo e planejamento de conclusão",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "c57d69c60cf25134b0f4631f5084b6eec7db4346",
+      "assessment_commit": "b62f1e8227933624651ad6d54a7e284a77f82dd1",
+      "prior_ci": {
+        "execution_id": "EXEC-000045",
+        "run_id": 51703306206,
+        "conclusion": "success"
+      },
+      "metamodel_ci": {
+        "decision": "REUSE",
+        "workflow_commit": "41931e67a20dad3c53e9c5509c30b1c86470569c",
+        "validator_path": "efx/tools/normalizacao/validate_metamodel.py",
+        "scope": "Metamodelo da origem fixada, contratos de campos de primeiro nível; não valida todos os pilotos.",
+        "validation": "PENDING_CI"
+      },
+      "completion_plan": {
+        "status": "PLANEJADO",
+        "estimate": true,
+        "scope": "Macrolotes candidatos, não execuções realizadas; contagens históricas a reconfirmar.",
+        "items": [
+          {
+            "id": "EXEC-000047",
+            "activity": "Confirmar CI do metamodelo e reconciliar falhas",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000048",
+            "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000049",
+            "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000050",
+            "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000051",
+            "activity": "Consolidar dicionário, contratos e consumidores de estados",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000052",
+            "activity": "Validar reabertura, identidade e transições com evidências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000053",
+            "activity": "Migrar estados para português e validar regressão",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000054",
+            "activity": "Validar instâncias e templates dos 507 artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000055",
+            "activity": "Validar precisão interna, semântica e evidências dos artefatos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000056",
+            "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000057",
+            "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000058",
+            "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000059",
+            "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000060",
+            "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000061",
+            "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
+            "status": "PLANEJADO"
+          },
+          {
+            "id": "EXEC-000062",
+            "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
+            "status": "PLANEJADO"
+          }
+        ]
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
     }
   ]
 }
