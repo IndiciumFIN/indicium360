@@ -25,32 +25,33 @@ jobs:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
-          python3 -B tools/program/ci_impact.py "$BASE_SHA" "$HEAD_SHA" "$RUNNER_TEMP/ci-impact-plan.json"
-          cat "$RUNNER_TEMP/ci-impact-plan.json" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/program-metrics"
+          python3 -B tools/program/ci_impact.py "$BASE_SHA" "$HEAD_SHA" "$RUNNER_TEMP/program-metrics/ci-impact-plan.json"
+          cat "$RUNNER_TEMP/program-metrics/ci-impact-plan.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate automation engines with regression tests
         run: |
           mkdir -p "$RUNNER_TEMP/program-metrics"
-          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/m02-tests.seconds" python3 -B -m unittest discover -s tools/m02
-          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/program-tests.seconds" python3 -B -m unittest discover -s tools/program
+          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/m02-tests.seconds" python3 -B -m unittest discover -s tools/m02
+          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/program-tests.seconds" python3 -B -m unittest discover -s tools/program
       - name: Audit repository branches and artifact integrity
-        run: /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/repository-audit.seconds" python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
+        run: /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/repository-audit.seconds" python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
       - name: Reconcile all branches against candidate and preserve raw diffs
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
+          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
       - name: Execute program controls and completion diagnostics
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          /usr/bin/time -f "%e" -o "$RUNNER_TEMP/program-metrics/program-controls.seconds" python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
+          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/program-controls.seconds" python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
       - name: Publish execution metrics and control summary
         if: always()
         run: |
           if test -d "$RUNNER_TEMP/program-metrics"; then
-            printf "\n### Execution benchmark (wall seconds)\n" >> "$GITHUB_STEP_SUMMARY"
+            printf "\n### Execution benchmark (wall s, user CPU s, system CPU s, peak RSS KiB)\n" >> "$GITHUB_STEP_SUMMARY"
             for metric in "$RUNNER_TEMP"/program-metrics/*.seconds; do
-              test ! -f "$metric" || printf "%s: %s s\n" "$(basename "$metric" .seconds)" "$(cat "$metric")" >> "$GITHUB_STEP_SUMMARY"
+              test ! -f "$metric" || printf "%s: %s\n" "$(basename "$metric" .seconds)" "$(cat "$metric")" >> "$GITHUB_STEP_SUMMARY"
             done
           fi
           for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
@@ -64,7 +65,7 @@ jobs:
           from pathlib import Path
           root = Path(os.environ['RUNNER_TEMP'])
           rows = []
-          for directory in ('m02', 'consolidation', 'program'):
+          for directory in ('m02', 'consolidation', 'program', 'program-metrics'):
               base = root / directory
               candidates = list(base.glob('*'))
               if directory == 'program':
@@ -78,7 +79,7 @@ jobs:
                       continue
                   if path.is_symlink() or not path.is_file():
                       continue
-                  if directory != 'consolidation' and path.suffix not in ('.json', '.md', '.bundle'):
+                  if directory != 'consolidation' and path.suffix not in ('.json', '.md', '.bundle', '.seconds'):
                       continue
                   digest = hashlib.sha256()
                   with path.open('rb') as stream:
@@ -127,6 +128,8 @@ jobs:
         with:
           name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            ${{ runner.temp }}/program-metrics/*.seconds
+            ${{ runner.temp }}/program-metrics/*.json
             ${{ runner.temp }}/efx-evidence-manifest.json
             ${{ runner.temp }}/m02/*.json
             ${{ runner.temp }}/m02/*.md
