@@ -68,6 +68,35 @@ def candidate_remaining_patch(plan, diagnostics):
         {"op": "replace", "path": "/remaining", "value": diagnostics["open_by_status"]}
     ], "target": "active completion_plan", "reason": "Historical counter semantics require reconciliation under EXEC-073"}
 
+REGISTER_POINTERS = (
+    ("planning/p.m.master-plan.plan.json", ("active_execution_plan",)),
+    ("registers/work-status/r.w.artifact-work-status.register.json", ("checkpoint", "active_execution_plan")),
+    ("registers/r.r.register-reconciliation.register.json", ("active_plan_reconciliation",)),
+    ("audit/au.r.control-reuse-assessment.report.json", ("active_plan_reconciliation",)),
+)
+
+def register_candidates(root, ledger, plan, diagnostics):
+    """Produce guarded field-level proposals for existing derived pointers."""
+    proposals = []
+    for path, keys in REGISTER_POINTERS:
+        raw = (root / path).read_bytes()
+        obj = json.loads(raw)
+        pointer = obj
+        for key in keys:
+            pointer = pointer[key]
+        desired = {"status_counts": diagnostics["status_counts"]}
+        desired["version" if keys[-1] == "active_execution_plan" else "ledger_version"] = ledger["version"]
+        prefix = "/" + "/".join(keys)
+        operations = []
+        for key, value in desired.items():
+            if key in pointer and pointer[key] != value:
+                operations.extend([{"op":"test","path":prefix+"/"+key,"value":pointer[key]},
+                                   {"op":"replace","path":prefix+"/"+key,"value":value}])
+            elif key not in pointer:
+                operations.append({"op":"add","path":prefix+"/"+key,"value":value})
+        proposals.append({"path":path,"input_sha256":digest_bytes(raw),"operations":operations})
+    return proposals
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -95,6 +124,10 @@ def run_checks():
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
+    try:
+        reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        results.append({"execution":"EXEC-000073","returncode":1,"stderr":str(exc)})
     from collections import Counter
     open_ids = {k for k,v in states.items() if v in {"PARCIAL","PLANEJADO","PENDENTE","EM_EXECUCAO"}}
     mapped = Counter(ref for row in plan.get("qualification_mapping", []) for ref in row["execution_refs"])
