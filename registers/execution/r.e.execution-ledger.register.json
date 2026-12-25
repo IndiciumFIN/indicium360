@@ -1,5 +1,5 @@
 {
-  "version": "0.72.0",
+  "version": "0.73.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -25,6 +25,94 @@
             "EXEC-000002"
           ]
         }
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "IMPLEMENTED_PENDING_EXECUTION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "M01 register reconciliation validator"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar M01 contra registros válidos e divergentes; comprovar integração",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO_EM_CI_POSTERIOR",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -52,6 +140,94 @@
             "EXEC-000002"
           ]
         }
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "IMPLEMENTED_PENDING_EXECUTION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "M01 register reconciliation tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar 11 testes com casos e resultados do M01",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO_EM_CI_POSTERIOR",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -68,6 +244,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_CI_VERIFICATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Candidate CI and version resolution"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar resolução de versões e execução CI correspondente",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -86,6 +350,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "NEW_TESTS_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Verify candidate CI and add resolver tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar regressão e casos negativos do resolvedor",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -104,6 +456,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "IMPLEMENTED_NOT_INTEGRATED",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Verify 15-test CI and implement conservative checkpoint resume"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar retomada conservadora integrada sem reutilização inválida",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -121,6 +561,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "TESTS_IMPLEMENTED_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Checkpoint resume tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar retomada, invalidação e regressão",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -144,6 +672,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_CI_AND_INTEGRATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Dependency fingerprint implementation and five tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar fingerprints de dependências e integração",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -167,6 +783,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_FINGERPRINT_GENERATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Inventory checkpoint fingerprint integration preparation"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar fingerprints com inventário e origem",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -183,6 +887,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "TESTS_IMPLEMENTED_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Inventory checkpoint tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar testes de checkpoint e invalidação",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -200,6 +992,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_PYTHON_VERIFICATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Persist inventory fingerprints"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Recalcular e conferir fingerprints persistidos",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -216,6 +1096,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_CI_VERIFICATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "CI fingerprint verification and activity registry"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar CI, fingerprints e registro de atividades",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -239,6 +1207,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "SNAPSHOT_RECORDED",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Pinned laboratory inventory and CI observation"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar snapshot do laboratório com origem fixada",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -256,6 +1312,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_MAPPING_RECONCILED",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Map pinned lab artifacts to candidate activities"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar cobertura do mapeamento de atividades",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -272,6 +1416,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Lab activity mapping validator and five tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar testes positivos e negativos do mapeamento",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -297,6 +1529,94 @@
         "ci_status": "APROVADO",
         "closure": "NAO_INFERIDA",
         "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_ACYCLIC",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Candidate activity closure dependencies and criteria"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar aciclicidade e critérios de encerramento",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -315,6 +1635,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_DISCOVERY_ONLY",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Normative discovery matrix for 75 pilots"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar matriz normativa e cobertura dos pilotos",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -331,6 +1739,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PENDING_RECONCILIATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "M01 reopened expanded master plan and dossier baseline"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar reabertura M01, plano e dossiê",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -347,6 +1843,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconcile pilot and normative registers; classify register freshness"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar registros normativos, pilotos e atualidade",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -363,6 +1947,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconcile activity fronts and execute preliminary bidirectional audit"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar auditoria bidirecional e tratamento dos achados",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -379,6 +2051,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Pinned lab inventory and complete register file census at snapshot"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar censo de registros com árvore fixada",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -395,6 +2155,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PENDING_MIGRATION",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Naming deviation inventory and canonical candidate register publication"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar migração de nomenclatura e referências",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -411,6 +2259,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Canonical resolver candidate and manual immutable snapshots"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar resolvedor canônico e snapshots imutáveis",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -427,6 +2363,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Candidate directory contracts and individual pilot gap census"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar contratos de diretórios e lacunas dos pilotos",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -443,6 +2467,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_DISCOVERY",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Existing control candidate census and mandatory reuse assessment"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar inventário e decisões de reutilização",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -459,6 +2571,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Review six existing validators and extend resolver without duplicate control"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar seis validadores e extensão sem duplicação",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -475,6 +2675,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Review six pinned main control artifacts and reconcile overlaps"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Resolver sobreposições e testar compatibilidade",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -491,6 +2779,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Review existing register and governance controls"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar controles de governança e registros",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -507,6 +2883,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Review existing editorial batch master and regression tests"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar controles editoriais e regressão",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -523,6 +2987,94 @@
         "ci_status": "APROVADO",
         "source": "Consulta direta do commit nesta execução",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PENDING_CI",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconcile existing CONTROL template and enable manual CI trigger"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Completar contrato CONTROL e testar gatilho manual",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -541,6 +3093,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Inventário inicial de estados e avaliação de compatibilidade para português"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar estados e compatibilidade em português",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -563,6 +3203,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconciliação da CI anterior e busca nominal inicial de dicionário"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Consolidar dicionário e consumidores",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -584,6 +3312,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconciliação de estados históricos em português e CI anterior"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar estados históricos e evidências",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -615,6 +3431,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Adequação inicial do validador existente para estados em português"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar adaptação do validador e regressão",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -644,6 +3548,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Testes de regressão da homologação bilíngue"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar regressão bilíngue",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -676,6 +3668,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Homologação técnica da regressão anterior e endurecimento da aprovação humana candidata"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar restrições de aprovação humana",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -715,6 +3795,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Validação do vocabulário candidato e reconciliação quantitativa dos estados"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar vocabulário e contagens",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -744,6 +3912,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Regressão do vocabulário e distinção de autorização por etapa"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar autorização por etapa",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -772,6 +4028,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Restrições contextuais candidatas por etapa e reconciliação da CI"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar restrições contextuais por etapa",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -801,6 +4145,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Ampliação das restrições contextuais candidatas e testes"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar ampliação das restrições e regressão",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -829,6 +4261,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Explicitação dos oito domínios candidatos e testes de cardinalidade"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar oito domínios e cardinalidades",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -857,6 +4377,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Implementação candidata da comparação histórica de estados"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar comparação histórica e casos negativos",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -884,6 +4492,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Integração da comparação histórica à CI candidata"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar integração da comparação à CI",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -912,6 +4608,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reforço da validação histórica de estados e reconciliação da CI"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar reforço histórico e evidências",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -939,6 +4723,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Separação inicial dos jobs de integridade"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar separação e dependências dos jobs",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -969,6 +4841,94 @@
         "ci_status": "APROVADO",
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reutilização do validador de contratos de objetos na CI 01"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Comprovar reutilização do validador na CI 01",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": "APROVADO",
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -1076,7 +5036,95 @@
           }
         ]
       },
-      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CANDIDATE_PARTIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Integração do metamodelo e planejamento de conclusão"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Validar integração do metamodelo e plano",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": null,
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      }
     },
     {
       "id": "EXEC-000047",
@@ -1195,7 +5243,95 @@
         "remaining": 15
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências."
+      "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências.",
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CONCLUIDO",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Confirmação da CI do metamodelo e dos dois jobs"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Confirmar evidências da CI do metamodelo e dois jobs",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": null,
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      }
     },
     {
       "id": "EXEC-000048",
@@ -1459,6 +5595,94 @@
           "mapping_errors": 0
         },
         "scope": "Reconciliação de evidências de CI concluída; integração funcional de retomada e demais critérios de fechamento não inferidos, encaminhados aos macrolotes 054–060."
+      },
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CONCLUIDO",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconciliação histórica de CI direta das execuções 001–015"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Conferir reconciliação das evidências 001–015 sem inferir fechamento funcional",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": null,
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
       }
     },
     {
@@ -1811,7 +6035,95 @@
         }
       ],
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições."
+      "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições.",
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "CONCLUIDO",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Reconciliação de evidências históricas 016–045"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Conferir reconciliação das evidências 016–045 sem inferir fechamento funcional",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": null,
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      }
     },
     {
       "id": "EXEC-000050",
@@ -2053,6 +6365,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Identidade, contratos, cardinalidades e namespaces",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Consolidar dicionário, contratos e consumidores de estados"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Consolidar dicionário, contratos e consumidores",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2063,6 +6463,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Reabertura, transições e evidência",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Validar reabertura, identidade e transições com evidências"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Validar reabertura, identidade e transições",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2073,6 +6561,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Estados legados e tradução",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Migrar estados para português e validar regressão"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Migrar estados e comprovar regressão",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2083,6 +6659,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Validação individual de contratos e templates",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Validar instâncias e templates dos 507 artefatos"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Validar instâncias e templates dos 507 artefatos",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2093,6 +6757,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Precisão semântica, monetária, exemplos e divergência mobile",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Validar precisão interna, semântica e evidências dos artefatos"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Validar precisão interna, semântica e evidências",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2103,6 +6855,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Relações, referências e pilotos",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Reconciliar 5480 relações documentais e 137 pilotos"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar 5480 relações e universo de 137 pilotos",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2113,6 +6953,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Cobertura normativa e fontes",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Completar mapeamento normativo e 62 vínculos preliminares ausentes",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2123,6 +7051,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Segregação CE/EFX, colisões de nomes, hashes, dependências e links",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Reconciliar nomenclatura, diretórios, versões e dependências"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar nomenclatura, diretórios, hashes, versões e dependências",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2133,6 +7149,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Automação, rastreabilidade e evidências de CI",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Automatizar atualização dos registros, ledger e falhas sem loops"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Automatizar registros e falhas sem loops",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2143,6 +7247,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Segurança, consentimento, cache, concorrência, acessibilidade e testes de navegador",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Consolidar as duas CIs no Núcleo e testar ponta a ponta"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Consolidar duas CIs e validar ponta a ponta",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2153,6 +7345,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Auditoria sequencial e inversa e reconciliação integral das ressalvas",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Auditar sequencialmente e em sentido inverso, reconciliar pendências"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Auditar em ambos os sentidos e reconciliar ressalvas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           },
           {
@@ -2163,6 +7443,94 @@
               "source_activity": "EXEC-000050-A01",
               "scope": "Homologação Excel, gates e governança de mantenedor único",
               "status": "A_RECONCILIAR"
+            },
+            "formal_closure_check": {
+              "status": "PENDENTE_VALIDACAO",
+              "source_status": "PLANEJADO",
+              "criteria": [
+                {
+                  "id": "CHK-01",
+                  "description": "Escopo identificado",
+                  "status": "PARCIAL",
+                  "evidence": [
+                    "Preparar homologação humana dos 137 pilotos e decisão de publicação"
+                  ]
+                },
+                {
+                  "id": "CHK-02",
+                  "description": "Atividades e subatividades reconciliadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-03",
+                  "description": "Entregáveis identificados e versionados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-04",
+                  "description": "Dependências verificadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-05",
+                  "description": "Reutilização de controles avaliada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-06",
+                  "description": "Contratos aplicáveis validados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-07",
+                  "description": "Implementação técnica comprovada",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-08",
+                  "description": "Testes aplicáveis comprovados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-09",
+                  "description": "CI vinculada ao escopo",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-10",
+                  "description": "Ressalvas formalizadas",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-11",
+                  "description": "Registros reconciliados",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-12",
+                  "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Homologar pilotos e decisão de publicação com HOLD explícito",
+                  "status": "PENDENTE",
+                  "evidence": []
+                }
+              ],
+              "historical_ci": null,
+              "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
             }
           }
         ],
@@ -2238,7 +7606,95 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Executar EXEC-000050-A01 e reconciliar quatro sobreposições antes do encerramento.",
-      "reconciliation_commit": "25b0221b3c064941873add4e637dd58377baba1d"
+      "reconciliation_commit": "25b0221b3c064941873add4e637dd58377baba1d",
+      "formal_closure_check": {
+        "status": "PENDENTE_VALIDACAO",
+        "source_status": "PARCIAL",
+        "criteria": [
+          {
+            "id": "CHK-01",
+            "description": "Escopo identificado",
+            "status": "PARCIAL",
+            "evidence": [
+              "Revisão de seis workflows e identificação de pares idênticos"
+            ]
+          },
+          {
+            "id": "CHK-02",
+            "description": "Atividades e subatividades reconciliadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-03",
+            "description": "Entregáveis identificados e versionados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-04",
+            "description": "Dependências verificadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-05",
+            "description": "Reutilização de controles avaliada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-06",
+            "description": "Contratos aplicáveis validados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-07",
+            "description": "Implementação técnica comprovada",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-08",
+            "description": "Testes aplicáveis comprovados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-09",
+            "description": "CI vinculada ao escopo",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-10",
+            "description": "Ressalvas formalizadas",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-11",
+            "description": "Registros reconciliados",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-12",
+            "description": "Revisão e homologação aplicável",
+            "status": "PENDENTE",
+            "evidence": []
+          },
+          {
+            "id": "CHK-13",
+            "description": "Reconciliar ressalvas A01, 140 controles e quatro sobreposições",
+            "status": "PENDENTE",
+            "evidence": []
+          }
+        ],
+        "historical_ci": null,
+        "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa; preservar estado histórico."
+      }
     }
   ]
 }
