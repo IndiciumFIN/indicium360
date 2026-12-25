@@ -141,6 +141,39 @@ def functional_case_inventory():
         result[gate.upper()] = {"counts": dict(counts), "total": len(ids), "sha256": digest_bytes(raw), "path": path}
     return {"source_commit": source, "gates": result, "status": "INVENTORY_ONLY_NOT_CERTIFIED"}
 
+def dependency_diagnostics(ledger, plan):
+    """Adapt candidate graph to active and historical execution identities."""
+    rows = {row["id"]: row for row in ledger["entries"] + plan["items"]}
+    edges = {key: row.get("dependencies", []) for key, row in rows.items()}
+    visiting, done, cycles, unresolved = set(), set(), [], []
+    def visit(key, trail):
+        if key in visiting:
+            cycles.append(trail[trail.index(key):] + [key])
+            return
+        if key in done:
+            return
+        visiting.add(key)
+        for dep in edges[key]:
+            if not isinstance(dep, str) or dep not in rows:
+                unresolved.append([key, dep])
+            else:
+                visit(dep, trail + [key])
+        visiting.remove(key)
+        done.add(key)
+    for key in sorted(rows):
+        visit(key, [])
+    active = []
+    for row in plan["items"]:
+        if row["status"] not in {"PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"}:
+            continue
+        active.append({"id": row["id"], "status": row["status"],
+                       "dependencies": edges[row["id"]],
+                       "dependency_states": [{"id": dep, "status": rows[dep].get("status", "UNKNOWN")}
+                                             for dep in edges[row["id"]] if isinstance(dep, str) and dep in rows],
+                       "disposition": "REVIEW_REQUIRED"})
+    return {"cycles": cycles, "unresolved": unresolved, "active": active,
+            "publication": "DISABLED", "formal_approval": "NOT_INFERRED"}
+
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
@@ -169,6 +202,8 @@ def run_checks():
         results.append({"execution":"EXEC-000094","returncode":0,"functional_inventory":functional_case_inventory()})
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         results.append({"execution":"EXEC-000094","returncode":1,"stderr":str(exc)})
+    dependency = dependency_diagnostics(ledger, plan)
+    results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
