@@ -1,5 +1,5 @@
 {
-  "version": "0.74.0",
+  "version": "0.75.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6357,7 +6357,7 @@
               },
               {
                 "id": "EXEC-000050-A02",
-                "status": "PLANEJADO",
+                "status": "PARCIAL",
                 "activity": "Implantar protocolo de execução detalhada e auditoria entre CI-01 e CI-02, com adoção prospectiva e revisão retrospectiva antes da homologação do mantenedor.",
                 "acceptance": [
                   "Reconciliar contratos, validadores e workflows existentes antes de ampliar",
@@ -6376,7 +6376,50 @@
                   "EXEC-000061",
                   "EXEC-000062"
                 ],
-                "status_note": "Autorização de implantação não equivale a homologação técnica; nenhum gate considerado implementado."
+                "status_note": "Autorização de implantação não equivale a homologação técnica; nenhum gate considerado implementado.",
+                "implementation_checkpoint": {
+                  "validator_commit": "067f243539ff2fb95a8ab50c56c3ade0b44cae73",
+                  "test_commit": "937f6f029d889484698295bd30a8ddc04b3fa3f7",
+                  "tests": 9,
+                  "status": "PARCIAL",
+                  "limitations": [
+                    "CI ainda não confirmada",
+                    "Exceção histórica EXEC-047–049 exige reconciliação",
+                    "Autenticidade de evidências, transições, subatividades e agente auditor não implementados",
+                    "Proteção obrigatória de branch não verificada"
+                  ],
+                  "next": "Confirmar CI e ampliar gate sem duplicar controles."
+                },
+                "completion_review": {
+                  "status": "NAO_CONCLUIDO",
+                  "criteria": [
+                    {
+                      "id": "AT-01",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "AT-02",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "AT-03",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "AT-04",
+                      "status": "PARCIAL"
+                    },
+                    {
+                      "id": "AT-05",
+                      "status": "PENDENTE"
+                    },
+                    {
+                      "id": "AT-06",
+                      "status": "PARCIAL"
+                    }
+                  ],
+                  "closure": "HOLD_CI_E_AUDITORIA"
+                }
               }
             ]
           },
