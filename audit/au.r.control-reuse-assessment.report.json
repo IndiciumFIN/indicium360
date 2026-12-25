@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -994,5 +994,38 @@
       "status": "PENDING_COMPATIBILITY_TESTS"
     }
   ],
-  "validation_scope": "Prior lab CI only; pinned main source reviewed statically, not executed"
+  "validation_scope": "Prior lab CI only; pinned main source reviewed statically, not executed",
+  "control_template_assessment": {
+    "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+    "path": "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+    "object_type": "CONTROL",
+    "groups": 25,
+    "required_payload": [
+      "rule_refs"
+    ],
+    "status": "DRAFT",
+    "decision": "EXTEND_EXISTING_TEMPLATE",
+    "gaps": [
+      "objective",
+      "trigger",
+      "inputs",
+      "outputs",
+      "evidence",
+      "implementation_refs",
+      "test_refs",
+      "duplicate_semantics",
+      "field_rationale"
+    ],
+    "validator": "efx/tools/normalizacao/validate_objects.py",
+    "validator_status": "CANDIDATE_PARTIAL"
+  },
+  "ci_automation": {
+    "workflow": ".github/workflows/pilot-candidate.yml",
+    "commit": "d6825a3d4236a37bbee53240012436e93d41ec35",
+    "manual_dispatch": "IMPLEMENTED_PENDING_CI",
+    "weekly_schedule": "PLANNED_DEFAULT_BRANCH_REQUIRED",
+    "writeback": "PLANNED",
+    "semantic_review": "HUMAN_OR_AGENT_REVIEW_REQUIRED",
+    "approval": "OWNER_ONLY"
+  }
 }
