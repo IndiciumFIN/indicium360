@@ -36,6 +36,9 @@ def validate_transitions(previous, current):
                 continue
             before = STATE_ALIASES.get(before, before)
             after = STATE_ALIASES.get(value, value)
+            if before not in STATE_ALIASES.values() or after not in STATE_ALIASES.values():
+                errors.append("INVALID_TRANSITION_STATE:"+row["path"]+":"+stage)
+                continue
             if before == "CONCLUIDO" and after != before:
                 errors.append("COMPLETION_REGRESSION:"+row["path"]+":"+stage)
     return sorted(errors)
