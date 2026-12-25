@@ -1,5 +1,5 @@
 {
-  "version": "0.26.0",
+  "version": "0.27.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -270,6 +270,15 @@
       "id": "EXEC-000026",
       "activity": "Review six pinned main control artifacts and reconcile overlaps",
       "commit": "ccbfe27564265b1d31c948ba527e166b48b644ca",
+      "status": "CANDIDATE_PARTIAL",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000027",
+      "activity": "Review existing register and governance controls",
+      "commit": "2f09eebeec333db0aae7efa13616f70c63451e1c",
       "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
