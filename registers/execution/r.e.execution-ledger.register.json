@@ -1,5 +1,5 @@
 {
-  "version": "0.109.0",
+  "version": "0.110.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9353,6 +9353,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
@@ -9446,6 +9452,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -9543,6 +9555,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
@@ -9636,6 +9654,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -9733,6 +9757,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
@@ -9826,6 +9856,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -9923,6 +9959,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
@@ -10018,6 +10060,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; não aplicável exige justificativa."
@@ -10111,6 +10159,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -10211,6 +10265,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
@@ -10305,6 +10365,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -10403,6 +10469,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
@@ -10497,6 +10569,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -10595,6 +10673,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
@@ -10691,6 +10775,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Todos os critérios aplicáveis aprovados com evidência; escrita desabilitada até homologação dos controles."
@@ -10777,6 +10867,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -10867,6 +10963,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Evidências verificadas e critérios aplicáveis aprovados; não duplicar controles."
@@ -10953,6 +11055,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -11043,6 +11151,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Evidências verificadas e critérios aplicáveis aprovados; não duplicar controles."
@@ -11131,6 +11245,12 @@
                   "description": "Revisão e homologação aplicável",
                   "status": "PENDENTE",
                   "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+                  "status": "PENDENTE",
+                  "evidence": []
                 }
               ],
               "closure_rule": "Validar evidência real e testes; preservar fontes canônicas."
@@ -11217,6 +11337,12 @@
                 {
                   "id": "CHK-12",
                   "description": "Revisão e homologação aplicável",
+                  "status": "PENDENTE",
+                  "evidence": []
+                },
+                {
+                  "id": "CHK-13",
+                  "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
                   "status": "PENDENTE",
                   "evidence": []
                 }
@@ -11538,6 +11664,33 @@
             },
             "status": "DOCUMENTARY_PENDING_VERIFICATION"
           }
+        },
+        "criteria_regression_repair": {
+          "fixed": [
+            "EXEC-000069",
+            "EXEC-000070",
+            "EXEC-000071",
+            "EXEC-000072",
+            "EXEC-000073",
+            "EXEC-000074",
+            "EXEC-000075",
+            "EXEC-000076",
+            "EXEC-000077",
+            "EXEC-000078",
+            "EXEC-000079",
+            "EXEC-000080",
+            "EXEC-000081",
+            "EXEC-000082",
+            "EXEC-000083",
+            "EXEC-000084",
+            "EXEC-000085",
+            "EXEC-000086",
+            "EXEC-000087",
+            "EXEC-000088",
+            "EXEC-000089"
+          ],
+          "control": "validate_execution_closure",
+          "status": "PENDENTE_CI"
         }
       },
       "control_review": {
