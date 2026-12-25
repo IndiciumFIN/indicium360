@@ -247,6 +247,36 @@ def m12_retirement(mirror, branches, rows, backup):
                           ['guardar o bundle fora do GitHub', 'autorização expressa por branch antes de excluir'])
 
 
+def automation_inventory(root):
+    """Inventory tracked Python controls and workflow definitions without executing them."""
+    import ast
+    root = Path(root)
+    paths = git(root, 'ls-files', '-z')[1].split('\0')
+    rows = []
+    for name in sorted(set(paths)):
+        if not name or not (name.startswith(('tools/', 'validators/', 'tests/', '.github/workflows/'))):
+            continue
+        path = root / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        if path.suffix not in ('.py', '.yml', '.yaml'):
+            continue
+        raw = path.read_bytes()
+        row = {'path': name, 'sha256': hashlib.sha256(raw).hexdigest(),
+               'kind': 'workflow' if name.startswith('.github/workflows/') else 'python'}
+        if path.suffix == '.py':
+            try:
+                tree = ast.parse(raw, filename=name)
+                row['functions'] = sorted(n.name for n in ast.walk(tree)
+                                          if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)))
+                row['syntax'] = 'PASS'
+            except SyntaxError:
+                row['syntax'] = 'FAIL'
+        rows.append(row)
+    return {'controls': rows, 'count': len(rows), 'scope': 'TRACKED_CONTROL_FILES',
+            'functional_coverage_inferred': False}
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
@@ -263,6 +293,7 @@ def execute(m02, output):
     def save(name, document):
         (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
+    save('automation-inventory.json', automation_inventory(ROOT))
     modules = {}
     matrix, modules['M01'] = m01_requirements(ROOT, ledger)
     save('m01-requirements.json', matrix)
