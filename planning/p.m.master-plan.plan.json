@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.124.0",
-    "blob_sha": "8cf9fc4736c179f3af8f469ad6ca3dee8807325f",
-    "commit": "64c7e298285c168581cb70f581b21c57f9150045",
+    "version": "0.135.0",
+    "blob_sha": "46f51327815f7929cbfff99b74aa903bc9886ff5",
+    "commit": "8a8348cbb09b579d8cffea2625ad73f323407da7",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34766,9 +34766,9 @@
       "EXEC-000097"
     ],
     "status_counts": {
-      "PARCIAL": 13,
+      "PARCIAL": 14,
       "MERGED": 13,
-      "PLANEJADO": 25
+      "PLANEJADO": 24
     },
     "declared_remaining": 42,
     "remaining_reconciliation": "EXEC-000073",
