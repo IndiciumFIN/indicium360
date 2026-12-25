@@ -1,5 +1,5 @@
 {
-  "version": "0.97.0",
+  "version": "0.98.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.96.0",
+  "previous_version": "0.97.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19317,12 +19317,13 @@
       "validator_commit": "20b1bc3455fc99aaa1bd960124c7c7c433c77000",
       "test_commit": "2ed5bb32ee507fada67483989d8ea68350956dfd",
       "new_tests": 2,
-      "verification": "PENDING_CI",
+      "verification": "PASS_CANDIDATE",
       "closure": "NAO_CONCLUIDO",
       "limitations": [
         "Diagnostic HOLD only; does not fail candidate CI",
         "Collision resolution and CE/EFX segregation pending"
-      ]
+      ],
+      "verified_run": 51714678137
     }
   }
 }
