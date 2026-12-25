@@ -163,3 +163,31 @@ class ReconciliationRegressionTests(unittest.TestCase):
                 {"op": "replace", "path": pointer, "value": new}]}
             with self.assertRaisesRegex(ValueError, error):
                 validate_register_candidate(raw, proposal)
+
+
+class BranchInventoryTests(unittest.TestCase):
+    def test_full_occurrence_classification(self):
+        from unittest.mock import patch
+        from tools.execution.orchestrator import branch_inventory
+        plan = {"items": [{"id": "EXEC-000069", "implementation_checkpoint":
+                {"branch_census": {"heads": {"main": "a", "other": "b"}}}}]}
+        main = b"100644 blob 111\tcommon\x00100644 blob 222\tchanged\x00"
+        other = b"100644 blob 111\tcommon\x00100644 blob 333\tchanged\x00100644 blob 444\texclusive\x00"
+        with patch("tools.execution.orchestrator.subprocess.check_output", side_effect=[main, other]):
+            result = branch_inventory({}, plan)
+        self.assertEqual(result["counts"], {"main": 2, "other": 3})
+        self.assertEqual(len(result["occurrences"]), 5)
+        self.assertEqual({x["path"]: x["disposition"] for x in result["occurrences"] if x["branch"] == "other"},
+                         {"common": "DUPLICATE_CANDIDATE", "changed": "HOLD_DIVERGENT", "exclusive": "HOLD_EXCLUSIVE"})
+
+    def test_missing_main_never_classifies_exclusive(self):
+        from unittest.mock import patch
+        import subprocess
+        from tools.execution.orchestrator import branch_inventory
+        plan = {"items": [{"id": "EXEC-000069", "implementation_checkpoint":
+                {"branch_census": {"heads": {"main": "a", "other": "b"}}}}]}
+        with patch("tools.execution.orchestrator.subprocess.check_output",
+                   side_effect=[subprocess.CalledProcessError(1, "git"), b"100644 blob 111\tfile\x00"]):
+            result = branch_inventory({}, plan)
+        self.assertEqual(result["status"], "HOLD_MISSING_TREE")
+        self.assertEqual(result["occurrences"][0]["disposition"], "HOLD_MAIN_UNAVAILABLE")
