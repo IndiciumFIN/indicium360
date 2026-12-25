@@ -73,10 +73,12 @@ def consolidate_candidates(mirror, base, staged):
             proposed[p].append((candidate['branch'],actual[p]))
     conflicts = {}
     all_paths = set(original)|set(proposed)
+    # Every proper directory prefix is computed once.
+    prefixes = {p[:i] for p in all_paths for i,b in enumerate(p) if b == 47}
     for p, claims in proposed.items():
         if len({v for _,v in claims}) != 1:
             conflicts[p] = 'DIVERGENT_ORIGINS'
-        elif any(p.startswith(q+b'/') or q.startswith(p+b'/') for q in all_paths if q!=p):
+        elif p in prefixes or any(p[:i] in all_paths for i,b in enumerate(p) if b == 47):
             conflicts[p] = 'PATH_COLLISION'
     accepted = {p:claims[0][1] for p,claims in proposed.items() if p not in conflicts}
     with tempfile.TemporaryDirectory() as tmp:
@@ -84,8 +86,10 @@ def consolidate_candidates(mirror, base, staged):
         def run(*args,data=None):
             return subprocess.check_output(['git','-C',str(mirror),*args],env=env,input=data,timeout=120)
         run('read-tree',base)
-        for p,(mode,oid) in sorted(accepted.items()):
-            run('update-index','-z','--index-info',data=mode.encode()+b' '+oid.encode()+b'\t'+p+b'\0')
+        if accepted:
+            payload = b''.join(mode.encode()+b' '+oid.encode()+bytes([9])+p+bytes([0])
+                               for p,(mode,oid) in sorted(accepted.items()))
+            run('update-index','-z','--index-info',data=payload)
         tree = run('write-tree').decode().strip()
     if entries(tree) != {**original,**accepted}:
         raise ValueError('CONSOLIDATED_TREE_MISMATCH')
