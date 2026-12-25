@@ -1,5 +1,5 @@
 {
-  "version": "0.27.0",
+  "version": "0.28.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -27,7 +27,10 @@
       "scope": "MAIN_BASELINE",
       "path": ".github/workflows/efx-integrity.yml",
       "sha": "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows.",
+      "reviewed_blob_sha": "2eb768611535b95a7ff5d5c947d8e8eb464702b1"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -81,13 +84,19 @@
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/.github/workflows/atividades.yml",
       "sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso.",
+      "reviewed_blob_sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx-audit-catalog/.github/workflows/efx.yml",
       "sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows.",
+      "reviewed_blob_sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -495,19 +504,28 @@
       "scope": "MAIN_BASELINE",
       "path": "efx/.github/workflows/atividades.yml",
       "sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso.",
+      "reviewed_blob_sha": "af0eaea22a7f86b97aeed5764f7dbb5a07211790"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/.github/workflows/efx-register.yml",
       "sha": "cfc416a3c72d536b2fbbd64a7d066250245e0375",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "REUSE",
+      "rationale": "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz.",
+      "reviewed_blob_sha": "cfc416a3c72d536b2fbbd64a7d066250245e0375"
     },
     {
       "scope": "MAIN_BASELINE",
       "path": "efx/.github/workflows/efx.yml",
       "sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
-      "status": "CONTENT_REVIEW_PENDING"
+      "status": "CONTENT_REVIEWED_CANDIDATE",
+      "decision": "CONSOLIDATE_CANDIDATE",
+      "rationale": "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows.",
+      "reviewed_blob_sha": "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9"
     },
     {
       "scope": "MAIN_BASELINE",
@@ -1042,11 +1060,11 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "EXEC-000050: revisar 118 controles restantes e quatro sobreposições.",
+    "next_action": "Continuar EXEC-000050: revisar 112 candidatos e testar quatro sobreposições existentes; reconciliar pares idênticos sem excluir arquivos.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000048",
-      "run_id": 51704040274,
+      "execution_id": "EXEC-000049",
+      "run_id": 51704198761,
       "conclusion": "success"
     },
     "dictionary_discovery": {
@@ -1230,7 +1248,52 @@
         {
           "id": "EXEC-000050",
           "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
-          "status": "PLANEJADO"
+          "status": "PARCIAL",
+          "evidence": {
+            "reviewed_this_execution": 6,
+            "reviewed_total": 28,
+            "pending": 112,
+            "identical_workflow_pairs": 2,
+            "existing_overlap_resolved": 0,
+            "reviews": [
+              [
+                ".github/workflows/efx-integrity.yml",
+                "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+                "REUSE",
+                "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+              ],
+              [
+                "efx/.github/workflows/efx-register.yml",
+                "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+                "REUSE",
+                "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+              ],
+              [
+                "efx-audit-catalog/.github/workflows/atividades.yml",
+                "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+                "CONSOLIDATE_CANDIDATE",
+                "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+              ],
+              [
+                "efx-audit-catalog/.github/workflows/efx.yml",
+                "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+                "CONSOLIDATE_CANDIDATE",
+                "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+              ],
+              [
+                "efx/.github/workflows/atividades.yml",
+                "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+                "CONSOLIDATE_CANDIDATE",
+                "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+              ],
+              [
+                "efx/.github/workflows/efx.yml",
+                "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+                "CONSOLIDATE_CANDIDATE",
+                "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+              ]
+            ]
+          }
         },
         {
           "id": "EXEC-000051",
@@ -1634,6 +1697,51 @@
         "source": "Evidência de CI anterior registrada no ledger",
         "closure": "NAO_INFERIDA"
       }
-    ]
+    ],
+    "control_review": {
+      "reviewed_this_execution": 6,
+      "reviewed_total": 28,
+      "pending": 112,
+      "identical_workflow_pairs": 2,
+      "existing_overlap_resolved": 0,
+      "reviews": [
+        [
+          ".github/workflows/efx-integrity.yml",
+          "2eb768611535b95a7ff5d5c947d8e8eb464702b1",
+          "REUSE",
+          "Workflow raiz ativo na main: kernel, testes, manifesto, atividades, funcional, restauração, acessibilidade e Windows."
+        ],
+        [
+          "efx/.github/workflows/efx-register.yml",
+          "cfc416a3c72d536b2fbbd64a7d066250245e0375",
+          "REUSE",
+          "Orquestra kernel e testes; workflow aninhado não é acionado diretamente no repositório raiz."
+        ],
+        [
+          "efx-audit-catalog/.github/workflows/atividades.yml",
+          "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+          "CONSOLIDATE_CANDIDATE",
+          "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+        ],
+        [
+          "efx-audit-catalog/.github/workflows/efx.yml",
+          "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+          "CONSOLIDATE_CANDIDATE",
+          "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+        ],
+        [
+          "efx/.github/workflows/atividades.yml",
+          "af0eaea22a7f86b97aeed5764f7dbb5a07211790",
+          "CONSOLIDATE_CANDIDATE",
+          "Conteúdo idêntico entre os dois diretórios; valida matriz, testes, escopo PR e progresso."
+        ],
+        [
+          "efx/.github/workflows/efx.yml",
+          "909b7faf32fc9351ecbec9490ebcc1a9a01d2bd9",
+          "CONSOLIDATE_CANDIDATE",
+          "Conteúdo idêntico entre diretórios; manifesto, dependências, testes funcionais, restauração, acessibilidade e Windows."
+        ]
+      ]
+    }
   }
 }
