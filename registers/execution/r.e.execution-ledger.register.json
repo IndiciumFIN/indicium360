@@ -1,5 +1,5 @@
 {
-  "version": "0.144.0",
+  "version": "0.145.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -7510,6 +7510,90 @@
                     "path": "governance/naming/g.n.pilot-pending.report.json",
                     "commit": "9b3e3412c8b16e23b70c1b067c8bbfe64893b7e9",
                     "blob": "2b98aab4474fbc3bb3bd7694cade22f1d4098f09",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000024",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "62ad68d3ded02017ef0822cb53bd497660f96623",
+                    "blob": "2b59a42cf8818d3239f789758828b48308c9198d",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000025",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "30a63a38522fe8e0104411eb3a8ee53e047af87a",
+                    "blob": "1db8894e1f45f0436587b216dba793efe994b6fc",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000026",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "ccbfe27564265b1d31c948ba527e166b48b644ca",
+                    "blob": "39b3a5662d198d34ed01603318b4d2e1adad7ba5",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000027",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "2f09eebeec333db0aae7efa13616f70c63451e1c",
+                    "blob": "d18f1a0a8ec96ba321afad2cba6d02183d44e80f",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000028",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "9a1dfe499a5281709912894e5adfea932b734b83",
+                    "blob": "995719b76984f2a4d7b9e816f88b6588db732186",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000029",
+                    "path": "audit/au.r.control-reuse-assessment.report.json",
+                    "commit": "1068293c91af147e3d8d0714350e56f4f4143d9f",
+                    "blob": "7bd742fba9773ec46c60178b20682f978096eb2d",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000030",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "acfed8da540feeb2994e64f1ad4fb9280bc13cb7",
+                    "blob": "7c5a5603330785e2b14336a8910f1bb3557c4d68",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000031",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "1b1ae7165ed8f9065b27e72e392c6b1db1773116",
+                    "blob": "305406537f7429122b462c4689305cf8cba12cb6",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000032",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "a5ff8ed52f5f15a2227197847ab2ec9d89dad898",
+                    "blob": "2764d519ecaa4b4b2bb93b3cc05972adcf36ecb4",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000033",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "74904a30b777c56abdc79a4d910e5460bb2dec07",
+                    "blob": "878a1215ca653efd45e4ba5398211e9140e91726",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000034",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "b300872e9a90f850dc361a320a4b5149123a64f1",
+                    "blob": "4a212876b624439258acff6b48619fdde76353b1",
+                    "status": "RECOVERED"
+                  },
+                  {
+                    "id": "EXEC-000035",
+                    "path": "registers/work-status/r.w.artifact-work-status.register.json",
+                    "commit": "998f1b84bfbbecf28bbf48873cec190adf57928f",
+                    "blob": "519ea9d1a6e9f055a2a9601adf2fff99b73a0361",
                     "status": "RECOVERED"
                   }
                 ],
