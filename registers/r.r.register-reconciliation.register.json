@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.120.0",
-    "ledger_commit": "98c41e500385f1c870345f2ebc8fdde16e141dfa",
+    "ledger_version": "0.121.0",
+    "ledger_commit": "8399b4fc508c44321c9f927fbd9370a105f5f451",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -484,6 +484,7 @@
     "qualification_mapping_ref": "qualification_mapping",
     "qualification_groups": 11,
     "mapped_open": 38,
-    "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803"
+    "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803",
+    "patch_validation_commit": "a64f17eb3e616b359df986927c51a4000b265a3d"
   }
 }
