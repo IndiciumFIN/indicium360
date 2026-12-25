@@ -19,10 +19,10 @@ def validate(inventory, status, pilots):
         p = registry.get(x["pilot_ref"])
         if not p or p["type"] != x["semantic_candidate"]: errors.append("PILOT_MISMATCH:"+x["path"])
         if set(x["stages"]) != set(status["stages"]): errors.append("STAGE_MISMATCH:"+x["path"])
-        if x["stages"].get("human_approval") == "DONE": errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
+        if x["stages"].get("human_approval") in {"DONE", "CONCLUIDO"}: errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
     for key, p in registry.items():
         if counts[key] != p["source_count"]: errors.append("COUNT_MISMATCH:"+key)
-        if p["approval"] != "PENDING": errors.append("APPROVAL_NOT_SUPPORTED:"+key)
+        if p["approval"] not in {"PENDING", "PENDENTE"}: errors.append("APPROVAL_NOT_SUPPORTED:"+key)
     return sorted(errors)
 
 def main():
