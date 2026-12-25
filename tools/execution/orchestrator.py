@@ -348,11 +348,25 @@ def run_checks():
         results.append({"execution": eid, "returncode": 0,
                         "diagnostic_only": True, "publication_readiness": publication})
     covered = {r["execution"] for r in results}
+    # A passing diagnostic is not evidence of completed automation.
+    missing = sorted(open_ids - covered)
+    failed = sorted({r["execution"] for r in results if r["returncode"]})
+    completion = {"open_count": len(open_ids),
+                  "diagnostic_coverage_count": len(open_ids & covered),
+                  "missing_handlers": missing,
+                  "failed_checks": failed,
+                  "unresolved_counter_delta": reconciliation["remaining_delta"],
+                  "publication": publication["disposition"],
+                  "status": "NOT_COMPLETE",
+                  "formal_closure": False}
+    results.append({"execution": "EXEC-000075", "returncode": 0,
+                    "diagnostic_only": True, "completion_gate": completion})
+    covered.add("EXEC-000075")
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
             "results": results, "open_without_diagnostic_handler": sorted(
                 k for k,v in states.items() if v in {"PARCIAL","PLANEJADO","PENDENTE","EM_EXECUCAO"} and k not in covered),
-            "formal_approval": "NOT_INFERRED", "publication": "DISABLED"}
+            "formal_approval": "NOT_INFERRED", "publication": "DISABLED", "completion_gate": completion}
 
 def main():
     report = run_checks()
