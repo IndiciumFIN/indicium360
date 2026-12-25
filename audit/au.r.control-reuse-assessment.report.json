@@ -1,5 +1,5 @@
 {
-  "version": "0.23.0",
+  "version": "0.24.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1042,12 +1042,18 @@
     "validator_ref": "validators/validate_registers.py",
     "validator_blob_sha": "20c2bc066faad2d17cbc2e2ad86f1c2faf6d6f37",
     "finding": "Comparações diretas com DONE e PENDING exigem migração coordenada e testes de regressão.",
-    "next_action": "Confirmar CI e integrar validação de instâncias e metamodelo com evidências de escopo.",
+    "next_action": "EXEC-000048: reconciliar histórico EXEC-000001 a EXEC-000015 com evidências.",
     "approval": "PENDING",
     "prior_ci": {
-      "execution_id": "EXEC-000045",
-      "run_id": 51703306206,
-      "conclusion": "success"
+      "execution_id": "EXEC-000046",
+      "run_id": 51703508968,
+      "conclusion": "success",
+      "jobs": [
+        159830303326,
+        159830386179
+      ],
+      "metamodel_step": 5,
+      "scope": "Contratos de primeiro nível da origem fixada"
     },
     "dictionary_discovery": {
       "scope": "MAIN-INVENTORY.json (inventário de origem, não árvore atual da branch)",
@@ -1177,7 +1183,18 @@
         {
           "id": "EXEC-000047",
           "activity": "Confirmar CI do metamodelo e reconciliar falhas",
-          "status": "PLANEJADO"
+          "status": "CONCLUIDO",
+          "evidence": {
+            "execution_id": "EXEC-000046",
+            "run_id": 51703508968,
+            "conclusion": "success",
+            "jobs": [
+              159830303326,
+              159830386179
+            ],
+            "metamodel_step": 5,
+            "scope": "Contratos de primeiro nível da origem fixada"
+          }
         },
         {
           "id": "EXEC-000048",
@@ -1254,7 +1271,8 @@
           "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
           "status": "PLANEJADO"
         }
-      ]
+      ],
+      "remaining": 15
     }
   }
 }
