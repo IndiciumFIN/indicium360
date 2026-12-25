@@ -1,5 +1,5 @@
 {
-  "version": "0.68.0",
+  "version": "0.69.0",
   "status": "CANDIDATE_DISCOVERY",
   "approval": "PENDING",
   "source_refs": {
@@ -1785,6 +1785,21 @@
         "Implement inherited criteria gate",
         "Reconcile source subactivities and evidence",
         "Authenticate auditor"
+      ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "decision": "EXTEND",
+      "prior_ci": 51713684702,
+      "prior_ci_result": "success",
+      "validator_commit": "2f9dcfb0a9f2bd73fb1f233a4170d8e8844c37d6",
+      "test_commit": "0e57cb15cf5705ef32c484d2e93bdf42cba8b52e",
+      "new_tests": 1,
+      "verification": "PENDING_CI",
+      "closure": "NAO_CONCLUIDO",
+      "limitations": [
+        "Inherited subactivities and audit provenance remain pending",
+        "Diagnostic gate retains fail-closed behavior"
       ]
     }
   ],
