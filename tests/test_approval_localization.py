@@ -24,3 +24,15 @@ class ApprovalLocalizationTests(unittest.TestCase):
         for approval in ("APPROVED","HOMOLOGADO","CONCLUIDO"):
             with self.subTest(approval=approval):
                 self.assertIn("APPROVAL_NOT_SUPPORTED:p",self.check("PENDENTE",approval))
+
+    def test_invalid_stage_vocabulary(self):
+        for value in ("UNKNOWN", "", None, 42):
+            with self.subTest(value=value):
+                self.assertIn("INVALID_STAGE_STATE:a:human_approval", self.check(value,"PENDENTE"))
+
+    def test_known_but_unauthorized_stage(self):
+        for value in ("CANDIDATO","PARCIAL"):
+            with self.subTest(value=value):
+                errors = self.check(value,"PENDENTE")
+                self.assertNotIn("INVALID_STAGE_STATE:a:human_approval",errors)
+                self.assertIn("APPROVAL_NOT_SUPPORTED:a",errors)
