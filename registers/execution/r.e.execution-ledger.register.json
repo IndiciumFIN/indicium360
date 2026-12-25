@@ -1,5 +1,5 @@
 {
-  "version": "0.39.0",
+  "version": "0.40.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -509,6 +509,27 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Confirmar CI e reconciliar três etapas restantes e contratos de transição."
+    },
+    {
+      "id": "EXEC-000040",
+      "activity": "Explicitação dos oito domínios candidatos e testes de cardinalidade",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "101b647a1ddbb6b887967e5fd9e5b586bdfb0b23",
+      "assessment_commit": "51edb2d9b8814b58bac3fbc3446fecbe6a616baa",
+      "prior_ci": {
+        "execution_id": "EXEC-000039",
+        "run_id": 51702380409,
+        "conclusion": "success"
+      },
+      "contextual_domain": {
+        "decision": "EXTEND",
+        "validator_commit": "f2cb49759b8e45bb57ffabbbe83e8a973ee87dc3",
+        "test_commit": "ab4b52735af6ebc8753d74e3897cf32343b7d971",
+        "scope": "Oito domínios candidatos explícitos; sete restritos; mapeamento normativo mantém todos os estados reconhecidos. Transições ainda não implementadas.",
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar CI e implementar comparação de transições com versão anterior, sem inferir homologação."
     }
   ]
 }
