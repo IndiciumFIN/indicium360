@@ -1,5 +1,5 @@
 {
-  "version": "0.92.0",
+  "version": "0.93.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -6920,13 +6920,24 @@
             "completion_review": {
               "status": "NAO_CONCLUIDO",
               "completed": [
-                "Inventory existing contracts and metamodel"
+                "Locate source",
+                "Inspect pinned content and blob",
+                "Record findings"
               ],
               "pending": [
-                "Compare contract semantics, dictionary coverage and existing validators against pinned source",
-                "Path discovery only; no semantic approval",
+                "Validate semantic coverage and reuse existing contract",
                 "Formal audit and closure"
               ]
+            },
+            "source_inspection_checkpoint": {
+              "execution_id": "EXEC-000051",
+              "status": "PARCIAL",
+              "source": "efx/gestao/normalizacao/register/object-contracts.v0.1.0.json",
+              "blob": "0e78b87a748446b099a16ec9c18a465c43364acd",
+              "result": "DRAFT; NOT_ASSESSED; nine normative candidates",
+              "next": "Validate semantic coverage and reuse existing contract",
+              "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+              "ci_run": 51712738528
             }
           },
           {
@@ -7665,13 +7676,24 @@
             "completion_review": {
               "status": "NAO_CONCLUIDO",
               "completed": [
-                "Inventory existing source and evidence registers"
+                "Locate source",
+                "Inspect pinned content and blob",
+                "Record findings"
               ],
               "pending": [
-                "Reconcile official source URLs, licensing, applicability and duplicate source records",
-                "No external source or licensing verification yet",
+                "Verify licensing, applicability and source persistence",
                 "Formal audit and closure"
               ]
+            },
+            "source_inspection_checkpoint": {
+              "execution_id": "EXEC-000057",
+              "status": "PARCIAL",
+              "source": "efx/gestao/registros/fontes.json",
+              "blob": "ad466b821867b9e47bc53f119bf4fa521caf3ed8",
+              "result": "Microsoft official documentation references; volatile locators not snapshots",
+              "next": "Verify licensing, applicability and source persistence",
+              "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+              "ci_run": 51712738528
             }
           },
           {
@@ -7806,13 +7828,30 @@
             "completion_review": {
               "status": "NAO_CONCLUIDO",
               "completed": [
-                "Audit case-insensitive path identity"
+                "Locate source",
+                "Inspect pinned content and blob",
+                "Record findings"
               ],
               "pending": [
-                "Compare source blobs and references; resolve collision without data loss",
-                "No file renamed or deleted",
+                "Trace dependencies and ownership before rename or deletion",
                 "Formal audit and closure"
               ]
+            },
+            "source_inspection_checkpoint": {
+              "execution_id": "EXEC-000058",
+              "status": "PARCIAL",
+              "source": [
+                "teste/Index.html",
+                "teste/index.html"
+              ],
+              "blobs": [
+                "cfd273a7de4783f73d6cdc39c31ca35b87e38eb6",
+                "408ea08550a3ef697a1020aa08a905d65f0ac675"
+              ],
+              "result": "Distinct contents; both nursing domain; possible CE/EFX boundary issue",
+              "next": "Trace dependencies and ownership before rename or deletion",
+              "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+              "ci_run": 51712738528
             }
           },
           {
