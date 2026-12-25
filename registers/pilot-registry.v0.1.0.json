@@ -1,0 +1,757 @@
+{
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+  "pilots": [
+    {
+      "id": "PIL-ACTIVITY_REGISTER",
+      "type": "ACTIVITY_REGISTER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-CHECKSUM_MANIFEST",
+      "type": "CHECKSUM_MANIFEST",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-CODEOWNERS",
+      "type": "CODEOWNERS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-CSS",
+      "type": "CSS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 27,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-DELIVERY_REGISTER",
+      "type": "DELIVERY_REGISTER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-FONT_TTF",
+      "type": "FONT_TTF",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 8,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-FONT_WOFF2",
+      "type": "FONT_WOFF2",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 13,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-GITHUB_WORKFLOW",
+      "type": "GITHUB_WORKFLOW",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 6,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-GIT_ATTRIBUTES",
+      "type": "GIT_ATTRIBUTES",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-GIT_IGNORE",
+      "type": "GIT_IGNORE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-HISTORICAL_RECORD",
+      "type": "HISTORICAL_RECORD",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 12,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-HTML",
+      "type": "HTML",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 81,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-IMAGE_JPEG",
+      "type": "IMAGE_JPEG",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 23,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-IMAGE_PNG",
+      "type": "IMAGE_PNG",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 8,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-IMAGE_WEBP",
+      "type": "IMAGE_WEBP",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 8,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-ISSUE_TEMPLATE",
+      "type": "ISSUE_TEMPLATE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-JAVASCRIPT",
+      "type": "JAVASCRIPT",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 48,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-JAVASCRIPT_COMMONJS",
+      "type": "JAVASCRIPT_COMMONJS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 8,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-JSON_OTHER",
+      "type": "JSON_OTHER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 6,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-JSON_SCHEMA",
+      "type": "JSON_SCHEMA",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-JSX",
+      "type": "JSX",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 14,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-MARKDOWN",
+      "type": "MARKDOWN",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 23,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-MATERIAL_MTL",
+      "type": "MATERIAL_MTL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-MESH_OBJ",
+      "type": "MESH_OBJ",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PRODUCT_DATA",
+      "type": "PRODUCT_DATA",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 18,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PYTHON",
+      "type": "PYTHON",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 21,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PYTHON_TEST",
+      "type": "PYTHON_TEST",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 28,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PYTHON_TOOL",
+      "type": "PYTHON_TOOL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 35,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REACT_SOURCE_EXTENSIONLESS",
+      "type": "REACT_SOURCE_EXTENSIONLESS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_ARCHITECTURE",
+      "type": "REGISTER_ARCHITECTURE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_AUDIT_REMEDIATION",
+      "type": "REGISTER_AUDIT_REMEDIATION",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 3,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_AUTHORIZATION",
+      "type": "REGISTER_AUTHORIZATION",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_BASELINE",
+      "type": "REGISTER_BASELINE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 11,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_COMMITS",
+      "type": "REGISTER_COMMITS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 31,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_ENSAIOS",
+      "type": "REGISTER_ENSAIOS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_EXECUCAO_TECNICA",
+      "type": "REGISTER_EXECUCAO_TECNICA",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_FONTES",
+      "type": "REGISTER_FONTES",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_G2_CASOS",
+      "type": "REGISTER_G2_CASOS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_G2_FONTES",
+      "type": "REGISTER_G2_FONTES",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_G3_CASOS",
+      "type": "REGISTER_G3_CASOS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_G4_CASOS",
+      "type": "REGISTER_G4_CASOS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_GATES",
+      "type": "REGISTER_GATES",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_GIT_GOVERNANCE",
+      "type": "REGISTER_GIT_GOVERNANCE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 4,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_INCIDENTS_AUDITS",
+      "type": "REGISTER_INCIDENTS_AUDITS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_MASTER",
+      "type": "REGISTER_MASTER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_MATRIZ_G1",
+      "type": "REGISTER_MATRIZ_G1",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_METAMODEL",
+      "type": "REGISTER_METAMODEL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_OBJECT_CONTRACTS",
+      "type": "REGISTER_OBJECT_CONTRACTS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_PLANNING",
+      "type": "REGISTER_PLANNING",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 3,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_POSITION",
+      "type": "REGISTER_POSITION",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 3,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_RASTREABILIDADE",
+      "type": "REGISTER_RASTREABILIDADE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_REPOSITORY_INVENTORY",
+      "type": "REGISTER_REPOSITORY_INVENTORY",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_RISCOS",
+      "type": "REGISTER_RISCOS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-REGISTER_WORK_STATUS",
+      "type": "REGISTER_WORK_STATUS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-TEST_FIXTURE",
+      "type": "TEST_FIXTURE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 2,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-TEXT",
+      "type": "TEXT",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 9,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-XML",
+      "type": "XML",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 1,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-ZIP",
+      "type": "ZIP",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 4,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-NPM_PACKAGE",
+      "type": "NPM_PACKAGE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-NPM_LOCK",
+      "type": "NPM_LOCK",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PYTHON_PACKAGE",
+      "type": "PYTHON_PACKAGE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-PYTHON_REQUIREMENTS",
+      "type": "PYTHON_REQUIREMENTS",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-SERVICE_ORDER",
+      "type": "SERVICE_ORDER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-NORMATIVE_ATOMIC_REQUIREMENT",
+      "type": "NORMATIVE_ATOMIC_REQUIREMENT",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-INTERNAL_REPORT",
+      "type": "INTERNAL_REPORT",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-CONTROLLED_DOCUMENT",
+      "type": "CONTROLLED_DOCUMENT",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-POLICY",
+      "type": "POLICY",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-RULE",
+      "type": "RULE",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-CONTROL",
+      "type": "CONTROL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-DICTIONARY",
+      "type": "DICTIONARY",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-META_METAMODEL",
+      "type": "META_METAMODEL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-APPROVAL",
+      "type": "APPROVAL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-ROOT_OF_TRUST",
+      "type": "ROOT_OF_TRUST",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-KERNEL",
+      "type": "KERNEL",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-WORK_STATUS_REGISTER",
+      "type": "WORK_STATUS_REGISTER",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    }
+  ]
+}
