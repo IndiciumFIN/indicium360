@@ -156,3 +156,10 @@ class ExecutionClosureTests(unittest.TestCase):
                 d=fixture()
                 d["entries"][n-1]["status"]="CONCLUIDO"
                 self.assertIn(f"PREMATURE_EXECUTION_CLOSURE:EXEC-{n:06d}",validate_execution_closure(d))
+
+    def test_active_plan_status_reconciliation(self):
+        d=fixture()
+        d["entries"][-1]["completion_plan"]={"items":[{"id":"EXEC-000047","status":"CONCLUIDO"}]}
+        self.assertIn("ACTIVE_PLAN_STATUS_MISMATCH:EXEC-000047",validate_execution_closure(d))
+        d["entries"][-1]["completion_plan"]["items"][0]["status"]="PLANEJADO"
+        self.assertEqual(validate_execution_closure(d),[])
