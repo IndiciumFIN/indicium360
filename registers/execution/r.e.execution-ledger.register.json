@@ -1,5 +1,5 @@
 {
-  "version": "0.66.0",
+  "version": "0.67.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -1820,7 +1820,7 @@
       "commit": "708dc4277e03e28aa585f14773063d4faed9de8a",
       "assessment_commit": "c8c6e1530fae24ea98d4bed6b9970ea77b31d141",
       "prior_ci": {
-        "run_id": 51707124081,
+        "run_id": 51707290101,
         "status": "completed",
         "conclusion": "success"
       },
@@ -1888,33 +1888,33 @@
             "status": "PARCIAL",
             "evidence": {
               "reviewed_this_execution": 4,
-              "reviewed_total": 112,
-              "pending": 28,
+              "reviewed_total": 116,
+              "pending": 24,
               "existing_overlap_resolved": 0,
               "reviews": [
                 [
-                  "efx-audit-catalog/platform/app.js",
-                  "7d913dbed7f495751fc43e56420aaa5917087cc7",
-                  "EXTEND",
-                  "DOM textContent, links noopener, filtros e status; quatro perfis de teclado reduzidos a dois idiomas, validar distinção e URLs."
-                ],
-                [
-                  "efx-audit-catalog/platform/bench.html",
-                  "c799a059563b1dedf2c64c01c85ee71942248117",
+                  "efx-audit-catalog/products/learning/lessons.json",
+                  "e5b71e232fe565492011b5cb46e5b16a4b806d86",
                   "REUSE",
-                  "CSP por hash, campos de evidência, status acessível, sessão local e segregação de gates; verificar build e acessibilidade."
+                  "Quatro exercícios sintéticos com respostas 150, 1, 2 e 60 coerentes com os dados; fontes declaradas, sem execução Excel."
                 ],
                 [
-                  "efx-audit-catalog/platform/bench.js",
-                  "40a8f0996bb11a9991825c41271235fde2b86901",
+                  "efx-audit-catalog/products/python/finance_python_command.schema.json",
+                  "a8627df8dca6ccfb99e150ec863e57474527b035",
                   "EXTEND",
-                  "SHA256 local, importação atômica, unicidade, limites; cardinalidade 346 fixa e restauração assíncrona sem trava durante leitura; reconciliar contrato e concorrência."
+                  "JSON Schema 2020-12, 12 campos obrigatórios, restrição de propriedades, governança e assurance; substituir example.org por identidade canônica e reconciliar estados."
                 ],
                 [
-                  "efx-audit-catalog/platform/page.html",
-                  "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+                  "efx-audit-catalog/products/python/finance_python_core_catalog.v1.0.0.json",
+                  "c24fba08c4c1d0269090d1fb2527a44ababc5370",
                   "REUSE",
-                  "CSP, skip link, foco visível, layout responsivo, status e aviso de homologação pendente; validar em runtime."
+                  "38 itens, oito extensões propostas, manifesto DRAFT, origem e aplicabilidade editorial separadas; revisão agregada e amostral, sem validar cada item."
+                ],
+                [
+                  "efx-audit-catalog/products/python/finance_python_core_guide.v1.0.0.md",
+                  "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+                  "EXTEND",
+                  "Revisão amostral do guia: tarefa financeira, origem, validação e ponte Excel; verificar geração a partir do catálogo e precisão monetária antes de publicar."
                 ]
               ],
               "microlotes": [
@@ -1940,8 +1940,8 @@
                 },
                 {
                   "id": "ML-050-05",
-                  "status": "PENDENTE",
-                  "reviewed": 0
+                  "status": "PARCIAL",
+                  "reviewed": 4
                 },
                 {
                   "id": "ML-050-06",
@@ -1964,7 +1964,7 @@
                   "reviewed": 1
                 }
               ],
-              "scope": "Revisão estática integral dos quatro arquivos; sem testes de navegador ou Excel."
+              "scope": "Revisão estática, agregada e amostral do catálogo e guia; sem homologação funcional."
             }
           },
           {
@@ -2032,33 +2032,33 @@
       },
       "control_review": {
         "reviewed_this_execution": 4,
-        "reviewed_total": 112,
-        "pending": 28,
+        "reviewed_total": 116,
+        "pending": 24,
         "existing_overlap_resolved": 0,
         "reviews": [
           [
-            "efx-audit-catalog/platform/app.js",
-            "7d913dbed7f495751fc43e56420aaa5917087cc7",
-            "EXTEND",
-            "DOM textContent, links noopener, filtros e status; quatro perfis de teclado reduzidos a dois idiomas, validar distinção e URLs."
-          ],
-          [
-            "efx-audit-catalog/platform/bench.html",
-            "c799a059563b1dedf2c64c01c85ee71942248117",
+            "efx-audit-catalog/products/learning/lessons.json",
+            "e5b71e232fe565492011b5cb46e5b16a4b806d86",
             "REUSE",
-            "CSP por hash, campos de evidência, status acessível, sessão local e segregação de gates; verificar build e acessibilidade."
+            "Quatro exercícios sintéticos com respostas 150, 1, 2 e 60 coerentes com os dados; fontes declaradas, sem execução Excel."
           ],
           [
-            "efx-audit-catalog/platform/bench.js",
-            "40a8f0996bb11a9991825c41271235fde2b86901",
+            "efx-audit-catalog/products/python/finance_python_command.schema.json",
+            "a8627df8dca6ccfb99e150ec863e57474527b035",
             "EXTEND",
-            "SHA256 local, importação atômica, unicidade, limites; cardinalidade 346 fixa e restauração assíncrona sem trava durante leitura; reconciliar contrato e concorrência."
+            "JSON Schema 2020-12, 12 campos obrigatórios, restrição de propriedades, governança e assurance; substituir example.org por identidade canônica e reconciliar estados."
           ],
           [
-            "efx-audit-catalog/platform/page.html",
-            "44d92ad75642fc9ff4b6df2c064fb3ba86373e9e",
+            "efx-audit-catalog/products/python/finance_python_core_catalog.v1.0.0.json",
+            "c24fba08c4c1d0269090d1fb2527a44ababc5370",
             "REUSE",
-            "CSP, skip link, foco visível, layout responsivo, status e aviso de homologação pendente; validar em runtime."
+            "38 itens, oito extensões propostas, manifesto DRAFT, origem e aplicabilidade editorial separadas; revisão agregada e amostral, sem validar cada item."
+          ],
+          [
+            "efx-audit-catalog/products/python/finance_python_core_guide.v1.0.0.md",
+            "53d1b1b8242ebdf5c4346e407737b9cbf44c5cd1",
+            "EXTEND",
+            "Revisão amostral do guia: tarefa financeira, origem, validação e ponte Excel; verificar geração a partir do catálogo e precisão monetária antes de publicar."
           ]
         ],
         "microlotes": [
@@ -2084,8 +2084,8 @@
           },
           {
             "id": "ML-050-05",
-            "status": "PENDENTE",
-            "reviewed": 0
+            "status": "PARCIAL",
+            "reviewed": 4
           },
           {
             "id": "ML-050-06",
@@ -2108,11 +2108,11 @@
             "reviewed": 1
           }
         ],
-        "scope": "Revisão estática integral dos quatro arquivos; sem testes de navegador ou Excel."
+        "scope": "Revisão estática, agregada e amostral do catálogo e guia; sem homologação funcional."
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
-      "next_action": "Continuar ML-050-05: 28 candidatos e quatro sobreposições.",
-      "reconciliation_commit": "d9c2b3e3d436886c982d3a3bf6eeff0926ea8c92"
+      "next_action": "Continuar ML-050-05: oito artefatos de atalhos; 24 candidatos e quatro sobreposições.",
+      "reconciliation_commit": "cd3beecdcfee89cc182394eaf671c31ad16abc2f"
     }
   ]
 }
