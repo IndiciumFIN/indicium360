@@ -1,5 +1,5 @@
 {
-  "version": "0.124.0",
+  "version": "0.125.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -12312,7 +12312,33 @@
             "EXEC-000082",
             "EXEC-000083"
           ],
-          "write_enabled": false
+          "write_enabled": false,
+          "operational_authorization": {
+            "status": "AUTHORIZED_BY_MAINTAINER_CHAT",
+            "scope": "test/efx-pilots",
+            "routine": [
+              "deterministic corrections",
+              "tests",
+              "reconciliation",
+              "evidence",
+              "register updates",
+              "technical commits"
+            ],
+            "sensitive": [
+              "destructive changes",
+              "trust policy",
+              "permissions",
+              "secrets",
+              "closure criteria",
+              "main publication",
+              "final homologation"
+            ],
+            "sensitive_disposition": "HOLD_AUTORIZACAO",
+            "approval_channel": "maintainer conversation",
+            "continue_unblocked": true,
+            "publication_gate_preserved": true,
+            "source": "Maintainer conversation 2026-12-25; explicit routine authorization and sensitive approval requirement"
+          }
         },
         "ci_regression_observation": {
           "run_id": 51716919127,
