@@ -1,5 +1,5 @@
 {
-  "version": "0.88.0",
+  "version": "0.89.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.87.0",
+  "previous_version": "0.88.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -19089,6 +19089,27 @@
       },
       "limitations": "Extension grouping is preliminary, not semantic classification or contract validation",
       "next": "Map existing validators to artifact families and validate pinned source samples"
+    },
+    "parallel_pilot_reconciliation": {
+      "status": "PARCIAL",
+      "execution_id": "EXEC-000056",
+      "source_registry": "registers/pilot-registry.v0.1.0.json",
+      "artifacts": 507,
+      "pilots": 75,
+      "linked_pilots": 58,
+      "unused_pilots": 17,
+      "unresolved_refs": 0,
+      "count_mismatches": 0,
+      "contract_refs": 0,
+      "validator_refs": 0,
+      "test_refs": 0,
+      "planned_pilots": 137,
+      "limitations": [
+        "Registry version v0.1.0 only; reconcile current registry and planned universe",
+        "No validation of 5480 document relationships",
+        "Missing references do not prove missing controls"
+      ],
+      "next": "Locate current pilot registry and reconcile contracts, validators, tests and planned relationships"
     }
   }
 }
