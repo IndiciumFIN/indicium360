@@ -580,6 +580,27 @@ def run_checks():
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         for eid in ("EXEC-000071","EXEC-000072","EXEC-000092"):
             results.append({"execution":eid,"returncode":1,"stderr":str(exc)})
+    # Reuse canonical fingerprint implementation for a pinned tracked-file census.
+    try:
+        from validators.dependency_fingerprints import digest_bytes as canonical_digest
+        raw = subprocess.check_output(["git", "ls-tree", "-r", "-z", "HEAD"], cwd=ROOT)
+        catalogue = []
+        for entry in raw.split(bytes([0])):
+            if not entry:
+                continue
+            meta, path = entry.split(bytes([9]), 1)
+            mode, kind, oid = meta.decode("ascii").split()
+            if kind != "blob" or mode not in ("100644", "100755") or not path.endswith(b".py"):
+                continue
+            content = subprocess.check_output(["git", "cat-file", "blob", oid], cwd=ROOT)
+            catalogue.append({"path":path.decode("utf-8","surrogateescape"),"git_oid":oid,
+                              "sha256":canonical_digest(content),"bytes":len(content)})
+        results.append({"execution":"EXEC-000088","returncode":int(not catalogue),
+                        "diagnostic_only":True,"catalogue":catalogue,
+                        "source_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+                        "external_provenance_verified":False})
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        results.append({"execution":"EXEC-000088","returncode":1,"stderr":str(exc)})
     dependency = dependency_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000095","returncode":int(bool(dependency["cycles"] or dependency["unresolved"])),"diagnostics":dependency})
     reconciliation = reconciliation_diagnostics(ledger, plan)
