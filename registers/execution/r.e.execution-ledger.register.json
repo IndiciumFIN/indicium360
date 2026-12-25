@@ -1,5 +1,5 @@
 {
-  "version": "0.161.1",
+  "version": "0.161.2",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -9092,7 +9092,7 @@
                   "next": "I03"
                 },
                 "i03_progress": {
-                  "status": "PENDENTE_RECONCILIACAO",
+                  "status": "CI_PASS_PENDING_REGISTER_RECONCILIATION",
                   "commits": [
                     "ebc1dbad55f1791e16fdd6514e6ca7ae53d251da",
                     "77c90ba20efe02063e237ec7bfd02d24dbce6726",
@@ -9105,13 +9105,28 @@
                     },
                     {
                       "run_id": 51739644809,
-                      "status": "queued",
-                      "conclusion": null
+                      "status": "completed",
+                      "conclusion": "success"
                     }
                   ],
                   "new_regression_tests": 3,
                   "approval": "NOT_INFERRED",
                   "next": "VERIFY_CI_AND_RECONCILE"
+                },
+                "i04_progress": {
+                  "status": "PENDENTE_CI_E_RECONCILIACAO",
+                  "commits": [
+                    "a5f7b25a25868eb2c6a32a9bec229c235fc9a23e",
+                    "89eb4d1be10ce990b1d04e3d42f23ea032cccbcd"
+                  ],
+                  "new_regression_scenarios": 11,
+                  "ci_observations": [
+                    {
+                      "run_id": 51739859850,
+                      "status": "pending"
+                    }
+                  ],
+                  "approval": "NOT_INFERRED"
                 }
               }
             }
