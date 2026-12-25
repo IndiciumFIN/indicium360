@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "CANDIDATE",
   "baseline_ref": "planning/p.m.master-plan.plan.json",
   "states": [
@@ -331,8 +331,8 @@
   "snapshot_commit": "7e316518245ea99b73c46c366a8b07f2344081a9",
   "active_plan_reconciliation": {
     "ledger_ref": "registers/execution/r.e.execution-ledger.register.json",
-    "ledger_version": "0.112.0",
-    "ledger_commit": "0a7474ee03fc882fbf121a8520e66a904ce98722",
+    "ledger_version": "0.113.0",
+    "ledger_commit": "e71e148592e499a15654f5abdaa7e429213ccae7",
     "master_plan_commit": "5b8b78b3f2d40d9c3a744cc1fb88a0d9f7c8423d",
     "work_status_commit": "0b25cac1fd2220d55ed4dd1493caeef6578c8011",
     "execution_ids": [
@@ -429,6 +429,21 @@
       "PLANEJADO": 22
     },
     "open_by_status": 30,
-    "declared_remaining": 34
+    "declared_remaining": 34,
+    "verified_ci": {
+      "run_id": 51718260975,
+      "commit": "0246b7cabddc8fa93e1c57b4c36240df3a3e0f85",
+      "jobs": [
+        159878428225,
+        159878428641,
+        159878530035,
+        159878603935
+      ],
+      "conclusion": "success",
+      "scope": "CANDIDATE_ONLY",
+      "independent_audit": "HOLD",
+      "subsequent_ci": "PENDING",
+      "failure_diagnostics_fix": "37d59039a9cd626e28778dce7a4fdabccc6eba26"
+    }
   }
 }
