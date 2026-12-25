@@ -1,5 +1,5 @@
 {
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -34708,9 +34708,9 @@
   ],
   "active_execution_plan": {
     "ref": "registers/execution/r.e.execution-ledger.register.json",
-    "version": "0.121.0",
-    "blob_sha": "2bbb0f8e269a49792aa594216dc40544250b0430",
-    "commit": "8399b4fc508c44321c9f927fbd9370a105f5f451",
+    "version": "0.122.0",
+    "blob_sha": "c6879ca4d1fb7ba5cc7c3c14eb03ec07f77bd646",
+    "commit": "6210cfda70168f9e5830c83989a215dcbc32c7d9",
     "active_plan_selector": "latest entries[].completion_plan",
     "execution_ids": [
       "EXEC-000047",
@@ -34858,6 +34858,13 @@
     "qualification_groups": 11,
     "mapped_open": 38,
     "register_candidate_commit": "abe96c28a907cf576674626bc30eb1f16c321803",
-    "patch_validation_commit": "a64f17eb3e616b359df986927c51a4000b265a3d"
+    "patch_validation_commit": "a64f17eb3e616b359df986927c51a4000b265a3d",
+    "candidate_package_review": {
+      "ref": "candidate_package_review",
+      "activities": 27,
+      "hashes_verified": 32,
+      "synthetic_tests_passed": 3,
+      "status": "REVIEWED_NOT_INTEGRATED"
+    }
   }
 }
