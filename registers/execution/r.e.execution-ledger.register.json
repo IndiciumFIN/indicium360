@@ -1,5 +1,5 @@
 {
-  "version": "0.25.0",
+  "version": "0.26.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -262,6 +262,15 @@
       "activity": "Review six existing validators and extend resolver without duplicate control",
       "commit": "30a63a38522fe8e0104411eb3a8ee53e047af87a",
       "status": "CANDIDATE_PENDING_CI",
+      "affected_source_files": 507,
+      "completed_source_files": 0,
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
+    },
+    {
+      "id": "EXEC-000026",
+      "activity": "Review six pinned main control artifacts and reconcile overlaps",
+      "commit": "ccbfe27564265b1d31c948ba527e166b48b644ca",
+      "status": "CANDIDATE_PARTIAL",
       "affected_source_files": 507,
       "completed_source_files": 0,
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json"
