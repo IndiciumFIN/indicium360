@@ -1,5 +1,5 @@
 {
-  "version": "0.36.0",
+  "version": "0.37.0",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "classification_version": "0.2.0",
   "identity_key": [
@@ -17769,7 +17769,7 @@
       }
     }
   ],
-  "previous_version": "0.35.0",
+  "previous_version": "0.36.0",
   "checkpoint": {
     "validator_ref": "validators/validate_registers.py",
     "validator_commit": "8b3e2ce62528a0e82c83e566dafe6c52c8b95b45",
@@ -17906,20 +17906,23 @@
       "approval": "OWNER_ONLY"
     },
     "status_localization": {
-      "execution_id": "EXEC-000034",
+      "execution_id": "EXEC-000035",
       "status": "CANDIDATE_PARTIAL",
       "language": "pt-BR",
       "assessment_ref": "audit/au.r.control-reuse-assessment.report.json",
-      "assessment_commit": "d9da6c248a37114253f1e01f8915f45b1e68f4a4",
+      "assessment_commit": "3dc213fe9e31d664e6bbc9e6f288fe81fe14cf5c",
       "artifacts_examined": 507,
       "stage_count": 4056,
       "individual_stage_changes": 0,
-      "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico.",
+      "next_action": "Confirmar CI do endurecimento; reconciliar domínio e demais consumidores.",
       "ci_status": "PENDING_CI",
       "prior_ci": {
-        "execution_id": "EXEC-000033",
-        "run_id": 51701459398,
-        "conclusion": "success"
+        "execution_id": "EXEC-000034",
+        "run_id": 51701615111,
+        "job_id": 159824117141,
+        "conclusion": "success",
+        "tests": 43,
+        "regression_subcases": 9
       },
       "historical_status_evidence": {
         "source": "efx/gestao/normalizacao/register/work-status.v0.1.0.json",
@@ -17949,6 +17952,14 @@
         "decision": "EXTEND",
         "test_methods": 3,
         "subcases": 9,
+        "validation": "PENDING_CI"
+      },
+      "approval_hardening": {
+        "decision": "EXTEND",
+        "validator_commit": "a42836860c34f0675546a82720391ad1d839b30d",
+        "test_commit": "43e14192c1ff5f304597546853265122a783b83a",
+        "finding": "A aprovação humana aceitava estados desconhecidos; restringida a PENDING/PENDENTE no ambiente candidato.",
+        "additional_subcases": 4,
         "validation": "PENDING_CI"
       }
     }
