@@ -1,5 +1,5 @@
 {
-  "version": "0.33.0",
+  "version": "0.34.0",
   "entries": [
     {
       "id": "EXEC-000001",
@@ -365,6 +365,28 @@
       },
       "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
       "next_action": "Testar regressão de aprovação humana e reconciliar demais consumidores antes de migrar estados."
+    },
+    {
+      "id": "EXEC-000034",
+      "activity": "Testes de regressão da homologação bilíngue",
+      "status": "CANDIDATE_PARTIAL",
+      "commit": "b300872e9a90f850dc361a320a4b5149123a64f1",
+      "assessment_commit": "d9da6c248a37114253f1e01f8915f45b1e68f4a4",
+      "prior_ci": {
+        "execution_id": "EXEC-000033",
+        "run_id": 51701459398,
+        "conclusion": "success"
+      },
+      "regression_tests": {
+        "path": "tests/test_approval_localization.py",
+        "commit": "efb18095ff830ef34b26c01b8d289a79902d6076",
+        "decision": "EXTEND",
+        "test_methods": 3,
+        "subcases": 9,
+        "validation": "PENDING_CI"
+      },
+      "checkpoint_ref": "registers/work-status/r.w.artifact-work-status.register.json",
+      "next_action": "Confirmar regressão na CI e reconciliar demais consumidores e domínio canônico."
     }
   ]
 }
