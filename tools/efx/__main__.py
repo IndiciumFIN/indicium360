@@ -233,6 +233,25 @@ def policy_preflight(sha):
         print('::warning::REGISTER_RECONCILIATION_REQUIRED — no publication or closure')
 
 
+def dynamic_main_references(path, source):
+    """Detect explicit operational ref usage; not a proof of transitive isolation."""
+    import re
+    findings = []
+    patterns = (
+        r"\b(?:origin|upstream)/main\b",
+        r"\bref:\s*['\"]?main\b",
+        r"\b(?:checkout|switch|merge|rebase|reset|fetch)\s+(?:origin\s+)?main\b",
+        r"@(?:refs/heads/)?main\b",
+    )
+    for number, line in enumerate(source.splitlines(), 1):
+        if line.lstrip().startswith('#'):
+            continue
+        # Explicit negative refspecs and rejection predicates are not dependencies.
+        if any(re.search(pattern, line) for pattern in patterns):
+            findings.append({'path': str(path), 'line': number})
+    return findings
+
+
 def workflow_gate(scope=False):
     ref = os.environ.get('GITHUB_REF', '')
     event = os.environ.get('GITHUB_EVENT_NAME')
@@ -247,6 +266,7 @@ def workflow_gate(scope=False):
         subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)
         policy_preflight(sha)
     holds = []
+    isolation_findings = []
     if scope:
         markers = {
             'tools/m02/m02_run.py': "branches['main']",
@@ -259,11 +279,18 @@ def workflow_gate(scope=False):
             '.github/workflows/pilot-candidate.yml': '6dfec93cadf69ff8f872e324518e23db3871dea5',
         }
         holds = [path for path, marker in markers.items() if marker in Path(path).read_text()]
+        paths = subprocess.check_output(['git', 'ls-files', '-z', '--', '.github/workflows', 'tools'], text=True).split('\0')
+        for name in sorted(filter(None, paths)):
+            path = Path(name)
+            if path.suffix not in ('.py', '.rb', '.sh', '.js', '.yml', '.yaml') or path.name.startswith('test_') or path.name.endswith('_test.py') or path == Path(__file__).resolve().relative_to(Path.cwd()):
+                continue
+            isolation_findings.extend(dynamic_main_references(path, path.read_text(encoding='utf-8')))
+        holds = sorted(set(holds + [row['path'] for row in isolation_findings]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print('eligible=' + str(not holds and not pr).lower(), file=output)
     result = dict(sha=sha, run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                   event=event, pr=os.getenv('EFX_PR'), phase='scope' if scope else 'governance',
-                  holds=holds, formal_closure=False, publication_authorized=False)
+                  holds=holds, isolation_findings=isolation_findings, formal_closure=False, publication_authorized=False)
     print(json.dumps(result))
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
         print('### EFX ' + ('HOLD — isolated branch dependencies' if holds else 'workflow verification'), file=out)
