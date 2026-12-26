@@ -22,8 +22,8 @@ jobs:
       - id: JOB_012_exec_000047_act_030
         name: JOB_012_exec_000047_act_030 - Validate object contracts
         run: |
-          git fetch origin 6dfec93cadf69ff8f872e324518e23db3871dea5
-          git worktree add --detach "$RUNNER_TEMP/efx-source" 6dfec93cadf69ff8f872e324518e23db3871dea5
+          git fetch origin f370583a225b0a305b173b7268484c767cb8e85d
+          git worktree add --detach "$RUNNER_TEMP/efx-source" f370583a225b0a305b173b7268484c767cb8e85d
           python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_objects.py"
       - id: JOB_012_exec_000047_act_040
         name: JOB_012_exec_000047_act_040 - Validate metamodel

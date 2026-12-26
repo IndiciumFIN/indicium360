@@ -130,7 +130,7 @@ def merged_macrolot(repo, eid):
 
 
 def exec_047(r):
-    pinned = r.json('MAIN-INVENTORY.json')['commit']
+    pinned = 'f370583a225b0a305b173b7268484c767cb8e85d'
     present = subprocess.run(['git', 'cat-file', '-e', pinned + '^{commit}'], cwd=r.root,
                              capture_output=True).returncode == 0
     results = [check('pinned_source_available', present, pinned)]
@@ -230,13 +230,14 @@ def exec_068(r):
 
 
 def exec_069(r):
-    main = r.tree(r.json('MAIN-INVENTORY.json')['commit'])
+    fixture = r.tree('f370583a225b0a305b173b7268484c767cb8e85d')
     here = r.tree()
-    changed = sum(p in main and main[p] != v for p, v in here.items())
-    return [check('full_trees_recomputed', main and here,
-                  {'main': len(main), 'candidate': len(here), 'divergent': changed,
-                   'candidate_only': len(set(here) - set(main)), 'main_only': len(set(main) - set(here))}),
-            check('no_main_path_lost', not set(main) - set(here), sorted(set(main) - set(here))[:50])]
+    changed = sum(p in fixture and fixture[p] != v for p, v in here.items())
+    return [check('historical_reconciliation_authorized', False, 'HOLD_EXCLUDED_SCOPE'),
+            check('full_trees_recomputed', fixture and here,
+                  {'fixture': len(fixture), 'candidate': len(here), 'divergent': changed,
+                   'candidate_only': len(set(here) - set(fixture)), 'fixture_only': len(set(fixture) - set(here))}),
+            check('no_fixture_path_lost', not set(fixture) - set(here), sorted(set(fixture) - set(here))[:50])]
 
 
 def duplicates(r):

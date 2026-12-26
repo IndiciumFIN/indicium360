@@ -16,8 +16,10 @@ def history_objects(repo, commit):
     return set(out.decode().split())
 
 
-def build(repo, branches, target='main'):
+def build(repo, branches, target='ChuchuBeleza'):
     """branches: {name: commit}. No row ever authorises deletion."""
+    if 'main' in branches or target == 'main':
+        raise ValueError('EXCLUDED_BRANCH')
     main = files(repo, branches[target])
     by_blob = {}
     for path, row in sorted(main.items()):

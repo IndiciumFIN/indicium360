@@ -43,7 +43,7 @@ def branch_summary(report, history, sha):
     heads = report['branches']
     target = 'ChuchuBeleza'
     comparisons = index(history['comparisons'], 'branch')
-    if (heads.get(target) != sha or 'main' not in comparisons
+    if (heads.get(target) != sha or 'main' in heads or 'main' in comparisons or not comparisons
             or history['branch_count'] != len(heads)
             or set(comparisons) != set(heads) - {target}
             or any(r['target'] != target or r['target_commit'] != sha

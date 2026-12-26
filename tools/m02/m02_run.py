@@ -23,8 +23,12 @@ def execute(remote, output):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     mirror = output / 'mirror.git'
-    run('clone', '--mirror', '--no-local', '--', remote, mirror)
-    snapshot = census(str(mirror))
+    run('init', '--bare', '--initial-branch=ChuchuBeleza', mirror)
+    run('-C', mirror, 'fetch', '--no-tags', '--no-recurse-submodules', '--', remote,
+        'refs/heads/*:refs/heads/*', '^refs/heads/main')
+    if run('-C', mirror, 'for-each-ref', 'refs/heads/main'):
+        raise ValueError('EXCLUDED_REF_IN_MIRROR')
+    snapshot = census(str(mirror), isolated=True)
     branches = {ref[len('refs/heads/'):]: sha for ref, sha in snapshot['branches'].items()}
     gates = {}
 
@@ -42,10 +46,10 @@ def execute(remote, output):
     occurrences = sum(map(len, inventories.values()))
     gate('G02_inventory', True, {'occurrences': occurrences})
 
-    divergence = {n: compare(mirror, branches['main'], s) for n, s in branches.items() if n != 'main'}
+    divergence = {n: compare(mirror, branches['ChuchuBeleza'], s) for n, s in branches.items() if n != 'ChuchuBeleza'}
     dump(output / 'g03-divergence.json', divergence)
     gate('G03_history', True, {n: {'relation': d['relation'], 'exclusive_commits': d['ahead'],
-                                   'main_only_commits': d['behind']} for n, d in divergence.items()})
+                                   'target_only_commits': d['behind']} for n, d in divergence.items()})
 
     rows = build(mirror, branches)
     dump(output / 'g04-disposition.json', rows)
@@ -84,7 +88,7 @@ def execute(remote, output):
          'static literal references only; dynamic imports not covered'
          + (f'; {broken} unresolved, {cycles} cycles' if broken or cycles else ''))
 
-    # Same content under another path is an alias candidate relative to main.
+    # Same content under another path is an alias candidate relative to the operational branch.
     pairs = [(r['path'], r['destination'][0]) for r in rows
              if r['classification'] == 'DUPLICATE' and len(r['destination']) == 1]
     aliases = resolve_aliases(pairs)
@@ -99,7 +103,7 @@ def execute(remote, output):
     gate('G08_no_loss', proof['complete'], {'occurrences': proof['occurrences'], 'rows': proof['rows'],
                                            'without_destination': len(proof['without_destination'])})
 
-    saved = backup(str(mirror), output / 'branches.bundle')
+    saved = backup(str(mirror), output / 'branches.bundle', isolated=True)
     dump(output / 'g09-backup.json', saved)
     gate('G09_backup', saved['branches'] == snapshot['branches'],
          {'sha256': saved['sha256'], 'restored_branches': len(saved['trees']), 'tags': len(saved['tags'])},
@@ -110,8 +114,8 @@ def execute(remote, output):
     gate('SEC_credentials', not secrets['findings'], {'blobs': secrets['blobs_scanned'],
                                                       'findings': len(secrets['findings'])})
 
-    drift = changes(snapshot['branches'], census(remote)['branches'])
-    gate('G10_closure', all(g['status'] != 'FAIL' for g in gates.values()),
+    drift = changes(snapshot['branches'], census(remote, isolated=True)['branches'])
+    gate('G10_closure', not any(drift.values()) and all(g['status'] != 'FAIL' for g in gates.values()),
          {'remote_changes_during_run': drift}, 'formal closure requires M01 closed, human review and official EXECs')
 
     report = {'module': 'M02', 'snapshot_sha256': snapshot['sha256'], 'branches': branches, 'gates': gates,

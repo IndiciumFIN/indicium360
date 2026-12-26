@@ -107,22 +107,22 @@ def execute(m02, output):
     rows = json.loads((m02 / 'g04-disposition.json').read_text())
     pending = [dict(branch=r['branch'], path=r['path'], blob_sha=r['blob_sha'], classification=r['classification'],
                     suggested=suggestion(r), decision=TODO)
-               for r in rows if r['classification'] in ('HOLD', 'INCORPORATE') and r['branch'] != 'main']
+               for r in rows if r['classification'] in ('HOLD', 'INCORPORATE') and r['branch'] != 'ChuchuBeleza']
     save(output / 'm02/disposition-decisions.json', document('disposition-decisions', head, pending))
 
     # Characterisation of current behaviour, so changes are detected. Not an official expected result.
-    main = files(mirror, branches['main'])
+    main = files(mirror, 'f370583a225b0a305b173b7268484c767cb8e85d')
     lines = [f"{hashlib.sha256(git_bytes(mirror, main[p]['sha'])).hexdigest()}  ./{p[4:]}"
              for p in sorted(main) if p.startswith('efx/') and p != 'efx/SHA256SUMS']
     save(output / 'integrity/efx.SHA256SUMS.candidate', '\n'.join(lines) + '\n')
     save(output / 'm06/expected-results.candidate.json', document(
-        'expected-results', branches['main'], projection_snapshot(mirror, main),
+        'expected-results', 'f370583a225b0a305b173b7268484c767cb8e85d', projection_snapshot(mirror, main),
         nature='CHARACTERIZATION_OF_CURRENT_OUTPUT_NOT_OFFICIAL'))
     m08_dossiers(output, direct, planned, ledger['version'], head)
     save(output / 'proposals/CODEOWNERS.proposal', '# HOLD_REVIEW: preencher o responsável e mover para .github/CODEOWNERS\n'
          '# /efx/  RESPONSAVEL\n# /registers/  RESPONSAVEL\n# /.github/  RESPONSAVEL\n')
     save(output / 'proposals/branch-protection.proposal.json', {
-        'status': 'HOLD_REVIEW', 'applied': False, 'branch': 'main',
+        'status': 'HOLD_REVIEW', 'applied': False, 'branch': 'ChuchuBeleza',
         'require_pull_request': True, 'required_checks': ['integrity', 'functional', 'python-windows'],
         'allow_force_pushes': False, 'allow_deletions': False})
     save(output / 'proposals/licence.md', '# Licença (HOLD_REVIEW)\n\nNenhum arquivo LICENSE foi criado. '

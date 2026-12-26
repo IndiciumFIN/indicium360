@@ -16,7 +16,7 @@ class Repo(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.tmp = Path(t.name)
         self.repo = self.tmp / 'repo'
-        run('init', '-b', 'main', self.repo)
+        run('init', '-b', 'ChuchuBeleza', self.repo)
         self.git('config', 'user.name', 'Test')
         self.git('config', 'user.email', 'test@example.invalid')
 
@@ -93,20 +93,20 @@ class Identity(unittest.TestCase):
         self.assertEqual(path_collisions(['A.md', 'a.md', 'b']), [['A.md', 'a.md']])
 
     def test_ownership(self):
-        self.assertEqual(classify_path('efx/x', 'main'), 'EFX_EXCLUSIVE')
-        self.assertEqual(classify_path('tests/x', 'main'), 'EFX_SHARED')
-        self.assertEqual(classify_path('teste/x', 'main'), 'UNCLASSIFIED')
+        self.assertEqual(classify_path('efx/x', 'ChuchuBeleza'), 'EFX_EXCLUSIVE')
+        self.assertEqual(classify_path('tests/x', 'ChuchuBeleza'), 'EFX_SHARED')
+        self.assertEqual(classify_path('teste/x', 'ChuchuBeleza'), 'UNCLASSIFIED')
 
 
 class Disposition(Repo):
     def make(self):
         self.commit({'old.txt': 'history'})
         self.git('rm', '-q', 'old.txt')
-        self.commit({'same.txt': 's', 'conflict.txt': 'main', 'new/name.txt': 'dup'})
+        self.commit({'same.txt': 's', 'conflict.txt': 'ChuchuBeleza', 'new/name.txt': 'dup'})
         self.git('checkout', '-q', '-b', 'side')
         self.commit({'conflict.txt': 'side', 'name.txt': 'dup', 'old.txt': 'history', 'only.txt': 'o'})
-        self.git('checkout', '-q', 'main')
-        return {'main': self.git('rev-parse', 'main'), 'side': self.git('rev-parse', 'side')}
+        self.git('checkout', '-q', 'ChuchuBeleza')
+        return {'ChuchuBeleza': self.git('rev-parse', 'ChuchuBeleza'), 'side': self.git('rev-parse', 'side')}
 
     def test_every_class_and_proof(self):
         branches = self.make()
@@ -139,10 +139,13 @@ class EndToEnd(Repo):
         self.commit({'a.json': '{}'})
         self.git('checkout', '-q', '-b', 'side')
         self.commit({'b.py': 'x=1'})
-        self.git('checkout', '-q', 'main')
+        self.git('checkout', '-q', 'ChuchuBeleza')
+        self.git('branch', 'main')
         before = self.git('show-ref')
         r = execute(str(self.repo), self.tmp / 'out')
         self.assertEqual(self.git('show-ref'), before)
+        self.assertEqual(set(r['branches']), {'ChuchuBeleza', 'side'})
+        self.assertNotIn(b'refs/heads/main', run('bundle', 'list-heads', self.tmp / 'out' / 'branches.bundle'))
         self.assertEqual(r['gates']['G08_no_loss']['status'], 'PASS_CANDIDATE')
         self.assertEqual(r['gates']['G10_closure']['status'], 'HOLD')
         self.assertFalse(r['formal_closure'])

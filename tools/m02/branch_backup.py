@@ -21,33 +21,33 @@ def tags(remote):
         result[ref]=oid
     return dict(sorted(result.items()))
 
-def restore(bundle, expected, digest, expected_tags=None):
+def restore(bundle, expected, digest, expected_tags=None, isolated=False):
     if sha(bundle)!=digest: raise ValueError('BUNDLE_HASH_MISMATCH')
     with tempfile.TemporaryDirectory() as tmp:
         repo=Path(tmp)/'restored.git'
         run('clone','--mirror','--',Path(bundle).resolve(),repo)
         run('-C',repo,'fsck','--full','--strict')
-        actual=census(str(repo))['branches']
+        actual=census(str(repo), isolated=isolated)['branches']
         if expected_tags is not None and tags(str(repo))!=expected_tags: raise ValueError('RESTORED_TAGS_MISMATCH')
         if actual!=expected: raise ValueError('RESTORED_REFS_MISMATCH')
         return {ref:inventory(repo,oid)['tree'] for ref,oid in actual.items()}
 
-def backup(remote, output):
+def backup(remote, output, isolated=False):
     output=Path(output).resolve()
     if output.exists(): raise FileExistsError(output)
-    before=census(remote)['branches']; before_tags=tags(remote)
+    before=census(remote, isolated=isolated)['branches']; before_tags=tags(remote)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         repo=Path(tmp)/'mirror.git'; bundle=Path(tmp)/'backup.bundle'
         run('clone','--mirror','--no-local','--',remote,repo)
-        if census(str(repo))['branches']!=before: raise ValueError('CLONE_REFS_MISMATCH')
+        if census(str(repo), isolated=isolated)['branches']!=before: raise ValueError('CLONE_REFS_MISMATCH')
         if tags(str(repo))!=before_tags: raise ValueError('CLONE_TAGS_MISMATCH')
         run('-C',repo,'fsck','--full','--strict')
         trees={ref:inventory(repo,oid)['tree'] for ref,oid in before.items()}
         run('-C',repo,'bundle','create',bundle,*before.keys(),*before_tags.keys())
         run('-C',repo,'bundle','verify',bundle)
         digest=sha(bundle)
-        if restore(bundle,before,digest,before_tags)!=trees: raise ValueError('RESTORED_TREES_MISMATCH')
-        if census(remote)['branches']!=before or tags(remote)!=before_tags: raise ValueError('REMOTE_CHANGED')
+        if restore(bundle,before,digest,before_tags, isolated=isolated)!=trees: raise ValueError('RESTORED_TREES_MISMATCH')
+        if census(remote, isolated=isolated)['branches']!=before or tags(remote)!=before_tags: raise ValueError('REMOTE_CHANGED')
         # Atomic no-overwrite publication on same filesystem.
         import os
         os.link(bundle,output)

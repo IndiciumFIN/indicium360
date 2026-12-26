@@ -22,6 +22,8 @@ def branch_inventory(ledger, plan):
     heads = checkpoint.get("branch_census", {}).get("heads", {})
     if not heads:
         return {"status": "HOLD_NO_BRANCH_CENSUS"}
+    heads = {k: v for k, v in heads.items() if k not in ('main', 'refs/heads/main')}
+    heads['ChuchuBeleza'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     trees, missing = {}, []
     for branch, sha in sorted(heads.items()):
         try:
@@ -37,24 +39,24 @@ def branch_inventory(ledger, plan):
             mode, kind, oid = meta.decode("ascii").split()
             rows[path.decode("utf-8", "surrogateescape")] = {"mode": mode, "type": kind, "oid": oid}
         trees[branch] = rows
-    main_sha = heads.get("main")
+    main_sha = heads.get("ChuchuBeleza")
     histories = {}
-    if main_sha and "main" in trees:
+    if main_sha and "ChuchuBeleza" in trees:
         for branch, sha in sorted(heads.items()):
             if branch in missing:
                 continue
             try:
                 raw = subprocess.check_output(["git", "rev-list", "--left-right", main_sha + "..." + sha], cwd=ROOT, stderr=subprocess.PIPE, text=True)
-                histories[branch] = {"main_only": [x[1:] for x in raw.splitlines() if x.startswith("<")],
+                histories[branch] = {"target_only": [x[1:] for x in raw.splitlines() if x.startswith("<")],
                                      "branch_only": [x[1:] for x in raw.splitlines() if x.startswith(">")]}
             except subprocess.CalledProcessError:
                 histories[branch] = {"status": "HOLD_HISTORY_UNAVAILABLE"}
-    main = trees.get("main", {})
+    main = trees.get("ChuchuBeleza", {})
     occurrences = []
     for branch, rows in trees.items():
         for path, identity in sorted(rows.items()):
-            disposition = ("PRESERVE_MAIN" if branch == "main" else
-                           "HOLD_MAIN_UNAVAILABLE" if "main" not in trees else
+            disposition = ("PRESERVE_TARGET" if branch == "ChuchuBeleza" else
+                           "HOLD_TARGET_UNAVAILABLE" if "ChuchuBeleza" not in trees else
                            "DUPLICATE_CANDIDATE" if main.get(path) == identity else
                            "HOLD_DIVERGENT" if path in main else "HOLD_EXCLUSIVE")
             occurrences.append({"branch": branch, "path": path, **identity, "disposition": disposition})
@@ -63,7 +65,7 @@ def branch_inventory(ledger, plan):
 
 def inventory_diagnostics():
     """Compare pinned source and candidate trees without mutating either."""
-    source = json.loads((ROOT / "MAIN-INVENTORY.json").read_text(encoding="utf-8"))["commit"]
+    source = "f370583a225b0a305b173b7268484c767cb8e85d"
     # Load the exact existing inventory implementation from the pinned source.
     with tempfile.TemporaryDirectory() as temp:
         script = Path(temp) / "current_position.py"
@@ -324,7 +326,7 @@ def verify_published_batch(root, batch):
 def functional_case_inventory():
     """Adapt supplied candidate inventory to immutable canonical Git data."""
     from collections import Counter
-    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    source = "f370583a225b0a305b173b7268484c767cb8e85d"
     result = {}
     for gate, environments in (("g2", {"E01", "E02"}), ("g3", {"E01", "E02"}), ("g4", {"E03", "E04"})):
         path = "efx/gestao/registros/" + gate + "_casos.json"
@@ -390,7 +392,7 @@ def candidate_projections():
 
 def candidate_compatibility():
     """Read pinned gate decisions; never infer approval or publish compatibility."""
-    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    source = "f370583a225b0a305b173b7268484c767cb8e85d"
     def read(name):
         return json.loads(subprocess.check_output(
             ["git", "show", source + ":efx/gestao/registros/" + name], cwd=ROOT))

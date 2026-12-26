@@ -19,11 +19,17 @@ class EngineTests(unittest.TestCase):
 
     def test_pinned_branches(self):
         base = dict(target='ChuchuBeleza', target_commit='c')
-        report = dict(base, branches={'main': 'a', 'test': 'b', 'ChuchuBeleza': 'c'})
+        report = dict(base, branches={'pilot': 'a', 'test': 'b', 'ChuchuBeleza': 'c'})
         history = dict(base, branch_count=3, comparisons=[
             dict(base, branch=n, source_commit=s, source_only=['shared'])
-            for n, s in [('main', 'a'), ('test', 'b')]])
+            for n, s in [('pilot', 'a'), ('test', 'b')]])
         self.assertEqual(engine.branch_summary(report, history, 'c')['distinct_source_commits'], 1)
+        report['branches']['main'] = report['branches'].pop('pilot')
+        history['comparisons'][0]['branch'] = 'main'
+        with self.assertRaises(ValueError):
+            engine.branch_summary(report, history, 'c')
+        report['branches']['pilot'] = report['branches'].pop('main')
+        history['comparisons'][0]['branch'] = 'pilot'
         history['comparisons'][0]['source_commit'] = 'stale'
         with self.assertRaises(ValueError):
             engine.branch_summary(report, history, 'c')
@@ -109,6 +115,8 @@ class EngineTests(unittest.TestCase):
                              ('EXEC_000094_governance', 'EXEC_000094_other'),
                              ('exec_000094_act_020', 'exec_000067_act_020'),
                              ('act_020 - Validate', 'act_021 - Validate'), ('[ChuchuBeleza]', '[other]'),
+                             (', WF_01_JOB_004_execution_orchestration]', ']'),
+                             (', WF_01_JOB_005_pilot_validation]', ']'),
                              ('--governance','--skip'),
                              ('--check-scope','--skip'),
                              ("outputs.eligible == 'true'", "outputs.eligible == 'false'"),

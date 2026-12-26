@@ -47,7 +47,7 @@ end
 
 return unless __FILE__ == $PROGRAM_NAME
 central = 'efx-m02.yml'
-legacy = {"ci-workflow-integrity.yml"=>"1e0c2eca5a9244d19e4b5282b9ccaaa0ffa4b012","efx-p0.yml"=>"7caa24964359e298ee511ab726b538a786728ef0","pilot-candidate.yml"=>"834301f5d064e45348cbc4bed4b6d81f4c58bbef"}
+legacy = {"ci-workflow-integrity.yml"=>"1e0c2eca5a9244d19e4b5282b9ccaaa0ffa4b012","efx-p0.yml"=>"7caa24964359e298ee511ab726b538a786728ef0","pilot-candidate.yml"=>"22cc8a842bbec8f25ea365a3e0271d6acf7d2ff7"}
 dir = '.github/workflows'
 names = Dir.children(dir).grep(/\.ya?ml\z/i).sort
 abort 'WORKFLOW_INVENTORY_MISMATCH' unless names == (legacy.keys + [central]).sort

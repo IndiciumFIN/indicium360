@@ -137,10 +137,10 @@ def run_module(arguments, cwd):
             'tests': int(found.group(1)) if found else None}
 
 
-def m06_functional(main_tree):
+def m06_functional(fixture_tree):
     runs = [run_module(['-m', 'unittest', 'discover', '-s', 'tests'], ROOT),
             run_module(['-m', 'unittest', 'discover', '-s', 'tools/m02'], ROOT),
-            run_module(['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'normalizacao_*.py'], main_tree / 'efx')]
+            run_module(['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'normalizacao_*.py'], fixture_tree / 'efx')]
     failed = any(r['returncode'] or not r['tests'] for r in runs)
     return result('FAIL' if failed else 'HOLD', {'runs': runs},
                   ['fornecer resultados esperados oficiais e tolerâncias', 'validação nativa em Excel'])
@@ -191,15 +191,15 @@ def m08_dossiers(output, direct, planned, ledger_version, commit):
 def m09_consolidation(mirror, branches, rows):
     merges = {}
     for name, sha in branches.items():
-        if name == 'main':
+        if name == 'ChuchuBeleza':
             continue
         code, out = git(mirror, 'merge-tree', '--write-tree', '--name-only', '--no-messages',
-                        branches['main'], sha, ok=(0, 1, 128))
+                        branches['ChuchuBeleza'], sha, ok=(0, 1, 128))
         lines = out.split('\n')
         merges[name] = {'result': {0: 'CLEAN', 1: 'CONFLICT'}.get(code, 'UNRELATED_OR_ERROR'),
                         'conflicts': [l for l in lines[1:] if l] if code == 1 else []}
-    pending = [r for r in rows if r['classification'] in ('INCORPORATE', 'HOLD') and r['branch'] != 'main']
-    plan = {'target_commit': branches['main'], 'merge_simulation': merges, 'pending_rows': pending,
+    pending = [r for r in rows if r['classification'] in ('INCORPORATE', 'HOLD') and r['branch'] != 'ChuchuBeleza']
+    plan = {'target_commit': branches['ChuchuBeleza'], 'merge_simulation': merges, 'pending_rows': pending,
             'applied': False}
     return plan, result('HOLD', {'occurrences_to_decide': len(pending),
                                  'unique_contents': len({r['blob_sha'] for r in pending}),
@@ -209,7 +209,11 @@ def m09_consolidation(mirror, branches, rows):
 
 def m10_bidirectional(mirror, branches, direct, planned, head):
     work = load(WORK)
-    source = work['source_commit']
+    source = 'f370583a225b0a305b173b7268484c767cb8e85d'
+    historical = load(ROOT / 'MAIN-INVENTORY.json')
+    if historical['truncated'] or historical['commit'] != work['source_commit']:
+        raise ValueError('REGISTER_SNAPSHOT_MISMATCH')
+    baseline = {x['path']: x['sha'] for x in historical['entries'] if x['type'] == 'blob'}
     tree = {}
     for line in git(mirror, 'ls-tree', '-r', '-z', source)[1].split('\0'):
         if line:
@@ -224,24 +228,34 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
     modules = sorted(str(p.relative_to(ROOT)) for d in ('validators', 'tools/execution')
                      for p in (ROOT / d).glob('*.py') if p.name != '__init__.py')
     untested = [m for m in modules if m not in covered]
-    lag = git(mirror, 'rev-list', '--count', f"{source}..{branches['main']}")[1].strip()
-    broken = missing_file or missing_record
+    drift = sorted(p for p in set(tree) | set(registered) if tree.get(p) != registered.get(p))
+    broken = baseline != registered or len(registered) != len(work['artifacts']) or set(tree) != set(registered)
+    # Explicit candidate differences remain on HOLD. Any further change fails.
+    expected_drift = {
+        "00.Template/assets/js/components.min.js": "3017d192bbdcb1709a2805128ed71a80a1a95767",
+        "00.Template/assets/js/scripts.min.js": "d693353e33396b762db330b2a02d886e119c4028",
+        "div/assets/js/scripts.js": "c89b75e778557c53ba77fddb66576c8c712933d6",
+        "efx-audit-catalog/SHA256SUMS": "ee22abf9687d1ec78ca4a7318f17805326a50e95",
+        "teste/global-scripts.js": "9122efd5db1c6d6ab2e6b8ff468c3fd2c4e7e724"
+}
+    if {p: tree.get(p) for p in drift} != expected_drift:
+        broken = True
     return result('FAIL' if broken else 'HOLD',
                   {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
-                   'main_commits_after_register': int(lag), 'modules_without_importing_test': untested,
+                   'candidate_commit': source, 'candidate_drift': drift, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
                    'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
                   ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
 
 
 def m12_retirement(mirror, branches, rows, backup):
-    main_objects = set(git(mirror, 'rev-list', '--objects', '--no-object-names', branches['main'])[1].split())
+    main_objects = set(git(mirror, 'rev-list', '--objects', '--no-object-names', branches['ChuchuBeleza'])[1].split())
     report = {}
     for name, sha in branches.items():
-        if name == 'main':
+        if name == 'ChuchuBeleza':
             continue
         blobs = {r['blob_sha'] for r in rows if r['branch'] == name}
         report[name] = {'exclusive_blobs': len(blobs - main_objects),
-                        'exclusive_commits': int(git(mirror, 'rev-list', '--count', f"{branches['main']}..{sha}")[1]),
+                        'exclusive_commits': int(git(mirror, 'rev-list', '--count', f"{branches['ChuchuBeleza']}..{sha}")[1]),
                         'in_restored_backup': backup['branches'].get('refs/heads/' + name) == sha,
                         'eligible_for_deletion': False}
     return report, result('HOLD', {'branches': report, 'bundle_sha256': backup['sha256']},
@@ -613,14 +627,16 @@ def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
     branches, mirror = report['branches'], m02 / 'mirror.git'
+    if 'main' in branches or branches.get('ChuchuBeleza') != git(ROOT, 'rev-parse', 'HEAD')[1].strip():
+        raise ValueError('OPERATIONAL_SNAPSHOT_MISMATCH')
     rows = json.loads((m02 / 'g04-disposition.json').read_text())
     backup = json.loads((m02 / 'g09-backup.json').read_text())
     output.mkdir(parents=True, exist_ok=False)
     head = git(ROOT, 'rev-parse', 'HEAD')[1].strip()
     ledger, plan = load(LEDGER), load(PLAN)
     direct, planned = rows_by_id(ledger)
-    main_tree = output / 'main-tree'
-    git(mirror, 'worktree', 'add', '--detach', str(main_tree), branches['main'])
+    fixture_tree = output / 'fixture-tree'
+    git(mirror, 'worktree', 'add', '--detach', str(fixture_tree), 'f370583a225b0a305b173b7268484c767cb8e85d')
 
     def save(name, document):
         (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
@@ -640,7 +656,7 @@ def execute(m02, output):
     save('m03-absorption.json', matrix)
     modules['M04'] = m04_governance(plan)
     modules['M05'] = m05_identity(plan)
-    modules['M06'] = m06_functional(main_tree)
+    modules['M06'] = m06_functional(fixture_tree)
     # Execute actual candidate-side functional suites, not synthetic diagnostic
     # probes or tests of main alone. Missing suites remain explicit HOLD.
     functional_runs = []
@@ -672,7 +688,7 @@ def execute(m02, output):
     blocking = sorted(n for n, m in modules.items() if n != 'M12' and m['status'] != 'PASS_CANDIDATE')
     modules['M11'] = result('HOLD', {'decision': 'NO_GO', 'blocking_modules': blocking},
                             ['homologação e autorização de publicação (pessoa autorizada)'])
-    git(mirror, 'worktree', 'remove', '--force', str(main_tree))
+    git(mirror, 'worktree', 'remove', '--force', str(fixture_tree))
     final = {'commit': head, 'modules': dict(sorted(modules.items())), 'formal_closure': False,
              'publication_authorized': False, 'deletion_authorized': False}
     # Machine-readable queue: diagnostic results never imply approval.
