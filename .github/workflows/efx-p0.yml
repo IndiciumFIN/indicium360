@@ -1,0 +1,72 @@
+name: EFX | P0 executors and candidate reconciliation
+on:
+  push:
+    branches: ['claude/efx-p0', 'ChuchuBeleza']
+  workflow_dispatch:
+concurrency:
+  group: efx-p0-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  run:
+    name: Executors, checkpoints and register transaction
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}/efx-checkpoints
+          key: efx-p0-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: efx-p0-${{ github.sha }}-
+      - name: Tests
+        run: |
+          for suite in tools/efx tools/m02 tools/program tests; do python3 -B -m unittest discover -s "$suite" -p 'test_*.py'; done
+      - name: Run controls, then replay from checkpoints
+        run: |
+          python3 -B -m tools.efx.p0 "$RUNNER_TEMP/p0" --checkpoints "$RUNNER_TEMP/efx-checkpoints"
+          python3 -B -m tools.efx.p0 "$RUNNER_TEMP/p0-replay" --checkpoints "$RUNNER_TEMP/efx-checkpoints"
+          cmp "$RUNNER_TEMP/p0/executions.json" "$RUNNER_TEMP/p0-replay/executions.json"
+          python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); assert s["reused_checkpoints"]==s["open"], s' "$RUNNER_TEMP/p0-replay/summary.json"
+          cp "$RUNNER_TEMP/p0/summary.json" "$RUNNER_TEMP/p0-summary.json"
+          { echo '### EFX P0'; echo '```json'; cat "$RUNNER_TEMP/p0-summary.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Draft missing artefacts (HOLD_REVIEW)
+        run: |
+          python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
+          python3 -B tools/program/hold_review.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/hold"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: efx-hold-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hold/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: efx-p0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/p0/
+          if-no-files-found: error
+          retention-days: 90
+  certify:
+    name: Independent integrity and reproducibility check
+    needs: run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: efx-p0-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/p0
+      - name: Verify hashes, then reproduce results without checkpoints
+        run: |
+          python3 -B -m tools.efx.p0 "$RUNNER_TEMP/p0" --verify
+          python3 -B -m tools.efx.p0 "$RUNNER_TEMP/fresh" --checkpoints "$RUNNER_TEMP/fresh-checkpoints"
+          for f in executions eligibility counter; do cmp "$RUNNER_TEMP/p0/$f.json" "$RUNNER_TEMP/fresh/$f.json"; done
+          echo 'Evidence reproduced. This is not homologation and closes no EXEC.' >> "$GITHUB_STEP_SUMMARY"

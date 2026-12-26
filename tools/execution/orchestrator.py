@@ -120,6 +120,24 @@ REGISTER_POINTERS = (
     ("audit/au.r.control-reuse-assessment.report.json", ("active_plan_reconciliation",)),
 )
 
+def active_ledger_identity(root, ledger):
+    """Resolve the committed Ledger content without binding to moving HEAD."""
+    root = Path(root)
+    relative = LEDGER.relative_to(ROOT).as_posix()
+    raw = (root / relative).read_bytes()
+    if json.loads(raw) != ledger:
+        raise ValueError("LEDGER_CONTENT_MISMATCH")
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=root).strip()
+    blob = git("rev-parse", "HEAD:" + relative).decode("ascii")
+    if git("hash-object", "--", relative).decode("ascii") != blob:
+        raise ValueError("UNCOMMITTED_LEDGER_CONTENT")
+    commit = git("log", "-1", "--format=%H", "HEAD", "--", relative).decode("ascii")
+    if git("rev-parse", commit + ":" + relative).decode("ascii") != blob:
+        raise ValueError("LEDGER_COMMIT_BLOB_MISMATCH")
+    return {"commit": commit, "blob_sha": blob, "version": ledger["version"]}
+
+
 def register_candidates(root, ledger, plan, diagnostics):
     """Produce guarded field-level proposals for existing derived pointers."""
     proposals = []
@@ -274,7 +292,9 @@ def stage_candidate_batch(root, batch):
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(snapshots[path])
-        ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+        ledger_path = Path(root) / LEDGER.relative_to(ROOT)
+        ledger_raw = ledger_path.read_bytes()
+        ledger = json.loads(ledger_raw)
         plan = [e["completion_plan"] for e in ledger["entries"]
                 if e.get("completion_plan", {}).get("items")][-1]
         replay = register_candidates(staging, ledger, plan,
@@ -282,7 +302,7 @@ def stage_candidate_batch(root, batch):
         if any(p["operations"] for p in replay):
             raise ValueError("RECONCILIATION_NOT_IDEMPOTENT")
         post_write = verify_published_batch(staging, batch)
-        if any((root / path).read_bytes() != raw for path, raw in snapshots.items()):
+        if ledger_path.read_bytes() != ledger_raw or any((root / path).read_bytes() != raw for path, raw in snapshots.items()):
             raise ValueError("CONCURRENT_INPUT_CHANGE")
         return {"mode": "TEMPORARY_STAGE", "publication": "DISABLED",
                 "files": evidence, "replay_operation_count": 0, "post_write_verification": post_write}
@@ -371,15 +391,21 @@ def candidate_compatibility():
     approved = {row["Gate"] for row in gates if row.get("Status") == "APROVADO"
                 and row.get("Aprovação") and row.get("Evidência")}
     rows = []
-    for gate, envs, expected in (("G2", ("E01", "E02"), 27),
-                                 ("G3", ("E01", "E02"), 73),
-                                 ("G4", ("E03", "E04"), 73)):
+    if not approved.intersection({"G2", "G3", "G4"}):
+        return {"source_commit": source, "rows": rows, "approved_gates": sorted(approved),
+                "status": "HOLD_NO_APPROVED_FUNCTIONAL_GATE"}
+    inventory = functional_case_inventory()
+    if inventory["source_commit"] != source:
+        raise ValueError("Compatibility source mismatch")
+    for gate, record in inventory["gates"].items():
+        envs = sorted(record["counts"])
         if gate not in approved:
             continue
         cases = read(gate.lower() + "_casos.json")
         for env in envs:
             selected = [x for x in cases if x.get("Ambiente", x.get("ambiente")) == env]
             case_ids = [x.get("Caso ID", x.get("id")) for x in selected]
+            expected = record["counts"][env]
             if len(case_ids) != expected or len(set(case_ids)) != expected or not all(case_ids):
                 raise ValueError("Compatibility inventory mismatch")
             rows.extend({"gate": gate, "environment": env, "id": x.get("Caso ID", x.get("id")),
