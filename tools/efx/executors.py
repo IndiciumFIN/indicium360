@@ -1,0 +1,466 @@
+"""One functional executor per open EXEC.
+
+Each executor measures concrete repository facts about its activity. A passing
+check is evidence about that property only: it never approves a closure
+criterion, never closes an EXEC and never replaces a person.
+"""
+import ast
+import collections
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
+WORK = 'registers/work-status/r.w.artifact-work-status.register.json'
+MASTER = 'planning/p.m.master-plan.plan.json'
+OPEN = ('PARCIAL', 'PLANEJADO', 'PENDENTE', 'EM_EXECUCAO')
+
+
+class Repo:
+    def __init__(self, root):
+        self.root = Path(root)
+        self._cache = {}
+
+    def git(self, *args):
+        return subprocess.check_output(['git', *args], cwd=self.root, stderr=subprocess.PIPE)
+
+    def memo(self, key, build):
+        if key not in self._cache:
+            self._cache[key] = build()
+        return self._cache[key]
+
+    def json(self, path):
+        return self.memo(path, lambda: json.loads((self.root / path).read_bytes()))
+
+    def tree(self, ref='HEAD'):
+        def build():
+            rows = {}
+            for entry in filter(None, self.git('ls-tree', '-r', '-z', '--full-tree', ref).split(b'\0')):
+                meta, path = entry.split(b'\t', 1)
+                mode, _, oid = meta.decode().split()
+                rows[path.decode('utf-8', 'surrogateescape')] = (mode, oid)
+            return rows
+        return self.memo(('tree', ref), build)
+
+    @property
+    def ledger(self):
+        return self.json(LEDGER)
+
+    @property
+    def plan(self):
+        return [e['completion_plan'] for e in self.ledger['entries']
+                if e.get('completion_plan', {}).get('items')][-1]
+
+    def item(self, eid):
+        return next(r for r in self.plan['items'] if r['id'] == eid)
+
+    def checks_module(self, module):
+        def build():
+            p = subprocess.run(['python3', '-B', '-m', module], cwd=self.root,
+                               capture_output=True, text=True, timeout=600)
+            return p.returncode, p.stdout + chr(10) + p.stderr  # HOLD rows go to stderr
+        return self.memo(('module', module), build)
+
+    def statuses(self, module):
+        code, out = self.checks_module(module)
+        rows = []
+        for line in out.splitlines():
+            try:
+                rows.append(json.loads(line))
+            except ValueError:
+                pass
+        return code, rows
+
+
+def check(name, ok, observed):
+    return {'name': name, 'ok': bool(ok), 'observed': observed}
+
+
+def module_check(repo, module):
+    code, rows = repo.statuses(module)
+    holds = sorted(r.get('control', r.get('status', '?')) for r in rows
+                   if str(r.get('status', '')).startswith(('HOLD', 'FAIL')))
+    return check(module, code == 0 and not holds, {'returncode': code, 'holds': holds})
+
+
+def historical(repo, low, high):
+    rows = [e for e in repo.ledger['entries'] if low <= int(e['id'][-6:]) <= high]
+    commits, missing = set(), []
+
+    def walk(value, key=''):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k not in ('completion_plan', 'formal_closure_check'):
+                    walk(v, k)
+        elif (isinstance(value, str) and (key == 'commit' or key.endswith('_commit'))
+              and re.fullmatch('[0-9a-f]{40}', value)):
+            commits.add(value)
+    for row in rows:
+        walk(row)
+    for sha in sorted(commits):
+        if subprocess.run(['git', 'cat-file', '-e', sha + '^{commit}'], cwd=repo.root,
+                          capture_output=True).returncode:
+            missing.append(sha)
+    unapproved = sum(c.get('status') not in ('APROVADO', 'NAO_APLICAVEL')
+                     for r in rows for c in r.get('formal_closure_check', {}).get('criteria', []))
+    return [check('ledger_population_complete', len(rows) == high - low + 1, len(rows)),
+            check('referenced_commits_reachable', not missing, {'referenced': len(commits), 'missing': missing}),
+            check('historical_criteria_approved', not unapproved, {'unapproved': unapproved})]
+
+
+def merged_macrolot(repo, eid):
+    item = repo.item(eid)
+    known = {e['id']: e for e in repo.ledger['entries']}
+    known.update({r['id']: r for r in repo.plan['items']})
+    sources = item.get('merged_from', [])
+    lost = [s for s in sources if s not in known]
+    merged = [s for s in sources if known.get(s, {}).get('status') == 'MERGED']
+    subs = []
+    pending = list(item.get('subactivities', []))
+    while pending:
+        row = pending.pop()
+        pending += row.get('remaining_activities', [])
+        if row.get('status') != 'CONCLUIDO':
+            subs.append(row['id'])
+    return [check('merged_sources_resolve', sources and not lost, {'sources': sources, 'lost': lost}),
+            check('merged_sources_marked', len(merged) == len(sources), len(merged)),
+            check('subactivities_concluded', not subs, sorted(subs))]
+
+
+def exec_047(r):
+    pinned = r.json('MAIN-INVENTORY.json')['commit']
+    present = subprocess.run(['git', 'cat-file', '-e', pinned + '^{commit}'], cwd=r.root,
+                             capture_output=True).returncode == 0
+    results = [check('pinned_source_available', present, pinned)]
+    if present:
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            where = Path(temp) / 'source'
+            r.git('worktree', 'add', '--detach', str(where), pinned)
+            try:
+                for name in ('validate_objects.py', 'validate_metamodel.py'):
+                    p = subprocess.run(['python3', '-B', str(where / 'efx/tools/normalizacao' / name)],
+                                       capture_output=True, text=True, timeout=300)
+                    results.append(check('pinned_' + name, p.returncode == 0, p.returncode))
+            finally:
+                r.git('worktree', 'remove', '--force', str(where))
+    return results
+
+
+def exec_048(r):
+    return historical(r, 1, 15)
+
+
+def exec_049(r):
+    return historical(r, 16, 45)
+
+
+def exec_063(r):
+    return merged_macrolot(r, 'EXEC-000063')
+
+
+def exec_064(r):
+    python = [p for p in r.tree() if p.endswith('.py')]
+    broken, imported = [], set()
+    for path in python:
+        try:
+            tree = ast.parse((r.root / path).read_bytes())
+        except SyntaxError:
+            broken.append(path)
+            continue
+        if Path(path).name.startswith('test_'):
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.module:
+                    imported.add(node.module.split('.')[-1])
+                    imported.update(a.name for a in node.names)
+                elif isinstance(node, ast.Import):
+                    imported.update(a.name.split('.')[-1] for a in node.names)
+    untested = sorted(p for p in python if p.startswith(('tools/', 'validators/'))
+                      and not Path(p).name.startswith(('test_', '__')) and Path(p).stem not in imported)
+    return merged_macrolot(r, 'EXEC-000064') + [
+        check('python_parses', not broken, {'files': len(python), 'broken': broken}),
+        check('tool_modules_imported_by_tests', not untested, untested)]
+
+
+def exec_065(r):
+    _, rows = r.statuses('validators.validate_registers')
+    link = next((x for x in rows if x.get('control') == 'PILOT_RELATIONSHIP_COVERAGE'), {})
+    return merged_macrolot(r, 'EXEC-000065') + [
+        module_check(r, 'validators.lab_activity_mapping'),
+        check('pilots_linked', link and not link['unlinked_pilots'],
+              {'pilots': link.get('pilot_count'), 'unlinked': len(link.get('unlinked_pilots', []))}),
+        check('pilots_with_contract_ref', link and not link['without_explicit_contract_ref'],
+              len(link.get('without_explicit_contract_ref', [])))]
+
+
+def exec_066(r):
+    groups = collections.defaultdict(list)
+    for path in r.tree():
+        groups[path.casefold()].append(path)
+    collisions = sorted(v for v in groups.values() if len(v) > 1)
+    return merged_macrolot(r, 'EXEC-000066') + [
+        check('no_case_collisions', not collisions, collisions),
+        module_check(r, 'validators.inventory_checkpoints')]
+
+
+def workflow_texts(r):
+    return {p: (r.root / p).read_text() for p in r.tree() if p.startswith('.github/workflows/')}
+
+
+def exec_067(r):
+    flows = workflow_texts(r)
+    mutable = sorted({f'{p}: {u}' for p, text in flows.items()
+                      for u in re.findall(r'uses:\s*([^\s#]+)', text)
+                      if not re.search(r'@[0-9a-f]{40}$', u) and not u.startswith('./')})
+    writers = sorted(p for p, text in flows.items() if re.search(r'contents:\s*write', text))
+    return merged_macrolot(r, 'EXEC-000067') + [
+        check('actions_pinned_to_sha', not mutable, mutable),
+        check('write_permission_inventory', len(writers) <= 1, writers)]
+
+
+def exec_068(r):
+    from tools.program.program_run import evidence_fingerprint_audit
+    counts = evidence_fingerprint_audit(r.root)['counts']
+    artifacts = r.json(WORK)['artifacts']
+    reviewed = sum(bool(a.get('human_review') or a.get('approved_by')) for a in artifacts)
+    return [check('evidence_audit_runs', counts, counts),
+            check('human_review_recorded', reviewed == len(artifacts), {'reviewed': reviewed, 'artifacts': len(artifacts)})]
+
+
+def exec_069(r):
+    main = r.tree(r.json('MAIN-INVENTORY.json')['commit'])
+    here = r.tree()
+    changed = sum(p in main and main[p] != v for p, v in here.items())
+    return [check('full_trees_recomputed', main and here,
+                  {'main': len(main), 'candidate': len(here), 'divergent': changed,
+                   'candidate_only': len(set(here) - set(main)), 'main_only': len(set(main) - set(here))}),
+            check('no_main_path_lost', not set(main) - set(here), sorted(set(main) - set(here))[:50])]
+
+
+def duplicates(r):
+    groups = collections.defaultdict(list)
+    for path, (_, oid) in r.tree().items():
+        groups[oid].append(path)
+    return {k: sorted(v) for k, v in groups.items() if len(v) > 1}
+
+
+def exec_070(r):
+    groups = duplicates(r)
+    surplus = sum(len(v) - 1 for v in groups.values())
+    return [check('duplicates_classified_by_hash', True, {'groups': len(groups), 'surplus': surplus}),
+            check('copies_justified', not surplus, sorted(groups.values())[:30])]
+
+
+def registered(r):
+    return {a['path'] for a in r.json(WORK)['artifacts']}
+
+
+def exec_071(r):
+    missing = sorted(set(r.tree()) - registered(r))
+    return [check('every_tracked_file_registered', not missing, {'unregistered': len(missing), 'sample': missing[:30]})]
+
+
+def exec_072(r):
+    absent = sorted(registered(r) - set(r.tree()))
+    return [check('registered_paths_exist', not absent, absent[:50])]
+
+
+def exec_073(r):
+    ids = [a['path'] for a in r.json(WORK)['artifacts']]
+    tree = r.tree()
+    stale = sorted(a['path'] for a in r.json(WORK)['artifacts']
+                   if a['path'] in tree and a.get('blob_sha') != tree[a['path']][1])
+    return [check('register_paths_unique', len(ids) == len(set(ids)), len(ids)),
+            check('register_fingerprints_current', not stale, {'stale': len(stale), 'sample': stale[:30]})]
+
+
+def exec_074(r):
+    from tools.program.program_run import automation_traceability
+    groups = automation_traceability(r.root, r.ledger)['groups']
+    unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
+    return [check('traceability_computed', groups, len(groups)),
+            check('every_group_has_explicit_reference', not unlinked, unlinked)]
+
+
+def exec_075(r):
+    listed = set(filter(None, r.git('ls-files', '-z').decode('utf-8', 'surrogateescape').split('\0')))
+    return [check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())})]
+
+
+def exec_076(r):
+    ids = [x['id'] for x in r.plan['items']]
+    numbers = sorted(int(i[-6:]) for i in ids)
+    return [check('execution_ids_unique', len(ids) == len(set(ids)), len(ids)),
+            check('automatic_new_activity_detection', False, 'no detector creates EXEC proposals yet')]
+
+
+def exec_077(r):
+    return [module_check(r, 'validators.validate_registers'), module_check(r, 'validators.inventory_checkpoints')]
+
+
+def publisher_controls(r):
+    flows = workflow_texts(r)
+    text = '\n'.join(flows.values())
+    return {'writers': sorted(p for p, t in flows.items() if re.search(r'contents:\s*write', t)),
+            'text': text}
+
+
+def exec_078(r):
+    c = publisher_controls(r)
+    owners = [p for p in r.tree() if p.endswith('CODEOWNERS')]
+    return [check('single_write_job', len(re.findall(r'contents:\s*write', c['text'])) <= 1, c['writers']),
+            check('trust_policy_has_owner', owners, owners)]
+
+
+def exec_079(r):
+    return [module_check(r, 'validators.validate_registers'),
+            check('authenticated_auditor_deployed', False, 'no auditor identity exists in the repository')]
+
+
+def exec_080(r):
+    text = publisher_controls(r)['text']
+    bound = all(k in text for k in ('GITHUB_SHA', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT'))
+    return [check('evidence_bound_to_commit_run_attempt', bound, bound),
+            check('authenticated_opinion_bound', False, 'no authenticated opinion is produced')]
+
+
+def exec_081(r):
+    text = publisher_controls(r)['text']
+    return [check('push_is_never_forced', not re.search(r'push[^\n]*(--force(?!-with-lease=never)|\s-f\s)', text), True),
+            check('authenticated_approval_required', 'environment:' in text, 'environment:' in text)]
+
+
+def exec_082(r):
+    text = publisher_controls(r)['text']
+    return [check('published_tree_verified_after_push', re.search('verify_published_batch|fetched remote tree|ls-remote', text), None)]
+
+
+def exec_083(r):
+    names = [n for p in r.tree() if Path(p).name.startswith('test_') and p.endswith('.py')
+             for n in re.findall(r'def (test_\w+)', (r.root / p).read_text())]
+    wanted = ('tamper', 'concurr', 'replay', 'loop', 'bypass', 'missing')
+    absent = [w for w in wanted if not any(w in n for n in names)]
+    return [check('negative_scenarios_named_in_tests', not absent, {'tests': len(names), 'without_coverage': absent}),
+            check('human_homologation_recorded', False, 'requires a person')]
+
+
+def exec_084(r):
+    queue = r.plan.get('document_review_queue', {})
+    baseline = queue.get('historical_baseline', {})
+    present = [p for p in r.tree() if any(p.endswith(s) for s in queue.get('sources', []))]
+    return [check('proposal_sources_versioned', present, {'declared': baseline, 'sources_found': present})]
+
+
+def exec_085(r):
+    licences = [p for p in r.tree() if re.search('licen[sc]e', Path(p).name, re.I)]
+    return [check('licence_artifacts_present', licences, licences),
+            check('official_source_licences_verified', False, 'external verification not performed')]
+
+
+def normative(r):
+    path = sorted(p for p in r.tree() if re.fullmatch(r'registers/normative-matrix\.v[\d.]+\.json', p))[-1]
+    return path, r.json(path)
+
+
+def exec_086(r):
+    path, data = normative(r)
+    pilots = data.get('pilots', data.get('entries', []))
+    unsourced = sum(not p.get('candidate_source_refs') for p in pilots)
+    return [check('every_pilot_has_candidate_source', pilots and not unsourced, {'matrix': path, 'pilots': len(pilots), 'without': unsourced}),
+            check('applicability_and_validity_assessed', False, 'requires a qualified reviewer')]
+
+
+def exec_087(r):
+    models = [p for p in r.tree() if 'metamodel' in p.casefold() and p.endswith('.json')]
+    broken = []
+    for p in models:
+        try:
+            json.loads((r.root / p).read_bytes())
+        except ValueError:
+            broken.append(p)
+    return [check('metamodel_documents_parse', models and not broken, {'documents': len(models), 'broken': broken}),
+            check('metamodel_homologated', False, 'requires a person')]
+
+
+def exec_088(r):
+    catalogue = {p: hashlib.sha256((r.root / p).read_bytes()).hexdigest()
+                 for p, (mode, _) in r.tree().items() if p.endswith('.py') and mode.startswith('100')}
+    digest = hashlib.sha256(json.dumps(catalogue, sort_keys=True).encode()).hexdigest()
+    return [check('python_catalogue_hashed', catalogue, {'files': len(catalogue), 'catalogue_sha256': digest}),
+            check('external_provenance_expectations', False, 'no external expected hashes are versioned')]
+
+
+def exec_089(r):
+    from tools.execution.orchestrator import candidate_restore_snapshot
+    commit = r.git('rev-parse', 'HEAD').decode().strip()
+    snap = candidate_restore_snapshot(r.root, commit)
+    expected = sum(mode.startswith('100') for mode, _ in r.tree().values())
+    return [check('restore_recovers_every_regular_file', snap['files'] >= expected,
+                  {'restored': snap['files'], 'expected': expected})]
+
+
+def exec_090(r):
+    from tools.execution.orchestrator import inventory_diagnostics
+    a, b = inventory_diagnostics(), inventory_diagnostics()
+    return [check('inventory_deterministic', a == b, a['candidate_inventory_digest']),
+            check('inventory_covers_git_tree', a['candidate_count'] == len(r.tree()),
+                  {'inventory': a['candidate_count'], 'git': len(r.tree())})]
+
+
+def exec_091(r):
+    from tools.efx import registers
+    result = registers.dry_run(r.root)
+    return [check('candidate_transaction_idempotent', result['idempotent'], result['operations']),
+            check('candidate_transaction_validates', result['status'] == 'VALIDATED_CANDIDATE', result['status'])]
+
+
+def exec_092(r):
+    ids = [a['path'] for a in r.json(WORK)['artifacts']]
+    renamed = r.git('log', '--diff-filter=R', '--name-status', '--format=', '-M').decode().splitlines()
+    return [check('artifact_identity_unique', len(ids) == len(set(ids)), len(ids)),
+            check('renames_have_recorded_aliases', not renamed or any(a.get('aliases') for a in r.json(WORK)['artifacts']),
+                  {'renames_in_history': len(renamed)})]
+
+
+def exec_093(r):
+    from tools.execution.orchestrator import dependency_diagnostics, reconciliation_diagnostics
+    deps = dependency_diagnostics(r.ledger, r.plan)
+    rec = reconciliation_diagnostics(r.ledger, r.plan)
+    return [check('references_resolve', not deps['unresolved'] and not rec['unknown_execution_refs'],
+                  {'unresolved': deps['unresolved'], 'unknown': rec['unknown_execution_refs']}),
+            check('findings_mapped', not rec['unmapped_findings'], rec['unmapped_findings'])]
+
+
+def exec_094(r):
+    from tools.execution.orchestrator import candidate_compatibility, functional_case_inventory
+    cases = functional_case_inventory()
+    compat = candidate_compatibility()
+    return [check('functional_inventory_runs', cases, compat)]
+
+
+def exec_095(r):
+    from tools.execution.orchestrator import dependency_diagnostics
+    deps = dependency_diagnostics(r.ledger, r.plan)
+    return [check('dependency_graph_acyclic_and_resolved', not deps['cycles'] and not deps['unresolved'],
+                  {'cycles': deps['cycles'], 'unresolved': deps['unresolved']}),
+            check('transitive_invalidation_available', (r.root / 'tools/efx/checkpoints.py').is_file(), None)]
+
+
+def exec_096(r):
+    from tools.program.ci_impact import kernel_contract
+    contract = kernel_contract(r.root)
+    return [check('kernel_contract_loads', contract, contract if isinstance(contract, dict) else str(contract)[:500]),
+            check('executor_and_auditor_are_distinct', False, 'no independent auditor is deployed')]
+
+
+def exec_097(r):
+    c = publisher_controls(r)
+    return [check('publication_is_conditional', re.search(r'if:[^\n]*github\.(ref|event_name)', c['text']), None),
+            check('no_self_triggering_publication', '[skip ci]' in c['text'] or 'GITHUB_TOKEN' in c['text']
+                  or 'github.token' in c['text'], c['writers'])]
+
+
+EXECUTORS = {'EXEC-%06d' % int(name[5:]): fn for name, fn in list(globals().items())
+             if re.fullmatch(r'exec_\d{3}', name)}
