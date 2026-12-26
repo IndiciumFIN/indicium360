@@ -371,6 +371,9 @@ def candidate_compatibility():
     approved = {row["Gate"] for row in gates if row.get("Status") == "APROVADO"
                 and row.get("Aprovação") and row.get("Evidência")}
     rows = []
+    if not approved.intersection({"G2", "G3", "G4"}):
+        return {"source_commit": source, "rows": rows, "approved_gates": sorted(approved),
+                "status": "HOLD_NO_APPROVED_FUNCTIONAL_GATE"}
     inventory = functional_case_inventory()
     if inventory["source_commit"] != source:
         raise ValueError("Compatibility source mismatch")
