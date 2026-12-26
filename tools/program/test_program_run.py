@@ -5,6 +5,22 @@ from program_run import (ABSORPTION, exec_id, m01_requirements, m03_absorption, 
 
 
 class Tests(unittest.TestCase):
+    def test_candidate_rename_identity(self):
+        from program_run import reconcile_candidate_renames
+        expected = {'old': 'new'}
+        self.assertEqual(reconcile_candidate_renames({'old': 'a'}, {'new': 'a'}, expected),
+                         ({'new': 'a'}, expected))
+        for before, after in [
+            ({'old': 'a'}, {'new': 'b'}),
+            ({'old': 'a'}, {}),
+            ({'old': 'a'}, {'new': 'a', 'extra': 'a'}),
+            ({'old': 'a', 'other': 'a'}, {'new': 'a'}),
+            ({'old': 'a', 'new': 'b'}, {'new': 'a'}),
+        ]:
+            self.assertEqual(reconcile_candidate_renames(before, after, expected), (before, {}))
+        self.assertEqual(reconcile_candidate_renames({'old': 'a'}, {'other': 'a'}, expected),
+                         ({'old': 'a'}, {}))
+
     def linked(self):
         planned = {}
         for successor, originals in ABSORPTION.items():
