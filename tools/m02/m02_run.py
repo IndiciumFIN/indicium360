@@ -19,7 +19,7 @@ def dump(path, document):
     path.write_text(json.dumps(document, indent=1, sort_keys=True, ensure_ascii=True) + '\n')
 
 
-def execute(remote, output):
+def execute(remote, output, pinned=None):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     mirror = output / 'mirror.git'
@@ -29,15 +29,14 @@ def execute(remote, output):
     if run('-C', mirror, 'for-each-ref', 'refs/heads/main'):
         raise ValueError('EXCLUDED_REF_IN_MIRROR')
     remote_snapshot = census(str(mirror), isolated=True)
-    pinned = os.environ.get('GITHUB_SHA') if os.environ.get('GITHUB_ACTIONS') == 'true' else None
     operational_ref = 'refs/heads/ChuchuBeleza'
     if pinned:
         if not re.fullmatch(r'[0-9a-f]{40}', pinned):
             raise ValueError('INVALID_OPERATIONAL_SHA')
         observed = remote_snapshot['branches'][operational_ref]
-        if git(mirror, 'cat-file', '-t', pinned)[1].strip() != 'commit':
+        if git(mirror, 'cat-file', '-t', pinned)[1].strip() != b'commit':
             raise ValueError('MISSING_OPERATIONAL_COMMIT')
-        if git(mirror, 'merge-base', '--is-ancestor', pinned, observed)[0] != 0:
+        if git(mirror, 'merge-base', '--is-ancestor', pinned, observed, allowed=(0, 1))[0] != 0:
             raise ValueError('OPERATIONAL_HISTORY_DIVERGED')
         run('-C', mirror, 'update-ref', operational_ref, pinned, observed)
     snapshot = census(str(mirror), isolated=True)
@@ -153,7 +152,8 @@ if __name__ == '__main__':
     parser.add_argument('remote')
     parser.add_argument('output')
     args = parser.parse_args()
-    result = execute(args.remote, args.output)
+    pinned = os.environ['GITHUB_SHA'] if os.environ.get('GITHUB_ACTIONS') == 'true' else None
+    result = execute(args.remote, args.output, pinned=pinned)
     (Path(args.output) / 'summary.md').write_text(summary(result))
     print(summary(result))
     raise SystemExit(1 if any(g['status'] == 'FAIL' for g in result['gates'].values()) else 0)
