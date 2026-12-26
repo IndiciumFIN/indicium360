@@ -97,10 +97,17 @@ class EngineTests(unittest.TestCase):
                 extra.unlink()
             entry = folder / 'efx-m02.yml'
             original = entry.read_text()
-            for old, new in [('EXEC-000094', 'EXEC-999999'), ('contents: read', 'contents: write'),
-                             ('efx_010_010', 'unregistered'), ('[ChuchuBeleza]', '[other]'),
+            for old, new in [('EXEC_000094', 'EXEC_999999'), ('contents: read', 'contents: write'),
+                             ('JOB_001_exec_000094_act_010', 'unregistered'),
+                             ('WF-01-Central', 'EFX | M02 | Central'),
+                             ('WF_01_JOB_001_governance', 'WF_01_JOB_002_governance'),
+                             ('EXEC_000094_governance', 'EXC_000094_governance'),
+                             ('EXEC_000094_governance', 'EXEC_000094_other'),
+                             ('exec_000094_act_020', 'exec_000067_act_020'),
+                             ('act_020 - Validate', 'act_021 - Validate'), ('[ChuchuBeleza]', '[other]'),
                              ('--governance','--skip')]:
                 with self.subTest(mutation=old):
+                    self.assertIn(old, original)
                     entry.write_text(original.replace(old, new, 1))
                     self.assertFalse(valid())
             entry.write_text(original)

@@ -74,9 +74,9 @@ tools/efx como camada de integração (não duplicar): discovery, reconciliation
 Interface proposta, ainda não certificada: python -B -m tools.efx --all --resume; subcomandos audit/reconcile/execute/certify/finalize --all.
 Revisão de governança de 26/12/2026 (EXEC-000067 e EXEC-000094). PT16 foi substituído pela integração de A01–A18 no efx-m02.yml. Proibida a criação de workflows. Os três legados são chamados apenas pelo central e permanecem congelados. Nenhum novo agendamento ou executor nos legados. O motor operacional usa somente ChuchuBeleza e exclui main de comparações. Ante divergência de escopo, manter HOLD explícito.
     
-Padrão v1.0.0 para novas automações no central
-- Job efx_NNN_descricao com nome EFX-NNN | EXEC-NNNNNN | Descrição, ligado ao plano vigente, sem reutilizar IDs de outros jobs.
-- Etapa efx_NNN_MMM com nome EFX-NNN-MMM | Descrição. Fixar actions por SHA, declarar dependências, validar no kernel tools/efx e incluir teste de regressão e evidência.
+Padrão v1.1.0 do workflow `WF-01-Central` em `.github/workflows/efx-m02.yml`
+- ID do job `WF_01_JOB_001_governance` e nome `JOB_001-EXEC_000094_governance`. O número de três dígitos é único e estável. O sufixo deve coincidir e a execução corresponde a `EXEC-000094` no Ledger.
+- ID da etapa `JOB_001_exec_000094_act_020` e nome `JOB_001_exec_000094_act_020 - Validate kernel policy and EXEC bindings`. Preservar o número do job e da execução em cada etapa. Fixar actions por SHA, declarar dependências, validar no kernel tools/efx e incluir teste de regressão e evidência.
 - PRs destinados à ChuchuBeleza executam validações de leitura com SHA, número do PR, run e tentativa. O fluxo de publicação permanece bloqueado até auditoria autenticada e autorização.
 ## Macrolotes
 ML01 reconciliar 14 branches e destinar diferenças; ML02 executar 38 EXECs elegíveis; ML03 implementar e testar 18 automações; ML04 certificar recuperação, integridade e transações; ML05 integrar CI mestre e encerramento técnico. Todos P0. Cada entrega inclui código, testes, contratos, evidências e atualização automática.

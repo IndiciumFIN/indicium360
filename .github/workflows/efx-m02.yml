@@ -1,4 +1,4 @@
-name: EFX | M02 | Central
+name: WF-01-Central
 on:
   push:
     branches: ['ChuchuBeleza']
@@ -11,90 +11,90 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  efx_010_governance:
-    name: EFX-010 | EXEC-000094 | Governance
+  WF_01_JOB_001_governance:
+    name: JOB_001-EXEC_000094_governance
     if: github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza' && github.head_ref != 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - id: efx_010_010
-        name: EFX-010-010 | actions/checkout
+      - id: JOB_001_exec_000094_act_010
+        name: JOB_001_exec_000094_act_010 - actions/checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - id: efx_010_020
-        name: EFX-010-020 | Validate kernel policy and EXEC bindings
+      - id: JOB_001_exec_000094_act_020
+        name: JOB_001_exec_000094_act_020 - Validate kernel policy and EXEC bindings
         env:
           EFX_PR: ${{ github.event.pull_request.number }}
         run: python3 -B -m tools.efx --governance
-      - id: efx_010_030
-        name: EFX-010-030 | Test governance and engine
+      - id: JOB_001_exec_000094_act_030
+        name: JOB_001_exec_000094_act_030 - Test governance and engine
         run: python3 -B -m unittest discover -s tools/efx -p 'test_*.py'
-  efx_020_integrity:
-    name: EFX-020 | EXEC-000094 | Workflow integrity
-    needs: efx_010_governance
+  WF_01_JOB_002_integrity:
+    name: JOB_002-EXEC_000094_integrity
+    needs: WF_01_JOB_001_governance
     uses: ./.github/workflows/ci-workflow-integrity.yml
-  efx_030_scope:
-    name: EFX-030 | EXEC-000067 | Branch isolation
-    needs: efx_020_integrity
+  WF_01_JOB_003_scope:
+    name: JOB_003-EXEC_000067_scope
+    needs: WF_01_JOB_002_integrity
     outputs:
-      eligible: ${{ steps.efx_030_020.outputs.eligible }}
+      eligible: ${{ steps.JOB_003_exec_000067_act_020.outputs.eligible }}
     runs-on: ubuntu-24.04
     steps:
-      - id: efx_030_010
-        name: EFX-030-010 | actions/checkout
+      - id: JOB_003_exec_000067_act_010
+        name: JOB_003_exec_000067_act_010 - actions/checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - id: efx_030_012
-        name: EFX-030-012 | Fetch registered projection inputs
+      - id: JOB_003_exec_000067_act_012
+        name: JOB_003_exec_000067_act_012 - Fetch registered projection inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: f370583a225b0a305b173b7268484c767cb8e85d
           path: .efx-projection-inputs
           persist-credentials: false
           sparse-checkout: efx/products/python
-      - id: efx_030_015
-        name: EFX-030-015 | Test repository controls
+      - id: JOB_003_exec_000067_act_015
+        name: JOB_003_exec_000067_act_015 - Test repository controls
         env:
           EFX_PROJECTION_REPO: ${{ github.workspace }}/.efx-projection-inputs
         run: |
           for suite in tools/m02 tools/program tests; do
             python3 -B -m unittest discover -s "$suite" -p 'test_*.py'
           done
-      - id: efx_030_020
-        name: EFX-030-020 | Check operational scope
+      - id: JOB_003_exec_000067_act_020
+        name: JOB_003_exec_000067_act_020 - Check operational scope
         env:
           EFX_PR: ${{ github.event.pull_request.number }}
         run: python3 -B -m tools.efx --check-scope
-  efx_040_p0:
-    name: EFX-040 | EXEC-000067 | P0
-    needs: efx_030_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.efx_030_scope.outputs.eligible == 'true'
+  WF_01_JOB_004_p0:
+    name: JOB_004-EXEC_000067_p0
+    needs: WF_01_JOB_003_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/efx-p0.yml
-  efx_050_pilots:
-    name: EFX-050 | EXEC-000047 | Pilot controls
-    needs: efx_030_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.efx_030_scope.outputs.eligible == 'true'
+  WF_01_JOB_005_pilots:
+    name: JOB_005-EXEC_000047_pilots
+    needs: WF_01_JOB_003_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/pilot-candidate.yml
-  efx_060_inventory:
-    needs: efx_030_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.efx_030_scope.outputs.eligible == 'true'
-    name: EFX-060 | EXEC-000069 | Repository inventory, tests and consolidation
+  WF_01_JOB_006_inventory:
+    needs: WF_01_JOB_003_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
+    name: JOB_006-EXEC_000069_inventory
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - id: efx_060_010
-        name: EFX-060-010 | actions/checkout
+      - id: JOB_006_exec_000069_act_010
+        name: JOB_006_exec_000069_act_010 - actions/checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           fetch-depth: 0
-      - id: efx_060_020
-        name: EFX-060-020 | Validate workflow structure before expensive execution
+      - id: JOB_006_exec_000069_act_020
+        name: JOB_006_exec_000069_act_020 - Validate workflow structure before expensive execution
         run: ruby tools/program/validate_workflows.rb
-      - id: efx_060_030
-        name: EFX-060-030 | Plan incremental impact in shadow mode
+      - id: JOB_006_exec_000069_act_030
+        name: JOB_006_exec_000069_act_030 - Plan incremental impact in shadow mode
         env:
           BASE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
@@ -102,34 +102,34 @@ jobs:
           mkdir -p "$RUNNER_TEMP/program-metrics"
           python3 -B tools/program/ci_impact.py "$BASE_SHA" "$HEAD_SHA" "$RUNNER_TEMP/program-metrics/ci-impact-plan.json"
           cat "$RUNNER_TEMP/program-metrics/ci-impact-plan.json" >> "$GITHUB_STEP_SUMMARY"
-      - id: efx_060_040
-        name: EFX-060-040 | Validate automation engines with regression tests
+      - id: JOB_006_exec_000069_act_040
+        name: JOB_006_exec_000069_act_040 - Validate automation engines with regression tests
         run: |
           mkdir -p "$RUNNER_TEMP/program-metrics"
           /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/m02-tests.seconds" python3 -B -m unittest discover -s tools/m02
           /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/program-tests.seconds" python3 -B -m unittest discover -s tools/program
-      - id: efx_060_050
-        name: EFX-060-050 | Audit repository branches and artifact integrity
+      - id: JOB_006_exec_000069_act_050
+        name: JOB_006_exec_000069_act_050 - Audit repository branches and artifact integrity
         run: /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/repository-audit.seconds" python3 -B tools/m02/m02_run.py "https://github.com/${GITHUB_REPOSITORY}" "$RUNNER_TEMP/m02"
-      - id: efx_060_060
-        name: EFX-060-060 | Reconcile all branches against candidate and preserve raw diffs
+      - id: JOB_006_exec_000069_act_060
+        name: JOB_006_exec_000069_act_060 - Reconcile all branches against candidate and preserve raw diffs
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
           /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
-      - id: efx_060_070
-        name: EFX-060-070 | Execute program controls and completion diagnostics
+      - id: JOB_006_exec_000069_act_070
+        name: JOB_006_exec_000069_act_070 - Execute program controls and completion diagnostics
         if: ${{ !cancelled() }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
           /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/program-controls.seconds" python3 -B tools/program/program_run.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/program"
-      - id: efx_060_080
-        name: EFX-060-080 | Execute central EFX controls and verify checkpoint replay
+      - id: JOB_006_exec_000069_act_080
+        name: JOB_006_exec_000069_act_080 - Execute central EFX controls and verify checkpoint replay
         run: |
           python3 -B -m tools.efx --all
           python3 -B -m tools.efx --all --resume
-      - id: efx_060_090
-        name: EFX-060-090 | Publish execution metrics and control summary
+      - id: JOB_006_exec_000069_act_090
+        name: JOB_006_exec_000069_act_090 - Publish execution metrics and control summary
         if: always()
         run: |
           if test -d "$RUNNER_TEMP/program-metrics"; then
@@ -141,8 +141,8 @@ jobs:
           for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
             test ! -f "$f" || cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
-      - id: efx_060_100
-        name: EFX-060-100 | Evidence manifest
+      - id: JOB_006_exec_000069_act_100
+        name: JOB_006_exec_000069_act_100 - Evidence manifest
         if: always()
         run: |
           python3 - <<'PY'
@@ -177,8 +177,8 @@ jobs:
                       'scope': 'UPLOAD_EVIDENCE_AND_DOSSIERS', 'formal_approval': False}
           (root / 'efx-evidence-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
           PY
-      - id: efx_060_110
-        name: EFX-060-110 | Verify evidence manifest
+      - id: JOB_006_exec_000069_act_110
+        name: JOB_006_exec_000069_act_110 - Verify evidence manifest
         if: always()
         run: |
           python3 - <<'PY'
@@ -208,8 +208,8 @@ jobs:
               raise SystemExit('EMPTY_EVIDENCE_MANIFEST')
           print('Verified evidence files:', len(seen))
           PY
-      - id: efx_060_120
-        name: EFX-060-120 | Preserve evidence and backup
+      - id: JOB_006_exec_000069_act_120
+        name: JOB_006_exec_000069_act_120 - Preserve evidence and backup
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -227,23 +227,23 @@ jobs:
             ${{ runner.temp }}/program/dossiers/*.md
           if-no-files-found: error
           retention-days: 90
-  efx_070_evidence:
-    name: EFX-070 | EXEC-000082 | Evidence integrity verification
-    needs: efx_060_inventory
-    if: ${{ !cancelled() && needs.efx_060_inventory.result != 'skipped' }}
+  WF_01_JOB_007_evidence:
+    name: JOB_007-EXEC_000082_evidence
+    needs: WF_01_JOB_006_inventory
+    if: ${{ !cancelled() && needs.WF_01_JOB_006_inventory.result != 'skipped' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
       actions: read
     steps:
-      - id: efx_070_010
-        name: EFX-070-010 | actions/download-artifact
+      - id: JOB_007_exec_000082_act_010
+        name: JOB_007_exec_000082_act_010 - actions/download-artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/verified-evidence
-      - id: efx_070_020
-        name: EFX-070-020 | Verify stored evidence and exact inventory
+      - id: JOB_007_exec_000082_act_020
+        name: JOB_007_exec_000082_act_020 - Verify stored evidence and exact inventory
         run: |
           python3 - <<'PY'
           import hashlib, json, os
@@ -273,27 +273,27 @@ jobs:
               raise SystemExit('STORED_INVENTORY_MISMATCH')
           print('Stored evidence verified:', len(expected))
           PY
-  efx_080_transaction:
-    name: EFX-080 | EXEC-000091 | Controlled register transaction
-    needs: [efx_030_scope, efx_040_p0, efx_050_pilots, efx_060_inventory, efx_070_evidence]
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.efx_030_scope.outputs.eligible == 'true'
+  WF_01_JOB_008_transaction:
+    name: JOB_008-EXEC_000091_transaction
+    needs: [WF_01_JOB_003_scope, WF_01_JOB_004_p0, WF_01_JOB_005_pilots, WF_01_JOB_006_inventory, WF_01_JOB_007_evidence]
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
-      - id: efx_080_010
-        name: EFX-080-010 | actions/checkout
+      - id: JOB_008_exec_000091_act_010
+        name: JOB_008_exec_000091_act_010 - actions/checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - id: efx_080_020
-        name: EFX-080-020 | actions/download-artifact
+      - id: JOB_008_exec_000091_act_020
+        name: JOB_008_exec_000091_act_020 - actions/download-artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/writeback-evidence
-      - id: efx_080_030
-        name: EFX-080-030 | Prepare atomic Git candidate without publication
+      - id: JOB_008_exec_000091_act_030
+        name: JOB_008_exec_000091_act_030 - Prepare atomic Git candidate without publication
         run: |
           python3 -B - <<'PY'
           import json, os, subprocess
@@ -343,8 +343,8 @@ jobs:
           print('Candidate Git tree:', tree, 'files:', len(paths))
           print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
           PY
-      - id: efx_080_040
-        name: EFX-080-040 | Publish deterministic register transaction
+      - id: JOB_008_exec_000091_act_040
+        name: JOB_008_exec_000091_act_040 - Publish deterministic register transaction
         if: ${{ false }} # EXEC-081 requires authenticated authorization
         env:
           GH_TOKEN: ${{ github.token }}
@@ -401,8 +401,8 @@ jobs:
               proof.update(publication='NO_CHANGES')
           proof_path.write_text(json.dumps(proof, indent=2)+'\n')
           PY
-      - id: efx_080_050
-        name: EFX-080-050 | Record disabled publication explicitly
+      - id: JOB_008_exec_000091_act_050
+        name: JOB_008_exec_000091_act_050 - Record disabled publication explicitly
         if: success()
         run: |
           python3 -B - <<'PY'
@@ -414,8 +414,8 @@ jobs:
                        formal_approval=False)
           path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
-      - id: efx_080_060
-        name: EFX-080-060 | Record failed transaction
+      - id: JOB_008_exec_000091_act_060
+        name: JOB_008_exec_000091_act_060 - Record failed transaction
         if: failure()
         run: |
           python3 -B - <<'PY'
@@ -428,8 +428,8 @@ jobs:
                        remote_state='UNCONFIRMED', formal_approval=False)
           path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
-      - id: efx_080_070
-        name: EFX-080-070 | Preserve transaction proof
+      - id: JOB_008_exec_000091_act_070
+        name: JOB_008_exec_000091_act_070 - Preserve transaction proof
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
