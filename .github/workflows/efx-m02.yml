@@ -249,6 +249,8 @@ jobs:
           path: ${{ runner.temp }}/verified-evidence
       - id: JOB_007_exec_000082_act_020
         name: JOB_007_exec_000082_act_020 - Verify stored evidence and exact inventory
+        env:
+          RECONCILIATION_RESULT: ${{ needs.WF_01_JOB_006_repository_reconciliation.result }}
         run: |
           python3 - <<'PY'
           import hashlib, json, os
@@ -277,6 +279,27 @@ jobs:
           if not expected or actual != expected | {'efx-evidence-manifest.json'}:
               raise SystemExit('STORED_INVENTORY_MISMATCH')
           print('Stored evidence verified:', len(expected))
+          # Certification is evaluated only after successful reconciliation.
+          if os.environ.get('RECONCILIATION_RESULT') == 'success':
+              audit = json.loads((root / 'program/isolation-audit.json').read_text())
+              evidence = json.loads((root / 'program/isolation-register-evidence.json').read_text())
+              if audit['source_commit'] != manifest['commit'] or evidence['source_commit'] != manifest['commit']:
+                  raise SystemExit('CERTIFICATION_SOURCE_MISMATCH')
+              if audit['execution_refs'] != evidence['execution_refs']:
+                  raise SystemExit('CERTIFICATION_BINDING_MISMATCH')
+              checks = audit['checks']
+              if not checks or sorted(k for k,v in checks.items() if not v) != audit['remaining']:
+                  raise SystemExit('CERTIFICATION_CRITERIA_MISMATCH')
+              status = 'PASS_CANDIDATE' if audit['status'] == 'PASS_CANDIDATE' and all(v is True for v in checks.values()) else 'HOLD'
+              proof = {'source_commit': manifest['commit'], 'run_id': manifest['run_id'],
+                       'run_attempt': manifest['run_attempt'], 'execution_refs': audit['execution_refs'],
+                       'manifest_sha256': hashlib.sha256((root / 'efx-evidence-manifest.json').read_bytes()).hexdigest(),
+                       'checks': checks, 'remaining': audit['remaining'], 'status': status,
+                       'formal_closure': False, 'canonical_writeback': False}
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+                  summary.write('## EXEC-000082 — Isolation certification candidate\n\n')
+                  summary.write('```json\n' + json.dumps(proof, indent=2) + '\n```\n')
+              print(json.dumps(proof, sort_keys=True))
           PY
   WF_01_JOB_008_register_transaction:
     name: JOB_008-EXEC_000091_register_transaction
