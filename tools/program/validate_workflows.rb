@@ -96,6 +96,10 @@ names.each do |file|
     deps.each { |d| abort "UNKNOWN_JOB_DEPENDENCY #{d}" unless jobs.key?(d) }
     abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions].include?(k) && v == 'read' }
     if file == central
+      if previous.between?(2, 8)
+        predecessor = jobs.keys.find { |key| key.start_with?(format('WF_01_JOB_%03d_', previous - 1)) }
+        abort "MISSING_PREDECESSOR #{id}" unless predecessor && deps.include?(predecessor)
+      end
       if previous > 3 && previous != 7
         condition = "github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'"
         abort 'SCOPE_CONDITION_REQUIRED' unless job['if'] == condition && deps.include?('WF_01_JOB_003_operational_scope')

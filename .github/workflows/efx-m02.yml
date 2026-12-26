@@ -77,11 +77,11 @@ jobs:
     uses: ./.github/workflows/efx-p0.yml
   WF_01_JOB_005_pilot_validation:
     name: JOB_005-EXEC_000047_pilot_validation
-    needs: WF_01_JOB_003_operational_scope
+    needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_004_execution_orchestration]
     if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/pilot-candidate.yml
   WF_01_JOB_006_repository_reconciliation:
-    needs: WF_01_JOB_003_operational_scope
+    needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_005_pilot_validation]
     if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     name: JOB_006-EXEC_000069_repository_reconciliation
     runs-on: ubuntu-24.04
