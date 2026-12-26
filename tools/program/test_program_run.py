@@ -55,6 +55,27 @@ class Tests(unittest.TestCase):
                 with self.subTest(mutation=mutation), self.assertRaises((ValueError, RuntimeError)):
                     historical_inventory_check(tmp, h, w)
 
+    def test_isolation_audit_never_promotes_incomplete_evidence(self):
+        from program_run import isolation_audit
+        head = 'a' * 40
+        evidence = {'source_commit': head, 'explicit_findings': [],
+                    'dependency_diagnostics': {'paths': [], 'unresolved': [], 'skipped': [],
+                                               'transitive_certification': False},
+                    'historical_objects': {'commit': head}, 'backup_sha256': 'b' * 64,
+                    'register_sha256': {str(i): 'c' * 64 for i in range(4)},
+                    'execution_refs': ['EXEC-000067']}
+        modules = {'M10': {'status': 'HOLD'}}
+        audit = isolation_audit(evidence, modules, head)
+        self.assertEqual(audit['status'], 'HOLD')
+        self.assertEqual(audit['remaining'], ['module_reconciliation', 'transitive_certification'])
+        self.assertFalse(audit['formal_closure'])
+        self.assertFalse(audit['canonical_writeback'])
+        evidence['dependency_diagnostics']['transitive_certification'] = True
+        modules['M10']['status'] = 'PASS_CANDIDATE'
+        self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'PASS_CANDIDATE')
+        evidence['source_commit'] = 'd' * 40
+        self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'FAIL')
+
     def linked(self):
         planned = {}
         for successor, originals in ABSORPTION.items():
