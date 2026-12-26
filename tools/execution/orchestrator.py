@@ -354,11 +354,21 @@ def candidate_projections():
     import importlib.util
     import tempfile
     from pathlib import Path
-    source = "6dfec93cadf69ff8f872e324518e23db3871dea5"
+    import os
+    source = "f370583a225b0a305b173b7268484c767cb8e85d"
+    origin = os.environ.get('EFX_PROJECTION_REPO') or ROOT
+    expected = {
+        "finance_python_core_catalog.v1.0.0.json": "c24fba08c4c1d0269090d1fb2527a44ababc5370",
+        "projections.py": "4b101df8a13ffadb24854c60e20f740351c191ef",
+    }
     with tempfile.TemporaryDirectory() as folder:
         root = Path(folder)
         for name in ("projections.py", "finance_python_core_catalog.v1.0.0.json"):
-            raw = subprocess.check_output(["git", "show", source + ":efx/products/python/" + name], cwd=ROOT)
+            specification = source + ":efx/products/python/" + name
+            actual = subprocess.check_output(["git", "rev-parse", specification], cwd=origin, text=True).strip()
+            if actual != expected[name]:
+                raise ValueError("PROJECTION_SOURCE_MISMATCH")
+            raw = subprocess.check_output(["git", "cat-file", "blob", actual], cwd=origin)
             (root / name).write_bytes(raw)
         spec = importlib.util.spec_from_file_location("efx_pinned_projections", root / "projections.py")
         mod = importlib.util.module_from_spec(spec)

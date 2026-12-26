@@ -46,8 +46,18 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - id: efx_030_012
+        name: EFX-030-012 | Fetch registered projection inputs
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f370583a225b0a305b173b7268484c767cb8e85d
+          path: .efx-projection-inputs
+          persist-credentials: false
+          sparse-checkout: efx/products/python
       - id: efx_030_015
         name: EFX-030-015 | Test repository controls
+        env:
+          EFX_PROJECTION_REPO: ${{ github.workspace }}/.efx-projection-inputs
         run: |
           for suite in tools/m02 tools/program tests; do
             python3 -B -m unittest discover -s "$suite" -p 'test_*.py'
