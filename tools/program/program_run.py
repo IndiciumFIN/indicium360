@@ -669,6 +669,41 @@ def policy_inventory(root, ledger):
         'formal_closure':False,'canonical_writeback':False}
 
 
+def isolation_register_evidence(root, head, ledger, historical, backup, branches):
+    """Bind isolation evidence to existing register snapshots, without authorizing writeback."""
+    from validators.dependency_fingerprints import fingerprint_file
+    from tools.efx.__main__ import dynamic_main_references, isolation_dependency_paths
+    root = Path(root)
+    if git(root, 'rev-parse', 'HEAD')[1].strip() != head:
+        raise ValueError('ISOLATION_EVIDENCE_SHA_MISMATCH')
+    refs = {'refs/heads/' + name: oid for name, oid in branches.items()}
+    if 'refs/heads/main' in refs or backup['branches'] != refs:
+        raise ValueError('ISOLATION_BACKUP_SCOPE_MISMATCH')
+    tracked = git(root, 'ls-files', '-z', '--', '.github/workflows', 'tools')[1].split(chr(0))
+    findings = []
+    for name in sorted(filter(None, tracked)):
+        path = Path(name)
+        if (path.suffix in ('.py', '.rb', '.sh', '.js', '.yml', '.yaml')
+                and not path.name.startswith('test_') and not path.name.endswith('_test.py')
+                and name != 'tools/efx/__main__.py'):
+            findings.extend(dynamic_main_references(path, (root / path).read_text(encoding='utf-8')))
+    graph = extract(root, head)
+    roots = [p for p in tracked if p.startswith('.github/workflows/') and p.endswith(('.yml', '.yaml'))]
+    diagnostics = isolation_dependency_paths(graph, roots, findings)
+    _, planned = rows_by_id(ledger)
+    bindings = ['EXEC-000067', 'EXEC-000069', 'EXEC-000082', 'EXEC-000091']
+    if not set(bindings).issubset(planned):
+        raise ValueError('ISOLATION_EXEC_BINDING_MISSING')
+    registers = {p: fingerprint_file(root / p) for p in
+                 (LEDGER, WORK, PLAN, 'registers/r.r.register-reconciliation.register.json')}
+    return {'source_commit': head, 'ledger_version': ledger['version'],
+            'execution_refs': bindings, 'register_sha256': registers,
+            'historical_objects': historical, 'backup_sha256': backup['sha256'],
+            'explicit_findings': findings, 'dependency_diagnostics': diagnostics,
+            'status': 'HOLD' if findings or diagnostics['unresolved'] or diagnostics['skipped'] else 'EVIDENCE_CANDIDATE',
+            'canonical_writeback': False, 'formal_closure': False}
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
@@ -730,6 +765,8 @@ def execute(m02, output):
     consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
     save('m09-consolidation-plan.json', consolidation)
     modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head)
+    save('isolation-register-evidence.json', isolation_register_evidence(ROOT, head, ledger,
+         modules['M10']['evidence']['historical_object_evidence'], backup, branches))
     retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)
     blocking = sorted(n for n, m in modules.items() if n != 'M12' and m['status'] != 'PASS_CANDIDATE')
     modules['M11'] = result('HOLD', {'decision': 'NO_GO', 'blocking_modules': blocking},
