@@ -485,6 +485,35 @@ def kernel_integration_inventory(root):
             'canonical_writeback':False,'formal_closure':False}
 
 
+def epic_inventory(markdown, planned, tracked):
+    """Check the draft #5 census, never promote a path match to acceptance."""
+    expected = {f'AUT-{n:02}.{i:02}' for n in range(1,23)
+                for i in range(1, 6 if n <= 20 else 11)}
+    seen, states, errors = set(), Counter(), []
+    for line in markdown.splitlines():
+        if not line.startswith('| AUT-'):
+            continue
+        cells = [v.strip() for v in line.strip('|').split('|')]
+        if len(cells) != 5:
+            errors.append('MALFORMED_ROW')
+            continue
+        key, description, eid, path, state = cells
+        if key in seen or key not in expected or not description:
+            errors.append('INVALID_OR_DUPLICATE_ID')
+        seen.add(key)
+        states[state] += 1
+        frozen = key.startswith('AUT-22.') or key == 'AUT-21.03'
+        if frozen and state != 'HOLD_POLICY' or key == 'AUT-21.08' and state != 'HOLD_AUTHORIZATION':
+            errors.append('UNAUTHORIZED_BRANCH_OPERATION')
+        if state == 'REVIEW':
+            if eid not in planned or planned[eid]['status'] == 'MERGED' or path not in tracked:
+                errors.append('INVALID_CANDIDATE_LINK')
+        elif state not in ('HOLD_POLICY','HOLD_AUTHORIZATION','HOLD_MAPPING') or (eid,path) != ('-','-'):
+            errors.append('INVALID_DISPOSITION')
+    return {'total':len(seen),'status':dict(states),'errors':sorted(set(errors)),
+            'missing':sorted(expected-seen),'implementation_verified':False}
+
+
 def policy_inventory(root, ledger):
     """EXEC-000094. Measure the checked-out tree without running any discovered code."""
     from tools.efx.executors import EXECUTORS, OPEN
@@ -517,6 +546,8 @@ def policy_inventory(root, ledger):
                 raise ValueError('DUPLICATE_JOB')
             jobs[number] = 'EXEC-' + execution
     paths = set(git(root,'ls-files','-z')[1].split('\0')) - {''}
+    epic = epic_inventory((root/'docs/handoff/efx-handoff-integral-v1.0.0.md').read_text(encoding='utf-8'),
+                          planned, {c['path'] for c in controls})
     policy = master['policies']
     rules = {'naming':('063','path_contract_and_exceptions'),
              'retention':('063','history_metadata_and_legal_hold'),
@@ -545,7 +576,11 @@ def policy_inventory(root, ledger):
         'syntax_errors':[c['path'] for c in controls if c.get('syntax')=='FAIL'],
         'test_files':sum(Path(c['path']).name.startswith('test_') for c in controls),
         'duplicate_workflows':wf['identical_content_groups'],
-        'explicit_aut_gaps':[g['aut'] for g in trace['groups'] if not g['reference_paths']],
+        'epic_5':epic,
+        'aut_without_production_reference':[g['aut'] for g in trace['groups']
+            if not any(n.startswith(('tools/','validators/','.github/workflows/')) and
+                       not Path(n).name.startswith('test_')
+                       for n in g['reference_paths'])],
         'trace_skipped':trace['skipped_paths'],'job_bindings':jobs,
         'open_without_direct_job_label':sorted(set(active)-set(jobs.values())),
         'open_without_executor':sorted(set(active)-set(EXECUTORS)),

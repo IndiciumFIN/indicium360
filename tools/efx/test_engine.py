@@ -182,3 +182,12 @@ class EngineTests(unittest.TestCase):
         self.assertIn('.github/workflows/efx-m02.yml',automation_traceability(root,ledger)['references']['EXEC-000094'])
         self.assertFalse(census['formal_closure'])
         self.assertFalse(census['canonical_writeback'])
+
+    def test_epic_rejects_duplicates_gaps_and_branch_activation(self):
+        from tools.program.program_run import epic_inventory
+        body = '| AUT-21.03 | creation | EXEC-000094 | tools/test.py | REVIEW |'
+        result = epic_inventory(body + '\n' + body, {'EXEC-000094':{'status':'PARCIAL'}}, {'tools/test.py'})
+        self.assertEqual(len(result['missing']),119)
+        self.assertIn('INVALID_OR_DUPLICATE_ID',result['errors'])
+        self.assertIn('UNAUTHORIZED_BRANCH_OPERATION',result['errors'])
+        self.assertFalse(result['implementation_verified'])

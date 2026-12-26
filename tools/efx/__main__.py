@@ -209,6 +209,8 @@ def policy_preflight(sha):
     report['sha'] = sha
     errors = [k for k in ('syntax_errors','open_without_executor','criterion_schema_gaps',
                           'dependency_cycles','unresolved_dependencies') if report[k]]
+    if report['epic_5']['errors'] or report['epic_5']['missing']:
+        errors.append('EPIC_5_COVERAGE')
     if report['write_enabled'] is not False:
         errors.append('WRITE_NOT_AUTHORIZED')
     if any(r['drift'] for r in report['rulesets'].values()):

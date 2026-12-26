@@ -111,3 +111,150 @@ O mantenedor autorizou em 26/12/2026 a migração inicial dos quatro arquivos ex
 - Para uma proposta válida de nomes diferente da migração inicial, o kernel mostra as diferenças e o SHA-256 do manifesto. Conferir o diff completo e o resumo antes de autorizar. Só o titular IndiciumFIN, ID 226369191, pode escrever o comentário de aprovação no commit de referência https://github.com/IndiciumFIN/indicium360/commit/5ea50d5531b25a03826e74ff103aa11e1dff400b. Não delegar a postagem a um agente ou aplicativo.
 - O comentário deve conter somente `EFX APPROVE NAMES <sha256>`, substituindo o marcador pelo resumo informado. Para revogar, usar `EFX REVOKE NAMES <sha256>` em novo comentário. Prevalece o comentário válido mais recente pelo ID. A próxima execução do CI consulta o GitHub. Erro, ausência ou divergência bloqueia a proposta. A aprovação abrange a configuração de nomes exata, sem permitir publicação, homologação ou criação de workflows.
 - A verificação ocorre no CI. Proteção administrativa contra alteração do próprio validador e obrigatoriedade do check no GitHub dependem de controles externos ao repositório.
+
+## EXEC-000094 — Matriz de revisão da automação e dos critérios de CI
+
+Revisão de 26/12/2026 do [EPIC #5](https://github.com/IndiciumFIN/indicium360/issues/5), rascunho 0.2.0 de 21/12. Esta matriz representa o inventário daquele texto. Os grupos AUT-01 a AUT-22 e as frentes técnicas A01 a A18 se sobrepõem e não devem ser somados. A identificação abaixo preserva as 120 atividades originais. A versão do plano mestre permanece DRAFT_REOPENED_M01.
+
+O kernel executa a verificação na etapa de governança antes do bloqueio operacional. Confere IDs, referências Git, critérios, executores e contratos. O resumo do run contém o diagnóstico por SHA. Para aceitar um requisito ainda é preciso comprovar o comportamento do controle, teste aplicável, resultado e evidência daquele requisito.
+
+- REVIEW indica uma EXEC candidata à análise de duplicidade e um ponto inicial de inspeção. O vínculo não amplia o escopo nem comprova implementação.
+- HOLD_MAPPING requer verificar outras origens e o registro canônico antes de propor nova EXEC. Para agentes de IA, confirmar a aplicabilidade ao motor determinístico.
+- HOLD_POLICY impede ativar o modelo histórico de branches temporárias ou pilhas. Preservar análise de dependências e validação dos PRs elegíveis na única branch operacional.
+- HOLD_AUTHORIZATION exige certificado de preservação, backup e autorização específica por branch.
+
+### Pendências que exigem evidência adicional
+
+| Política | Verificação ainda necessária |
+|---|---|
+| Retenção | Demonstrar snapshot anterior, retenção da última versão, excedentes de 15 dias, arquivo de seis meses, metadados e suspensão de descarte por legal hold. Não executar descarte automático. |
+| Revisão | Evidenciar data da última revisão e cobertura de versões atuais, anteriores e arquivadas a cada sete dias. Critérios de revisão ainda aguardam definição pelo titular. |
+| Aprovação | Proteger o validador fora do próprio conteúdo validado. O comentário para nomes não substitui o parecer autenticado antes e depois da publicação. |
+| Artefatos | Rastrear gerador, validador, atualizador e reconciliador por tipo. Verificar exceções de nomes, consumidores, aplicabilidade, licenças e invalidação transitiva. |
+| CI | Verificar por execução real os pacotes e consumidores, testes nativos elegíveis, reprocessamento seletivo, rollback, custos e resultados pós-integração. |
+| Políticas históricas | A menção a consultas da main no plano antigo cede à regra operacional de isolamento. A matriz não autoriza novos workflows, branches ou nomes. |
+
+### Inventário do EPIC
+
+| Atividade | Requisito original | EXEC a revisar | Entrada para inspeção | Tratamento |
+|---|---|---|---|---|
+| AUT-01.01 | Inventariar arquitetura | EXEC-000094 | tools/program/program_run.py | REVIEW |
+| AUT-01.02 | reconciliar branches e commits | EXEC-000069 | tools/m02/consolidation_ci.py | REVIEW |
+| AUT-01.03 | identificar controles | EXEC-000094 | tools/program/program_run.py | REVIEW |
+| AUT-01.04 | mapear lacunas e riscos | EXEC-000075 | tools/m02/closure_gate.py | REVIEW |
+| AUT-01.05 | congelar baseline | EXEC-000090 | tools/m02/branch_census.py | REVIEW |
+| AUT-02.01 | Formalizar mantenedor único | EXEC-000078 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-02.02 | matriz de autoridade | EXEC-000078 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-02.03 | limites de autonomia | EXEC-000078 | tools/efx/stages.py | REVIEW |
+| AUT-02.04 | política de alterações | EXEC-000081 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-02.05 | critérios de aceite | EXEC-000075 | tools/efx/p0.py | REVIEW |
+| AUT-03.01 | Componentes | EXEC-000066 | tools/program/program_run.py | REVIEW |
+| AUT-03.02 | interfaces | EXEC-000096 | tools/program/program_run.py | REVIEW |
+| AUT-03.03 | contratos de dados | EXEC-000093 | tools/m02/format_validation.py | REVIEW |
+| AUT-03.04 | nomenclatura | EXEC-000094 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-03.05 | compatibilidade | EXEC-000066 | tools/execution/orchestrator.py | REVIEW |
+| AUT-04.01 | Arquivos versionados | EXEC-000090 | tools/m02/tree_inventory.py | REVIEW |
+| AUT-04.02 | diretórios e tipos | EXEC-000090 | tools/program/program_run.py | REVIEW |
+| AUT-04.03 | hashes e tamanhos | EXEC-000090 | tools/m02/tree_inventory.py | REVIEW |
+| AUT-04.04 | arquivos especiais | EXEC-000090 | tools/m02/tree_inventory.py | REVIEW |
+| AUT-04.05 | reconciliação do universo | EXEC-000069 | tools/m02/loss_reconciliation.py | REVIEW |
+| AUT-05.01 | Entidades e chaves | EXEC-000093 | tools/execution/orchestrator.py | REVIEW |
+| AUT-05.02 | metadados obrigatórios | EXEC-000071 | tools/m02/ownership.py | REVIEW |
+| AUT-05.03 | versionamento | EXEC-000092 | tools/efx/registers.py | REVIEW |
+| AUT-05.04 | integridade referencial | EXEC-000093 | tools/execution/orchestrator.py | REVIEW |
+| AUT-05.05 | registro inicial | EXEC-000091 | tools/efx/registers.py | REVIEW |
+| AUT-06.01 | 1FN | - | - | HOLD_MAPPING |
+| AUT-06.02 | 2FN/3FN | - | - | HOLD_MAPPING |
+| AUT-06.03 | BCNF | - | - | HOLD_MAPPING |
+| AUT-06.04 | 4FN/5FN | - | - | HOLD_MAPPING |
+| AUT-06.05 | decomposição sem perda e preservação de dependências | - | - | HOLD_MAPPING |
+| AUT-07.01 | Taxonomia | EXEC-000070 | tools/m02/artifact_classification.py | REVIEW |
+| AUT-07.02 | classificação | EXEC-000070 | tools/m02/artifact_classification.py | REVIEW |
+| AUT-07.03 | responsabilidades | EXEC-000063 | tools/m02/ownership.py | REVIEW |
+| AUT-07.04 | duplicidades | EXEC-000070 | tools/m02/identity.py | REVIEW |
+| AUT-07.05 | ambiguidades | EXEC-000092 | tools/m02/identity.py | REVIEW |
+| AUT-08.01 | Produtores | EXEC-000095 | tools/m02/dependency_extraction.py | REVIEW |
+| AUT-08.02 | consumidores | EXEC-000095 | tools/m02/dependency_extraction.py | REVIEW |
+| AUT-08.03 | grafo | EXEC-000095 | tools/m02/dependency_graph.py | REVIEW |
+| AUT-08.04 | ciclos e referências quebradas | EXEC-000095 | tools/m02/dependency_graph.py | REVIEW |
+| AUT-08.05 | cobertura | EXEC-000094 | tools/program/program_run.py | REVIEW |
+| AUT-09.01 | Caminhos canônicos | EXEC-000092 | tools/m02/disposition.py | REVIEW |
+| AUT-09.02 | tratamentos | EXEC-000072 | tools/m02/disposition.py | REVIEW |
+| AUT-09.03 | colisões | EXEC-000092 | tools/m02/identity.py | REVIEW |
+| AUT-09.04 | simulação | EXEC-000091 | tools/m02/selective_plan.py | REVIEW |
+| AUT-09.05 | reconciliação origem/destino | EXEC-000069 | tools/m02/loss_reconciliation.py | REVIEW |
+| AUT-10.01 | CLI | EXEC-000067 | tools/efx/__main__.py | REVIEW |
+| AUT-10.02 | dry-run | EXEC-000091 | tools/efx/registers.py | REVIEW |
+| AUT-10.03 | aplicação controlada | EXEC-000081 | tools/execution/orchestrator.py | REVIEW |
+| AUT-10.04 | checkpoints | EXEC-000095 | tools/efx/checkpoints.py | REVIEW |
+| AUT-10.05 | idempotência | EXEC-000091 | tools/efx/registers.py | REVIEW |
+| AUT-11.01 | Backlog | EXEC-000074 | tools/efx/stages.py | REVIEW |
+| AUT-11.02 | máquina de estados | EXEC-000067 | tools/efx/p0.py | REVIEW |
+| AUT-11.03 | dependências | EXEC-000095 | tools/efx/__main__.py | REVIEW |
+| AUT-11.04 | seleção elegível | EXEC-000067 | tools/efx/p0.py | REVIEW |
+| AUT-11.05 | encadeamento | EXEC-000067 | tools/efx/__main__.py | REVIEW |
+| AUT-12.01 | Interface provedores | - | - | HOLD_MAPPING |
+| AUT-12.02 | adaptador | - | - | HOLD_MAPPING |
+| AUT-12.03 | escopo | - | - | HOLD_MAPPING |
+| AUT-12.04 | validação de propostas | - | - | HOLD_MAPPING |
+| AUT-12.05 | orçamento | - | - | HOLD_MAPPING |
+| AUT-13.01 | Unitários | EXEC-000064 | tools/efx/test_p0.py | REVIEW |
+| AUT-13.02 | negativos | EXEC-000083 | tools/efx/test_engine.py | REVIEW |
+| AUT-13.03 | integração | EXEC-000094 | tools/efx/test_engine.py | REVIEW |
+| AUT-13.04 | regressão | EXEC-000064 | tools/program/test_program_run.py | REVIEW |
+| AUT-13.05 | Windows/Linux | - | - | HOLD_MAPPING |
+| AUT-14.01 | Critérios por categoria | EXEC-000075 | tools/efx/p0.py | REVIEW |
+| AUT-14.02 | resultados individuais | EXEC-000075 | tools/efx/p0.py | REVIEW |
+| AUT-14.03 | evidências e versões | EXEC-000092 | tools/program/program_run.py | REVIEW |
+| AUT-14.04 | invalidação | EXEC-000095 | tools/efx/checkpoints.py | REVIEW |
+| AUT-14.05 | reconciliação | EXEC-000073 | tools/efx/registers.py | REVIEW |
+| AUT-15.01 | Ameaças | - | - | HOLD_MAPPING |
+| AUT-15.02 | privilégio mínimo | EXEC-000078 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-15.03 | credenciais | EXEC-000083 | tools/m02/secret_scan.py | REVIEW |
+| AUT-15.04 | proteção políticas/workflows | EXEC-000078 | tools/program/validate_workflows.rb | REVIEW |
+| AUT-15.05 | testes adversariais | EXEC-000083 | tools/efx/test_engine.py | REVIEW |
+| AUT-16.01 | Falhas | EXEC-000067 | tools/efx/p0.py | REVIEW |
+| AUT-16.02 | retentativas | EXEC-000067 | tools/efx/__main__.py | REVIEW |
+| AUT-16.03 | recuperação | EXEC-000089 | tools/m02/branch_backup.py | REVIEW |
+| AUT-16.04 | rollback | EXEC-000089 | tools/m02/branch_backup.py | REVIEW |
+| AUT-16.05 | interrupções | EXEC-000067 | tools/efx/checkpoints.py | REVIEW |
+| AUT-17.01 | Logs | EXEC-000067 | tools/efx/__main__.py | REVIEW |
+| AUT-17.02 | métricas | EXEC-000067 | tools/program/ci_impact.py | REVIEW |
+| AUT-17.03 | custos | - | - | HOLD_MAPPING |
+| AUT-17.04 | alertas | EXEC-000067 | tools/efx/__main__.py | REVIEW |
+| AUT-17.05 | progresso | EXEC-000074 | tools/program/program_run.py | REVIEW |
+| AUT-18.01 | Workflows | EXEC-000094 | .github/workflows/efx-m02.yml | REVIEW |
+| AUT-18.02 | gatilhos | EXEC-000094 | .github/workflows/efx-m02.yml | REVIEW |
+| AUT-18.03 | concorrência | EXEC-000067 | .github/workflows/efx-m02.yml | REVIEW |
+| AUT-18.04 | permissões/checks | EXEC-000078 | .github/workflows/efx-m02.yml | REVIEW |
+| AUT-18.05 | homologação isolada | EXEC-000083 | .github/workflows/efx-m02.yml | REVIEW |
+| AUT-19.01 | Ponta a ponta | EXEC-000077 | tools/efx/p0.py | REVIEW |
+| AUT-19.02 | reexecução | EXEC-000077 | tools/efx/checkpoints.py | REVIEW |
+| AUT-19.03 | falhas | EXEC-000083 | tools/efx/test_engine.py | REVIEW |
+| AUT-19.04 | reconciliação final | EXEC-000073 | tools/efx/registers.py | REVIEW |
+| AUT-19.05 | GO/NO-GO | EXEC-000068 | tools/m02/closure_gate.py | REVIEW |
+| AUT-20.01 | Publicação homologada | EXEC-000097 | tools/execution/orchestrator.py | REVIEW |
+| AUT-20.02 | ativação | EXEC-000081 | tools/efx/stages.py | REVIEW |
+| AUT-20.03 | documentação | EXEC-000074 | tools/program/program_run.py | REVIEW |
+| AUT-20.04 | manutenção | EXEC-000067 | tools/program/program_run.py | REVIEW |
+| AUT-20.05 | encerramento | EXEC-000077 | tools/m02/closure_gate.py | REVIEW |
+| AUT-21.01 | Inventário | EXEC-000069 | tools/m02/branch_census.py | REVIEW |
+| AUT-21.02 | classificação | EXEC-000070 | tools/m02/artifact_classification.py | REVIEW |
+| AUT-21.03 | criação | - | - | HOLD_POLICY |
+| AUT-21.04 | escopo | EXEC-000069 | tools/m02/consolidation_ci.py | REVIEW |
+| AUT-21.05 | integração | EXEC-000069 | tools/m02/selective_plan.py | REVIEW |
+| AUT-21.06 | pós-merge | EXEC-000082 | tools/m02/loss_reconciliation.py | REVIEW |
+| AUT-21.07 | registro | EXEC-000091 | tools/efx/registers.py | REVIEW |
+| AUT-21.08 | exclusão | - | - | HOLD_AUTHORIZATION |
+| AUT-21.09 | órfãs | EXEC-000072 | tools/m02/consolidation_ci.py | REVIEW |
+| AUT-21.10 | homologação | EXEC-000077 | tools/m02/closure_gate.py | REVIEW |
+| AUT-22.01 | Grafo | - | - | HOLD_POLICY |
+| AUT-22.02 | registro de pilhas | - | - | HOLD_POLICY |
+| AUT-22.03 | paralelismo | - | - | HOLD_POLICY |
+| AUT-22.04 | criação | - | - | HOLD_POLICY |
+| AUT-22.05 | atualização bases | - | - | HOLD_POLICY |
+| AUT-22.06 | revalidação descendentes | - | - | HOLD_POLICY |
+| AUT-22.07 | integração topológica | - | - | HOLD_POLICY |
+| AUT-22.08 | conflitos | - | - | HOLD_POLICY |
+| AUT-22.09 | encerramento | - | - | HOLD_POLICY |
+| AUT-22.10 | homologação | - | - | HOLD_POLICY |
