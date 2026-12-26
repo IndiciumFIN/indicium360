@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools' / 'm02'))
 from dependency_extraction import extract
+from tree_inventory import inventory
 from format_validation import validate
 
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
@@ -227,12 +228,34 @@ def reconcile_candidate_renames(registered, tree, expected):
     return aligned, moves
 
 
+def historical_inventory_check(repo, historical, work):
+    """Compare the immutable historical tree with both recorded inventories."""
+    actual = inventory(repo, historical['commit'])
+    def blobs(rows):
+        pairs = [(row['path'], row['sha']) for row in rows if row['type'] == 'blob']
+        if len(dict(pairs)) != len(pairs):
+            raise ValueError('DUPLICATE_HISTORICAL_PATH')
+        return dict(pairs)
+    expected = blobs(historical['entries'])
+    observed = blobs(actual['entries'])
+    registered = {row['path']: row['blob_sha'] for row in work['artifacts']}
+    if (historical['truncated'] or historical['commit'] != work['source_commit']
+            or expected != observed or expected != registered
+            or len(registered) != len(work['artifacts'])):
+        raise ValueError('HISTORICAL_OBJECT_MISMATCH')
+    return {'commit': actual['commit'], 'tree': actual['tree'],
+            'blob_count': actual['blob_count'],
+            'tree_listing_sha256': actual['tree_listing_sha256']}
+
+
 def m10_bidirectional(mirror, branches, direct, planned, head):
     work = load(WORK)
     source = 'f370583a225b0a305b173b7268484c767cb8e85d'
     historical = load(ROOT / 'MAIN-INVENTORY.json')
     if historical['truncated'] or historical['commit'] != work['source_commit']:
         raise ValueError('REGISTER_SNAPSHOT_MISMATCH')
+    historical_evidence = historical_inventory_check(mirror, historical, work)
+    candidate_evidence = inventory(mirror, source)
     baseline = {x['path']: x['sha'] for x in historical['entries'] if x['type'] == 'blob'}
     tree = {}
     for line in git(mirror, 'ls-tree', '-r', '-z', source)[1].split('\0'):
@@ -265,7 +288,7 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
         broken = True
     return result('FAIL' if broken else 'HOLD',
                   {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
-                   'candidate_commit': source, 'candidate_drift': drift, 'candidate_renames': renames, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
+                   'historical_object_evidence': historical_evidence, 'candidate_tree': candidate_evidence['tree'], 'candidate_commit': source, 'candidate_drift': drift, 'candidate_renames': renames, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
                    'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
                   ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
 
