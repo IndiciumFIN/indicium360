@@ -252,6 +252,34 @@ def dynamic_main_references(path, source):
     return findings
 
 
+def isolation_dependency_paths(graph, roots, findings):
+    """Reuse pinned extraction edges; report shortest reachable paths, including cycles safely."""
+    from collections import deque
+    adjacency = {}
+    for source, target in graph['edges']:
+        adjacency.setdefault(source, set()).add(target)
+    targets = {row['path'] for row in findings}
+    paths = []
+    reached = set()
+    for root in sorted(set(roots)):
+        queue = deque([(root,)])
+        seen = {root}
+        while queue:
+            chain = queue.popleft()
+            node = chain[-1]
+            reached.add(node)
+            if node in targets:
+                paths.append(list(chain))
+            for target in sorted(adjacency.get(node, ())):
+                if target not in seen:
+                    seen.add(target)
+                    queue.append(chain + (target,))
+    return {'paths': paths, 'reachable_count': len(reached),
+            'unresolved': [row for row in graph['unresolved'] if row[0] in reached],
+            'skipped': [row for row in graph['skipped'] if row[0] in reached],
+            'coverage': graph['coverage'], 'transitive_certification': False}
+
+
 def workflow_gate(scope=False):
     ref = os.environ.get('GITHUB_REF', '')
     event = os.environ.get('GITHUB_EVENT_NAME')
@@ -267,6 +295,7 @@ def workflow_gate(scope=False):
         policy_preflight(sha)
     holds = []
     isolation_findings = []
+    dependency_diagnostics = None
     if scope:
         markers = {
             'tools/m02/m02_run.py': "branches['main']",
@@ -285,12 +314,17 @@ def workflow_gate(scope=False):
             if path.suffix not in ('.py', '.rb', '.sh', '.js', '.yml', '.yaml') or path.name.startswith('test_') or path.name.endswith('_test.py') or path == Path(__file__).resolve().relative_to(Path.cwd()):
                 continue
             isolation_findings.extend(dynamic_main_references(path, path.read_text(encoding='utf-8')))
+        sys.path.insert(0, str(Path('tools/m02').resolve()))
+        from dependency_extraction import extract
+        graph = extract(Path.cwd(), sha)
+        roots = [name for name in paths if name.startswith('.github/workflows/') and name.endswith(('.yml', '.yaml'))]
+        dependency_diagnostics = isolation_dependency_paths(graph, roots, isolation_findings)
         holds = sorted(set(holds + [row['path'] for row in isolation_findings]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print('eligible=' + str(not holds and not pr).lower(), file=output)
     result = dict(sha=sha, run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                   event=event, pr=os.getenv('EFX_PR'), phase='scope' if scope else 'governance',
-                  holds=holds, isolation_findings=isolation_findings, formal_closure=False, publication_authorized=False)
+                  holds=holds, isolation_findings=isolation_findings, dependency_diagnostics=dependency_diagnostics, formal_closure=False, publication_authorized=False)
     print(json.dumps(result))
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
         print('### EFX ' + ('HOLD — isolated branch dependencies' if holds else 'workflow verification'), file=out)
