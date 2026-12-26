@@ -704,6 +704,28 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
             'canonical_writeback': False, 'formal_closure': False}
 
 
+def isolation_audit(evidence, modules, head):
+    """Consolidate existing controls; incomplete coverage never becomes certification."""
+    dependencies = evidence['dependency_diagnostics']
+    checks = {
+        'snapshot': evidence['source_commit'] == head,
+        'explicit_references': not evidence['explicit_findings'],
+        'reachable_references': not dependencies['paths'],
+        'dependency_resolution': not dependencies['unresolved'] and not dependencies['skipped'],
+        'transitive_certification': dependencies['transitive_certification'] is True,
+        'historical_objects': bool(evidence['historical_objects']),
+        'backup_fingerprint': bool(re.fullmatch(r'[0-9a-f]{64}', evidence['backup_sha256'])),
+        'register_fingerprints': len(evidence['register_sha256']) == 4 and all(
+            re.fullmatch(r'[0-9a-f]{64}', value) for value in evidence['register_sha256'].values()),
+        'module_reconciliation': modules['M10']['status'] == 'PASS_CANDIDATE',
+    }
+    hard = ('snapshot', 'explicit_references', 'reachable_references', 'backup_fingerprint', 'register_fingerprints')
+    status = 'FAIL' if any(not checks[k] for k in hard) else 'HOLD' if not all(checks.values()) else 'PASS_CANDIDATE'
+    return {'source_commit': head, 'execution_refs': evidence['execution_refs'],
+            'checks': checks, 'remaining': sorted(k for k,v in checks.items() if not v),
+            'status': status, 'formal_closure': False, 'canonical_writeback': False}
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
@@ -765,8 +787,13 @@ def execute(m02, output):
     consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
     save('m09-consolidation-plan.json', consolidation)
     modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head)
-    save('isolation-register-evidence.json', isolation_register_evidence(ROOT, head, ledger,
-         modules['M10']['evidence']['historical_object_evidence'], backup, branches))
+    isolation = isolation_register_evidence(ROOT, head, ledger,
+         modules['M10']['evidence']['historical_object_evidence'], backup, branches)
+    save('isolation-register-evidence.json', isolation)
+    audit = isolation_audit(isolation, modules, head)
+    save('isolation-audit.json', audit)
+    if audit['status'] == 'FAIL':
+        modules['M10']['status'] = 'FAIL'
     retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)
     blocking = sorted(n for n, m in modules.items() if n != 'M12' and m['status'] != 'PASS_CANDIDATE')
     modules['M11'] = result('HOLD', {'decision': 'NO_GO', 'blocking_modules': blocking},
