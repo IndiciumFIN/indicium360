@@ -17,6 +17,18 @@ class EngineTests(unittest.TestCase):
                        'ref: f370583a225b0a305b173b7268484c767cb8e85d'):
             self.assertEqual(engine.dynamic_main_references('fixture', source), [])
 
+    def test_isolation_dependency_paths(self):
+        graph = {'edges': [['wf', 'a'], ['a', 'b'], ['b', 'a'], ['x', 'y']],
+                 'unresolved': [['a', 'missing'], ['x', 'outside']],
+                 'skipped': [['b', 'SIZE_LIMIT']], 'coverage': 'STATIC_LITERAL_REFERENCES'}
+        result = engine.isolation_dependency_paths(graph, ['wf'], [{'path': 'b'}, {'path': 'y'}])
+        self.assertEqual(result['paths'], [['wf', 'a', 'b']])
+        self.assertEqual(result['reachable_count'], 3)
+        self.assertEqual(result['unresolved'], [['a', 'missing']])
+        self.assertEqual(result['skipped'], [['b', 'SIZE_LIMIT']])
+        self.assertFalse(result['transitive_certification'])
+        self.assertEqual(engine.isolation_dependency_paths(graph, ['wf'], [])['paths'], [])
+
     def test_layers(self):
         rows = [{'id': k, 'dependencies': list(v)} for k, v in
                 [('A', ''), ('B', 'A'), ('C', 'A'), ('D', 'BC')]]
