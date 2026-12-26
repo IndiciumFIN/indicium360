@@ -1,5 +1,5 @@
 """Run M02 I01-I10 over one consistent snapshot of a remote. Read-only towards the remote."""
-import argparse, base64, hashlib, json, sys
+import argparse, base64, hashlib, json, os, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -28,7 +28,22 @@ def execute(remote, output):
         'refs/heads/*:refs/heads/*', '^refs/heads/main')
     if run('-C', mirror, 'for-each-ref', 'refs/heads/main'):
         raise ValueError('EXCLUDED_REF_IN_MIRROR')
+    remote_snapshot = census(str(mirror), isolated=True)
+    pinned = os.environ.get('GITHUB_SHA') if os.environ.get('GITHUB_ACTIONS') == 'true' else None
+    operational_ref = 'refs/heads/ChuchuBeleza'
+    if pinned:
+        if not re.fullmatch(r'[0-9a-f]{40}', pinned):
+            raise ValueError('INVALID_OPERATIONAL_SHA')
+        observed = remote_snapshot['branches'][operational_ref]
+        if git(mirror, 'cat-file', '-t', pinned)[1].strip() != 'commit':
+            raise ValueError('MISSING_OPERATIONAL_COMMIT')
+        if git(mirror, 'merge-base', '--is-ancestor', pinned, observed)[0] != 0:
+            raise ValueError('OPERATIONAL_HISTORY_DIVERGED')
+        run('-C', mirror, 'update-ref', operational_ref, pinned, observed)
     snapshot = census(str(mirror), isolated=True)
+    dump(output / 'operational-snapshot.json', {'pinned': pinned,
+         'observed_remote': remote_snapshot['branches'][operational_ref],
+         'effective': snapshot['branches'][operational_ref]})
     branches = {ref[len('refs/heads/'):]: sha for ref, sha in snapshot['branches'].items()}
     gates = {}
 
@@ -114,7 +129,7 @@ def execute(remote, output):
     gate('SEC_credentials', not secrets['findings'], {'blobs': secrets['blobs_scanned'],
                                                       'findings': len(secrets['findings'])})
 
-    drift = changes(snapshot['branches'], census(remote, isolated=True)['branches'])
+    drift = changes(remote_snapshot['branches'], census(remote, isolated=True)['branches'])
     gate('G10_closure', not any(drift.values()) and all(g['status'] != 'FAIL' for g in gates.values()),
          {'remote_changes_during_run': drift}, 'formal closure requires M01 closed, human review and official EXECs')
 
