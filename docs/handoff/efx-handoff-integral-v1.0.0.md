@@ -1,5 +1,5 @@
 # Handoff técnico integral — EFX / Indicium360
-Versão 1.0.0 | Data-base 25/12/2026 | Baseline histórica, atualizar antes de executar.
+Versão 1.0.1 | Revisão 26/12/2026 | Baseline histórica preservada; consultar atualização operacional ao final.
 Repositório IndiciumFIN/indicium360. GO desenvolvimento; NO-GO publicação definitiva; HOLD homologação e exclusão.
 ## Governança
 Mantenedor único; aprovação do mantenedor não equivale a auditoria independente. Automatizar execução, correções determinísticas, testes, reconciliação, evidências e registers. Sem execução operacional manual ou dependência de agentes externos de IA. Preservar main; ChuchuBeleza candidata; test/efx-pilots operacional anterior. Alterações sensíveis, exclusão, publicação definitiva e homologação exigem autorização explícita. Novas EXECs somente após verificar duplicidade e sequência; preservar histórico e critérios de aceite.
@@ -258,3 +258,49 @@ O kernel executa a verificação na etapa de governança antes do bloqueio opera
 | AUT-22.08 | conflitos | - | - | HOLD_POLICY |
 | AUT-22.09 | encerramento | - | - | HOLD_POLICY |
 | AUT-22.10 | homologação | - | - | HOLD_POLICY |
+
+## Atualização operacional — 26/12/2026 | revisão documental 1.0.1
+
+Esta seção prevalece sobre os checkpoints históricos acima, sem apagar seus registros. SHA técnico observado antes desta atualização: `5435caac9a98dd4929a135e68133ad554b1fc319` ([commit](https://github.com/IndiciumFIN/indicium360/commit/5435caac9a98dd4929a135e68133ad554b1fc319)). Repositório: https://github.com/IndiciumFIN/indicium360; única branch operacional: ChuchuBeleza. A main é preservada. O SHA do commit documental posterior deve ser obtido pelo Git, não autorreferenciado neste arquivo.
+
+### Checkpoint de execução e bloqueio
+- WF-01-Central, [run 52011784057](https://github.com/IndiciumFIN/indicium360/actions/runs/52011784057): 11 jobs sucesso, 1 falha, 1 skipped entre 13 retornados. JOB_006 EXEC-000069 falhou na etapa act_070 (program_run.py); JOB_008 EXEC-000091 não executado. Evidências: [artefato 17936658230](https://github.com/IndiciumFIN/indicium360/actions/runs/52011784057/artifacts/17936658230), 172 arquivos verificados, 173 incluindo manifesto. Node 20: aviso de depreciação.
+- M10 FAIL; M01, M03–M06, M08–M09, M11–M12 HOLD; M07 PASS_CANDIDATE; M02 não avaliado nessa etapa. Não confundir aprovação de jobs com conclusão de módulos.
+- Ledger v0.161.2 confirmado no SHA técnico. Baseline anterior: 312/312 testes, 76 arquivos de automação, 10 grupos de políticas, 120 requisitos (95 vínculos candidatos, 13 lacunas, 11 conflitos, 1 autorização); 494 critérios de fechamento (485 pendentes, 9 parciais, zero aprovados); 137 pilotos, 79 sem artefatos, 137 sem referências de contrato/validador/teste; 548 avaliações teóricas de aplicabilidade e 5480 entregáveis não avaliados. Estes números são históricos, não recertificados nesta revisão.
+
+### M10 — diagnóstico confirmado e correção autorizada, não implementada
+MAIN-INVENTORY.json e registers/work-status/r.w.artifact-work-status.register.json: 507/507 blobs, zero divergências de caminho/hash entre os dois registros, inventário não truncado, origem 6dfec93cadf69ff8f872e324518e23db3871dea5. Candidata fixa f370583a225b0a305b173b7268484c767cb8e85d: um commit à frente, cinco modificações e duas renomeações sem alteração de conteúdo segundo a API GitHub. [Comparação](https://github.com/IndiciumFIN/indicium360/compare/6dfec93cadf69ff8f872e324518e23db3871dea5...f370583a225b0a305b173b7268484c767cb8e85d).
+| Caminho | Tratamento |
+|---|---|
+| 00.Template/assets/js/components.min.js | Modificação prevista |
+| 00.Template/assets/js/scripts.min.js | Modificação prevista |
+| div/assets/js/scripts.js | Modificação prevista |
+| efx-audit-catalog/SHA256SUMS | Modificação prevista |
+| teste/global-scripts.js | Modificação prevista |
+| div/manifest.js → div/manifest.json | Renomeação não contemplada |
+| teste/Index.html → teste/index-legado.html | Renomeação não contemplada |
+
+tools/program/program_run.py, função m10_bidirectional: atualmente compara conjuntos de caminhos e hashes, com cinco exceções fixas. Corrigir no próprio reconciliador: mapear renomeações por identidade de blob, rejeitar ambiguidade e colisão, preservar registro histórico, emitir origem/destino e evidência, testar casos positivos e negativos. Não transformar HOLD de rastreabilidade ou revisão independente em PASS. A troca técnica de referência em pilot-candidate.yml e hash correspondente foi autorizada; referência alterada no commit técnico, hash do validador ainda não certificado independentemente. Correção M10 autorizada pelo mantenedor nesta conversa; nenhum commit técnico de correção confirmado.
+
+### Fila P0 — ordem e critérios
+| Ordem | Entrega | Critério verificável |
+|---|---|---|
+| 01 | M10 renomeações e rastreabilidade | Identidade comprovada, regressão PASS, HOLD externo preservado |
+| 02 | Reconciliação EXEC-000069 | JOB_006 PASS técnico sem bypass |
+| 03 | Transação EXEC-000091 | JOB_008 executado, idempotência e evidências |
+| 04 | Ledger 42 versus 38 | Contador derivado, delta zero |
+| 05 | Hashes e seis pacotes renomeados | Produtores/consumidores e manifests reconciliados |
+| 06 | Proteção do validador e pareceres | Controle externo e autenticação, sem autoaprovação |
+| 07 | 32 EXECs com rastreabilidade indireta | Requisito → código → teste → evidência por critério |
+| 08 | Retry, rollback, checkpoints | Testes de interrupção, recuperação e invalidação |
+| 09 | Retenção e revisão semanal | Evidência de retenção e legal hold, sem descarte não autorizado |
+| 10 | 120 requisitos AUT | Mapeamento individual e teste funcional |
+| 11 | 137 pilotos | Contratos, testes, validadores e artefatos aplicáveis |
+| 12 | 507 artefatos históricos e universo atual | Inventário integral, gerador/validador/atualizador/reconciliador por tipo |
+| 13 | 13 lacunas de mapeamento | Deduplicar, vincular ou criar nova EXEC conforme política |
+
+### Automação e padrões operacionais
+As duas automações ChatGPT existentes estão configuradas para ChuchuBeleza: execução contínua a cada hora no minuto 35 e monitoramento de CIs no minuto 04. Não criar duplicatas. IDs: Automation_6235c03582d4819195be05798ad9b589 e Automation_1024f46556948191a8f030ac96d74322. Configuração informada pelo contexto da conta, não auditada no GitHub.
+Scripts Python/JS versionados, determinísticos, com testes de regressão, códigos de saída verificáveis, dry-run quando aplicável, SHA fixado, checkpoints idempotentes, logs sem segredos e contratos versionados. Estes são critérios de continuidade; conformidade integral ainda não certificada. Reutilizar tools/efx/__main__.py, executors.py, test_engine.py, tools/execution/orchestrator.py, tools/program/program_run.py, validate_workflows.rb, tools/m02/branch_backup.py, branch_census.py, disposition.py e m02_run.py. Não adicionar workflow: central efx-m02.yml; auxiliares congelados. Toda execução operacional e writeback via Actions; alterações documentais não constituem execução de EXEC nem homologação. Novos requisitos: deduplicar antes de criar EXEC; alterações sensíveis exigem autorização específica. Não publicar, excluir branches ou alterar main. 
+### Limitações desta revisão
+Inventário de branches, políticas e 120 linhas AUT acima preservado como baseline; não foi feita nova auditoria integral de todas as árvores, ZIPs, contratos, normas, licenças, testes ou automações. Último CI citado é o último examinado, não necessariamente o mais recente. Nenhuma correção M10 ou fechamento de EXEC é declarado nesta revisão.
