@@ -106,7 +106,7 @@ def m04_governance(plan):
     for path in workflows:
         text = path.read_text(encoding='utf-8')
         unpinned += [f'{path.name}:{ref}' for ref in re.findall(r'uses:\s*(\S+)', text)
-                     if not re.search(r'@[0-9a-f]{40}$', ref)]
+                     if not re.search(r'@[0-9a-f]{40}$', ref) and not any(ref == './.github/workflows/' + w.name for w in workflows)]
         if re.search(r'^\s*[\w-]+:\s*write\s*$', text, re.M):
             writers.append(path.name)
     missing = [p['id'] for p in plan['pilots'] if not p.get('contract_ref')]
@@ -260,11 +260,11 @@ def automation_inventory(root):
         path = root / name
         if path.is_symlink() or not path.is_file():
             continue
-        if path.suffix not in ('.py', '.yml', '.yaml'):
+        if path.suffix not in ('.py', '.rb', '.yml', '.yaml'):
             continue
         raw = path.read_bytes()
         row = {'path': name, 'sha256': hashlib.sha256(raw).hexdigest(),
-               'kind': 'workflow' if name.startswith('.github/workflows/') else 'python'}
+               'kind': 'workflow' if name.startswith('.github/workflows/') else ('ruby' if path.suffix == '.rb' else 'python')}
         if path.suffix == '.py':
             try:
                 tree = ast.parse(raw, filename=name)
@@ -335,7 +335,7 @@ def automation_traceability(root, ledger):
     root = Path(root)
     refs = defaultdict(set)
     skipped = []
-    suffixes = {'.json','.md','.py','.yml','.yaml','.toml','.sql','.js','.ts'}
+    suffixes = {'.json','.md','.py','.yml','.yaml','.toml','.sql','.js','.ts','.rb'}
     for name in git(root,'ls-files','-z')[1].split(chr(0)):
         if not name:
             continue
@@ -352,6 +352,9 @@ def automation_traceability(root, ledger):
             continue
         for ref in set(re.findall(r'\b(?:AUT-\d{2}(?:\.\d{2})?|EXEC-\d{2,})\b',content)):
             refs[ref].add(name)
+        if name.startswith('.github/workflows/'):
+            for number in re.findall(r'(?i)(?<![a-z0-9])exec_(\d{6})(?![a-z0-9])',content):
+                refs['EXEC-' + number].add(name)
     groups = []
     for number in range(1,23):
         key = f'AUT-{number:02d}'
@@ -480,6 +483,95 @@ def kernel_integration_inventory(root):
             'interfaces':rows,'counts':dict(Counter(role for row in rows for role in row['roles'])),
             'status':'HOLD_INTERFACE_QUALIFICATION','required_execution':'FULL',
             'canonical_writeback':False,'formal_closure':False}
+
+
+def policy_inventory(root, ledger):
+    """EXEC-000094. Measure the checked-out tree without running any discovered code."""
+    from tools.efx.executors import EXECUTORS, OPEN
+    from tools.execution.orchestrator import candidate_closure_criteria, dependency_diagnostics, reconciliation_diagnostics
+    from validators.validate_registers import pilot_relationship_diagnostics, validate_execution_closure
+    root = Path(root)
+    def read(name):
+        return json.loads((root/name).read_bytes())
+    master, work = read(PLAN), read(WORK)
+    rec = read('registers/r.r.register-reconciliation.register.json')
+    norms = read('registers/normative-matrix.v0.2.0.json')['pilots']
+    direct, planned = rows_by_id(ledger)
+    plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
+    active = {k:v for k,v in planned.items() if v['status'] in OPEN}
+    counts = reconciliation_diagnostics(ledger, plan)
+    deps = dependency_diagnostics(ledger, plan)
+    criteria = candidate_closure_criteria(ledger, plan)
+    states = Counter()
+    for key,row in active.items():
+        check = row.get('formal_closure_check') or direct.get(key,{}).get('formal_closure_check',{})
+        states.update(c.get('status','UNKNOWN') for c in check.get('criteria',[]))
+    controls = automation_inventory(root)['controls']
+    trace = automation_traceability(root, ledger)
+    wf = ci_workflow_inventory(root)
+    jobs = {}
+    for file in wf['workflows']:
+        body = (root/file['path']).read_text()
+        for number,execution in re.findall(r'(?m)^    name: JOB_(\d{3})-EXEC_(\d{6})_',body):
+            if number in jobs:
+                raise ValueError('DUPLICATE_JOB')
+            jobs[number] = 'EXEC-' + execution
+    paths = set(git(root,'ls-files','-z')[1].split('\0')) - {''}
+    policy = master['policies']
+    rules = {'naming':('063','path_contract_and_exceptions'),
+             'retention':('063','history_metadata_and_legal_hold'),
+             'review':('067','dated_review_all_scopes'),
+             'normative':('086','applicability_and_license_evidence'),
+             'approval':('080','authenticated_owner_decision'),
+             'automation':('094','generator_validator_updater_reconciler_by_type'),
+             'migration':('092','approved_alias_and_reference_migration'),
+             'execution_registration':('076','deduplication_and_registration'),
+             'audited_automation':('081','authenticated_pre_and_post_audit'),
+             'nonblocking_preparation':('075','technical_preparation_separate_from_acceptance')}
+    matrix = {}
+    for k in sorted(set(policy)|set(rules)):
+        owner, proof = rules.get(k,(None,'unmapped'))
+        ref = 'EXEC-000'+owner if owner else None
+        matrix[k] = {'candidate_exec':ref,'required_proof':proof,
+                     'status':'MISSING_POLICY' if not policy.get(k) else
+                              'UNMAPPED' if ref not in planned else 'HOLD_EVIDENCE'}
+    pilots = pilot_relationship_diagnostics(work, master)
+    ids = [p['pilot_id'] for p in norms]
+    ptr = master['active_execution_plan']
+    blob = git(root,'rev-parse','HEAD:'+LEDGER)[1].strip()
+    return {
+        'ledger_version':ledger['version'],'policies':matrix,
+        'inventory':dict(Counter(c['kind'] for c in controls)),
+        'syntax_errors':[c['path'] for c in controls if c.get('syntax')=='FAIL'],
+        'test_files':sum(Path(c['path']).name.startswith('test_') for c in controls),
+        'duplicate_workflows':wf['identical_content_groups'],
+        'explicit_aut_gaps':[g['aut'] for g in trace['groups'] if not g['reference_paths']],
+        'trace_skipped':trace['skipped_paths'],'job_bindings':jobs,
+        'open_without_direct_job_label':sorted(set(active)-set(jobs.values())),
+        'open_without_executor':sorted(set(active)-set(EXECUTORS)),
+        'open':len(active),'declared':plan['remaining'],'delta':counts['remaining_delta'],
+        'criteria':dict(states),'closure_validation_errors':validate_execution_closure(ledger,root),
+        'criterion_schema_gaps':[r['id'] for r in criteria if r['missing'] or r['duplicates'] or r['unsubstantiated']],
+        'dependency_cycles':len(deps['cycles']),'unresolved_dependencies':len(deps['unresolved']),
+        'pointer':{'version_matches':ptr['version']==ledger['version'],'blob_matches':ptr.get('blob_sha')==blob,
+                   'declared_blob':ptr.get('blob_sha'),'current_blob':blob,'id_order_matches':ptr['execution_ids']==list(planned)},
+        'register_states':dict(Counter(x['status'] for x in rec['entries'])),
+        'history':{'tracked':len(paths),'version_paths':sum('version' in n.split('/') for n in paths),
+                   'archive_paths':sum('archive' in n.split('/') for n in paths),
+                   'retention':policy.get('retention'),'review':policy.get('review')},
+        'requirements':dict(Counter(row['status'] for row in master['activities'])),
+        'pilots':{'total':pilots['pilot_count'],'unlinked':len(pilots['unlinked_pilots']),
+                  'unknown_links':len(pilots['unknown_pilot_refs']),
+                  'missing_refs':{k:sum(not p.get(k) for p in master['pilots'])
+                                  for k in ('contract_ref','validator_ref','tests_ref')},
+                  'deliverables_unassessed':sum(d.get('applicability')=='NOT_ASSESSED'
+                      for p in master['pilots'] for d in p['documentation'])},
+        'normative':{'pilot_id_gaps':len({p['id'] for p in master['pilots']}.symmetric_difference(ids)),
+                     'duplicate_pilots':len(ids)-len(set(ids)),
+                     'unassessed':sum(row.get('applicability')=='NOT_ASSESSED' for row in norms),
+                     'empty_requirements':sum(not row.get('requirements') for row in norms)},
+        'write_enabled':policy.get('audited_automation',{}).get('write_enabled'),
+        'formal_closure':False,'canonical_writeback':False}
 
 
 def execute(m02, output):

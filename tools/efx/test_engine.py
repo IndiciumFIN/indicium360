@@ -110,6 +110,10 @@ class EngineTests(unittest.TestCase):
                              ('exec_000094_act_020', 'exec_000067_act_020'),
                              ('act_020 - Validate', 'act_021 - Validate'), ('[ChuchuBeleza]', '[other]'),
                              ('--governance','--skip'),
+                             ('--check-scope','--skip'),
+                             ("outputs.eligible == 'true'", "outputs.eligible == 'false'"),
+                             ('${{ false }}','${{ true }}'),
+                             ('timeout-minutes: 10','continue-on-error: true'),
                              ('act_020 - Validate', 'act_020 - Renamed'),
                              ('art_001_evidence_', 'art_009_evidence_'),
                              ('JOB_006_exec_000069_art_001', 'JOB_007_exec_000069_art_001')]:
@@ -150,3 +154,31 @@ class EngineTests(unittest.TestCase):
           abort if OwnerApproval.decision([revoke,comment], digest)
         """
         subprocess.run(['ruby', '-r', source, '-e', script], check=True, timeout=15)
+
+    def test_protection_diff_distinguishes_omission_and_drift(self):
+        expected = dict(name='example', target='branch', enforcement='active', bypass_actors=[],
+                        conditions={'ref_name':{'include':['b','a'],'exclude':[]}},
+                        rules=[{'type':'update','parameters':{'update_allows_fetch_and_merge':False}}])
+        observed = dict(expected,conditions={'ref_name':{'include':['a','b'],'exclude':[]}})
+        self.assertEqual(engine.protection_diff(expected, observed), {'drift':[], 'unverified':[]})
+        observed['rules'] = [{'type':'update'}]
+        self.assertEqual(engine.protection_diff(expected,observed)['unverified'],['update_allows_fetch_and_merge'])
+        observed['rules'][0]['parameters'] = {'update_allows_fetch_and_merge':True}
+        observed['enforcement'] = 'disabled'
+        observed.pop('bypass_actors')
+        result = engine.protection_diff(expected,observed)
+        self.assertEqual(result['unverified'],['bypass_actors'])
+        self.assertEqual(result['drift'],['enforcement','update_allows_fetch_and_merge'])
+
+    def test_policy_inventory_uses_active_ledger_and_ruby(self):
+        import json
+        from tools.program.program_run import policy_inventory, automation_traceability
+        root = Path(__file__).resolve().parents[2]
+        ledger = json.loads((root / engine.LEDGER).read_bytes())
+        census = policy_inventory(root,ledger)
+        self.assertGreater(census['inventory']['ruby'],0)
+        self.assertEqual(census['declared'] - census['open'], census['delta'])
+        self.assertEqual(census['job_bindings']['001'],'EXEC-000094')
+        self.assertIn('.github/workflows/efx-m02.yml',automation_traceability(root,ledger)['references']['EXEC-000094'])
+        self.assertFalse(census['formal_closure'])
+        self.assertFalse(census['canonical_writeback'])

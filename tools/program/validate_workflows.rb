@@ -96,6 +96,23 @@ names.each do |file|
     deps.each { |d| abort "UNKNOWN_JOB_DEPENDENCY #{d}" unless jobs.key?(d) }
     abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions].include?(k) && v == 'read' }
     if file == central
+      if previous > 3 && previous != 7
+        condition = "github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'"
+        abort 'SCOPE_CONDITION_REQUIRED' unless job['if'] == condition && deps.include?('WF_01_JOB_003_operational_scope')
+      end
+      if previous == 7
+        abort 'EVIDENCE_WITHOUT_INVENTORY' unless deps.include?('WF_01_JOB_006_repository_reconciliation') &&
+          job['if'] == '${{ !cancelled() && needs.WF_01_JOB_006_repository_reconciliation.result != \'skipped\' }}'
+      end
+      if previous == 3
+        abort 'MISSING_SCOPE_BINDING' unless job.dig('outputs','eligible') == '${{ steps.JOB_003_exec_000067_act_040.outputs.eligible }}' &&
+          job.fetch('steps').any? { |s| s['id'] == 'JOB_003_exec_000067_act_040' && s['run'] == 'python3 -B -m tools.efx --check-scope' }
+      end
+      abort 'FAILURE_SUPPRESSION' if job['continue-on-error'] || job.fetch('steps',[]).any? { |s| s['continue-on-error'] }
+      if previous == 8
+        publish = job.fetch('steps').find { |s| s['id'] == 'JOB_008_exec_000091_act_040' }
+        abort 'WRITEBACK_NOT_DISABLED' unless publish && publish['if'] == '${{ false }}'
+      end
       abort 'MISSING_SCOPE_GUARD' if previous > 3 && (deps & %w[WF_01_JOB_003_operational_scope WF_01_JOB_006_repository_reconciliation]).empty?
       abort 'INVALID_ROOT' unless (previous == 1 ? deps.empty? : !deps.empty?)
     end

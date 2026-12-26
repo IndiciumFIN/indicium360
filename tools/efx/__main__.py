@@ -143,6 +143,94 @@ def pipeline(root, identity, actions, stop, resume):
             break
 
 
+def protection_diff(expected, observed):
+    """Compare only data returned. Never assume omitted bypass or update options."""
+    drift, unknown = [], []
+    for key in ('name','target','enforcement','bypass_actors'):
+        if key not in observed:
+            unknown.append(key)
+        elif observed[key] != expected[key]:
+            drift.append(key)
+    def refs(obj):
+        ref = obj.get('conditions',{}).get('ref_name',{})
+        return {key:sorted(value) for key,value in ref.items()}
+    if refs(expected) != refs(observed):
+        drift.append('conditions')
+    actual = {r['type']:r for r in observed.get('rules',[])}
+    if sorted(r['type'] for r in expected['rules']) != sorted(r['type'] for r in observed.get('rules',[])):
+        drift.append('rules')
+    for rule in expected['rules']:
+        attrs = actual.get(rule['type'],{}).get('parameters',{})
+        for key,value in rule.get('parameters',{}).items():
+            if key not in attrs:
+                unknown.append(key)
+            elif value != attrs[key]:
+                drift.append(key)
+    return {'drift':drift,'unverified':unknown}
+
+
+def live_rules():
+    import http.client
+    ids = (30582148,30582157,30582164,30582172)
+    files = sorted(Path('.github/rulesets').glob('*.json'))
+    if len(files) != len(ids):
+        raise ValueError('RULESET_COUNT')
+    token = os.getenv('EFX_APPROVAL_TOKEN')
+    results = {}
+    for file,rid in zip(files,ids):
+        expected = json.loads(file.read_bytes())
+        if expected['name'] != file.stem or expected['enforcement'] != 'active' or expected['bypass_actors']:
+            raise ValueError('INVALID_RULESET_CONTRACT')
+        client = http.client.HTTPSConnection('api.github.com',timeout=6)
+        try:
+            headers = {'User-Agent':'EFX','Accept':'application/vnd.github+json'}
+            if token:
+                headers['Authorization'] = 'Bearer ' + token
+            client.request('GET',f'/repos/IndiciumFIN/indicium360/rulesets/{rid}',headers=headers)
+            response = client.getresponse()
+            if response.status != 200:
+                results[rid] = {'unverified':['HTTP_'+str(response.status)],'drift':[]}
+                continue
+            observed = json.loads(response.read())
+            results[rid] = protection_diff(expected,observed)
+            if observed.get('id') != rid or observed.get('source') != 'IndiciumFIN/indicium360':
+                results[rid]['drift'].append('identity')
+        except (OSError,http.client.HTTPException,ValueError,KeyError,TypeError):
+            results[rid] = {'unverified':['READ_FAILED'],'drift':[]}
+        finally:
+            client.close()
+    return results
+
+
+def policy_preflight(sha):
+    from tools.program.program_run import policy_inventory
+    report = policy_inventory(Path.cwd(), json.loads(LEDGER.read_bytes()))
+    report['rulesets'] = live_rules()
+    report['sha'] = sha
+    errors = [k for k in ('syntax_errors','open_without_executor','criterion_schema_gaps',
+                          'dependency_cycles','unresolved_dependencies') if report[k]]
+    if report['write_enabled'] is not False:
+        errors.append('WRITE_NOT_AUTHORIZED')
+    if any(r['drift'] for r in report['rulesets'].values()):
+        errors.append('RULESET_DRIFT')
+    if any(row['status'] != 'HOLD_EVIDENCE' for row in report['policies'].values()):
+        errors.append('CHECK_POLICY_MAPPING')
+    if report['closure_validation_errors']:
+        errors.append('CLOSURE_STRUCTURE_OR_EVIDENCE')
+    report['blocking_errors'] = errors
+    print('EXEC-000094 ' + json.dumps(report,sort_keys=True))
+    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+        print('### EXEC-000094 — Policy and CI coverage', file=out)
+        print('Evidence pending. Direct job labels are not functional coverage.',file=out)
+        print('~~~json',json.dumps(report,indent=2,sort_keys=True),'~~~',sep='\n',file=out)
+    if errors:
+        raise SystemExit('INTEGRITY_GATE ' + ','.join(errors))
+    if any(r['unverified'] for r in report['rulesets'].values()):
+        print('::warning::RULESET_FIELDS_UNVERIFIED — administrative certification on hold')
+    if report['delta'] or not report['pointer']['blob_matches']:
+        print('::warning::REGISTER_RECONCILIATION_REQUIRED — no publication or closure')
+
+
 def workflow_gate(scope=False):
     ref = os.environ.get('GITHUB_REF', '')
     event = os.environ.get('GITHUB_EVENT_NAME')
@@ -155,6 +243,7 @@ def workflow_gate(scope=False):
         raise SystemExit('CHECKOUT_MISMATCH')
     if not scope:
         subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)
+        policy_preflight(sha)
     holds = []
     if scope:
         markers = {
