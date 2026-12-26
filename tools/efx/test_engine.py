@@ -72,3 +72,38 @@ class EngineTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     engine.pipeline(Path(directory), {}, {'audit': action}, 'audit', True)
             self.assertEqual(action.call_count, 2)
+
+    def test_workflow_policy_rejects_mutations(self):
+        import shutil
+        import subprocess
+        if not shutil.which('ruby'):
+            self.skipTest('Ruby unavailable outside Actions')
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / '.github/workflows'
+            shutil.copytree('.github/workflows', folder)
+            ledger = root / engine.LEDGER
+            ledger.parent.mkdir(parents=True)
+            shutil.copyfile(engine.LEDGER, ledger)
+            def valid():
+                r = subprocess.run(['ruby', str(Path('tools/program/validate_workflows.rb').resolve())],
+                                   cwd=root, capture_output=True, timeout=30)
+                return r.returncode == 0
+            self.assertTrue(valid())
+            for suffix in ('yml', 'yaml'):
+                extra = folder / ('forbidden.' + suffix)
+                extra.write_text('jobs: {}')
+                self.assertFalse(valid())
+                extra.unlink()
+            entry = folder / 'efx-m02.yml'
+            original = entry.read_text()
+            for old, new in [('EXEC-000094', 'EXEC-999999'), ('contents: read', 'contents: write'),
+                             ('efx_010_010', 'unregistered'), ('[ChuchuBeleza]', '[other]'),
+                             ('--governance','--skip')]:
+                with self.subTest(mutation=old):
+                    entry.write_text(original.replace(old, new, 1))
+                    self.assertFalse(valid())
+            entry.write_text(original)
+            legacy = folder / 'efx-p0.yml'
+            legacy.write_text(legacy.read_text() + '\n# modified\n')
+            self.assertFalse(valid())

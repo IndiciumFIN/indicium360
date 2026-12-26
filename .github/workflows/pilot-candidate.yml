@@ -1,8 +1,6 @@
 name: Pilot candidate checks
 on:
-  push:
-    branches: ['test/efx-pilots']
-  workflow_dispatch:
+  workflow_call:
 concurrency:
   group: efx-pilot-${{ github.ref }}
   cancel-in-progress: false
@@ -137,10 +135,10 @@ jobs:
   register_writeback:
     name: Preparar reconciliacao automatica de registros (EXEC-091)
     needs: [registros, execution_batch]
-    if: github.ref == 'refs/heads/test/efx-pilots'
+    if: github.ref == 'refs/heads/ChuchuBeleza'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:

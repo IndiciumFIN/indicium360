@@ -1,8 +1,6 @@
 name: EFX | P0 executors and candidate reconciliation
 on:
-  push:
-    branches: ['claude/efx-p0', 'ChuchuBeleza']
-  workflow_dispatch:
+  workflow_call:
 concurrency:
   group: efx-p0-${{ github.ref }}
   cancel-in-progress: false

@@ -143,7 +143,47 @@ def pipeline(root, identity, actions, stop, resume):
             break
 
 
+def workflow_gate(scope=False):
+    ref = os.environ.get('GITHUB_REF', '')
+    event = os.environ.get('GITHUB_EVENT_NAME')
+    pr = event == 'pull_request' and os.getenv('GITHUB_BASE_REF') == 'ChuchuBeleza' and os.getenv('GITHUB_HEAD_REF') != 'main'
+    if os.getenv('GITHUB_ACTIONS') != 'true' or not (pr or (
+            event in ('push', 'workflow_dispatch') and ref == 'refs/heads/ChuchuBeleza')):
+        raise SystemExit('WORKFLOW_OUTSIDE_SCOPE')
+    sha = os.environ['GITHUB_SHA']
+    if subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != sha:
+        raise SystemExit('CHECKOUT_MISMATCH')
+    if not scope:
+        subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)
+    holds = []
+    if scope:
+        markers = {
+            'tools/m02/m02_run.py': "branches['main']",
+            'tools/m02/disposition.py': "target='main'",
+            'tools/program/program_run.py': "branches['main']",
+            'tools/program/hold_review.py': "branches['main']",
+            'tools/execution/orchestrator.py': 'heads.get("main")',
+            'tools/efx/executors.py': 'MAIN-INVENTORY.json',
+            'tools/efx/__main__.py': "'main' not in " + "comparisons",
+            '.github/workflows/pilot-candidate.yml': '6dfec93cadf69ff8f872e324518e23db3871dea5',
+        }
+        holds = [path for path, marker in markers.items() if marker in Path(path).read_text()]
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            print('eligible=' + str(not holds and not pr).lower(), file=output)
+    result = dict(sha=sha, run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
+                  event=event, pr=os.getenv('EFX_PR'), phase='scope' if scope else 'governance',
+                  holds=holds, formal_closure=False, publication_authorized=False)
+    print(json.dumps(result))
+    with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+        print('### EFX ' + ('HOLD — isolated branch dependencies' if holds else 'workflow verification'), file=out)
+        print(json.dumps(result), file=out)
+    if holds:
+        print('::warning::HOLD_MAIN_ISOLATION — operational jobs blocked')
+
+
 def main():
+    if sys.argv[1:] in (['--governance'], ['--check-scope']):
+        return workflow_gate(sys.argv[1] == '--check-scope')
     parser = argparse.ArgumentParser()
     parser.add_argument('phase', choices=PHASES, nargs='?', default='finalize')
     parser.add_argument('--all', required=True, action='store_true')
