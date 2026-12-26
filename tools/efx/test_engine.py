@@ -85,9 +85,13 @@ class EngineTests(unittest.TestCase):
             ledger = root / engine.LEDGER
             ledger.parent.mkdir(parents=True)
             shutil.copyfile(engine.LEDGER, ledger)
-            def valid():
+            def valid(proposal=False):
+                import os
+                environment = os.environ.copy()
+                if proposal:
+                    environment.pop("EFX_APPROVAL_TOKEN", None)
                 r = subprocess.run(['ruby', str(Path('tools/program/validate_workflows.rb').resolve())],
-                                   cwd=root, capture_output=True, timeout=30)
+                                   cwd=root, capture_output=True, timeout=30, env=environment)
                 return r.returncode == 0
             self.assertTrue(valid())
             for suffix in ('yml', 'yaml'):
@@ -105,12 +109,44 @@ class EngineTests(unittest.TestCase):
                              ('EXEC_000094_governance', 'EXEC_000094_other'),
                              ('exec_000094_act_020', 'exec_000067_act_020'),
                              ('act_020 - Validate', 'act_021 - Validate'), ('[ChuchuBeleza]', '[other]'),
-                             ('--governance','--skip')]:
+                             ('--governance','--skip'),
+                             ('act_020 - Validate', 'act_020 - Renamed'),
+                             ('art_001_evidence_', 'art_009_evidence_'),
+                             ('JOB_006_exec_000069_art_001', 'JOB_007_exec_000069_art_001')]:
                 with self.subTest(mutation=old):
                     self.assertIn(old, original)
                     entry.write_text(original.replace(old, new, 1))
-                    self.assertFalse(valid())
+                    self.assertFalse(valid(proposal=True))
+            for old, new in [('act_020', 'act_025'), ('art_001_evidence_', 'art_001_report_'),
+                             ('WF_01_JOB_008_', 'WF_01_JOB_018_'),
+                             ('transaction', 'transactions')]:
+                with self.subTest(consistent_rename=old):
+                    self.assertIn(old, original)
+                    entry.write_text(original.replace(old, new))
+                    self.assertFalse(valid(proposal=True))
             entry.write_text(original)
             legacy = folder / 'efx-p0.yml'
             legacy.write_text(legacy.read_text() + '\n# modified\n')
             self.assertFalse(valid())
+
+    def test_naming_owner_approval(self):
+        import shutil
+        import subprocess
+        if not shutil.which('ruby'):
+            self.skipTest('Ruby unavailable outside Actions')
+        source = str(Path('tools/program/validate_workflows.rb').resolve())
+        script = """
+          digest = 'a' * 64
+          author = {'id'=>226369191, 'login'=>'IndiciumFIN', 'type'=>'User'}
+          comment = {'id'=>1, 'commit_id'=>OwnerApproval::ANCHOR, 'user'=>author,
+                     'body'=>"EFX APPROVE NAMES #{digest}"}
+          abort unless OwnerApproval.decision([comment],digest) == 1
+          abort if OwnerApproval.decision([comment], 'b' * 64)
+          abort if OwnerApproval.decision([comment.merge('user'=>author.merge('id'=>99))], digest)
+          abort if OwnerApproval.decision([comment.merge('performed_via_github_app'=>{'id'=>1})], digest)
+          abort if OwnerApproval.decision([comment.merge('commit_id'=>'other')], digest)
+          abort if OwnerApproval.decision([comment.merge('body'=>'approved')], digest)
+          revoke = comment.merge('id'=>2,'body'=>"EFX REVOKE NAMES #{digest}")
+          abort if OwnerApproval.decision([revoke,comment], digest)
+        """
+        subprocess.run(['ruby', '-r', source, '-e', script], check=True, timeout=15)

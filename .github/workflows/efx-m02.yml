@@ -11,8 +11,8 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  WF_01_JOB_001_governance:
-    name: JOB_001-EXEC_000094_governance
+  WF_01_JOB_001_governance_validation:
+    name: JOB_001-EXEC_000094_governance_validation
     if: github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza' && github.head_ref != 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -25,20 +25,23 @@ jobs:
       - id: JOB_001_exec_000094_act_020
         name: JOB_001_exec_000094_act_020 - Validate kernel policy and EXEC bindings
         env:
+          EFX_APPROVAL_TOKEN: ${{ github.token }}
           EFX_PR: ${{ github.event.pull_request.number }}
         run: python3 -B -m tools.efx --governance
       - id: JOB_001_exec_000094_act_030
         name: JOB_001_exec_000094_act_030 - Test governance and engine
+        env:
+          EFX_APPROVAL_TOKEN: ${{ github.token }}
         run: python3 -B -m unittest discover -s tools/efx -p 'test_*.py'
-  WF_01_JOB_002_integrity:
-    name: JOB_002-EXEC_000094_integrity
-    needs: WF_01_JOB_001_governance
+  WF_01_JOB_002_workflow_integrity:
+    name: JOB_002-EXEC_000094_workflow_integrity
+    needs: WF_01_JOB_001_governance_validation
     uses: ./.github/workflows/ci-workflow-integrity.yml
-  WF_01_JOB_003_scope:
-    name: JOB_003-EXEC_000067_scope
-    needs: WF_01_JOB_002_integrity
+  WF_01_JOB_003_operational_scope:
+    name: JOB_003-EXEC_000067_operational_scope
+    needs: WF_01_JOB_002_workflow_integrity
     outputs:
-      eligible: ${{ steps.JOB_003_exec_000067_act_020.outputs.eligible }}
+      eligible: ${{ steps.JOB_003_exec_000067_act_040.outputs.eligible }}
     runs-on: ubuntu-24.04
     steps:
       - id: JOB_003_exec_000067_act_010
@@ -46,41 +49,41 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - id: JOB_003_exec_000067_act_012
-        name: JOB_003_exec_000067_act_012 - Fetch registered projection inputs
+      - id: JOB_003_exec_000067_act_020
+        name: JOB_003_exec_000067_act_020 - Fetch registered projection inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: f370583a225b0a305b173b7268484c767cb8e85d
           path: .efx-projection-inputs
           persist-credentials: false
           sparse-checkout: efx/products/python
-      - id: JOB_003_exec_000067_act_015
-        name: JOB_003_exec_000067_act_015 - Test repository controls
+      - id: JOB_003_exec_000067_act_030
+        name: JOB_003_exec_000067_act_030 - Test repository controls
         env:
           EFX_PROJECTION_REPO: ${{ github.workspace }}/.efx-projection-inputs
         run: |
           for suite in tools/m02 tools/program tests; do
             python3 -B -m unittest discover -s "$suite" -p 'test_*.py'
           done
-      - id: JOB_003_exec_000067_act_020
-        name: JOB_003_exec_000067_act_020 - Check operational scope
+      - id: JOB_003_exec_000067_act_040
+        name: JOB_003_exec_000067_act_040 - Check operational scope
         env:
           EFX_PR: ${{ github.event.pull_request.number }}
         run: python3 -B -m tools.efx --check-scope
-  WF_01_JOB_004_p0:
-    name: JOB_004-EXEC_000067_p0
-    needs: WF_01_JOB_003_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
+  WF_01_JOB_004_execution_orchestration:
+    name: JOB_004-EXEC_000067_execution_orchestration
+    needs: WF_01_JOB_003_operational_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/efx-p0.yml
-  WF_01_JOB_005_pilots:
-    name: JOB_005-EXEC_000047_pilots
-    needs: WF_01_JOB_003_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
+  WF_01_JOB_005_pilot_validation:
+    name: JOB_005-EXEC_000047_pilot_validation
+    needs: WF_01_JOB_003_operational_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/pilot-candidate.yml
-  WF_01_JOB_006_inventory:
-    needs: WF_01_JOB_003_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
-    name: JOB_006-EXEC_000069_inventory
+  WF_01_JOB_006_repository_reconciliation:
+    needs: WF_01_JOB_003_operational_scope
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    name: JOB_006-EXEC_000069_repository_reconciliation
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -92,6 +95,8 @@ jobs:
           fetch-depth: 0
       - id: JOB_006_exec_000069_act_020
         name: JOB_006_exec_000069_act_020 - Validate workflow structure before expensive execution
+        env:
+          EFX_APPROVAL_TOKEN: ${{ github.token }}
         run: ruby tools/program/validate_workflows.rb
       - id: JOB_006_exec_000069_act_030
         name: JOB_006_exec_000069_act_030 - Plan incremental impact in shadow mode
@@ -213,7 +218,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_006_exec_000069_art_001_evidence_${{ github.run_id }}_${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/program-metrics/*.seconds
             ${{ runner.temp }}/program-metrics/*.json
@@ -227,10 +232,10 @@ jobs:
             ${{ runner.temp }}/program/dossiers/*.md
           if-no-files-found: error
           retention-days: 90
-  WF_01_JOB_007_evidence:
-    name: JOB_007-EXEC_000082_evidence
-    needs: WF_01_JOB_006_inventory
-    if: ${{ !cancelled() && needs.WF_01_JOB_006_inventory.result != 'skipped' }}
+  WF_01_JOB_007_evidence_certification:
+    name: JOB_007-EXEC_000082_evidence_certification
+    needs: WF_01_JOB_006_repository_reconciliation
+    if: ${{ !cancelled() && needs.WF_01_JOB_006_repository_reconciliation.result != 'skipped' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -240,7 +245,7 @@ jobs:
         name: JOB_007_exec_000082_act_010 - actions/download-artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_006_exec_000069_art_001_evidence_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/verified-evidence
       - id: JOB_007_exec_000082_act_020
         name: JOB_007_exec_000082_act_020 - Verify stored evidence and exact inventory
@@ -273,10 +278,10 @@ jobs:
               raise SystemExit('STORED_INVENTORY_MISMATCH')
           print('Stored evidence verified:', len(expected))
           PY
-  WF_01_JOB_008_transaction:
-    name: JOB_008-EXEC_000091_transaction
-    needs: [WF_01_JOB_003_scope, WF_01_JOB_004_p0, WF_01_JOB_005_pilots, WF_01_JOB_006_inventory, WF_01_JOB_007_evidence]
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_scope.outputs.eligible == 'true'
+  WF_01_JOB_008_register_transaction:
+    name: JOB_008-EXEC_000091_register_transaction
+    needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_004_execution_orchestration, WF_01_JOB_005_pilot_validation, WF_01_JOB_006_repository_reconciliation, WF_01_JOB_007_evidence_certification]
+    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -290,7 +295,7 @@ jobs:
         name: JOB_008_exec_000091_act_020 - actions/download-artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: efx-m02-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_006_exec_000069_art_001_evidence_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/writeback-evidence
       - id: JOB_008_exec_000091_act_030
         name: JOB_008_exec_000091_act_030 - Prepare atomic Git candidate without publication
@@ -433,7 +438,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: efx-writeback-proof-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_008_exec_000091_art_002_transaction_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/writeback-proof.json
           if-no-files-found: error
           retention-days: 90

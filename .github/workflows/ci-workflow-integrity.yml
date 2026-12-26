@@ -1,16 +1,21 @@
-name: EFX | Workflow Integrity
+name: WF-01-Workflow-Integrity
 on:
   workflow_call:
 permissions:
   contents: read
 jobs:
-  workflow_integrity:
-    name: Validate workflow syntax and job dependencies
+  WF_01_JOB_009_workflow_structure:
+    name: JOB_009-EXEC_000094_workflow_structure
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - id: JOB_009_exec_000094_act_010
+        name: JOB_009_exec_000094_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate workflow structure
+      - id: JOB_009_exec_000094_act_020
+        name: JOB_009_exec_000094_act_020 - Validate workflow structure
+        env:
+          EFX_APPROVAL_TOKEN: ${{ github.token }}
         run: ruby tools/program/validate_workflows.rb

@@ -74,8 +74,8 @@ tools/efx como camada de integração (não duplicar): discovery, reconciliation
 Interface proposta, ainda não certificada: python -B -m tools.efx --all --resume; subcomandos audit/reconcile/execute/certify/finalize --all.
 Revisão de governança de 26/12/2026 (EXEC-000067 e EXEC-000094). PT16 foi substituído pela integração de A01–A18 no efx-m02.yml. Proibida a criação de workflows. Os três legados são chamados apenas pelo central e permanecem congelados. Nenhum novo agendamento ou executor nos legados. O motor operacional usa somente ChuchuBeleza e exclui main de comparações. Ante divergência de escopo, manter HOLD explícito.
     
-Padrão v1.1.0 do workflow `WF-01-Central` em `.github/workflows/efx-m02.yml`
-- ID do job `WF_01_JOB_001_governance` e nome `JOB_001-EXEC_000094_governance`. O número de três dígitos é único e estável. O sufixo deve coincidir e a execução corresponde a `EXEC-000094` no Ledger.
+Padrão v1.2.0 do workflow `WF-01-Central` em `.github/workflows/efx-m02.yml`
+- ID do job `WF_01_JOB_001_governance_validation` e nome `JOB_001-EXEC_000094_governance_validation`. O número de três dígitos é único e estável. O sufixo deve coincidir e a execução corresponde a `EXEC-000094` no Ledger.
 - ID da etapa `JOB_001_exec_000094_act_020` e nome `JOB_001_exec_000094_act_020 - Validate kernel policy and EXEC bindings`. Preservar o número do job e da execução em cada etapa. Fixar actions por SHA, declarar dependências, validar no kernel tools/efx e incluir teste de regressão e evidência.
 - PRs destinados à ChuchuBeleza executam validações de leitura com SHA, número do PR, run e tentativa. O fluxo de publicação permanece bloqueado até auditoria autenticada e autorização.
 ## Macrolotes
@@ -101,3 +101,13 @@ G01 14/14 branches inventariadas; G02 100% commits destinados; G03 equivalência
 Atualizar baseline e consultar últimos CIs/artefatos; auditar controles existentes; recuperar ZIPs; reconciliar todas as branches sem merge indiscriminado; implementar motor central e workflows; executar critérios funcionais por EXEC; atualizar registers transacionalmente; testar regressão, segurança, contratos, Excel, recuperação e ausência de perdas; publicar código e testes na ChuchuBeleza com SHAs e links; reportar pendências e HOLD externos; continuar atividades elegíveis sem esperar bloqueios independentes. Não fabricar evidências, alterar critérios para aprovação, modificar main ou declarar homologação automática.
 ## Limitações
 Consolidação textual do handoff da conversa, não transcrição literal nem auditoria atual. Baselines precisam ser revalidadas; disponibilidade ZIPs não confirmada; nenhuma conclusão funcional inferida. Visão estratégica complementar: docs/strategy/indicium360-efx-potencial-estrategico-v1.0.0.md.
+
+## Nomes e autorização no Actions — EXEC-000094
+
+O mantenedor autorizou em 26/12/2026 a migração inicial dos quatro arquivos existentes. Apenas efx-m02.yml recebe novas automações. Os três auxiliares permanecem congelados por hash e usam workflow_call. A política de nomes do Actions não altera os nomes físicos dos YAML, os arquivos internos dos pacotes ou os registros históricos.
+
+- Usar números globais de job em sequência de 001 a 016, sem lacuna ou repetição. Acrescentar jobs no final do mestre com o próximo número global. Numerar as atividades de cada job a partir de 010 com incremento de 010. O validador informa as próximas posições sem reservá-las.
+- Pacotes usam WF_01_JOB_NNN_exec_NNNNNN_art_NNN_tipo_run_tentativa, com job e execução do produtor. A chave de checkpoints inclui o SHA antes do run e da tentativa. A restauração é limitada ao mesmo SHA. Consumidores usam o nome exato gerado pelo produtor.
+- Para uma proposta válida de nomes diferente da migração inicial, o kernel mostra as diferenças e o SHA-256 do manifesto. Conferir o diff completo e o resumo antes de autorizar. Só o titular IndiciumFIN, ID 226369191, pode escrever o comentário de aprovação no commit de referência https://github.com/IndiciumFIN/indicium360/commit/5ea50d5531b25a03826e74ff103aa11e1dff400b. Não delegar a postagem a um agente ou aplicativo.
+- O comentário deve conter somente `EFX APPROVE NAMES <sha256>`, substituindo o marcador pelo resumo informado. Para revogar, usar `EFX REVOKE NAMES <sha256>` em novo comentário. Prevalece o comentário válido mais recente pelo ID. A próxima execução do CI consulta o GitHub. Erro, ausência ou divergência bloqueia a proposta. A aprovação abrange a configuração de nomes exata, sem permitir publicação, homologação ou criação de workflows.
+- A verificação ocorre no CI. Proteção administrativa contra alteração do próprio validador e obrigatoriedade do check no GitHub dependem de controles externos ao repositório.

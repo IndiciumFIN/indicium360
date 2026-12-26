@@ -1,4 +1,4 @@
-name: Pilot candidate checks
+name: WF-01-Pilot-Validation
 on:
   workflow_call:
 concurrency:
@@ -7,35 +7,47 @@ concurrency:
 permissions:
   contents: read
 jobs:
-  artefatos:
-    name: Integridade dos Artefatos (candidata)
+  WF_01_JOB_012_artifact_validation:
+    name: JOB_012-EXEC_000047_artifact_validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: JOB_012_exec_000047_act_010
+        name: JOB_012_exec_000047_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - id: JOB_012_exec_000047_act_020
+        name: JOB_012_exec_000047_act_020 - actions/setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Validar contratos de objetos da origem fixada
+      - id: JOB_012_exec_000047_act_030
+        name: JOB_012_exec_000047_act_030 - Validate object contracts
         run: |
           git fetch origin 6dfec93cadf69ff8f872e324518e23db3871dea5
           git worktree add --detach "$RUNNER_TEMP/efx-source" 6dfec93cadf69ff8f872e324518e23db3871dea5
           python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_objects.py"
-      - name: Validar metamodelo da origem fixada
+      - id: JOB_012_exec_000047_act_040
+        name: JOB_012_exec_000047_act_040 - Validate metamodel
         run: python "$RUNNER_TEMP/efx-source/efx/tools/normalizacao/validate_metamodel.py"
-      - run: python -m unittest discover -s tests -v
-  auditoria_preliminar:
-    name: Auditoria preliminar automatizada (não independente)
-    needs: artefatos
+      - id: JOB_012_exec_000047_act_050
+        name: JOB_012_exec_000047_act_050 - Run register tests
+        run: python -m unittest discover -s tests -v
+  WF_01_JOB_013_preliminary_audit:
+    name: JOB_013-EXEC_000047_preliminary_audit
+    needs: WF_01_JOB_012_artifact_validation
     runs-on: ubuntu-latest
     outputs:
-      audited_sha: ${{ steps.identity.outputs.sha }}
+      audited_sha: ${{ steps.JOB_013_exec_000047_act_030.outputs.sha }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: JOB_013_exec_000047_act_010
+        name: JOB_013_exec_000047_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - id: JOB_013_exec_000047_act_020
+        name: JOB_013_exec_000047_act_020 - actions/setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Verificar identidade e controles existentes
-        id: identity
+      - id: JOB_013_exec_000047_act_030
+        name: JOB_013_exec_000047_act_030 - Verify identity and existing controls
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           rc=0
@@ -51,33 +63,43 @@ jobs:
           PY
           echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
           echo "HOLD: agente auditor autenticado ainda não implantado"
-      - uses: actions/upload-artifact@v4
+      - id: JOB_013_exec_000047_act_040
+        name: JOB_013_exec_000047_act_040 - actions/upload-artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: preliminary-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_013_exec_000047_art_005_preliminary_audit_${{ github.run_id }}_${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/audit-preliminary.json
             ${{ runner.temp }}/audit-manifest.json
           if-no-files-found: error
-  registros:
-    name: Integridade dos Registros (candidata)
-    needs: [artefatos, auditoria_preliminar]
+  WF_01_JOB_014_register_integrity:
+    name: JOB_014-EXEC_000047_register_integrity
+    needs: [WF_01_JOB_012_artifact_validation, WF_01_JOB_013_preliminary_audit]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - id: JOB_014_exec_000047_act_010
+        name: JOB_014_exec_000047_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - id: JOB_014_exec_000047_act_020
+        name: JOB_014_exec_000047_act_020 - actions/setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Conferir identidade do estágio preliminar
+      - id: JOB_014_exec_000047_act_030
+        name: JOB_014_exec_000047_act_030 - Verify preliminary stage identity
         env:
-          AUDITED_SHA: ${{ needs.auditoria_preliminar.outputs.audited_sha }}
+          AUDITED_SHA: ${{ needs.WF_01_JOB_013_preliminary_audit.outputs.audited_sha }}
         run: test "$AUDITED_SHA" = "$GITHUB_SHA"
-      - uses: actions/download-artifact@v4
+      - id: JOB_014_exec_000047_act_040
+        name: JOB_014_exec_000047_act_040 - actions/download-artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: preliminary-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_013_exec_000047_art_005_preliminary_audit_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/audit-proof
-      - name: Verificar evidência preliminar
+      - id: JOB_014_exec_000047_act_050
+        name: JOB_014_exec_000047_act_050 - Verify preliminary evidence
         run: |
           python - <<'PY'
           import hashlib, json, os
@@ -90,8 +112,11 @@ jobs:
               raise SystemExit("Invalid preliminary audit evidence")
           print("PASS_PRELIMINARY_EVIDENCE; independent audit remains HOLD")
           PY
-      - run: python -m validators.validate_registers
-      - name: Validar transições históricas
+      - id: JOB_014_exec_000047_act_060
+        name: JOB_014_exec_000047_act_060 - Validate registers
+        run: python -m validators.validate_registers
+      - id: JOB_014_exec_000047_act_070
+        name: JOB_014_exec_000047_act_070 - Validate historical transitions
         env:
           BASE_SHA: ${{ github.event.before }}
         run: |
@@ -109,45 +134,60 @@ jobs:
           print(json.dumps({"base":base,"errors":errors}, ensure_ascii=False))
           raise SystemExit(int(bool(errors)))
           PY
-      - run: python -m validators.inventory_checkpoints
-      - run: python -m validators.lab_activity_mapping
-  execution_batch:
-    name: Diagnosticos em lote (EXEC-067)
+      - id: JOB_014_exec_000047_act_080
+        name: JOB_014_exec_000047_act_080 - Validate inventory checkpoints
+        run: python -m validators.inventory_checkpoints
+      - id: JOB_014_exec_000047_act_090
+        name: JOB_014_exec_000047_act_090 - Validate lab activity mapping
+        run: python -m validators.lab_activity_mapping
+  WF_01_JOB_015_execution_batch:
+    name: JOB_015-EXEC_000067_execution_batch
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - id: JOB_015_exec_000067_act_010
+        name: JOB_015_exec_000067_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - id: JOB_015_exec_000067_act_020
+        name: JOB_015_exec_000067_act_020 - actions/setup-python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Executar controles existentes
+      - id: JOB_015_exec_000067_act_030
+        name: JOB_015_exec_000067_act_030 - Run execution controls
         run: python -m tools.execution.orchestrator > "$RUNNER_TEMP/execution-batch.json"
-      - name: Preservar diagnostico inclusive em falha
+      - id: JOB_015_exec_000067_act_040
+        name: JOB_015_exec_000067_act_040 - Preserve diagnostics on failure
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: execution-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_015_exec_000067_art_006_execution_batch_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/execution-batch.json
           if-no-files-found: error
 
-  register_writeback:
-    name: Preparar reconciliacao automatica de registros (EXEC-091)
-    needs: [registros, execution_batch]
+  WF_01_JOB_016_register_preparation:
+    name: JOB_016-EXEC_000091_register_preparation
+    needs: [WF_01_JOB_014_register_integrity, WF_01_JOB_015_execution_batch]
     if: github.ref == 'refs/heads/ChuchuBeleza'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - id: JOB_016_exec_000091_act_010
+        name: JOB_016_exec_000091_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - id: JOB_016_exec_000091_act_020
+        name: JOB_016_exec_000091_act_020 - actions/download-artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: execution-batch-${{ github.run_id }}-${{ github.run_attempt }}
+          name: WF_01_JOB_015_exec_000067_art_006_execution_batch_${{ github.run_id }}_${{ github.run_attempt }}
           path: ${{ runner.temp }}/execution-proof
-      - name: Conferir proposta e preservar gate de publicacao
+      - id: JOB_016_exec_000091_act_030
+        name: JOB_016_exec_000091_act_030 - Verify proposal and preserve publication gate
         env:
           REPORT: ${{ runner.temp }}/execution-proof/execution-batch.json
         run: |
