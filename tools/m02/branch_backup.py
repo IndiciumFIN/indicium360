@@ -21,12 +21,19 @@ def tags(remote):
         result[ref]=oid
     return dict(sorted(result.items()))
 
+def assert_isolated_refs(repo):
+    refs = run('-C', repo, 'for-each-ref', '--format=%(refname)').decode().splitlines()
+    if 'refs/heads/main' in refs or any(not ref.startswith(('refs/heads/', 'refs/tags/')) for ref in refs):
+        raise ValueError('BACKUP_SCOPE_VIOLATION')
+
+
 def restore(bundle, expected, digest, expected_tags=None, isolated=False):
     if sha(bundle)!=digest: raise ValueError('BUNDLE_HASH_MISMATCH')
     with tempfile.TemporaryDirectory() as tmp:
         repo=Path(tmp)/'restored.git'
         run('clone','--mirror','--',Path(bundle).resolve(),repo)
         run('-C',repo,'fsck','--full','--strict')
+        if isolated: assert_isolated_refs(repo)
         actual=census(str(repo), isolated=isolated)['branches']
         if expected_tags is not None and tags(str(repo))!=expected_tags: raise ValueError('RESTORED_TAGS_MISMATCH')
         if actual!=expected: raise ValueError('RESTORED_REFS_MISMATCH')
@@ -38,7 +45,14 @@ def backup(remote, output, isolated=False):
     before=census(remote, isolated=isolated)['branches']; before_tags=tags(remote)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         repo=Path(tmp)/'mirror.git'; bundle=Path(tmp)/'backup.bundle'
-        run('clone','--mirror','--no-local','--',remote,repo)
+        if isolated:
+            run('init', '--bare', repo)
+            refspecs = [ref + ':' + ref for ref in sorted(set(before) | set(before_tags))]
+            run('-C', repo, 'fetch', '--no-tags', '--', remote, *refspecs)
+            run('-C', repo, 'symbolic-ref', 'HEAD', 'refs/heads/ChuchuBeleza')
+            assert_isolated_refs(repo)
+        else:
+            run('clone','--mirror','--no-local','--',remote,repo)
         if census(str(repo), isolated=isolated)['branches']!=before: raise ValueError('CLONE_REFS_MISMATCH')
         if tags(str(repo))!=before_tags: raise ValueError('CLONE_TAGS_MISMATCH')
         run('-C',repo,'fsck','--full','--strict')
