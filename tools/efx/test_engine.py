@@ -7,6 +7,16 @@ from tools.efx import __main__ as engine
 
 
 class EngineTests(unittest.TestCase):
+    def test_dynamic_main_references(self):
+        for source in ('git checkout main', 'git fetch origin main',
+                       'ref: main', 'uses: org/repo@main', 'git diff origin/main'):
+            self.assertEqual(engine.dynamic_main_references('fixture', source),
+                             [{'path': 'fixture', 'line': 1}])
+        for source in ('ref: ChuchuBeleza', '^refs/heads/main',
+                       "if 'main' in branches:", '# git checkout main',
+                       'ref: f370583a225b0a305b173b7268484c767cb8e85d'):
+            self.assertEqual(engine.dynamic_main_references('fixture', source), [])
+
     def test_layers(self):
         rows = [{'id': k, 'dependencies': list(v)} for k, v in
                 [('A', ''), ('B', 'A'), ('C', 'A'), ('D', 'BC')]]
