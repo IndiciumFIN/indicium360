@@ -134,6 +134,31 @@ class Security(Repo):
         self.assertEqual(scan_bytes(b'nothing here'), [])
 
 
+class IsolatedBackup(Repo):
+    def test_explicit_refs_and_restore(self):
+        from branch_backup import backup, restore, assert_isolated_refs
+        head = self.commit({'a.txt': 'candidate'})
+        self.git('branch', 'main')
+        self.git('branch', 'side')
+        self.git('tag', 'fixture')
+        self.git('update-ref', 'refs/custom/fixture', head)
+        before = self.git('show-ref')
+        bundle = self.tmp / 'isolated.bundle'
+        report = backup(str(self.repo), bundle, isolated=True)
+        self.assertEqual(set(report['branches']), {'refs/heads/ChuchuBeleza', 'refs/heads/side'})
+        self.assertEqual(report['tags'], {'refs/tags/fixture': head})
+        self.assertNotIn(b'refs/heads/main', run('bundle', 'list-heads', bundle))
+        self.assertNotIn(b'refs/custom/', run('bundle', 'list-heads', bundle))
+        self.assertEqual(restore(bundle, report['branches'], report['sha256'],
+                                 report['tags'], isolated=True), report['trees'])
+        self.assertEqual(self.git('show-ref'), before)
+        self.assertFalse(report['deletion_authorized'])
+        with self.assertRaises(ValueError):
+            assert_isolated_refs(self.repo)
+        with self.assertRaises(ValueError):
+            restore(bundle, report['branches'], '0' * 64, report['tags'], isolated=True)
+
+
 class EndToEnd(Repo):
     def test_run_holds_and_never_closes(self):
         self.commit({'a.json': '{}'})
