@@ -1,4 +1,4 @@
-import base64, io, struct, tempfile, unittest, zipfile, zlib, hashlib
+import base64, io, struct, tempfile, unittest, zipfile, zlib, hashlib, json
 from pathlib import Path
 from branch_backup import run
 from dependency_extraction import extract
@@ -175,6 +175,33 @@ class EndToEnd(Repo):
         self.assertEqual(r['gates']['G10_closure']['status'], 'HOLD')
         self.assertFalse(r['formal_closure'])
         self.assertTrue((self.tmp / 'out' / 'branches.bundle').is_file())
+
+    def test_pinned_snapshot_with_remote_advance(self):
+        pinned = self.commit({'a.json': '{}'})
+        observed = self.commit({'b.json': '{}'})
+        before = self.git('show-ref')
+        output = self.tmp / 'pinned'
+        report = execute(str(self.repo), output, pinned=pinned)
+        self.assertEqual(report['branches']['ChuchuBeleza'], pinned)
+        self.assertEqual(json.loads((output / 'operational-snapshot.json').read_text()),
+                         {'pinned': pinned, 'observed_remote': observed, 'effective': pinned})
+        self.assertEqual(self.git('show-ref'), before)
+        self.assertEqual(report['gates']['G10_closure']['status'], 'HOLD')
+        self.assertFalse(report['formal_closure'])
+
+    def test_pinned_divergent_history_refused(self):
+        self.commit({'a.json': '{}'})
+        self.git('checkout', '-q', '-b', 'side')
+        pinned = self.commit({'side.json': '{}'})
+        self.git('checkout', '-q', 'ChuchuBeleza')
+        self.commit({'other.json': '{}'})
+        with self.assertRaisesRegex(ValueError, 'OPERATIONAL_HISTORY_DIVERGED'):
+            execute(str(self.repo), self.tmp / 'divergent', pinned=pinned)
+
+    def test_invalid_pinned_sha_refused(self):
+        self.commit({'a.json': '{}'})
+        with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_SHA'):
+            execute(str(self.repo), self.tmp / 'invalid', pinned='HEAD')
 
     def test_existing_output_refused(self):
         self.commit({'a.json': '{}'})
