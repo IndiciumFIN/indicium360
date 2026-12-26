@@ -21,6 +21,40 @@ class Tests(unittest.TestCase):
         self.assertEqual(reconcile_candidate_renames({'old': 'a'}, {'other': 'a'}, expected),
                          ({'old': 'a'}, {}))
 
+    def test_historical_inventory_check(self):
+        import copy, subprocess
+        from program_run import historical_inventory_check, inventory
+        with tempfile.TemporaryDirectory() as tmp:
+            def git(*args):
+                return subprocess.check_output(['git', '-C', tmp, *args], text=True).strip()
+            git('init', '-q')
+            git('config', 'user.email', 'test@example.invalid')
+            git('config', 'user.name', 'Test')
+            (Path(tmp) / 'fixture.txt').write_text('fixture')
+            git('add', 'fixture.txt')
+            git('commit', '-qm', 'fixture')
+            historical = inventory(tmp, git('rev-parse', 'HEAD'))
+            work = {'source_commit': historical['commit'], 'artifacts': [
+                {'path': row['path'], 'blob_sha': row['sha']}
+                for row in historical['entries'] if row['type'] == 'blob']}
+            self.assertEqual(historical_inventory_check(tmp, historical, work)['blob_count'], 1)
+            for mutation in ('truncated', 'hash', 'duplicate', 'register', 'mutable', 'missing'):
+                h, w = copy.deepcopy(historical), copy.deepcopy(work)
+                if mutation == 'truncated':
+                    h['truncated'] = True
+                elif mutation == 'hash':
+                    h['entries'][0]['sha'] = '0' * 40
+                elif mutation == 'duplicate':
+                    h['entries'].append(h['entries'][0])
+                elif mutation == 'register':
+                    w['artifacts'][0]['blob_sha'] = '0' * 40
+                elif mutation == 'mutable':
+                    h['commit'] = 'HEAD'
+                else:
+                    h['commit'] = '0' * 40
+                with self.subTest(mutation=mutation), self.assertRaises((ValueError, RuntimeError)):
+                    historical_inventory_check(tmp, h, w)
+
     def linked(self):
         planned = {}
         for successor, originals in ABSORPTION.items():
