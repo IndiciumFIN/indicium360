@@ -207,6 +207,26 @@ def m09_consolidation(mirror, branches, rows):
                         ['escolher implementação por caso e autorizar publicação na main'])
 
 
+def reconcile_candidate_renames(registered, tree, expected):
+    """Recognize only explicitly expected, unambiguous, content-identical moves."""
+    removed = set(registered) - set(tree)
+    added = set(tree) - set(registered)
+    moves = {}
+    for old, new in sorted(expected.items()):
+        if old not in removed or new not in added:
+            continue
+        oid = registered[old]
+        if tree[new] != oid:
+            continue
+        if sum(registered[p] == oid for p in removed) != 1:
+            continue
+        if sum(tree[p] == oid for p in added) != 1:
+            continue
+        moves[old] = new
+    aligned = {moves.get(p, p): oid for p, oid in registered.items()}
+    return aligned, moves
+
+
 def m10_bidirectional(mirror, branches, direct, planned, head):
     work = load(WORK)
     source = 'f370583a225b0a305b173b7268484c767cb8e85d'
@@ -220,16 +240,19 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
             meta, path = line.split('\t', 1)
             tree[path] = meta.split()[2]
     registered = {a['path']: a['blob_sha'] for a in work['artifacts']}
-    missing_file = sorted(p for p in registered if tree.get(p) != registered[p])
-    missing_record = sorted(p for p in tree if p not in registered)
+    expected_renames = {'div/manifest.js': 'div/manifest.json',
+                        'teste/Index.html': 'teste/index-legado.html'}
+    aligned, renames = reconcile_candidate_renames(registered, tree, expected_renames)
+    missing_file = sorted(p for p in aligned if tree.get(p) != aligned[p])
+    missing_record = sorted(p for p in tree if p not in aligned)
     edges = extract(ROOT, head)['edges']
     tests = {a for a, _ in edges if a.startswith('tests/')}
     covered = {b for a, b in edges if a in tests}
     modules = sorted(str(p.relative_to(ROOT)) for d in ('validators', 'tools/execution')
                      for p in (ROOT / d).glob('*.py') if p.name != '__init__.py')
     untested = [m for m in modules if m not in covered]
-    drift = sorted(p for p in set(tree) | set(registered) if tree.get(p) != registered.get(p))
-    broken = baseline != registered or len(registered) != len(work['artifacts']) or set(tree) != set(registered)
+    drift = sorted(p for p in set(tree) | set(aligned) if tree.get(p) != aligned.get(p))
+    broken = baseline != registered or len(registered) != len(work['artifacts']) or set(tree) != set(aligned) or renames != expected_renames
     # Explicit candidate differences remain on HOLD. Any further change fails.
     expected_drift = {
         "00.Template/assets/js/components.min.js": "3017d192bbdcb1709a2805128ed71a80a1a95767",
@@ -242,7 +265,7 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
         broken = True
     return result('FAIL' if broken else 'HOLD',
                   {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
-                   'candidate_commit': source, 'candidate_drift': drift, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
+                   'candidate_commit': source, 'candidate_drift': drift, 'candidate_renames': renames, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
                    'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
                   ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
 
