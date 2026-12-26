@@ -44,6 +44,27 @@ class Dependencies(Repo):
         self.assertIn(['.github/workflows/w.yml', 'pkg/a.py'], r['edges'])
         self.assertEqual(sorted(u[1] for u in r['unresolved']), ['.gone.x', 'missing.md'])
 
+    def test_dynamic_imports_and_local_workflow_dependencies(self):
+        head = self.commit({
+            'pkg/a.py': 'import importlib\nimportlib.import_module("pkg.b")\n__import__("pkg.c")\nimportlib.import_module(target)\nimportlib.import_module(".relative")\n',
+            'pkg/b.py': '', 'pkg/c.py': '',
+            '.github/workflows/w.yml': 'jobs:\n  local:\n    uses: ./.github/workflows/reusable.yml\n  action:\n    steps:\n      - uses: ./.github/actions/local\n      - uses: ./.github/actions/missing\n',
+            '.github/workflows/reusable.yml': 'name: reusable\n',
+            '.github/actions/local/action.yml': 'name: local\n'})
+        report = extract(self.repo, head)
+        for edge in [
+            ['pkg/a.py', 'pkg/b.py'], ['pkg/a.py', 'pkg/c.py'],
+            ['.github/workflows/w.yml', '.github/workflows/reusable.yml'],
+            ['.github/workflows/w.yml', '.github/actions/local/action.yml'],
+        ]:
+            self.assertIn(edge, report['edges'])
+        for gap in [
+            ['pkg/a.py', 'DYNAMIC_IMPORT_TARGET:4'],
+            ['pkg/a.py', 'DYNAMIC_RELATIVE_IMPORT:.relative'],
+            ['.github/workflows/w.yml', './.github/actions/missing'],
+        ]:
+            self.assertIn(gap, report['unresolved'])
+
     def test_invalid_source_is_skipped_not_executed(self):
         r = extract(self.repo, self.commit({'bad.py': 'def (:'}))
         self.assertEqual(r['skipped'], [['bad.py', 'UNPARSEABLE']])
