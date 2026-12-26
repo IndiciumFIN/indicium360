@@ -31,6 +31,23 @@ def python_refs(path, text, files):
             for a in node.names:
                 names.append((f'{base}.{a.name}' if base else a.name, node.level))
     found, missing = set(), set()
+    # Literal dynamic imports are discoverable; computed targets remain explicit gaps.
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        fn = node.func
+        dynamic = (isinstance(fn, ast.Name) and fn.id in ('__import__', 'import_module')
+                   or isinstance(fn, ast.Attribute) and fn.attr == 'import_module')
+        if not dynamic:
+            continue
+        if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
+            name = node.args[0].value
+            if name.startswith('.'):
+                missing.add('DYNAMIC_RELATIVE_IMPORT:' + name)
+            else:
+                names.append((name, 0))
+        else:
+            missing.add('DYNAMIC_IMPORT_TARGET:' + str(node.lineno))
     for name, level in names:
         parts = name.split('.')
         if level:
@@ -115,6 +132,14 @@ def extract(repo, commit):
                             missing.add(ref)
             elif suffix in ('.yml', '.yaml'):
                 if path.startswith('.github/workflows/'):
+                    for ref in re.findall(r'(?m)^\s*(?:-\s*)?uses:\s*["\']?(\./[^\s"\'#]+)', text):
+                        target = posixpath.normpath(ref)
+                        candidates = [target, target + '/action.yml', target + '/action.yaml']
+                        hits = [candidate for candidate in candidates if candidate in files]
+                        if hits:
+                            found.update(hits)
+                        else:
+                            missing.add(ref)
                     for ref in WORKFLOW.findall(text):
                         if ref in files:
                             found.add(ref)
