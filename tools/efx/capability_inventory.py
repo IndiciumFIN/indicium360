@@ -153,7 +153,7 @@ def census(root):
     digests = defaultdict(list)
     for record in records:
         leaf = record['name'].rsplit('.', 1)[-1]
-        record['in_ci'] = record['path'] in reached
+        record['reachable_from_ci'] = record['path'] in reached  # static, not executed
         record['name_referenced'] = (None if record['language'] != 'python' else
                                      bool(names[leaf]) or leaf.startswith(('test', '__', 'exec_')))
         if record['body_digest']:
@@ -165,7 +165,7 @@ def census(root):
             'declarations_other_languages': sum(r['kind'] == 'declaration' for r in records),
             'languages': dict(sorted(Counter(sources.values()).items())),
             'unused': len(unused), 'unused_paths': unused,
-            'not_in_ci_paths': sorted(p for p in modules if p not in reached and not p.endswith('__init__.py')),
+            'not_reachable_from_ci_paths': sorted(p for p in modules if p not in reached and not p.endswith('__init__.py')),
             'unreferenced_functions': sorted(f"{r['path']}:{r['name']}" for r in records if r['name_referenced'] is False),
             'duplicate_bodies': duplicates, 'parse_errors': errors,
             'dependencies': {p: sorted(by_module[n] for n in w if n in by_module and by_module[n] != p)

@@ -296,10 +296,16 @@ def historical_inventory_check(repo, historical, work):
             'tree_listing_sha256': actual['tree_listing_sha256']}
 
 
+def historical_baseline():
+    """The inventory pair recorded before the operational sync replaced it."""
+    from tools.efx.historical_scope import BASELINE
+    return tuple(json.loads(git(ROOT, 'show', f'{BASELINE}:{path}')[1])
+                 for path in ('MAIN-INVENTORY.json', WORK))
+
+
 def m10_bidirectional(mirror, branches, direct, planned, head):
-    work = load(WORK)
     source = 'f370583a225b0a305b173b7268484c767cb8e85d'
-    historical = load(ROOT / 'MAIN-INVENTORY.json')
+    historical, work = historical_baseline()
     if historical['truncated'] or historical['commit'] != work['source_commit']:
         raise ValueError('REGISTER_SNAPSHOT_MISMATCH')
     historical_evidence = historical_inventory_check(mirror, historical, work)
@@ -1004,6 +1010,9 @@ def execute(m02, output):
                   'pending_inventory': pending_inventory, 'formal_closure': False, 'canonical_writeback': False}
     save('automation-gap-report.json', gap_report)
     # Reconcile all supplied candidate ZIP observations without executing archival code.
+    from tools.efx.capability_inventory import branch_only_sources, census as capability_census
+    save('capability-catalog.json', {'source_commit': head, **capability_census(ROOT),
+                                     'branch_only_sources': branch_only_sources(ROOT)})
     from zip_candidate_intake import generate as generate_zip_candidates
     zip_summary = generate_zip_candidates(ROOT, head, pending_inventory, save)
     gap_report['zip_candidate_intake'] = zip_summary

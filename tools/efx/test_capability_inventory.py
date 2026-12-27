@@ -39,7 +39,7 @@ class CapabilityCatalogTest(unittest.TestCase):
         found = self.build({'.github/workflows/ci.yml': 'run: python -m pkg.main\n', 'pkg/__init__.py': '',
                             'pkg/main.py': 'from pkg.used import f\n', 'pkg/used.py': 'def f():\n    pass\n',
                             'pkg/idle.py': ''})
-        self.assertEqual(found['not_in_ci_paths'], ['pkg/idle.py'])
+        self.assertEqual(found['not_reachable_from_ci_paths'], ['pkg/idle.py'])
 
 
 if __name__ == '__main__':
