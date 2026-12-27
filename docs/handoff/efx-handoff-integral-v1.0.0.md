@@ -381,3 +381,24 @@ Fonte histórica imutável: https://github.com/IndiciumFIN/indicium360/blob/5177
 | Total | | 40 |
 
 Proposta de orçamento de contribuição: 45 pp capacidades horizontais EFX, 40 pp entregas verticais, 15 pp certificação global. Substitui apenas a proposta anterior de pesos, não o plano canônico. Pesos verticais acima são hipóteses de planejamento, não medidas empíricas; ratificar após inventário de critérios e dependências. Separar testes específicos do produto de infraestrutura de testes e decisão final de homologação. Cada critério tem um único proprietário de peso. Nenhuma nova EXEC criada; reconciliar E01–E12 com M01–M12 e EXECs antes de desmembrar. Fonte Indicium360 excluída: https://github.com/IndiciumFIN/indicium360/blob/df3496935e357856d544136fea0fe4bcd8343d5d/PLANO.md. Kernel histórico tools/normalizacao/kernel.py (2f903838a0b8883837bbc78022d881450c49b263) candidato a comparação de controles, não migração automática. Auditoria semântica integral e ratificação permanecem HOLD.
+
+
+## Rodada 6 — matriz de módulos e lacunas verificadas no código
+Baseline 200987a886436717059c9cdc7323570976122775. Fontes tools/program/program_run.py e tools/m02/m02_run.py. E01–E12 são entregas funcionais históricas; M01–M12 são frentes de execução/certificação, não equivalentes. Matriz candidata de vínculos, sem alterar EXECs:
+
+| Módulo | Pacotes horizontais | Entregas verticais afetadas | Lacuna/aceite |
+|---|---|---|---|
+| M01 | H01,H03,H04 | E01–E12 | checkpoint imutável e comparação semântica por requisito |
+| M02 | H02,H04,H06,H15 | E01–E12 | G01–G10, destinação, dependências, formatos, ausência de perdas, backup externo |
+| M03 | H01,H14 | E01–E12 | absorção requisito a requisito, não apenas MERGED |
+| M04 | H01,H05,H08 | E01–E12 | contratos de pilotos, governança, permissões e proteção |
+| M05 | H03,H04,H13 | E01–E12 | identidade, licença e vigência |
+| M06 | H09,H11 | E01–E09,E11,E12 | resultados esperados, tolerâncias, Excel nativo |
+| M07 | H07,H08,H09 | E01–E12 | validadores e autorização autenticada |
+| M08 | H12,H14 | E01–E12 | dossiês completos e critérios aprovados |
+| M09 | H04,H06 | E01–E12 | conflitos e destinação; texto legado menciona publicação main, incompatível com isolamento atual |
+| M10 | H04,H09,H14 | E01–E12 | rastreabilidade requisito/código/teste/evidência e revisão independente |
+| M11 | H14,H16 | E10 | homologação NO-GO até resolver bloqueios |
+| M12 | H15,H16 | E10 | backup externo e autorização individual |
+
+M02 possui dez gates e SEC_credentials; G06 ainda declara apenas referências literais, G09 não cobre cópia externa, LFS e metadados GitHub. G10 exige M01 fechado, revisão humana e EXECs oficiais. Não inferir PASS atual da leitura de código. Pilotos: 58/137 com artefatos, 79 sem; 507/507 referências válidas, 0 contratos/validadores/testes vinculados no plano; 5480 entregáveis potenciais PLANNED. Work status: 507 DONE, 1015 candidatos/parciais, 2534 pendentes de 4056 estágios. São indicadores de registro histórico, não conclusão EFX. CI 52035453953 FAIL; causa não investigada nesta rodada. Revisão global: 4/12 etapas integralmente concluídas; matriz módulo/vertical parcial, falta vínculo individual a critérios EXEC. Pesos não ratificados.
