@@ -65,6 +65,26 @@ class Dependencies(Repo):
         ]:
             self.assertIn(gap, report['unresolved'])
 
+    def test_computed_import_strings(self):
+        import ast
+        from dependency_extraction import literal_string
+        for expression, expected in [
+            ('"pkg." + "b"', 'pkg.b'),
+            ('f"pkg.{\'c\'}"', 'pkg.c'),
+            ('"pkg." + target', None),
+            ('f"pkg.{target}"', None),
+            ('f"{\'pkg\'!r}"', None),
+            ('factory()', None),
+        ]:
+            with self.subTest(expression=expression):
+                self.assertEqual(literal_string(ast.parse(expression, mode='eval').body), expected)
+        head = self.commit({'pkg/a.py': 'importlib.import_module("pkg." + "b")\nimportlib.import_module(f"pkg.{\'c\'}")\nimportlib.import_module("pkg." + target)\n',
+                            'pkg/b.py': '', 'pkg/c.py': ''})
+        report = extract(self.repo, head)
+        self.assertIn(['pkg/a.py', 'pkg/b.py'], report['edges'])
+        self.assertIn(['pkg/a.py', 'pkg/c.py'], report['edges'])
+        self.assertIn(['pkg/a.py', 'DYNAMIC_IMPORT_TARGET:3'], report['unresolved'])
+
     def test_invalid_source_is_skipped_not_executed(self):
         r = extract(self.repo, self.commit({'bad.py': 'def (:'}))
         self.assertEqual(r['skipped'], [['bad.py', 'UNPARSEABLE']])
