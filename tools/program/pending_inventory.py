@@ -278,6 +278,17 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
     }
     # Functional acceptance is scoped to the obligation, not immutable file identity.
     # This is an evidence review policy, never an automatic approval.
+    historical_ci_refs = {}
+    for eid, entry in sorted(direct.items()):
+        ref = entry.get('historical_reconciliation', {}).get('subsequent_ci') or {}
+        if (type(ref.get('run_id')) is int and ref['run_id'] > 0
+                and type(ref.get('job_id')) is int and ref['job_id'] > 0
+                and eid in ref.get('covers', [])):
+            historical_ci_refs[eid] = {
+                'run_id': ref['run_id'], 'job_id': ref['job_id'],
+                'covers': ref['covers'], 'recorded_tests': ref.get('tests'),
+                'recorded_validator': ref.get('validator'),
+                'source': LEDGER, 'verification': 'RECORDED_REFERENCE_REQUIRES_SCOPE_CHECK'}
     functional_review = []
     for row in records:
         if row['kind'] not in migration_kinds | {'EXEC', 'EXEC_CRITERION',
@@ -297,6 +308,8 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
             'recorded_status': row['recorded_status'],
             'acceptance_basis': 'CURRENT_FUNCTIONAL_OUTCOME',
             'reuse_existing_evidence': True,
+            'historical_ci_refs': [historical_ci_refs[eid] for eid in row['candidate_exec_refs']
+                                   if eid in historical_ci_refs],
             'require_scope_matched_evidence': True,
             'integrity_review': 'REQUIRED' if integrity_required else 'ASSESS_APPLICABILITY',
             'disposition': 'REVIEW_EVIDENCE_AND_RESIDUAL',
