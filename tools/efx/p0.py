@@ -52,6 +52,8 @@ def eligibility(repo, results):
     rows = []
     for row in candidate_closure_criteria(repo.ledger, repo.plan):
         eid = row['id']
+        if eid not in items or items[eid]['status'] not in OPEN:
+            continue
         blockers = []
         if row['open'] or row['missing'] or row['duplicates'] or row['unsubstantiated']:
             blockers.append('CRITERIA_NOT_APPROVED')
@@ -59,11 +61,12 @@ def eligibility(repo, results):
                    if items.get(d, {}).get('status') not in ('MERGED', 'CONCLUIDO')]
         if waiting:
             blockers.append('DEPENDENCY_OPEN')
-        if results[eid]['status'] != 'CHECKS_PASSED_NOT_CLOSED':
-            blockers.append(results[eid]['status'])
+        result = results.get(eid, {'status': 'HOLD_NO_EXECUTION_RESULT', 'checks': []})
+        if result['status'] != 'CHECKS_PASSED_NOT_CLOSED':
+            blockers.append(result['status'])
         rows.append({'id': eid, 'eligible': not blockers, 'blockers': blockers, 'open_criteria': row['open'],
                      'waiting_for': waiting,
-                     'failed_checks': [c['name'] for c in results[eid]['checks'] if not c['ok']]})
+                     'failed_checks': [c['name'] for c in result['checks'] if not c['ok']]})
     return rows
 
 
