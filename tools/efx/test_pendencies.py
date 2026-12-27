@@ -76,6 +76,16 @@ class Pendencies(unittest.TestCase):
         self.assertTrue(set(scope['counts']) <= set(LABELS))
         self.assertGreater(scope['historical_pilots_with_artifacts'], 5)
 
+    def test_official_links_keep_gates_open(self):
+        from tools.efx.official_linkage import build
+        document = build(ROOT)
+        self.assertGreater(document['counts']['official'], 0)
+        self.assertEqual(document['counts']['gates_satisfied'], 0)
+        self.assertFalse(document['certified'])
+        self.assertTrue(all(row['gate'] and not row['gate']['satisfied'] for row in document['activities']))
+        self.assertTrue(all(row['owner'] for row in document['bindings']))
+        self.assertEqual(document['counts']['deliverables_not_individually_bound'], 5480)
+
     def test_capabilities_are_not_deleted(self):
         from tools.efx.capability_inventory import census
         found = census(ROOT)

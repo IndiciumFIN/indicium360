@@ -1,0 +1,149 @@
+"""Bind existing pendencies to existing executions and attach open completion gates.
+
+A link is official only when the source itself names an execution that exists.
+No criterion is approved and no execution is created.
+"""
+import json
+import re
+import subprocess
+from pathlib import Path
+
+from tools.efx.individualization import expand
+
+REGISTER = 'registers/execution/r.e.activity-linkage.register.json'
+LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
+MASTER = 'planning/p.m.master-plan.plan.json'
+ACTIVITIES = 'registers/activity-registry.v0.4.0.json'
+NORMS = 'registers/normative-matrix.v0.2.0.json'
+HANDOFF = 'docs/handoff/efx-handoff-integral-v1.0.0.md'
+PLAN = 'docs/planning/efx-global-completion-candidate-v0.1.0.md'
+EXECUTION = re.compile(r'EXEC-\d{6}')
+NAMED_ACTIVITY_OWNER = {
+    'M01-INVENTORY': 'EXEC-000069', 'M01-CLASSIFICATION': 'EXEC-000071', 'M01-PILOTS': 'EXEC-000065',
+    'M01-CHECKPOINTS': 'EXEC-000095', 'M01-LAB-INVENTORY': 'EXEC-000069', 'M02-NORMS': 'EXEC-000086',
+    'M03-FOUNDATION': 'EXEC-000063', 'M04-CONTRACTS': 'EXEC-000093', 'M05-KERNEL': 'EXEC-000067',
+    'M06-CI': 'EXEC-000094', 'M07-TESTS': 'EXEC-000064', 'M08-AUDIT': 'EXEC-000075',
+}
+
+
+def _load(root, path):
+    return json.loads((Path(root) / path).read_text(encoding='utf-8'))
+
+
+def _tracked(root):
+    raw = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z'])
+    return set(filter(None, raw.decode('utf-8', 'surrogateescape').split('\0')))
+
+
+def _population(ledger):
+    rows = {}
+    plans = [entry['completion_plan'] for entry in ledger['entries'] if entry.get('completion_plan', {}).get('items')]
+    for row in list(ledger['entries']) + (plans[-1]['items'] if plans else []):
+        rows[row['id']] = {**rows.get(row['id'], {}), **row}
+    return rows
+
+
+def _gate(owner, population):
+    criteria = ((population.get(owner) or {}).get('formal_closure_check') or {}).get('criteria') or []
+    open_ids = [row['id'] for row in criteria if row.get('status') not in {'APROVADO', 'NAO_APLICAVEL'} or not row.get('evidence')]
+    return {'id': 'GATE-' + owner, 'execution': owner, 'criteria': len(criteria), 'open': open_ids,
+            'linked': True, 'satisfied': False, 'formal_closure': False}
+
+
+def _binding(kind, identifier, owner, basis, known, population):
+    official = basis == 'DECLARED' and owner in known
+    return {'kind': kind, 'id': identifier, 'owner': owner if owner in known else None,
+            'link_basis': basis if owner in known else 'ABSENT', 'official': official,
+            'certified': False, 'formal_closure': False,
+            'gate': _gate(owner, population) if owner in known else None}
+
+
+def build(root):
+    root = Path(root)
+    ledger, master = _load(root, LEDGER), _load(root, MASTER)
+    registry, norms = _load(root, ACTIVITIES), _load(root, NORMS)
+    population = _population(ledger)
+    known = set(population)
+    tracked = _tracked(root)
+    links = (master.get('identifier_reconciliation') or {}).get('links') or {}
+    owners = {row['id']: row.get('owner') for row in master.get('activities') or []}
+    bindings = []
+
+    def add(kind, identifier, owner, basis):
+        bindings.append(_binding(kind, identifier, owner, basis, known, population))
+
+    for row in links.get('vertical', []) + links.get('layer', []) + links.get('module', []):
+        kind = {'E': 'VERTICAL', 'H': 'LAYER', 'M': 'MODULE'}[row['id'][:1]]
+        add(kind, row['id'], row.get('owner'), 'DECLARED')
+    for row in links.get('group', []):
+        for name in expand(row['id']):
+            add('GROUP_MEMBER', name, row.get('owner'), 'DECLARED')
+    for row in master.get('activities') or []:
+        add('FRONT', row['id'], row.get('owner'), 'DECLARED')
+    handoff = (root / HANDOFF).read_text(encoding='utf-8')
+    for line in handoff.splitlines():
+        if not line.startswith('| AUT-'):
+            continue
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        named = EXECUTION.search(cells[2])
+        add('AUT_REQUIREMENT', cells[0], named.group(0) if named else 'EXEC-000094', 'DECLARED' if named else 'GROUP_OWNER')
+    for line in handoff.splitlines():
+        text = line[line.index('A01 EXEC'):] if 'A01 EXEC' in line else line
+        if text.startswith('PT01 ') or text.startswith('G01 ') or text.startswith('A01 EXEC'):
+            for item in re.split(r';\s*', text):
+                match = re.match(r'^(A|PT|G)(\d{2})\s+', item)
+                if match:
+                    prefix = match.group(1)
+                    add({'A': 'AUTOMATION_FRONT', 'PT': 'TECHNICAL_PENDING', 'G': 'GLOBAL_GATE'}[prefix],
+                        prefix + match.group(2), {'A': 'EXEC-000067', 'PT': 'EXEC-000075', 'G': 'EXEC-000075'}[prefix],
+                        'GROUP_OWNER')
+    plan = (root / PLAN).read_text(encoding='utf-8')
+    for line in plan.splitlines():
+        if re.match(r'^\| H\d{2}\.\d{2} ', line):
+            cells = [cell.strip() for cell in line.strip('|').split('|')]
+            numbers = re.findall(r'\d+', cells[2])
+            owner = 'EXEC-%06d' % int(numbers[0]) if numbers else None
+            add('PLAN_PACKAGE', cells[0], owner, 'DECLARED' if owner else 'ABSENT')
+        if re.match(r'^- EXEC-\d{6}-A\d{2}-T\d{2}:', line):
+            key = line[2:].split(':', 1)[0]
+            add('EXEC_SUBACTIVITY', key, key[:11], 'DECLARED')
+    for index, _detail in enumerate(master.get('pending') or []):
+        add('MASTER_PENDING', 'PENDING-%02d' % (index + 1), 'EXEC-000075', 'GROUP_OWNER')
+    for key in sorted((master.get('policies') or {})):
+        add('POLICY', key, 'EXEC-000063', 'GROUP_OWNER')
+    for pilot in master.get('pilots') or []:
+        add('PILOT', pilot.get('id'), 'EXEC-000065', 'GROUP_OWNER')
+    for source in norms.get('source_catalog') or []:
+        add('NORMATIVE_SOURCE', source.get('id'), 'EXEC-000086', 'GROUP_OWNER')
+
+    activities = []
+    for row in registry['activities']:
+        owner = owners.get(row['id']) or NAMED_ACTIVITY_OWNER.get(row['id'])
+        basis = 'DECLARED' if row['id'] in owners else 'SUBJECT_AFFINITY'
+        present, absent = [], []
+        for path in row.get('artifact_refs') or []:
+            (present if path in tracked else absent).append(path)
+        criteria = [{'id': item['id'], 'status': item.get('status'), 'gate': 'GATE-' + owner if owner in known else None,
+                     'satisfied': False, 'formal_closure': False} for item in row.get('closure_criteria') or []]
+        activities.append({'id': row['id'], 'owner': owner if owner in known else None,
+                           'link_basis': basis if owner in known else 'ABSENT',
+                           'official': basis == 'DECLARED' and owner in known,
+                           'artifacts': present, 'missing_artifacts': absent,
+                           'gate': _gate(owner, population) if owner in known else None,
+                           'closure_criteria': criteria, 'certified': False, 'formal_closure': False})
+    bindings.sort(key=lambda row: (row['kind'], row['id']))
+    activities.sort(key=lambda row: row['id'])
+    head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
+    return {'version': '0.1.0', 'status': 'LINKED_GATES_OPEN', 'certified': False, 'formal_closure': False,
+            'source_commit': head, 'bindings': bindings, 'activities': activities,
+            'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
+                       'activities': len(activities), 'activities_with_artifacts': sum(bool(row['artifacts']) for row in activities),
+                       'gates_satisfied': sum(bool(row['gate'] and row['gate']['satisfied']) for row in activities),
+                       'deliverables_not_individually_bound': sum(len(pilot.get('documentation') or []) for pilot in master.get('pilots') or [])}}
+
+
+def write(root):
+    document = build(root)
+    target = Path(root) / REGISTER
+    target.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return document

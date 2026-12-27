@@ -301,7 +301,8 @@ def exec_074(r):
                   {'members': row['counts']['members'], 'legacy_gap': row['legacy_gap']}),
             check('vertical_requirements_are_bound', len(row['verticals']) == 12 and {item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']} == {'E05': 54, 'E06': 146, 'E07': 146},
                   {'verticals': len(row['verticals'])}),
-            check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts'])]
+            check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts']),
+            *_linkage_checks(r)]
 
 
 def exec_075(r):
@@ -468,6 +469,20 @@ def exec_092(r):
     return [check('artifact_identity_unique', len(ids) == len(set(ids)), len(ids)),
             check('renames_have_recorded_aliases', not renamed or any(a.get('aliases') for a in r.json(WORK)['artifacts']),
                   {'renames_in_history': len(renamed)})]
+
+
+def _linkage_checks(r):
+    from tools.efx.official_linkage import REGISTER, build
+    fresh = build(r.root)
+    stored = r.json(REGISTER)
+    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'counts')
+    same = all(stored.get(key) == fresh.get(key) for key in comparable)
+    bound = all(row['owner'] and row['gate'] and row['gate']['linked'] and not row['gate']['satisfied'] for row in fresh['activities'])
+    official = [row for row in fresh['bindings'] if row['official']]
+    return [check('pendencies_linked_to_existing_executions', same and fresh['counts']['gates_satisfied'] == 0 and not fresh['certified'],
+                  {'bindings': fresh['counts']['bindings'], 'official': fresh['counts']['official']}),
+            check('activity_artifacts_have_open_gates', bound and all(row['owner'] in {item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']} for row in official),
+                  {'activities': fresh['counts']['activities'], 'with_artifacts': fresh['counts']['activities_with_artifacts']})]
 
 
 def exec_093(r):
