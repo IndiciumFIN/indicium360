@@ -1,11 +1,12 @@
-"""Evidence proposals for CHK-07, CHK-08 and CHK-09 of the open EXECs.
+"""Evidence proposals for CHK-01 to CHK-13 of the open EXECs.
 
 A proposal never exceeds PARCIAL, never approves a criterion and writes nothing
 to the canonical registers. An EXEC without evidence stays PENDENTE.
 
 CHK-07 comes from the per-EXEC executor, CHK-08 from test files that name the
 EXEC and pass, CHK-09 from a successful CI run of the same commit that runs
-those tests.
+those tests. CHK-01 to CHK-06 and CHK-10 only cite what the Ledger record and
+the tree declare. CHK-11 to CHK-13 have no automatic source.
 """
 import argparse
 import json
@@ -16,7 +17,12 @@ from pathlib import Path
 
 from tools.efx import checkpoints, executors, p0
 
-CRITERIA = ('CHK-07', 'CHK-08', 'CHK-09')
+CRITERIA = tuple('CHK-%02d' % i for i in range(1, 14))
+UNSOURCED = {
+    'CHK-11': 'register reconciliation is not proven per EXEC',
+    'CHK-12': 'review and homologation require an authorised person',
+    'CHK-13': 'the specific criterion needs its own acceptance test',
+}
 TEST_FILE = re.compile(r'(^|/)test_[^/]*\.py$')
 
 
@@ -63,6 +69,29 @@ def checked_ci(ci, head):
     return ci
 
 
+def declared(record, commit_exists, contracts, known):
+    """Evidence and residual for the criteria that rest on declared facts."""
+    def fields(*names):
+        return [{'ledger_field': n, 'value': record[n]} for n in names if record.get(n)]
+    dependencies = record.get('dependencies') or []
+    unknown = [d for d in dependencies if d not in known]
+    checkpoint = record.get('implementation_checkpoint') or {}
+    commit = checkpoint.get('commit') if isinstance(checkpoint, dict) else None
+    return {
+        'CHK-01': (fields('scope', 'scope_policy'), ['scope not confirmed by a person']),
+        'CHK-02': (fields('subactivities', 'merged_from'), ['activities not reconciled one by one']),
+        'CHK-03': ([{'implementation_commit': commit}] if commit and commit_exists(commit) else [],
+                   ['deliverables not listed with versions']),
+        'CHK-04': ([] if unknown else fields('dependencies'),
+                   ['unknown dependency: ' + d for d in unknown] or ['dependencies not verified as satisfied']),
+        'CHK-05': (fields('reuse_execution_refs', 'reuse_refs', 'candidate_control_refs'),
+                   ['reuse assessment not recorded']),
+        'CHK-06': (contracts, ['contracts not executed against this scope']),
+        'CHK-10': (fields('reconciliation_reason', 'completion_review'),
+                   ['open caveats not formalised by a person']),
+    }
+
+
 def proposal(eid, criterion, current, evidence, residual):
     return {'execution': eid, 'criterion': criterion, 'current_status': current,
             'proposed_status': 'PARCIAL' if evidence else current,
@@ -90,7 +119,12 @@ def build(head, rows, ci=None):
                       or (['positive and negative coverage not assessed'] if tests else ['no test names this EXEC']),
             'CHK-09': ['CI scope not confirmed by a person'] if evidence['CHK-09'] else ['no CI run tied to a test of this EXEC'],
         }
+        for criterion, (items, pending) in row.get('declared', {}).items():
+            evidence[criterion] = [{'commit': head, **item} for item in items]
+            residual[criterion] = pending
         for criterion in CRITERIA:
+            evidence.setdefault(criterion, [])
+            residual.setdefault(criterion, [UNSOURCED.get(criterion, 'no evidence source')])
             current = row['current'][criterion]
             if current in ('APROVADO', 'NAO_APLICAVEL'):
                 continue
@@ -107,6 +141,15 @@ def collect(root, store_dir, workflow=None):
     suites = ci_suites((repo.root / workflow).read_text(encoding='utf-8')) if workflow else set()
     ran = {}
     rows = []
+    records = {r['id']: r for r in repo.plan['items']}
+    known = set(census)
+    contracts = {p: (oid, (repo.root / p).read_text(encoding='utf-8', errors='replace'))
+                 for p, (_, oid) in repo.tree().items() if p.endswith('.contract.json')}
+
+    def commit_exists(commit):
+        return subprocess.run(['git', 'cat-file', '-e', commit + '^{commit}'], cwd=repo.root,
+                              capture_output=True).returncode == 0
+
     for eid in open_ids(repo):
         tests = []
         for test in tests_naming(repo, eid):
@@ -114,7 +157,10 @@ def collect(root, store_dir, workflow=None):
             if path not in ran:
                 ran[path] = run_test(repo.root, path)
             tests.append({**test, **ran[path], 'in_ci': path.rsplit('/', 1)[0] in suites})
-        rows.append({'id': eid, 'current': census[eid], 'checks': results[eid]['checks'], 'tests': tests})
+        naming = [{'contract': p, 'blob': oid} for p, (oid, text) in sorted(contracts.items())
+                  if re.search(eid + r'(?!\d)', text)]
+        rows.append({'id': eid, 'current': census[eid], 'checks': results[eid]['checks'], 'tests': tests,
+                     'declared': declared(records[eid], commit_exists, naming, known)})
     return repo.git('rev-parse', 'HEAD').decode().strip(), rows
 
 
