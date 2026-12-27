@@ -14,6 +14,29 @@ def enc(path):
     return base64.b64encode(path.encode('utf-8', 'surrogateescape')).decode()
 
 
+def literal_string(node):
+    """Resolve only deterministic string expressions without executing source."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left, right = literal_string(node.left), literal_string(node.right)
+        if left is not None and right is not None:
+            return left + right
+    if isinstance(node, ast.JoinedStr):
+        parts = []
+        for value in node.values:
+            if isinstance(value, ast.FormattedValue):
+                if value.conversion != -1 or value.format_spec is not None:
+                    return None
+                value = value.value
+            part = literal_string(value)
+            if part is None:
+                return None
+            parts.append(part)
+        return ''.join(parts)
+    return None
+
+
 def python_refs(path, text, files):
     """Return (resolved, unresolved_local) for one Python source."""
     tree = ast.parse(text)
@@ -40,8 +63,8 @@ def python_refs(path, text, files):
                    or isinstance(fn, ast.Attribute) and fn.attr == 'import_module')
         if not dynamic:
             continue
-        if node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
-            name = node.args[0].value
+        name = literal_string(node.args[0]) if node.args else None
+        if name is not None:
             if name.startswith('.'):
                 missing.add('DYNAMIC_RELATIVE_IMPORT:' + name)
             else:
