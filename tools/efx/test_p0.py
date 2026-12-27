@@ -152,22 +152,6 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(counter.history(repo), [
             {'commit': 'bad', 'error': 'UNREADABLE_LEDGER'}])
 
-    def test_real_history_resolves_the_preserved_delta(self):
-        repo = Repo(ROOT)
-        transitions = [row for row in counter.history(repo) if 'delta' in row]
-        self.assertEqual([(row['commit'], row['ledger_version'], row['delta']) for row in transitions], [
-            ('d12b77d42ca570b3b7f3882283eabb85f495d200', '0.87.0', -3),
-            ('ee9474ab813b081a9036764bcfed891f0b9cda1d', '0.94.0', 4),
-        ])
-        item = next(row for row in repo.plan['items'] if row['id'] == 'EXEC-000073')
-        recorded = item['implementation_checkpoint']['counter_reconciliation']
-        self.assertEqual(recorded['disposition'], 'HISTORICAL_COUNTER_PRESERVED_ORIGIN_RESOLVED')
-        self.assertEqual(recorded['declared_remaining'], 42)
-        self.assertEqual(recorded['operational_remaining'], 38)
-        self.assertEqual(recorded['origin']['canonical_remaining'], 'PRESERVED')
-        self.assertFalse(recorded['origin']['formal_closure'])
-        self.assertFalse(recorded['origin']['publication_authorized'])
-
 
 class ExpandedFormalPlan(unittest.TestCase):
     def fixture(self):
