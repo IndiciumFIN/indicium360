@@ -5,17 +5,34 @@ import json
 from tools.efx.executors import LEDGER, OPEN
 
 
-def census(ledger):
-    plans = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan', {}).get('items')]
+def resolve_plan(ledger, reference=None):
+    """Validate each population independently; historical overlaps are legitimate."""
+    plans = [e['completion_plan'] for e in ledger['entries']
+             if e.get('completion_plan', {}).get('items')]
+    for plan in plans:
+        ids = [r.get('id') for r in plan['items']]
+        if any(not isinstance(i, str) or not i.strip() for i in ids):
+            raise ValueError('INVALID_EXECUTION_ID')
+        if len(ids) != len(set(ids)):
+            raise ValueError('DUPLICATE_EXECUTION_ID')
+        allowed = set(OPEN) | {'MERGED', 'CONCLUIDO'}
+        if any(r.get('status') not in allowed for r in plan['items']):
+            raise ValueError('UNKNOWN_EXECUTION_STATUS')
     if not plans:
         return None
     plan = plans[-1]
-    # EXEC-000073: reject malformed active populations before deriving counts.
-    ids = [r.get('id') for r in plan['items']]
-    if any(not isinstance(i, str) or not i.strip() for i in ids):
-        raise ValueError('INVALID_EXECUTION_ID')
-    if len(ids) != len(set(ids)):
-        raise ValueError('DUPLICATE_EXECUTION_ID')
+    if reference is not None:
+        if reference.get('active_plan_selector') != 'latest entries[].completion_plan':
+            raise ValueError('UNSUPPORTED_PLAN_SELECTOR')
+        if reference.get('execution_ids') != [r['id'] for r in plan['items']]:
+            raise ValueError('PLAN_REFERENCE_MISMATCH')
+    return plan
+
+
+def census(ledger, reference=None):
+    plan = resolve_plan(ledger, reference)
+    if plan is None:
+        return None
     declared = plan.get('remaining')
     if type(declared) is not int or declared < 0:
         raise ValueError('INVALID_REMAINING_COUNTER')
