@@ -833,24 +833,27 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
 def isolation_audit(evidence, modules, head):
     """Consolidate existing controls; a 64-hex string is not a verified digest."""
     dependencies = evidence['dependency_diagnostics']
-    backup_digest = evidence.get('backup_sha256')
-    backup_path = evidence.get('backup_path')
-    try:
-        backup_ok = (isinstance(backup_digest, str) and re.fullmatch(r'[0-9a-f]{64}', backup_digest) is not None
-                     and backup_path is not None
-                     and hashlib.sha256(Path(backup_path).read_bytes()).hexdigest() == backup_digest)
-    except OSError:
-        backup_ok = False
+
+    def verified_digest(digest, path):
+        if path is None:
+            return None
+        if not isinstance(digest, str) or re.fullmatch(r'[0-9a-f]{64}', digest) is None:
+            return False
+        try:
+            return hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
+        except OSError:
+            return False
+
+    backup_state = verified_digest(evidence.get('backup_sha256'), evidence.get('backup_path'))
     registers = evidence.get('register_sha256')
     register_paths = evidence.get('register_paths')
-    try:
-        register_ok = (isinstance(registers, dict) and isinstance(register_paths, dict)
-                       and len(registers) == 4 and set(registers) == set(register_paths)
-                       and all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
-                               and hashlib.sha256(Path(register_paths[key]).read_bytes()).hexdigest() == value
-                               for key, value in registers.items()))
-    except OSError:
-        register_ok = False
+    if register_paths is None:
+        register_state = None
+    elif (not isinstance(registers, dict) or not isinstance(register_paths, dict)
+            or len(registers) != 4 or set(registers) != set(register_paths)):
+        register_state = False
+    else:
+        register_state = all(verified_digest(value, register_paths[key]) is True for key, value in registers.items())
     checks = {
         'snapshot': evidence['source_commit'] == head,
         'explicit_references': not evidence['explicit_findings'],
@@ -858,12 +861,17 @@ def isolation_audit(evidence, modules, head):
         'dependency_resolution': not dependencies['unresolved'] and not dependencies['skipped'],
         'transitive_certification': dependencies['transitive_certification'] is True,
         'historical_objects': bool(evidence['historical_objects']),
-        'backup_fingerprint': backup_ok,
-        'register_fingerprints': register_ok,
+        'backup_fingerprint': backup_state is True,
+        'register_fingerprints': register_state is True,
         'module_reconciliation': modules['M10']['status'] == 'PASS_CANDIDATE',
     }
-    hard = ('snapshot', 'explicit_references', 'reachable_references', 'backup_fingerprint', 'register_fingerprints')
-    status = 'FAIL' if any(not checks[k] for k in hard) else 'HOLD' if not all(checks.values()) else 'PASS_CANDIDATE'
+    hard = ('snapshot', 'explicit_references', 'reachable_references')
+    failed = [name for name in hard if not checks[name]]
+    if backup_state is False:
+        failed.append('backup_fingerprint')
+    if register_state is False:
+        failed.append('register_fingerprints')
+    status = 'FAIL' if failed else 'HOLD' if not all(checks.values()) else 'PASS_CANDIDATE'
     return {'source_commit': head, 'execution_refs': evidence['execution_refs'],
             'checks': checks, 'remaining': sorted(k for k,v in checks.items() if not v),
             'status': status, 'formal_closure': False, 'canonical_writeback': False}
