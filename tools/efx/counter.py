@@ -73,6 +73,28 @@ def formal_population(ledger):
             'publication_authorized': False}
 
 
+def legacy_obligations(repo):
+    """Preserve original identities and criteria; path links are not equivalence."""
+    # Read the pinned activity register from the same Git snapshot.
+    path = 'registers/activity-registry.v0.4.0.json'
+    raw = repo.git('show', 'HEAD:' + path)
+    source = json.loads(raw)
+    rows = source['activities']
+    ids = [row['id'] for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError('DUPLICATE_LEGACY_ID')
+    return {'source': path, 'version': source['version'],
+            'source_sha256': __import__('hashlib').sha256(raw).hexdigest(),
+            'activities': [{'original_id': row['id'], 'title': row.get('title'),
+                            'status': row.get('status'), 'approval': row.get('approval'),
+                            'criteria': row.get('closure_criteria', []),
+                            'dependencies': row.get('closure_dependencies', []),
+                            'artifact_refs': row.get('artifact_refs', []),
+                            'canonical_id': None, 'disposition': 'HOLD_EQUIVALENCE'}
+                           for row in rows],
+            'complete': False, 'publication_authorized': False}
+
+
 def history(repo):
     """Every committed ledger version where the difference changed."""
     rows, previous = [], (0, None)
@@ -105,6 +127,10 @@ def reconcile(repo):
     delta = now['declared'] - now['open']
     transitions = history(repo)
     obligations = formal_population(repo.ledger)
+    try:
+        obligations['legacy'] = legacy_obligations(repo)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
+        obligations['legacy'] = {'status': 'HOLD_SOURCE', 'error': str(exc)}
     if any('error' in row for row in transitions):
         return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
                 'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
