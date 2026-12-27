@@ -564,7 +564,14 @@ def run_checks():
     if plan is None:
         raise ValueError("ACTIVE_PLAN_MISSING")
     states = {e["id"]: e["status"] for e in plan["items"]}
-    results = []
+    identity = active_ledger_identity(ROOT, ledger)
+    mismatches = {key: {"declared": reference.get(key), "observed": value}
+                  for key, value in identity.items() if reference.get(key) != value}
+    results = [{"execution": "EXEC-000090", "returncode": 0,
+                "diagnostic_only": True, "ledger_identity": identity,
+                "reference_mismatches": mismatches,
+                "disposition": "HOLD_IDENTITY_RECONCILIATION" if mismatches else "IDENTITY_MATCH",
+                "formal_closure": False}]
     for eid, modules in CHECKS:
         if states.get(eid) not in {"PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"}:
             continue
