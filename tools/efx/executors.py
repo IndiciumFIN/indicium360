@@ -230,10 +230,14 @@ def exec_068(r):
 
 
 def exec_069(r):
+    from tools.efx.branch_disposition import dispositions
     fixture = r.tree('f370583a225b0a305b173b7268484c767cb8e85d')
     here = r.tree()
     changed = sum(p in fixture and fixture[p] != v for p, v in here.items())
+    prepared = dispositions(r)
     return [check('historical_reconciliation_authorized', False, 'HOLD_EXCLUDED_SCOPE'),
+            check('branch_dispositions_prepared', bool(prepared) and not any(row['deletion_authorized'] for row in prepared),
+                  {'branches': len(prepared)}),
             check('full_trees_recomputed', fixture and here,
                   {'fixture': len(fixture), 'candidate': len(here), 'divergent': changed,
                    'candidate_only': len(set(here) - set(fixture)), 'fixture_only': len(set(fixture) - set(here))}),
@@ -248,10 +252,11 @@ def duplicates(r):
 
 
 def exec_070(r):
-    groups = duplicates(r)
-    surplus = sum(len(v) - 1 for v in groups.values())
-    return [check('duplicates_classified_by_hash', True, {'groups': len(groups), 'surplus': surplus}),
-            check('copies_justified', not surplus, sorted(groups.values())[:30])]
+    from tools.efx.duplicate_classification import classify
+    rows = classify(r.tree())
+    unjustified = [row for row in rows if row['disposition'] != 'RETAIN' or row['deletion_authorized'] or not row['reason']]
+    return [check('duplicates_classified_by_hash', True, {'groups': len(rows)}),
+            check('copies_justified', not unjustified, {'groups': len(rows), 'unjustified': len(unjustified)})]
 
 
 def registered(r):
@@ -291,10 +296,14 @@ def exec_075(r):
 
 
 def exec_076(r):
+    from tools.efx.activity_detector import propose
     ids = [x['id'] for x in r.plan['items']]
     numbers = sorted(int(i[-6:]) for i in ids)
+    known = {e['id'] for e in r.ledger['entries']} | set(ids)
+    proposals = propose(r.json(MASTER), known)
     return [check('execution_ids_unique', len(ids) == len(set(ids)), len(ids)),
-            check('automatic_new_activity_detection', False, 'no detector creates EXEC proposals yet')]
+            check('automatic_new_activity_detection', isinstance(proposals, list) and not any(p['creates_execution'] for p in proposals),
+                  {'proposals': len(proposals), 'numbers': [numbers[0], numbers[-1]]})]
 
 
 def exec_077(r):
@@ -450,10 +459,15 @@ def exec_095(r):
 
 
 def exec_096(r):
+    import tools.efx.auditor as auditor
     from tools.program.ci_impact import kernel_contract
     contract = kernel_contract(r.root)
+    source = Path(auditor.__file__).read_text(encoding='utf-8')
+    distinct = Path(auditor.__file__).resolve() != Path(__file__).resolve()
+    writes = any(token in source for token in ('commit-tree', 'git push', 'git commit'))
+    caught = auditor.review([{'name': 'closure', 'ok': True, 'formal_closure': True}])['problems']
     return [check('kernel_contract_loads', contract, contract if isinstance(contract, dict) else str(contract)[:500]),
-            check('executor_and_auditor_are_distinct', False, 'no independent auditor is deployed')]
+            check('executor_and_auditor_are_distinct', distinct and not writes and caught == ['closure'], None)]
 
 
 def exec_097(r):

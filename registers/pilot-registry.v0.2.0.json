@@ -1,14 +1,14 @@
 {
   "version": "0.2.0",
   "status": "DRAFT",
-  "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
+  "source_commit": "7619f626925050e068cc48960fa715b7d15bfb10",
   "pilots": [
     {
       "id": "PIL-ACTIVITY_REGISTER",
       "type": "ACTIVITY_REGISTER",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 1,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -18,7 +18,7 @@
       "type": "CHECKSUM_MANIFEST",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -28,7 +28,7 @@
       "type": "CODEOWNERS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -38,7 +38,7 @@
       "type": "CSS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 27,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -48,7 +48,7 @@
       "type": "DELIVERY_REGISTER",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -58,7 +58,7 @@
       "type": "FONT_TTF",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 8,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -68,7 +68,7 @@
       "type": "FONT_WOFF2",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 13,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -78,7 +78,7 @@
       "type": "GITHUB_WORKFLOW",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 6,
+      "source_count": 4,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -88,7 +88,7 @@
       "type": "GIT_ATTRIBUTES",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -98,7 +98,7 @@
       "type": "GIT_IGNORE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -108,7 +108,7 @@
       "type": "HISTORICAL_RECORD",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 12,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -118,7 +118,7 @@
       "type": "HTML",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 81,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -128,7 +128,7 @@
       "type": "IMAGE_JPEG",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 23,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -138,7 +138,7 @@
       "type": "IMAGE_PNG",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 8,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -148,7 +148,7 @@
       "type": "IMAGE_WEBP",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 8,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -158,7 +158,7 @@
       "type": "ISSUE_TEMPLATE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -168,7 +168,7 @@
       "type": "JAVASCRIPT",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 48,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -178,7 +178,7 @@
       "type": "JAVASCRIPT_COMMONJS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 8,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -188,7 +188,7 @@
       "type": "JSON_OTHER",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 6,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -198,7 +198,7 @@
       "type": "JSON_SCHEMA",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -208,7 +208,7 @@
       "type": "JSX",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 14,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -218,7 +218,7 @@
       "type": "MARKDOWN",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 23,
+      "source_count": 5,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -228,7 +228,7 @@
       "type": "MATERIAL_MTL",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -238,7 +238,7 @@
       "type": "MESH_OBJ",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -248,7 +248,7 @@
       "type": "PRODUCT_DATA",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 18,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -258,7 +258,7 @@
       "type": "PYTHON",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 21,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -268,7 +268,7 @@
       "type": "PYTHON_TEST",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 28,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -278,7 +278,7 @@
       "type": "PYTHON_TOOL",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 35,
+      "source_count": 82,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -288,7 +288,7 @@
       "type": "REACT_SOURCE_EXTENSIONLESS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -298,7 +298,7 @@
       "type": "REGISTER_ARCHITECTURE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -308,7 +308,7 @@
       "type": "REGISTER_AUDIT_REMEDIATION",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 3,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -318,7 +318,7 @@
       "type": "REGISTER_AUTHORIZATION",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -328,7 +328,7 @@
       "type": "REGISTER_BASELINE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 11,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -338,7 +338,7 @@
       "type": "REGISTER_COMMITS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 31,
+      "source_count": 90,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -348,7 +348,7 @@
       "type": "REGISTER_ENSAIOS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -358,7 +358,7 @@
       "type": "REGISTER_EXECUCAO_TECNICA",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -368,7 +368,7 @@
       "type": "REGISTER_FONTES",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -378,7 +378,7 @@
       "type": "REGISTER_G2_CASOS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -388,7 +388,7 @@
       "type": "REGISTER_G2_FONTES",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -398,7 +398,7 @@
       "type": "REGISTER_G3_CASOS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -408,7 +408,7 @@
       "type": "REGISTER_G4_CASOS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -418,7 +418,7 @@
       "type": "REGISTER_GATES",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -428,7 +428,7 @@
       "type": "REGISTER_GIT_GOVERNANCE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 4,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -438,7 +438,7 @@
       "type": "REGISTER_INCIDENTS_AUDITS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -448,7 +448,7 @@
       "type": "REGISTER_MASTER",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -458,7 +458,7 @@
       "type": "REGISTER_MATRIZ_G1",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -468,7 +468,7 @@
       "type": "REGISTER_METAMODEL",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -478,7 +478,7 @@
       "type": "REGISTER_OBJECT_CONTRACTS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -488,7 +488,7 @@
       "type": "REGISTER_PLANNING",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 3,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -498,7 +498,7 @@
       "type": "REGISTER_POSITION",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 3,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -508,7 +508,7 @@
       "type": "REGISTER_RASTREABILIDADE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -518,7 +518,7 @@
       "type": "REGISTER_REPOSITORY_INVENTORY",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -528,7 +528,7 @@
       "type": "REGISTER_RISCOS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -538,7 +538,7 @@
       "type": "REGISTER_WORK_STATUS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -548,7 +548,7 @@
       "type": "TEST_FIXTURE",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 2,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -558,7 +558,7 @@
       "type": "TEXT",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 9,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -568,7 +568,7 @@
       "type": "XML",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -578,7 +578,7 @@
       "type": "ZIP",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 4,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
