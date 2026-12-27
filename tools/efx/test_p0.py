@@ -86,5 +86,20 @@ class Controls(unittest.TestCase):
             self.assertNotEqual(before, p0.certify(folder))
 
 
+class CounterValidation(unittest.TestCase):
+    def test_invalid_active_population(self):
+        for items, remaining, error in [
+            ([{'status': 'PLANEJADO'}], 1, 'INVALID_EXECUTION_ID'),
+            ([{'id': 'A', 'status': 'PLANEJADO'}] * 2, 2, 'DUPLICATE_EXECUTION_ID'),
+            ([{'id': 'A', 'status': 'PLANEJADO'}], None, 'INVALID_REMAINING_COUNTER'),
+            ([{'id': 'A', 'status': 'PLANEJADO'}], True, 'INVALID_REMAINING_COUNTER'),
+            ([{'id': 'A', 'status': 'PLANEJADO'}], -1, 'INVALID_REMAINING_COUNTER'),
+        ]:
+            with self.subTest(error=error, remaining=remaining):
+                ledger = {'entries': [{'completion_plan': {'items': items, 'remaining': remaining}}]}
+                with self.assertRaisesRegex(ValueError, error):
+                    counter.census(ledger)
+
+
 if __name__ == '__main__':
     unittest.main()
