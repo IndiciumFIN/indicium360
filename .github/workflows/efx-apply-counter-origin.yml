@@ -1,6 +1,9 @@
 name: efx-apply-counter-origin
 on:
-  workflow_dispatch:
+  push:
+    branches: [ChuchuBeleza]
+    paths:
+      - .github/workflows/efx-apply-counter-origin.yml
 permissions:
   contents: write
 jobs:
@@ -55,12 +58,14 @@ jobs:
                     "arithmetic": "Delta +4 is not four missing activities. Reopening EXEC-047/048/049 left remaining at 13 while open rose to 16 (delta -3). The later structural merge removed 13 open identities and added 6 without changing remaining, so open became 9 and delta became +4. Later expansions preserved that residue: 42 declared versus 38 open."
                   },
                   "disposition": "HISTORICAL_COUNTER_PRESERVED_ORIGIN_RESOLVED",'''
-          if text.count(old) != 1:
-              raise SystemExit(f'marker count {text.count(old)}')
+          count = text.count(old)
+          if count != 1:
+              raise SystemExit(f'marker count {count}')
           path.write_text(text.replace(old, new, 1), encoding='utf-8')
           PY
           git config user.name "IndiciumFIN"
           git config user.email "leivis.melo@gmail.com"
           git add registers/execution/r.e.execution-ledger.register.json
+          git diff --cached --quiet && echo 'already applied' && exit 0
           git commit -m "docs(efx): resolve the historical origin of the preserved 42 versus 38 counter"
           git push origin HEAD:ChuchuBeleza
