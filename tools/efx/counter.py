@@ -61,7 +61,9 @@ def formal_population(ledger):
         criteria = closure.get('criteria') or []
         ids = [c.get('id') for c in criteria]
         complete = (len(ids) == 13 and set(ids) == {f'CHK-{i:02}' for i in range(1, 14)}
-                    and all(c.get('status') in ('APROVADO', 'NAO_APLICAVEL') for c in criteria)
+                    and all((c.get('status') == 'APROVADO' and c.get('evidence'))
+                            or (c.get('status') == 'NAO_APLICAVEL' and str(c.get('justification') or '').strip())
+                            for c in criteria)
                     and closure.get('status') == 'CONCLUIDO')
         if not complete:
             pending.append({'id': eid, 'in_active_plan': eid in active_ids,
@@ -71,6 +73,138 @@ def formal_population(ledger):
             'outside_active_plan': [r['id'] for r in pending if not r['in_active_plan']],
             'legacy_identity_census_complete': False,
             'publication_authorized': False}
+
+
+
+def expanded_formal_plan(ledger, plan):
+    """Candidate scope extension, separate from the executable completion_plan.
+
+    Historic and merged identities retain their own criteria. Review references
+    identify an existing workstream, never criterion equivalence or approval.
+    """
+    active = resolve_plan(ledger)
+    if active is None or plan.get('items') != active['items']:
+        raise ValueError('ACTIVE_PLAN_SOURCE_MISMATCH')
+    obligations = formal_population(ledger)
+    pending = {r['id'] for r in obligations['pending']}
+    active_rows = {r['id']: r for r in active['items']}
+    original_rows = {r['id']: r for r in ledger['entries']}
+    population = {eid: {**original_rows.get(eid, {}), **active_rows.get(eid, {})}
+                  for eid in sorted(set(original_rows) | set(active_rows))}
+    historical_routes = collections.defaultdict(set)
+    for owner in active_rows:
+        if active_rows[owner]['status'] not in OPEN:
+            continue
+        source = population[owner]
+        history_rows = source.get('historical_reconciliation')
+        if isinstance(history_rows, list):
+            for row in history_rows:
+                if row.get('id') in original_rows:
+                    historical_routes[row['id']].add(owner)
+        prior = source.get('prior_ci')
+        if isinstance(prior, dict) and prior.get('execution_id') in original_rows:
+            historical_routes[prior['execution_id']].add(owner)
+    rows = []
+    for eid, source in population.items():
+        criteria = (source.get('formal_closure_check') or {}).get('criteria') or []
+        state = source.get('status')
+        refs = []
+        if eid in active_rows and state in OPEN:
+            lane = 'EXECUTION_QUEUE'
+        elif eid not in pending:
+            lane = 'RECORDED_CLOSURE_REVIEW'
+        elif eid not in active_rows:
+            lane = 'HISTORICAL_REVIEW'
+            refs = sorted(historical_routes[eid] - {eid})
+        elif state == 'MERGED':
+            lane = 'MERGED_REVIEW'
+            successor = (source.get('merger') or {}).get('successor')
+            if (successor in active_rows and successor != eid
+                    and active_rows[successor]['status'] in OPEN
+                    and eid in active_rows[successor].get('merged_from', [])):
+                refs = [successor]
+        else:
+            lane = 'OTHER_FORMAL_REVIEW'
+        rows.append({'id': eid, 'lane': lane, 'implementation_status': state,
+                     'formal_pending': eid in pending,
+                     'criterion_count': len(criteria),
+                     'review_refs': refs,
+                     'review_disposition': ('HOLD_SCOPE_CONFIRMATION' if refs else
+                         'HOLD_ROUTE_REQUIRED' if lane in ('HISTORICAL_REVIEW', 'MERGED_REVIEW', 'OTHER_FORMAL_REVIEW')
+                         else 'NO_ROUTE_ASSIGNED')})
+    result = {'schema_version': 1, 'ledger_version': ledger['version'],
+              'items': rows, 'execution_ids': [r['id'] for r in rows],
+              'pending_formal_ids': sorted(pending),
+              'counts': dict(sorted(collections.Counter(r['lane'] for r in rows).items())),
+              'criterion_count': sum(r['criterion_count'] for r in rows),
+              'publication_authorized': False, 'formal_closure_inferred': False,
+              'legacy_identity_scope': 'HOLD_SEPARATE_RECONCILIATION'}
+    validate_expanded_formal_plan(result)
+    return result
+
+
+def validate_expanded_formal_plan(value):
+    """Validate the exact derived projection; replay also checks source equality."""
+    import re
+    def invalid():
+        raise ValueError('INVALID_FORMAL_PLAN')
+    if not isinstance(value, dict) or set(value) != {
+        'schema_version', 'ledger_version', 'items', 'execution_ids',
+        'pending_formal_ids', 'counts', 'criterion_count', 'publication_authorized',
+        'formal_closure_inferred', 'legacy_identity_scope'
+    }:
+        invalid()
+    if (type(value['schema_version']) is not int or value['schema_version'] != 1
+            or not isinstance(value['ledger_version'], str)
+            or value['publication_authorized'] is not False
+            or value['formal_closure_inferred'] is not False
+            or value['legacy_identity_scope'] != 'HOLD_SEPARATE_RECONCILIATION'):
+        invalid()
+    rows = value['items']
+    if not isinstance(rows, list):
+        invalid()
+    lanes = {'EXECUTION_QUEUE', 'HISTORICAL_REVIEW', 'MERGED_REVIEW',
+             'OTHER_FORMAL_REVIEW', 'RECORDED_CLOSURE_REVIEW'}
+    ids = []
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {
+            'id', 'lane', 'implementation_status', 'formal_pending',
+            'criterion_count', 'review_refs', 'review_disposition'
+        }:
+            invalid()
+        if (not isinstance(row['id'], str) or not re.fullmatch(r'EXEC-[0-9]{6}', row['id'])
+                or row['lane'] not in lanes
+                or not isinstance(row['implementation_status'], str)
+                or type(row['formal_pending']) is not bool
+                or type(row['criterion_count']) is not int or row['criterion_count'] < 0
+                or not isinstance(row['review_refs'], list)
+                or any(not isinstance(r, str) for r in row['review_refs'])):
+            invalid()
+        if row['lane'] == 'EXECUTION_QUEUE' and row['implementation_status'] not in OPEN:
+            invalid()
+        if row['lane'] == 'MERGED_REVIEW' and row['implementation_status'] != 'MERGED':
+            invalid()
+        if row['lane'] in ('HISTORICAL_REVIEW', 'MERGED_REVIEW', 'OTHER_FORMAL_REVIEW'):
+            if not row['formal_pending'] or row['review_disposition'] != (
+                    'HOLD_SCOPE_CONFIRMATION' if row['review_refs'] else 'HOLD_ROUTE_REQUIRED'):
+                invalid()
+        elif row['review_refs'] or row['review_disposition'] != 'NO_ROUTE_ASSIGNED':
+            invalid()
+        if row['lane'] == 'RECORDED_CLOSURE_REVIEW' and row['formal_pending']:
+            invalid()
+        ids.append(row['id'])
+    queue = {r['id'] for r in rows if r['lane'] == 'EXECUTION_QUEUE'}
+    if (ids != sorted(set(ids)) or ids != value['execution_ids']
+            or value['pending_formal_ids'] != [r['id'] for r in rows if r['formal_pending']]
+            or value['counts'] != dict(collections.Counter(r['lane'] for r in rows))
+            or type(value['criterion_count']) is not int
+            or value['criterion_count'] != sum(r['criterion_count'] for r in rows)):
+        invalid()
+    for row in rows:
+        refs = row['review_refs']
+        if refs != sorted(set(refs)) or row['id'] in refs or not set(refs) <= queue:
+            invalid()
+    return value
 
 
 def legacy_obligations(repo):

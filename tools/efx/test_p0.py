@@ -153,5 +153,95 @@ class HistoricalCounter(unittest.TestCase):
             {'commit': 'bad', 'error': 'UNREADABLE_LEDGER'}])
 
 
+
+class ExpandedFormalPlan(unittest.TestCase):
+    def fixture(self):
+        def row(number, status):
+            return {'id': f'EXEC-{number:06d}', 'status': status,
+                    'formal_closure_check': {'status': 'PENDENTE_VALIDACAO',
+                        'criteria': [{'id': f'CHK-{i:02d}', 'status': 'PENDENTE', 'evidence': []}
+                                     for i in range(1, 14)]}}
+        original, merged, active = row(1, 'CANDIDATE_PARTIAL'), row(2, 'MERGED'), row(3, 'PARCIAL')
+        merged['merger'] = {'successor': active['id']}
+        active['merged_from'] = [merged['id']]
+        active['historical_reconciliation'] = [{'id': original['id']}]
+        plan = {'items': [merged, active], 'remaining': 1}
+        return {'version': 'test', 'entries': [original, {'id': active['id'],
+                'completion_plan': plan}]}, plan
+
+    def test_expansion_keeps_all_ids_and_does_not_reopen_operational_queue(self):
+        ledger, plan = self.fixture()
+        before = copy.deepcopy(ledger)
+        result = counter.expanded_formal_plan(ledger, plan)
+        self.assertEqual(result['execution_ids'], ['EXEC-000001', 'EXEC-000002', 'EXEC-000003'])
+        self.assertEqual(result['pending_formal_ids'], result['execution_ids'])
+        self.assertEqual(result['counts'], {'HISTORICAL_REVIEW': 1, 'MERGED_REVIEW': 1, 'EXECUTION_QUEUE': 1})
+        self.assertEqual(result['criterion_count'], 39)
+        self.assertEqual([r['review_refs'] for r in result['items']], [['EXEC-000003'], ['EXEC-000003'], []])
+        self.assertEqual(ledger, before)
+        self.assertFalse(result['publication_authorized'])
+        self.assertFalse(result['formal_closure_inferred'])
+
+    def test_missing_reciprocal_or_historical_link_is_explicit_hold(self):
+        ledger, plan = self.fixture()
+        plan['items'][1].pop('merged_from')
+        plan['items'][1].pop('historical_reconciliation')
+        result = counter.expanded_formal_plan(ledger, plan)
+        self.assertEqual([r['review_disposition'] for r in result['items'][:2]],
+                         ['HOLD_ROUTE_REQUIRED', 'HOLD_ROUTE_REQUIRED'])
+
+    def test_reject_tampered_projection(self):
+        ledger, plan = self.fixture()
+        result = counter.expanded_formal_plan(ledger, plan)
+        for update in ({'publication_authorized': True}, {'formal_closure_inferred': True},
+                       {'pending_formal_ids': []}, {'execution_ids': []}):
+            with self.subTest(update=update), self.assertRaisesRegex(ValueError, 'INVALID_FORMAL_PLAN'):
+                counter.validate_expanded_formal_plan({**result, **update})
+
+    def test_existing_transaction_stages_expansion_idempotently(self):
+        from tools.execution.orchestrator import (REGISTER_POINTERS, reconciliation_diagnostics,
+            register_candidates, materialize_candidate_batch, stage_candidate_batch)
+        ledger, plan = self.fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            original = root / executors.LEDGER
+            original.parent.mkdir(parents=True)
+            original.write_text(json.dumps(ledger))
+            for path, keys in REGISTER_POINTERS:
+                pointer = {'execution_ids': [r['id'] for r in plan['items']],
+                           'active_plan_selector': 'latest entries[].completion_plan'}
+                doc = pointer
+                for key in reversed(keys):
+                    doc = {key: doc}
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(json.dumps(doc))
+            proposals = register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan))
+            batch = materialize_candidate_batch(root, proposals)
+            self.assertEqual(len(batch['files']), len(REGISTER_POINTERS))
+            proof = stage_candidate_batch(root, batch)
+            self.assertEqual(proof['replay_operation_count'], 0)
+            self.assertEqual(json.loads(original.read_text()), ledger)
+            for path, keys in REGISTER_POINTERS:
+                current = json.loads((root / path).read_text())
+                candidate = json.loads(next(f['content'] for f in batch['files'] if f['path'] == path))
+                for key in keys:
+                    current, candidate = current[key], candidate[key]
+                self.assertNotIn('formal_plan', current)
+                self.assertEqual(candidate['formal_plan']['execution_ids'], ['EXEC-000001','EXEC-000002','EXEC-000003'])
+                self.assertEqual(current['execution_ids'], candidate['execution_ids'])
+
+    def test_repository_population_has_no_untracked_exec(self):
+        repo = Repo(ROOT)
+        result = counter.expanded_formal_plan(repo.ledger, repo.plan)
+        expected = {r['id'] for r in repo.ledger['entries']} | {r['id'] for r in repo.plan['items']}
+        self.assertEqual(set(result['execution_ids']), expected)
+        self.assertEqual(len(result['execution_ids']), len(expected))
+        self.assertEqual({r['id'] for r in result['items'] if r['lane'] == 'EXECUTION_QUEUE'},
+                         {r['id'] for r in repo.plan['items'] if r['status'] in OPEN})
+        self.assertEqual(set(result['pending_formal_ids']),
+                         {r['id'] for r in counter.formal_population(repo.ledger)['pending']})
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -87,6 +87,8 @@ def run(root, out, store_dir):
     save(out / 'executions.json', results)
     save(out / 'eligibility.json', closure)
     save(out / 'counter.json', counter.reconcile(repo))
+    formal_plan = counter.expanded_formal_plan(repo.ledger, repo.plan)
+    save(out / 'formal-plan.json', formal_plan)
     save(out / 'transaction.json', transaction)
     failed = sum(not c['ok'] for r in results.values() for c in r['checks'])
     summary = {'source_commit': head, 'open': len(results),
@@ -96,6 +98,9 @@ def run(root, out, store_dir):
                'failed_checks': failed, 'eligible_for_closure': sorted(r['id'] for r in closure if r['eligible']),
                'counter_delta': counter.census(repo.ledger)['declared'] - len(results),
                'transaction': transaction['status'], 'reused_checkpoints': len(reused),
+               'formal_plan_population': len(formal_plan['items']),
+               'formal_plan_pending': len(formal_plan['pending_formal_ids']),
+               'formal_plan_lanes': formal_plan['counts'],
                'formal_closure': False, 'publication_authorized': False}
     save(out / 'summary.json', summary)
     save(out / 'certificate.json', {'source_commit': head, 'files': certify(out),

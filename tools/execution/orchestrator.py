@@ -150,6 +150,8 @@ def active_ledger_identity(root, ledger):
 
 def register_candidates(root, ledger, plan, diagnostics):
     """Produce guarded field-level proposals for existing derived pointers."""
+    from tools.efx.counter import expanded_formal_plan
+    formal_plan = expanded_formal_plan(ledger, plan) if plan.get("items") else None
     proposals = []
     for path, keys in REGISTER_POINTERS:
         raw = (root / path).read_bytes()
@@ -158,6 +160,8 @@ def register_candidates(root, ledger, plan, diagnostics):
         for key in keys:
             pointer = pointer[key]
         desired = {"status_counts": diagnostics["status_counts"]}
+        if formal_plan is not None:
+            desired["formal_plan"] = formal_plan
         if "open_by_status" in diagnostics and "declared_remaining" in diagnostics:
             desired.update(open_by_status=diagnostics["open_by_status"],
                            declared_remaining=diagnostics["declared_remaining"])
@@ -187,12 +191,15 @@ def validate_register_candidate(raw, proposal):
     tested = set()
     for op in proposal["operations"]:
         parts = tuple(op["path"].strip("/").split("/"))
-        if parts[:-1] != allowed or parts[-1] not in {"status_counts", "version", "ledger_version", "open_by_status", "declared_remaining", "remaining"}:
+        if parts[:-1] != allowed or parts[-1] not in {"status_counts", "version", "ledger_version", "open_by_status", "declared_remaining", "remaining", "formal_plan"}:
             raise ValueError("UNAUTHORIZED_FIELD")
         parent = obj
         for key in parts[:-1]:
             parent = parent[key]
         key = parts[-1]
+        if key == "formal_plan" and op["op"] != "test":
+            from tools.efx.counter import validate_expanded_formal_plan
+            validate_expanded_formal_plan(op.get("value"))
         if key == "remaining" and op["op"] != "test":
             previous = parent.get(key)
             proposed = op.get("value")
