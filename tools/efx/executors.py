@@ -239,13 +239,23 @@ def exec_068(r):
 
 def exec_069(r):
     from tools.efx.branch_disposition import dispositions
+    from tools.efx.branch_reconciliation import reconcile
     fixture = r.tree('f370583a225b0a305b173b7268484c767cb8e85d')
     here = r.tree()
     changed = sum(p in fixture and fixture[p] != v for p, v in here.items())
     prepared = dispositions(r)
+    branches = reconcile(r.root)
+    comparable = (not branches['deletion_authorized'] and not branches['copied'] and not branches['certified']
+                  and branches['fetch'] in ('COMPLETE', 'PARTIAL_FETCH')
+                  and all(not row['deletion_authorized'] and not row['copied'] for row in branches['rows'])
+                  and (branches['fetch'] == 'PARTIAL_FETCH' or set(branches['segregated']) == {
+                      'indicium360', 'plano/indicium360-recuperacao'}))
     return [check('historical_reconciliation_authorized', False, 'HOLD_EXCLUDED_SCOPE'),
             check('branch_dispositions_prepared', bool(prepared) and not any(row['deletion_authorized'] for row in prepared),
                   {'branches': len(prepared)}),
+            check('branch_trees_compared_without_copy', comparable,
+                  {'fetch': branches['fetch'], 'missing': branches['missing'],
+                   'distinct_divergent': branches['distinct_divergent'], 'segregated': branches['segregated']}),
             check('full_trees_recomputed', fixture and here,
                   {'fixture': len(fixture), 'candidate': len(here), 'divergent': changed,
                    'candidate_only': len(set(here) - set(fixture)), 'fixture_only': len(set(fixture) - set(here))}),
@@ -306,6 +316,9 @@ def exec_074(r):
                   {'members': row['counts']['members'], 'legacy_gap': row['legacy_gap']}),
             check('vertical_requirements_are_bound', len(row['verticals']) == 12 and {item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']} == {'E05': 54, 'E06': 146, 'E07': 146},
                   {'verticals': len(row['verticals'])}),
+            check('layers_and_modules_enumerated', len(row['layers']) == 16 and len(row['modules']) == 12
+                  and all(not item['certified'] and not item['creates_execution'] for item in row['layers'] + row['modules']),
+                  {'layers': len(row['layers']), 'modules': len(row['modules'])}),
             check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts']),
             *_linkage_checks(r)]
 

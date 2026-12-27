@@ -141,16 +141,16 @@ def build(root):
         raise ValueError('MISSING_REQUIREMENT_REVIEW_OWNER')
     for row in bindings:
         if row['kind'] in {'AUTOMATION_FRONT', 'TECHNICAL_PENDING', 'GLOBAL_GATE'} and row['id'] in members:
-            row['disposition'] = 'DISCARDED_DUPLICATE'
-            row['reason'] = 'O mesmo identificador já está reconciliado como membro do grupo.'
+            row['disposition'] = 'RETAINED_DUPLICATE'
+            row['reason'] = 'O mesmo identificador permanece, já reconciliado como membro do grupo.'
             row['retained_as'] = 'GROUP_MEMBER:' + row['id']
         elif (row['kind'] == 'AUT_REQUIREMENT' and row['id'] in source_holds
               and row['id'] != 'AUT-15.01'):  # existing security review route below
             row.update(owner=review_owner, link_basis='REVIEW_ONLY', official=False, gate=None,
                        disposition='HOLD_MAPPING', reason='Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação.')
         elif row['kind'] == 'AUT_REQUIREMENT' and row['id'] == 'AUT-21.03':
-            row['disposition'] = 'DISCARDED_PROHIBITED'
-            row['reason'] = 'A regra operacional proíbe criar branch. Não é atividade a executar.'
+            row['disposition'] = 'RETAINED_PROHIBITED'
+            row['reason'] = 'A regra operacional proíbe criar branch. O requisito permanece registrado e não vira atividade.'
         else:
             if row['id'] == 'AUT-15.01':
                 row['owner'], row['link_basis'], row['official'] = 'EXEC-000083', 'SCOPE_RECONCILED', False
@@ -166,8 +166,8 @@ def build(root):
     activities.sort(key=lambda row: row['id'])
     for row in activities:
         if row['id'] == 'M01-LAB-INVENTORY':
-            row['disposition'] = 'DISCARDED_SUPERSEDED'
-            row['reason'] = 'Snapshot antigo de laboratório, substituído pelo inventário corrente.'
+            row['disposition'] = 'RETAINED_SUPERSEDED'
+            row['reason'] = 'Snapshot antigo de laboratório, mantido e apontando para o inventário corrente.'
             row['superseded_by'] = 'M01-INVENTORY'
         else:
             row['disposition'] = 'RECONCILED'
@@ -191,7 +191,7 @@ def build(root):
         executions.append({'id': identifier, 'status': source.get('status'), 'reconciliation': reconciliation,
                            'review_owner': review, 'criteria': len(criteria), 'open_criteria': len(open_criteria),
                            'linked': sum(row['owner'] == identifier and row['disposition'] == 'RECONCILED' for row in bindings),
-                           'discarded': sum(row['owner'] == identifier and str(row['disposition']).startswith('DISCARDED') for row in bindings),
+                           'retained': sum(str(row['disposition']).startswith('RETAINED') and row['owner'] == identifier for row in bindings),
                            'certified': False, 'formal_closure': False, 'conclusion': 'NOT_CERTIFIED'})
     from tools.efx.historical_closure import apply_official
     historical = {'001-015': apply_official(root, 1, 15), '016-046': apply_official(root, 16, 46)}
@@ -199,18 +199,19 @@ def build(root):
         item.pop('specific_criteria', None)
         item.pop('shared_criteria', None)
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
-    discarded = [row for row in bindings if str(row['disposition']).startswith('DISCARDED')]
+    retained = [row for row in bindings if str(row['disposition']).startswith('RETAINED')]
     holds = sum(row['disposition'] == 'HOLD_MAPPING' for row in bindings)
     status = 'RECONCILIATION_PENDING_MAPPING' if holds else 'RECONCILIATION_CLOSED_GATES_OPEN'
-    return {'version': '0.3.1', 'status': status, 'certified': False, 'formal_closure': False,
+    return {'version': '0.3.2', 'status': status, 'certified': False, 'formal_closure': False,
             'source_commit': head, 'bindings': bindings, 'activities': activities, 'executions': executions,
             'historical_closure': historical,
             'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
                        'reconciled': sum(row['disposition'] == 'RECONCILED' for row in bindings),
-                       'discarded': len(discarded), 'hold_mapping': holds,
+                       'retained': len(retained), 'discarded': 0, 'hold_mapping': holds,
                        'activities': len(activities),
                        'activities_reconciled': sum(row['disposition'] == 'RECONCILED' for row in activities),
-                       'activities_discarded': sum(row['disposition'] != 'RECONCILED' for row in activities),
+                       'activities_retained': sum(str(row['disposition']).startswith('RETAINED') for row in activities),
+                       'activities_discarded': 0,
                        'activities_with_artifacts': sum(bool(row['artifacts']) for row in activities),
                        'gates_satisfied': sum(bool(row['gate'] and row['gate']['satisfied']) for row in activities),
                        'executions': len(executions),

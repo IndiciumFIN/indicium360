@@ -83,6 +83,20 @@ def census(root, master, known, legacy_declared=None):
     pilots = master.get('pilots') or []
     deliverables = [item for pilot in pilots for item in pilot.get('documentation') or []]
     assessed = sum(item.get('applicability') not in (None, 'NOT_ASSESSED') for item in deliverables)
+
+    def declared_rows(kind):
+        found = []
+        for row in links.get(kind, []):
+            refs = list(row.get('execution_refs') or [])
+            if row.get('owner') not in known:
+                unknown_owners.append(row['id'])
+            unknown_refs.extend(ref for ref in refs if ref not in known)
+            found.append({'id': row['id'], 'owner': row.get('owner'), 'execution_refs': refs,
+                          'dependencies': refs, 'tests': [], 'status': 'ENUMERATED_NOT_ASSESSED',
+                          'certified': False, 'formal_closure': False, 'creates_execution': False})
+        return found
+
+    layers, modules = declared_rows('layer'), declared_rows('module')
     return {'packages': len(packages), 'package_rows': packages, 'duplicate_packages': duplicate_packages,
             'owner_scope_mismatch': [row['id'] for row in packages if not row['owner_in_declared_refs']],
             'members': members, 'member_rows': member_rows, 'verticals': verticals,
@@ -92,5 +106,7 @@ def census(root, master, known, legacy_declared=None):
             'pilots_without_contract': sum(not pilot.get('contract_ref') for pilot in pilots),
             'deliverable_slots': len(deliverables), 'deliverables_assessed': assessed,
             'legacy_named': legacy_named, 'legacy_declared': declared, 'legacy_gap': declared - legacy_named,
+            'layers': layers, 'modules': modules,
             'counts': {'packages': len(packages), 'pilots': len(pilots), 'deliverables': len(deliverables),
-                       'members': len(member_rows), 'verticals': len(verticals)}}
+                       'members': len(member_rows), 'verticals': len(verticals),
+                       'layers': len(layers), 'modules': len(modules)}}

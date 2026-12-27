@@ -64,6 +64,40 @@ class CapabilityCatalogTest(unittest.TestCase):
             found = {row['path']: row['disposition'] for row in branch_only_sources(root)}
             self.assertEqual(found, {'a.py': 'SUPERSEDED_CANDIDATE', 'new.py': 'REVIEW_REQUIRED'})
 
+    def test_branch_reconciliation_keeps_exclusive_content(self):
+        from tools.efx.branch_reconciliation import reconcile
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                               cwd=root, check=True, capture_output=True)
+
+            def commit(name, text):
+                (root / name).write_text(text, encoding='utf-8')
+                git('add', '.')
+                git('commit', '-qm', name)
+
+            git('init', '-q', '-b', 'base')
+            commit('a.py', 'base\n')
+            base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+            git('update-ref', 'refs/remotes/origin/ChuchuBeleza', base)
+            git('checkout', '-qb', 'side')
+            commit('extra.py', 'only here\n')
+            git('update-ref', 'refs/remotes/origin/efx', 'HEAD')
+            git('checkout', '-qb', 'other', base)
+            commit('outside.py', 'other project\n')
+            git('update-ref', 'refs/remotes/origin/indicium360', 'HEAD')
+            git('checkout', '-q', base)
+            report = reconcile(root)
+            self.assertEqual(report['fetch'], 'PARTIAL_FETCH')
+            self.assertEqual(report['segregated'], ['indicium360'])
+            self.assertEqual(report['distinct_divergent'], 1)
+            self.assertFalse(report['deletion_authorized'] or report['copied'] or report['certified'])
+            efx = {row['branch']: row for row in report['rows'] if row['status'] == 'EFX'}
+            self.assertEqual(efx['efx']['disposition'], 'REVIEW_REQUIRED')
+            self.assertEqual(efx['ChuchuBeleza']['disposition'], 'BASELINE')
+
 
 if __name__ == '__main__':
     unittest.main()

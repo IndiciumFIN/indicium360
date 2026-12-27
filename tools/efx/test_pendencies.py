@@ -54,6 +54,9 @@ class Pendencies(unittest.TestCase):
         self.assertEqual(row['members']['AUT01-AUT22'], 22)
         self.assertEqual(sum(1 for item in row['member_rows'] if item['group'] == 'AUT01-AUT22'), 22)
         self.assertEqual(len(row['verticals']), 12)
+        self.assertEqual(len(row['layers']), 16)
+        self.assertEqual(len(row['modules']), 12)
+        self.assertTrue(all(not item['certified'] and item['tests'] == [] for item in row['layers'] + row['modules']))
         self.assertEqual({item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']}, {'E05': 54, 'E06': 146, 'E07': 146})
         self.assertEqual(row['legacy_named'], 46)
         self.assertTrue(all(not item['creates_execution'] and not item['certified'] for item in row['package_rows']))
@@ -86,9 +89,14 @@ class Pendencies(unittest.TestCase):
         first, second = document['historical_closure']['001-015'], document['historical_closure']['016-046']
         self.assertEqual((first['criteria'], second['criteria']), (195, 403))
         self.assertFalse(first['formal_closure'] or second['formal_closure'])
-        self.assertGreater(document['counts']['discarded'], 0)
+        self.assertEqual(document['counts']['discarded'], 0)
+        self.assertEqual(document['counts']['activities_discarded'], 0)
+        self.assertGreater(document['counts']['retained'], 0)
         counts = document['counts']
-        self.assertEqual(sum(counts[k] for k in ('reconciled', 'discarded', 'hold_mapping')), counts['bindings'])
+        self.assertEqual(sum(counts[k] for k in ('reconciled', 'retained', 'hold_mapping')), counts['bindings'])
+        self.assertTrue(all(not str(row['disposition']).startswith('DISCARDED')
+                            for row in document['bindings'] + document['activities']))
+        self.assertTrue(all(row.get('retained_as') for row in document['bindings'] if row['disposition'] == 'RETAINED_DUPLICATE'))
         from tools.efx.counter import mapping_census
         from tools.efx.official_linkage import HANDOFF, MASTER
         repo = Repo(ROOT)
