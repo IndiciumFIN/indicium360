@@ -361,12 +361,109 @@ def validate_execution_closure(ledger, root=None):
     return sorted(errors)
 
 
+
+# Frozen legacy identities; not an authorization to create new activity namespaces.
+LEGACY_ACTIVITY_IDENTITIES = {
+    "M01-INVENTORY": "Inventory baseline",
+    "M01-CLASSIFICATION": "Content classification",
+    "M01-PILOTS": "Pilot mapping",
+    "M01-CHECKPOINTS": "Inventory fingerprints",
+    "M01-LAB-INVENTORY": "Lab artifact inventory",
+    "M02-NORMS": "Normative mapping",
+    "M03-FOUNDATION": "Canonical foundation",
+    "M04-CONTRACTS": "Pilot contracts",
+    "M05-KERNEL": "Kernel",
+    "M06-CI": "Governed CI",
+    "M07-TESTS": "Pilot tests",
+    "M08-AUDIT": "Final audit",
+    "M01-R01": "inventory",
+    "M01-R02": "architecture",
+    "M01-R03": "architecture-layer",
+    "M01-R04": "directory",
+    "M01-R05": "technology",
+    "M01-R06": "object-type",
+    "M01-R07": "artifact-type",
+    "M01-R08": "naming",
+    "M01-R09": "identity",
+    "M01-R10": "pilot",
+    "M01-R11": "external-normative",
+    "M01-R12": "internal-standard",
+    "M01-R13": "applicability",
+    "M01-R14": "requirement",
+    "M01-R15": "metamodel",
+    "M01-R16": "dictionary",
+    "M01-R17": "template",
+    "M01-R18": "template-field",
+    "M01-R19": "field-rationale",
+    "M01-R20": "contract",
+    "M01-R21": "documentation",
+    "M01-R22": "design-system",
+    "M01-R23": "component",
+    "M01-R24": "design-token",
+    "M01-R25": "policy",
+    "M01-R26": "rule",
+    "M01-R27": "control",
+    "M01-R28": "validator",
+    "M01-R29": "updater",
+    "M01-R30": "generator",
+    "M01-R31": "dependency",
+    "M01-R32": "package",
+    "M01-R33": "script",
+    "M01-R34": "test",
+    "M01-R35": "workflow",
+    "M01-R36": "evidence",
+    "M01-R37": "license",
+    "M01-R38": "migration",
+    "M01-R39": "version",
+    "M01-R40": "validity",
+    "M01-R41": "risk-exception",
+    "M01-R42": "approval",
+    "M01-R43": "service-order",
+    "M01-R44": "activity-deliverable",
+    "M01-R45": "change",
+    "M01-R46": "roadmap",
+    "M01-R47": "artifact-work-status",
+    "M01-R48": "planning-integrity"
+}
+
+def validate_activity_names(plan, registry, ledger):
+    import re
+    errors = []
+    entries = ledger["entries"]
+    snapshots = [e["completion_plan"]["items"] for e in entries if "completion_plan" in e]
+    ids = [e["id"] for e in entries] + [e["id"] for e in (snapshots[-1] if snapshots else [])]
+    canonical = set(ids)
+    def valid(value):
+        return isinstance(value, str) and re.fullmatch(r"EXEC-[0-9]{6}", value) and value != "EXEC-000000"
+    if any(not valid(eid) for eid in ids):
+        errors.append("INVALID_CANONICAL_EXECUTION_ID")
+    for label, rows, field in (("PLAN", plan["activities"], "subject"), ("REGISTRY", registry["activities"], "title")):
+        seen = set()
+        for row in rows:
+            eid = row["id"]
+            if eid in seen:
+                errors.append("DUPLICATE_ACTIVITY_ID:" + label + ":" + eid)
+            seen.add(eid)
+            if valid(eid):
+                if eid not in canonical:
+                    errors.append("UNREGISTERED_EXECUTION:" + label + ":" + eid)
+            elif LEGACY_ACTIVITY_IDENTITIES.get(eid) != row.get(field) or eid not in LEGACY_ACTIVITY_IDENTITIES:
+                errors.append("NEW_OR_CHANGED_LEGACY_ACTIVITY:" + label + ":" + eid)
+    return sorted(errors)
+
+def validate_activity_names_at_root(root):
+    def load(path):
+        return json.loads((root / path).read_text(encoding="utf-8"))
+    return validate_activity_names(load("planning/p.m.master-plan.plan.json"),
+        load(latest(root, "activity-registry")), load("registers/execution/r.e.execution-ledger.register.json"))
+
 def main():
     root = Path(__file__).resolve().parents[1]
     def load(path): return json.loads((root / path).read_text(encoding="utf-8"))
     try:
         errors = validate(load("MAIN-INVENTORY.json"), load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
         errors += validate_execution_closure(load("registers/execution/r.e.execution-ledger.register.json"), root)
+        errors += validate_activity_names_at_root(root)
         import sys
         relationships = pilot_relationship_diagnostics(load(latest(root, "artifact-work-status")), load(latest(root, "pilot-registry")))
         print(json.dumps({"control":"PILOT_RELATIONSHIP_COVERAGE", "status":"HOLD" if any(relationships[k] for k in ("unlinked_pilots", "without_explicit_contract_ref", "unknown_pilot_refs")) else "PASS", **relationships}), file=sys.stderr)

@@ -510,3 +510,7 @@ Baseline 722193496c9ad6c04fcbeba8de566cb547d1d3fa. Ledger 0.161.2; Master Plan 0
 - EXEC-000066-A02-T02: Implement CI scope completeness gate with independent tree population and explicit exclusions — PENDENTE; sucessora EXEC-000075
 
 Revisão global: levantamento de EXECs concluído como inventário, mapeamento individual E01–E12/M01–M12/EXEC ainda parcial; não elevar percentual de etapas encerradas. Nenhum status operacional modificado. Dependências ausentes não significam independência. Não criar EXEC duplicada. Próximo: critérios específicos, caminho crítico, lacunas de handlers e destinação individual.
+
+
+## Nomenclatura de atividades — congelamento candidato
+Autorização do titular: reconciliar atividades com EXEC e bloquear novas nomenclaturas. Baseline 94e5a535f2c2be80c62032f007cd14b986491595. 60 identidades legadas no activity-registry v0.4.0 (48 M01-Rxx também no Master Plan e 12 outras). Não renumerar nem presumir equivalência. EXEC-000001 a EXEC-000097 preservadas. Controle existente validate_registers ampliado e chamado no JOB001 por tools.efx --governance: rejeita novos IDs legados, alteração de significado dos aliases congelados, duplicidade e EXEC não registrada nos dois registros ativos. Migração semântica ainda HOLD, vinculada a EXEC076/092/074; preservar histórico. Outros namespaces de objetos, módulos, critérios e subatividades não são automaticamente EXECs. CI pendente; proteção de merge não verificada.

@@ -293,6 +293,10 @@ def workflow_gate(scope=False):
     if not scope:
         subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)
         policy_preflight(sha)
+        from validators.validate_registers import validate_activity_names_at_root
+        naming_errors = validate_activity_names_at_root(Path.cwd())
+        if naming_errors:
+            raise SystemExit(json.dumps(naming_errors))
     holds = []
     isolation_findings = []
     dependency_diagnostics = None
