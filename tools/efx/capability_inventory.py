@@ -185,13 +185,19 @@ def branch_only_sources(root, base='HEAD'):
             if Path(path).suffix.lower() in LANGUAGES:
                 yield meta.split()[2], path
     present = {oid for oid, _ in blobs(base)}
+    # Blobs that base already held at some commit are earlier versions, not new work.
+    history = {oid for line in git('log', '--format=', '--raw', '--no-abbrev', '-m', base).splitlines()
+               if line.startswith(':') for oid in line.split()[2:4]}
+    shallow = git('rev-parse', '--is-shallow-repository').strip() == 'true'
     found = defaultdict(set)
     for ref in git('for-each-ref', '--format=%(refname)', 'refs/remotes').split():
         if not ref.endswith('/HEAD'):
             for oid, path in blobs(ref):
                 if oid not in present:
                     found[(path, oid)].add(ref.removeprefix('refs/remotes/'))
-    return [{'path': path, 'blob_sha': oid, 'branches': sorted(refs), 'disposition': 'REVIEW_REQUIRED'}
+    return [{'path': path, 'blob_sha': oid, 'branches': sorted(refs),
+             'history': 'IN_BASE_HISTORY' if oid in history else 'UNKNOWN_SHALLOW' if shallow else 'NOT_IN_BASE_HISTORY',
+             'disposition': 'SUPERSEDED_CANDIDATE' if oid in history else 'REVIEW_REQUIRED'}
             for (path, oid), refs in sorted(found.items())]
 
 

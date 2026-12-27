@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.efx.capability_inventory import census
+from tools.efx.capability_inventory import branch_only_sources, census
 
 BODY = '    total = 0\n    for item in values:\n        if item > 0:\n            total += item * 2\n    return total\n'
 
@@ -40,6 +40,29 @@ class CapabilityCatalogTest(unittest.TestCase):
                             'pkg/main.py': 'from pkg.used import f\n', 'pkg/used.py': 'def f():\n    pass\n',
                             'pkg/idle.py': ''})
         self.assertEqual(found['not_reachable_from_ci_paths'], ['pkg/idle.py'])
+
+    def test_old_versions_are_separated_from_new_branch_work(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *args],
+                               cwd=root, check=True, capture_output=True)
+
+            def commit(name, text):
+                (root / name).write_text(text, encoding='utf-8')
+                git('add', '.')
+                git('commit', '-qm', name)
+            git('init', '-q')
+            commit('a.py', 'old = 1\n')
+            git('update-ref', 'refs/remotes/origin/stale', 'HEAD')
+            git('checkout', '-qb', 'side')
+            commit('new.py', 'new = 1\n')
+            git('update-ref', 'refs/remotes/origin/side', 'HEAD')
+            git('checkout', '-q', '-')
+            commit('a.py', 'old = 2\n')
+            found = {row['path']: row['disposition'] for row in branch_only_sources(root)}
+            self.assertEqual(found, {'a.py': 'SUPERSEDED_CANDIDATE', 'new.py': 'REVIEW_REQUIRED'})
 
 
 if __name__ == '__main__':
