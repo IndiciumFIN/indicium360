@@ -280,7 +280,10 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
     # This is an evidence review policy, never an automatic approval.
     historical_ci_refs = {}
     for eid, entry in sorted(direct.items()):
-        ref = entry.get('historical_reconciliation', {}).get('subsequent_ci') or {}
+        history = entry.get('historical_reconciliation')
+        ref = history.get('subsequent_ci') if isinstance(history, dict) else None
+        if not isinstance(ref, dict) or not isinstance(ref.get('covers'), list):
+            continue
         if (type(ref.get('run_id')) is int and ref['run_id'] > 0
                 and type(ref.get('job_id')) is int and ref['job_id'] > 0
                 and eid in ref.get('covers', [])):
@@ -288,7 +291,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
                 'run_id': ref['run_id'], 'job_id': ref['job_id'],
                 'covers': ref['covers'], 'recorded_tests': ref.get('tests'),
                 'recorded_validator': ref.get('validator'),
-                'source': LEDGER, 'verification': 'RECORDED_REFERENCE_REQUIRES_SCOPE_CHECK'}
+                'source': 'registers/execution/r.e.execution-ledger.register.json', 'verification': 'RECORDED_REFERENCE_REQUIRES_SCOPE_CHECK'}
     functional_review = []
     for row in records:
         if row['kind'] not in migration_kinds | {'EXEC', 'EXEC_CRITERION',
