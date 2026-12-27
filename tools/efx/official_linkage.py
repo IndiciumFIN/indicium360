@@ -132,13 +132,75 @@ def build(root):
                            'gate': _gate(owner, population) if owner in known else None,
                            'closure_criteria': criteria, 'certified': False, 'formal_closure': False})
     bindings.sort(key=lambda row: (row['kind'], row['id']))
+    members = {row['id'] for row in bindings if row['kind'] == 'GROUP_MEMBER'}
+    out_of_scope = {f'AUT-06.0{i}' for i in range(1, 6)} | {f'AUT-12.0{i}' for i in range(1, 6)} | {'AUT-13.05', 'AUT-17.03'}
+    for row in bindings:
+        if row['kind'] in {'AUTOMATION_FRONT', 'TECHNICAL_PENDING', 'GLOBAL_GATE'} and row['id'] in members:
+            row['disposition'] = 'DISCARDED_DUPLICATE'
+            row['reason'] = 'O mesmo identificador já está reconciliado como membro do grupo.'
+            row['retained_as'] = 'GROUP_MEMBER:' + row['id']
+        elif row['kind'] == 'AUT_REQUIREMENT' and row['id'] in out_of_scope:
+            row['disposition'] = 'DISCARDED_OUT_OF_SCOPE'
+            row['reason'] = 'A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX.'
+        elif row['kind'] == 'AUT_REQUIREMENT' and row['id'] == 'AUT-21.03':
+            row['disposition'] = 'DISCARDED_PROHIBITED'
+            row['reason'] = 'A regra operacional proíbe criar branch. Não é atividade a executar.'
+        else:
+            if row['id'] == 'AUT-15.01':
+                row['owner'], row['link_basis'], row['official'] = 'EXEC-000083', 'SCOPE_RECONCILED', False
+                row['gate'] = _gate('EXEC-000083', population)
+            elif row['id'] == 'AUT-21.08':
+                row['owner'], row['link_basis'], row['official'] = 'EXEC-000089', 'SCOPE_RECONCILED', False
+                row['gate'] = _gate('EXEC-000089', population)
+            elif row['kind'] == 'AUT_REQUIREMENT' and row['id'].startswith('AUT-22.'):
+                row['owner'], row['link_basis'], row['official'] = 'EXEC-000069', 'SCOPE_RECONCILED', False
+                row['gate'] = _gate('EXEC-000069', population)
+            row['disposition'] = 'RECONCILED'
+            row['reason'] = 'Dono existente registrado. O gate de conclusão permanece aberto.'
     activities.sort(key=lambda row: row['id'])
+    for row in activities:
+        if row['id'] == 'M01-LAB-INVENTORY':
+            row['disposition'] = 'DISCARDED_SUPERSEDED'
+            row['reason'] = 'Snapshot antigo de laboratório, substituído pelo inventário corrente.'
+            row['superseded_by'] = 'M01-INVENTORY'
+        else:
+            row['disposition'] = 'RECONCILED'
+            row['reason'] = 'Atividade mantida na EXEC dona.'
+            if not row['artifacts']:
+                row['artifact_gap'] = 'NO_DECLARED_ARTIFACT'
+    executions = []
+    for number in range(1, 98):
+        identifier = 'EXEC-%06d' % number
+        source = population.get(identifier, {})
+        criteria = ((source.get('formal_closure_check') or {}).get('criteria') or [])
+        open_criteria = [item['id'] for item in criteria if item.get('status') not in {'APROVADO', 'NAO_APLICAVEL'} or not item.get('evidence')]
+        if number <= 15:
+            reconciliation, review = 'ABSORBED_BY_HISTORICAL_REVIEW', 'EXEC-000048'
+        elif number <= 46:
+            reconciliation, review = 'ABSORBED_BY_HISTORICAL_REVIEW', 'EXEC-000049'
+        elif source.get('status') == 'MERGED':
+            reconciliation, review = 'INCORPORATED_CRITERIA_OPEN', None
+        else:
+            reconciliation, review = 'OPEN', None
+        executions.append({'id': identifier, 'status': source.get('status'), 'reconciliation': reconciliation,
+                           'review_owner': review, 'criteria': len(criteria), 'open_criteria': len(open_criteria),
+                           'linked': sum(row['owner'] == identifier and row['disposition'] == 'RECONCILED' for row in bindings),
+                           'discarded': sum(row['owner'] == identifier and str(row['disposition']).startswith('DISCARDED') for row in bindings),
+                           'certified': False, 'formal_closure': False, 'conclusion': 'NOT_CERTIFIED'})
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
-    return {'version': '0.1.0', 'status': 'LINKED_GATES_OPEN', 'certified': False, 'formal_closure': False,
-            'source_commit': head, 'bindings': bindings, 'activities': activities,
+    discarded = [row for row in bindings if str(row['disposition']).startswith('DISCARDED')]
+    return {'version': '0.2.0', 'status': 'RECONCILIATION_CLOSED_GATES_OPEN', 'certified': False, 'formal_closure': False,
+            'source_commit': head, 'bindings': bindings, 'activities': activities, 'executions': executions,
             'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
-                       'activities': len(activities), 'activities_with_artifacts': sum(bool(row['artifacts']) for row in activities),
+                       'reconciled': sum(row['disposition'] == 'RECONCILED' for row in bindings),
+                       'discarded': len(discarded),
+                       'activities': len(activities),
+                       'activities_reconciled': sum(row['disposition'] == 'RECONCILED' for row in activities),
+                       'activities_discarded': sum(row['disposition'] != 'RECONCILED' for row in activities),
+                       'activities_with_artifacts': sum(bool(row['artifacts']) for row in activities),
                        'gates_satisfied': sum(bool(row['gate'] and row['gate']['satisfied']) for row in activities),
+                       'executions': len(executions),
+                       'executions_certified': sum(row['certified'] for row in executions),
                        'deliverables_not_individually_bound': sum(len(pilot.get('documentation') or []) for pilot in master.get('pilots') or [])}}
 
 

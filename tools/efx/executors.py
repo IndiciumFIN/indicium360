@@ -475,14 +475,17 @@ def _linkage_checks(r):
     from tools.efx.official_linkage import REGISTER, build
     fresh = build(r.root)
     stored = r.json(REGISTER)
-    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'counts')
+    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'counts')
     same = all(stored.get(key) == fresh.get(key) for key in comparable)
     bound = all(row['owner'] and row['gate'] and row['gate']['linked'] and not row['gate']['satisfied'] for row in fresh['activities'])
+    decided = all(row.get('disposition') for row in fresh['bindings'] + fresh['activities'])
+    executions = fresh['executions']
     official = [row for row in fresh['bindings'] if row['official']]
-    return [check('pendencies_linked_to_existing_executions', same and fresh['counts']['gates_satisfied'] == 0 and not fresh['certified'],
-                  {'bindings': fresh['counts']['bindings'], 'official': fresh['counts']['official']}),
-            check('activity_artifacts_have_open_gates', bound and all(row['owner'] in {item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']} for row in official),
-                  {'activities': fresh['counts']['activities'], 'with_artifacts': fresh['counts']['activities_with_artifacts']})]
+    return [check('pendencies_linked_to_existing_executions', same and decided and fresh['counts']['gates_satisfied'] == 0 and not fresh['certified'] and fresh['counts']['executions_certified'] == 0,
+                  {'reconciled': fresh['counts']['reconciled'], 'discarded': fresh['counts']['discarded']}),
+            check('activity_artifacts_have_open_gates', bound and len(executions) == 97 and all(row['conclusion'] == 'NOT_CERTIFIED' for row in executions)
+                  and all(row['owner'] in {item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']} for row in official),
+                  {'activities': fresh['counts']['activities'], 'executions': len(executions)})]
 
 
 def exec_093(r):
