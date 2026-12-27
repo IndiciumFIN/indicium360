@@ -43,6 +43,18 @@ class RegisterTests(unittest.TestCase):
         row["path"] = "../invalid"
         self.check("INVALID_INVENTORY_PATH")
 
+    def test_inventory_without_blobs(self):
+        self.i["entries"] = [{"type": "tree", "path": "directory"}]
+        self.check("EMPTY_BLOB_INVENTORY")
+
+    def test_malformed_inventory_row(self):
+        self.i["entries"] = [{"path": "missing-type"}]
+        self.check("INVALID_INVENTORY_ROW")
+
+    def test_invalid_tree_path(self):
+        self.i["entries"].append({"type": "tree", "path": "../invalid"})
+        self.check("INVALID_INVENTORY_PATH")
+
     def test_duplicate_path(self):
         self.s["artifacts"].append(copy.deepcopy(self.s["artifacts"][0]))
         self.check("DUPLICATE_PATH")
