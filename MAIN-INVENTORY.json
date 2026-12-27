@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "1d7e45b44751b0eed2dba4ef8c4927787d0df5ed",
-  "tree_sha": "61f6069554c6e1d514d43d1dd2717e8107670479",
+  "commit": "941bb29018567cc1505425293eda604e6b167a13",
+  "tree_sha": "7323412b495d9278d71b9dfcf00b176eb6fca165",
   "truncated": false,
   "counts": {
     "total": 245,
@@ -88,7 +88,7 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "e0a59b1d7b3fa3c16c54cee630e4e4572c6be707",
+      "sha": "e928fe4b161adba2c85bda89b45173ddf0e0828c",
       "size": 46548
     },
     {
@@ -290,7 +290,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "658a1197b6525dba6395ca44c62004300ee678f3"
+      "sha": "22b70fa2e058caaea8f399d14b91b70e960c095c"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -810,7 +810,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "288aab2da8e8bba5e195ce02adf983193cad456f",
+      "sha": "680bf66b7c2b21f2653d42384e1793c75b78bd6a",
       "size": 32940
     },
     {
@@ -824,13 +824,13 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "b3c3f0e69afbcc1d7c347664ce44d0041d152988"
+      "sha": "022b732bdffd7ca592f7ea0a6887d6dd99125f68"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "f90e2eacc10fc66b71d4305eb58f0fa4555c40d3",
+      "sha": "b4735e992ee7e199df935c26b7c78e4c7db170cc",
       "size": 380453
     },
     {
@@ -953,7 +953,7 @@
       "path": "tests",
       "type": "tree",
       "mode": "040000",
-      "sha": "3c70a672b28fff5e33b76a07b75e85a1737cc23c"
+      "sha": "6e7a8c58845b9dfb48e2271440f7cd5386faed3a"
     },
     {
       "path": "tests/test_approval_localization.py",
@@ -994,8 +994,8 @@
       "path": "tests/test_execution_dependencies.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "7def27f4b030aed25474941dac2a66855addd4b4",
-      "size": 774
+      "sha": "ff2f000a71a3a43cbd0114b2badec974daf9aa52",
+      "size": 1093
     },
     {
       "path": "tests/test_execution_reconciliation.py",
@@ -1036,13 +1036,13 @@
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "a1508570f0820d05271643cf34151aec881a0c68"
+      "sha": "0719a9bf7e57487ff3efd7a55f046f0f385b0d3a"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "fa14556b005fccb7a90d701b137740715222fda3"
+      "sha": "6fa41bf6db3967110a1d27eba6d5689f99e4fac9"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -1118,8 +1118,8 @@
       "path": "tools/efx/executors.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "369b6456f77af9fcf59f7547828d1aeca70c208a",
-      "size": 28481
+      "sha": "d18073d54e2a6e4d89927615bffa73fdb5e54319",
+      "size": 29311
     },
     {
       "path": "tools/efx/historical_closure.py",
@@ -1139,8 +1139,8 @@
       "path": "tools/efx/individualization.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "73932ac3e867acb0b6d0e1d4469bb4d13a83687e",
-      "size": 6182
+      "sha": "b543c6fb927971da59a5535afd92d10c8ce0c438",
+      "size": 6840
     },
     {
       "path": "tools/efx/inventory_sync.py",
@@ -1216,21 +1216,21 @@
       "path": "tools/efx/test_pendencies.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "5dc3ad05922b55a99814575ab90809b0a305bd4e",
-      "size": 8264
+      "sha": "e74eb5933a39c9e0161ec920636148c6aed88a03",
+      "size": 8739
     },
     {
       "path": "tools/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "fd3d1157cad6a0a49e57f2b89c3720453be3488a"
+      "sha": "78cc688c870bea516c305b2ed425b740dfbdbc47"
     },
     {
       "path": "tools/execution/orchestrator.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "991afda643d8c818d3a1a343e76e6eebdfa3168b",
-      "size": 56926
+      "sha": "ba50438f80cc0b6a6d313eda916642236d9661d1",
+      "size": 57273
     },
     {
       "path": "tools/m02",
