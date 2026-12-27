@@ -101,5 +101,27 @@ class CounterValidation(unittest.TestCase):
                     counter.census(ledger)
 
 
+class PlanResolution(unittest.TestCase):
+    def test_official_selector_and_historical_overlap(self):
+        row = {'id': 'A', 'status': 'PLANEJADO'}
+        plan = {'items': [row], 'remaining': 1}
+        ledger = {'entries': [{'completion_plan': copy.deepcopy(plan)},
+                              {'completion_plan': plan}]}
+        ref = {'active_plan_selector': 'latest entries[].completion_plan',
+               'execution_ids': ['A']}
+        self.assertIs(counter.resolve_plan(ledger, ref), plan)
+        with self.assertRaisesRegex(ValueError, 'PLAN_REFERENCE_MISMATCH'):
+            counter.resolve_plan(ledger, {**ref, 'execution_ids': ['B']})
+        ledger['entries'][0]['completion_plan']['items'].append(row)
+        with self.assertRaisesRegex(ValueError, 'DUPLICATE_EXECUTION_ID'):
+            counter.resolve_plan(ledger, ref)
+
+    def test_unknown_status_rejected(self):
+        ledger = {'entries': [{'completion_plan': {
+            'items': [{'id': 'A', 'status': 'UNKNOWN'}], 'remaining': 1}}]}
+        with self.assertRaisesRegex(ValueError, 'UNKNOWN_EXECUTION_STATUS'):
+            counter.census(ledger)
+
+
 if __name__ == '__main__':
     unittest.main()
