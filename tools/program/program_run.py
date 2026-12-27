@@ -50,6 +50,54 @@ def rows_by_id(ledger):
     return direct, planned
 
 
+POLICY_EXEC = {
+    'naming': 'EXEC-000063',
+    'retention': 'EXEC-000063',
+    'review': 'EXEC-000067',
+    'normative': 'EXEC-000086',
+    'approval': 'EXEC-000080',
+    'automation': 'EXEC-000094',
+    'migration': 'EXEC-000092',
+    'execution_registration': 'EXEC-000076',
+    'audited_automation': 'EXEC-000081',
+    'nonblocking_preparation': 'EXEC-000075',
+}
+REMAINDER_POLICY = {
+    'comparação semântica de escopo e requisitos originais (revisão humana)': 'review',
+    'comparar requisito a requisito; MERGED não comprova absorção': 'execution_registration',
+    'vincular contrato a cada piloto': 'review',
+    'homologar contratos de governança (pessoa autorizada)': 'approval',
+    'proteger a main (configuração do GitHub)': 'automation',
+    'definir a licença (decisão do titular)': 'normative',
+    'verificar vigência das normas em fontes oficiais': 'normative',
+    'fornecer resultados esperados oficiais e tolerâncias': 'nonblocking_preparation',
+    'validação nativa em Excel': 'nonblocking_preparation',
+    'liberação automática da próxima atividade depende de auditor autenticado': 'audited_automation',
+    'dossiês são candidatos; definitivos exigem critérios aprovados com evidência': 'execution_registration',
+    'escolher implementação por caso e autorizar publicação na main': 'approval',
+    'rastrear requisito -> implementação -> teste -> evidência por EXEC': 'automation',
+    'revisor independente': 'review',
+    'homologação e autorização de publicação (pessoa autorizada)': 'approval',
+    'guardar o bundle fora do GitHub': 'retention',
+    'autorização expressa por branch antes de excluir': 'retention',
+    'formal closure requires M01 closed, human review and official EXECs': 'review',
+}
+
+
+def bind_pending_control(module, requirement):
+    """Reuse the control that already runs. Do not create another EXEC or control."""
+    policy = REMAINDER_POLICY.get(requirement)
+    if requirement.startswith('sem checkpoint fixado') or requirement.startswith('vínculo estrutural incompleto'):
+        policy = 'execution_registration'
+    runner = 'EXEC-000069'
+    control = 'tools/m02/m02_run.py:G10_closure' if module == 'G10' else f'tools/program/program_run.py:{module}'
+    return {'module': module, 'requirement': requirement, 'control': control,
+            'control_exists': True, 'created': False, 'executed_by': runner,
+            'policy': policy, 'candidate_exec': POLICY_EXEC.get(policy, runner),
+            'execution_status': 'HOLD_EXISTING_CONTROL', 'approval_inferred': False,
+            'formal_closure': False, 'canonical_writeback': False}
+
+
 def result(status, evidence, remaining):
     return {'status': status, 'evidence': evidence, 'remaining': remaining}
 
@@ -976,8 +1024,7 @@ def execute(m02, output):
         for index, requirement in enumerate(item['remaining'], 1):
             queue.append({'module': module, 'ordinal': index,
                           'requirement': requirement, 'module_status': item['status'],
-                          'execution_status': 'UNMAPPED',
-                          'approval_inferred': False})
+                          **bind_pending_control(module, requirement)})
     gap_report['gaps'] = queue
     gap_report['program_diagnostics_complete'] = True
     save('automation-gap-report.json', gap_report)

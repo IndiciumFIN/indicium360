@@ -157,6 +157,21 @@ class Tests(unittest.TestCase):
             self.assertFalse(any(g['implementation_verified'] for g in result['groups']))
             self.assertFalse(result['canonical_writeback'])
 
+    def test_pending_controls_reuse_existing_execs(self):
+        from program_run import POLICY_EXEC, bind_pending_control
+        row = bind_pending_control('M05', 'definir a licença (decisão do titular)')
+        self.assertTrue(row['control_exists'])
+        self.assertFalse(row['created'])
+        self.assertEqual(row['executed_by'], 'EXEC-000069')
+        self.assertEqual(row['candidate_exec'], 'EXEC-000086')
+        self.assertEqual(row['execution_status'], 'HOLD_EXISTING_CONTROL')
+        dynamic = bind_pending_control('M01', 'sem checkpoint fixado: ["EXEC-000001"]')
+        self.assertEqual(dynamic['candidate_exec'], POLICY_EXEC['execution_registration'])
+        gate = bind_pending_control('G10', 'formal closure requires M01 closed, human review and official EXECs')
+        self.assertEqual(gate['control'], 'tools/m02/m02_run.py:G10_closure')
+        self.assertFalse(gate['formal_closure'])
+
+
     def test_capability_reconciliation_matches_tokens_without_certifying(self):
         from program_run import CAPABILITIES, ROOT, automation_inventory, capability_reconciliation
         result = capability_reconciliation(ROOT, automation_inventory(ROOT))
