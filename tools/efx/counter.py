@@ -42,6 +42,37 @@ def census(ledger, reference=None):
             'items': len(plan['items']), 'merged': counts['MERGED']}
 
 
+def formal_population(ledger):
+    """Read-only canonical obligation census; never rewrite historical plans."""
+    plan = resolve_plan(ledger)
+    population = {}
+    for rows in (ledger['entries'], plan['items'] if plan else []):
+        seen = set()
+        for row in rows:
+            eid = row['id']
+            if eid in seen:
+                raise ValueError('DUPLICATE_EXECUTION_ID')
+            seen.add(eid)
+            population[eid] = {**population.get(eid, {}), **row}
+    active_ids = {r['id'] for r in plan['items']} if plan else set()
+    pending = []
+    for eid, row in sorted(population.items()):
+        closure = row.get('formal_closure_check') or {}
+        criteria = closure.get('criteria') or []
+        ids = [c.get('id') for c in criteria]
+        complete = (len(ids) == 13 and set(ids) == {f'CHK-{i:02}' for i in range(1, 14)}
+                    and all(c.get('status') in ('APROVADO', 'NAO_APLICAVEL') for c in criteria)
+                    and closure.get('status') == 'CONCLUIDO')
+        if not complete:
+            pending.append({'id': eid, 'in_active_plan': eid in active_ids,
+                            'implementation_status': row.get('status'),
+                            'formal_closure': False})
+    return {'population': len(population), 'pending': pending,
+            'outside_active_plan': [r['id'] for r in pending if not r['in_active_plan']],
+            'legacy_identity_census_complete': False,
+            'publication_authorized': False}
+
+
 def history(repo):
     """Every committed ledger version where the difference changed."""
     rows, previous = [], (0, None)
@@ -73,10 +104,11 @@ def reconcile(repo):
     now = census(repo.ledger)
     delta = now['declared'] - now['open']
     transitions = history(repo)
+    obligations = formal_population(repo.ledger)
     if any('error' in row for row in transitions):
-        return {'current': now, 'delta': delta, 'transitions': transitions,
+        return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
                 'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
-    return {'current': now, 'delta': delta, 'transitions': transitions,
+    return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
             'patch': [] if not delta else [
                 {'op': 'test', 'path': '/remaining', 'value': now['declared']},
                 {'op': 'replace', 'path': '/remaining', 'value': now['open']}],
