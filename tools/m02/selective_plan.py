@@ -49,13 +49,18 @@ def verify(repo, plan, target, source):
     """Caller must supply current independently resolved destination/source HEADs."""
     return plan==propose(repo,target,source)
 
-def stage_additions(repo, plan, target, source):
+def stage_additions(repo, plan, target, source, eligible_paths=None):
     """Build an isolated Git tree; no checkout, ref update, commit or publication."""
     import os, subprocess, tempfile
     from pathlib import Path
     from tree_inventory import inventory
     if not verify(repo, plan, target, source):
         raise ValueError('INVALID_OR_STALE_PLAN')
+    if eligible_paths is not None:
+        possible = {row['path_b64'] for row in plan['rows'] if row['action'] == 'CANDIDATE_ADD'}
+        if not set(eligible_paths) <= possible:
+            raise ValueError('INVALID_ADDITION_SCOPE')
+        eligible_paths = set(eligible_paths)
     with tempfile.TemporaryDirectory() as tmp:
         env = dict(os.environ, GIT_INDEX_FILE=str(Path(tmp) / 'index'))
         def run(*args, data=None):
@@ -64,7 +69,8 @@ def stage_additions(repo, plan, target, source):
         run('read-tree', target)
         additions = {}
         for row in plan['rows']:
-            if row['action'] != 'CANDIDATE_ADD':
+            if (row['action'] != 'CANDIDATE_ADD' or
+                    (eligible_paths is not None and row['path_b64'] not in eligible_paths)):
                 continue
             item = row['source']
             path = base64.b64decode(row['path_b64'], validate=True)

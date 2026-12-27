@@ -86,3 +86,55 @@ class PlanTests(unittest.TestCase):
         for item in result['rows']:
             self.assertTrue(all(not s['reuse_authorized'] for s in item['stages'].values()))
         self.assertFalse(result['canonical_mutation'])
+
+
+    def test_scope_limited_staging(self):
+        result=stage_additions(self.p,self.plan(),self.target,self.source,eligible_paths=set())
+        self.assertEqual(result['additions'],[])
+        self.assertEqual(result['tree'],self.git('rev-parse',self.target+'^{tree}'))
+        with self.assertRaisesRegex(ValueError,'INVALID_ADDITION_SCOPE'):
+            stage_additions(self.p,self.plan(),self.target,self.source,eligible_paths={'unknown'})
+
+    def test_scope_guard_no_historical_or_other_project_additions(self):
+        from consolidation_ci import addition_scope
+        row={'branch':'claude/efx-p0','classification':'INCORPORATE','ownership':'EFX_EXCLUSIVE'}
+        self.assertEqual(addition_scope(row),'CANDIDATE_ADD_ONLY')
+        self.assertEqual(addition_scope(dict(row,classification='ARCHIVE')),'RETAIN_IN_GIT_HISTORY')
+        self.assertEqual(addition_scope(dict(row,classification='DUPLICATE')),'HOLD_ALIAS_OR_MODE')
+        self.assertEqual(addition_scope(dict(row,ownership='EFX_SHARED')),'HOLD_APPLICABILITY_OR_SHARED_CONTROL')
+        self.assertEqual(addition_scope(dict(row,branch='plano/indicium360-recuperacao')),'PRESERVE_OUTSIDE_AUTOMATIC_SCOPE')
+        self.assertEqual(addition_scope(dict(row,branch='revert-3-plano/efx-controle-atividades-r7')),'PRESERVE_OUTSIDE_AUTOMATIC_SCOPE')
+
+    def test_ancestor_retirement_with_historical_blobs(self):
+        from disposition import build
+        from consolidation_ci import retirement_queue
+        name='claude/efx-p0'
+        branches={'ChuchuBeleza':self.source,name:self.target}
+        rows=build(self.p,branches)
+        backup={'status':'RESTORED_VISIBLE_BRANCHES','branches':{'refs/heads/'+name:self.target}}
+        history=[{'branch':name,'source_only':[]}]
+        queue=retirement_queue(self.p,branches,'ChuchuBeleza',rows,backup,history)
+        self.assertEqual(queue[0]['priority'],'GIT_RETENTION_PROVEN_REVIEW_FIRST')
+        self.assertTrue(queue[0]['git_history_retention_proven'])
+        self.assertTrue(queue[0]['pinned_backup_restored'])
+        self.assertFalse(queue[0]['deletion_authorized'])
+        self.assertFalse(queue[0]['formal_closure'])
+        self.assertIn('OPEN_PR_AND_BRANCH_PROTECTION_UNVERIFIED',queue[0]['holds'])
+
+    def test_retirement_rejects_unrestored_or_other_project(self):
+        from disposition import build
+        from consolidation_ci import retirement_queue
+        branches={'ChuchuBeleza':self.source,'claude/efx-p0':self.target,'indicium360':self.target}
+        rows=build(self.p,branches)
+        queue=retirement_queue(self.p,branches,'ChuchuBeleza',rows)
+        self.assertEqual(queue[0]['priority'],'HOLD_RECONCILIATION')
+        self.assertEqual(queue[1]['priority'],'PRESERVE_SCOPE')
+        self.assertTrue(all(not r['deletion_authorized'] for r in queue))
+
+    def test_literal_control_reference_is_reported(self):
+        from consolidation_ci import branch_reference_paths
+        (self.p/'tools').mkdir()
+        (self.p/'tools'/'use.py').write_text('branch = "claude/efx-p0"')
+        head=self.commit()
+        self.assertEqual(branch_reference_paths(self.p,head,'claude/efx-p0'),['tools/use.py'])
+        self.assertEqual(branch_reference_paths(self.p,head,'unknown-branch'),[])

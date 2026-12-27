@@ -6,32 +6,113 @@ import subprocess
 from pathlib import Path
 from disposition import build, prove, files
 
-def retirement_queue(mirror, branches, target, rows):
-    """Conservative triage; never delete or infer approval from content similarity."""
+def branch_scope(name):
+    """Branch labels are a routing guard, never proof of artifact ownership."""
+    if name in ('main', 'ChuchuBeleza', 'test/efx-pilots'):
+        return 'PROTECTED'
+    if name in ('indicium360', 'plano/indicium360-recuperacao'):
+        return 'OTHER_PROJECT'
+    if name == 'efx' or name.startswith(('auto/efx/', 'claude/efx-', 'plano/efx-')):
+        return 'EFX_CANDIDATE'
+    return 'HOLD_SCOPE'
+
+
+def addition_scope(row):
+    """Reuse the M02 occurrence verdict; never resurrect an archived blob."""
+    scope = branch_scope(row['branch'])
+    if scope in ('OTHER_PROJECT', 'HOLD_SCOPE'):
+        return 'PRESERVE_OUTSIDE_AUTOMATIC_SCOPE'
+    if row['classification'] == 'ARCHIVE':
+        return 'RETAIN_IN_GIT_HISTORY'
+    if row['classification'] == 'PRESERVE':
+        return 'ALREADY_PRESENT'
+    if row['classification'] == 'DUPLICATE':
+        return 'HOLD_ALIAS_OR_MODE'
+    if row['classification'] != 'INCORPORATE':
+        return 'HOLD_DIVERGENT_CONTENT'
+    if scope != 'EFX_CANDIDATE' or row['ownership'] != 'EFX_EXCLUSIVE':
+        return 'HOLD_APPLICABILITY_OR_SHARED_CONTROL'
+    return 'CANDIDATE_ADD_ONLY'
+
+
+def branch_reference_paths(mirror, target_commit, name):
+    """Literal references in executable/control source; not exhaustive dependency proof."""
+    done = subprocess.run(['git', '-C', str(mirror), 'grep', '-l', '-z', '-F',
+                           '-e', name, target_commit, '--', '.github/', 'tools/',
+                           'validators/', 'governance/'], capture_output=True, timeout=120)
+    if done.returncode not in (0, 1):
+        raise ValueError('BRANCH_REFERENCE_SCAN_FAILED')
+    prefix = (target_commit + ':').encode()
+    paths = []
+    for path in done.stdout.split(b'\0'):
+        if not path:
+            continue
+        if not path.startswith(prefix):
+            raise ValueError('UNPINNED_BRANCH_REFERENCE')
+        value = path[len(prefix):].decode('utf-8', 'surrogateescape')
+        # Synthetic regression fixtures do not constitute runtime ref consumers.
+        if not Path(value).name.startswith('test_') and 'tests' not in Path(value).parts:
+            paths.append(value)
+    return sorted(set(paths))
+
+
+def retirement_queue(mirror, branches, target, rows, backup=None, history=None, plans=None):
+    """Prove Git retention independently of deletion or functional certification."""
     from collections import Counter
     result = []
+    by_history = {row['branch']: row for row in (history or [])}
     for name, commit in sorted(branches.items()):
         if name == target:
             continue
-        counts = Counter(row['classification'] for row in rows if row['branch'] == name)
+        current = [row for row in rows if row['branch'] == name]
+        counts = Counter(row['classification'] for row in current)
         ancestor = subprocess.run(['git', '-C', str(mirror), 'merge-base',
             '--is-ancestor', commit, branches[target]], timeout=120).returncode
         if ancestor not in (0, 1):
             raise ValueError('ANCESTRY_CHECK_FAILED')
-        protected = name in ('main', 'test/efx-pilots', 'ChuchuBeleza')
-        holds = ['EXTERNAL_BACKUP_AND_METADATA_UNVERIFIED', 'EXPLICIT_AUTHORIZATION_REQUIRED']
-        if protected:
-            holds.append('PROTECTED_SCOPE')
+        scope = branch_scope(name)
+        history_row = by_history.get(name)
+        exclusive = len(history_row['source_only']) if history_row is not None else None
+        if exclusive is not None and (exclusive == 0) != (ancestor == 0):
+            raise ValueError('BRANCH_HISTORY_ANCESTRY_MISMATCH')
+        restored = bool(backup and backup.get('status') == 'RESTORED_VISIBLE_BRANCHES'
+                        and backup.get('branches', {}).get('refs/heads/' + name) == commit)
+        source_plan = (plans or {}).get(name, [])
+        external = [r['path_b64'] for r in source_plan
+                    if r.get('source') and r['action'] == 'HOLD_EXTERNAL_OR_LINK']
+        references = branch_reference_paths(mirror, branches[target], name)
+        # An ancestor preserves every commit/tree/blob through the target history.
+        # Historical versions are not missing live artifacts.
+        retained = (ancestor == 0 and set(counts) <= {'PRESERVE', 'ARCHIVE', 'DUPLICATE'})
+        holds = ['EXTERNAL_BACKUP_AND_METADATA_UNVERIFIED', 'EXPLICIT_AUTHORIZATION_REQUIRED',
+                 'OPEN_PR_AND_BRANCH_PROTECTION_UNVERIFIED', 'LIVE_REF_RECHECK_REQUIRED']
+        if scope != 'EFX_CANDIDATE':
+            holds.append('PROTECTED_OR_OUTSIDE_EFX_SCOPE')
         if ancestor:
             holds.append('HISTORY_NOT_ABSORBED')
-        if any(k != 'PRESERVE' for k in counts):
-            holds.append('NONEXACT_PATH_MODE_CONTENT')
+        if not retained:
+            holds.append('NONEXACT_OR_UNRETAINED_OCCURRENCES')
+        if not restored:
+            holds.append('PINNED_BACKUP_RESTORE_UNVERIFIED')
+        if external:
+            holds.append('EXTERNAL_OBJECT_OR_LINK_REVIEW')
+        if references:
+            holds.append('CONTROL_REFERENCE_REVIEW')
+        if scope in ('PROTECTED', 'OTHER_PROJECT', 'HOLD_SCOPE'):
+            decision = 'PRESERVE_SCOPE'
+        elif retained and restored and not external:
+            decision = 'GIT_RETENTION_PROVEN_REVIEW_FIRST'
+        else:
+            decision = 'HOLD_RECONCILIATION'
         result.append({'branch': name, 'source_commit': commit,
-            'target_commit': branches[target], 'classification_counts': dict(sorted(counts.items())),
-            'ancestry_verified': ancestor == 0, 'holds': holds,
-            'priority': 'REVIEW_FIRST' if not protected and ancestor == 0 and
-                set(counts) <= {'PRESERVE'} else 'HOLD_RECONCILIATION',
-            'deletion_authorized': False})
+            'target_commit': branches[target], 'scope': scope,
+            'classification_counts': dict(sorted(counts.items())),
+            'automatic_disposition_counts': dict(sorted(Counter(addition_scope(r) for r in current).items())),
+            'exclusive_commits': exclusive, 'ancestry_verified': ancestor == 0,
+            'git_history_retention_proven': retained, 'pinned_backup_restored': restored,
+            'external_or_link_paths_b64': sorted(external), 'control_reference_paths': references,
+            'holds': sorted(holds), 'priority': decision,
+            'formal_closure': False, 'deletion_authorized': False})
     return result
 
 
@@ -180,12 +261,20 @@ def execute(source, output, target='claude/efx-m02'):
         'target':target,'target_commit':base,'branch_count':len(branches),
         'comparisons':history,'canonical_mutation':False,'formal_closure':False})
     save('coverage.json', proof)
-    save('retirement-queue.json', retirement_queue(mirror, branches, target, rows))
+    # Retirement uses the existing verified backup and exact selective plans.
+    backup_raw = (source / 'g09-backup.json').read_bytes()
+    if hashlib.sha256(backup_raw).hexdigest() != report['files']['g09-backup.json']:
+        raise ValueError('BACKUP_REPORT_FINGERPRINT_MISMATCH')
+    backup = json.loads(backup_raw)
+    dispositions = {(row['branch'], row['path']): row for row in rows}
+    if len(dispositions) != len(rows):
+        raise ValueError('DUPLICATE_DISPOSITION_IDENTITY')
     # Reuse the existing selective planner, pinned to the same census.
     from selective_plan import propose, verify, stage_additions
     from collections import Counter
     plans = []
     staged = []
+    plan_rows = {}
     for name, commit in sorted(branches.items()):
         if name == target:
             continue
@@ -194,12 +283,32 @@ def execute(source, output, target='claude/efx-m02'):
             raise ValueError('NONDETERMINISTIC_SELECTIVE_PLAN')
         filename = hashlib.sha256(name.encode()).hexdigest() + '.plan.json'
         save(filename, plan)
-        candidate = stage_additions(mirror, plan, base, commit)
+        import base64
+        plan_rows[name] = plan['rows']
+        accepted_scope, excluded = set(), Counter()
+        for row in plan['rows']:
+            if row['action'] != 'CANDIDATE_ADD':
+                continue
+            path = base64.b64decode(row['path_b64'], validate=True).decode('utf-8', 'surrogateescape')
+            prior = dispositions.get((name, path))
+            if not prior or prior['blob_sha'] != row['source']['sha'] or prior['mode'] != row['source']['mode']:
+                raise ValueError('SELECTIVE_PLAN_DISPOSITION_MISMATCH')
+            verdict = addition_scope(prior)
+            if verdict == 'CANDIDATE_ADD_ONLY':
+                accepted_scope.add(row['path_b64'])
+            else:
+                excluded[verdict] += 1
+        candidate = stage_additions(mirror, plan, base, commit, eligible_paths=accepted_scope)
+        candidate['scope_excluded_counts'] = dict(sorted(excluded.items()))
         staged.append({'branch': name, **candidate})
         plans.append({'branch': name, 'source_commit': commit, 'target_commit': base,
                       'file': filename, 'plan_sha256': plan['sha256'],
                       'actions': dict(sorted(Counter(r['action'] for r in plan['rows']).items())),
-                      'apply_authorized': False})
+                      'scope_excluded_counts': dict(sorted(excluded.items())),
+                      'eligible_additions': len(accepted_scope), 'apply_authorized': False})
+    retirement = retirement_queue(mirror, branches, target, rows, backup, history, plan_rows)
+    save('retirement-queue.json', retirement)
+    retirement_by_branch = {row['branch']: row for row in retirement}
     save('selective-plan-index.json', plans)
     # Prioritize existing selective plans without changing their authorization.
     history_by_branch = {row['branch']: row for row in history}
@@ -207,13 +316,15 @@ def execute(source, output, target='claude/efx-m02'):
     for item in plans:
         name = item['branch']
         h = history_by_branch[name]
-        priority = 0 if name == 'claude/efx-m02' else 1 if name == 'auto/efx/governanca-register' else 2
+        decision = retirement_by_branch[name]['priority']
+        priority = (0 if decision == 'GIT_RETENTION_PROVEN_REVIEW_FIRST' else
+                    2 if decision == 'PRESERVE_SCOPE' else 1)
         queue.append({'branch':name,'priority':priority,'source_commit':item['source_commit'],
                       'target_commit':item['target_commit'],'plan_file':item['file'],
                       'plan_sha256':item['plan_sha256'],'actions':item['actions'],
                       'unmatched_patch_count':len(h['patch_unmatched_candidates']),
                       'unclassified_commit_count':len(h['unclassified_commits']),
-                      'disposition':'CANDIDATE_REVIEW_REQUIRED',
+                      'disposition':decision,
                       'apply_authorized':False})
     queue.sort(key=lambda row:(row['priority'],row['branch']))
     if len(queue) != len(branches)-1 or len({row['branch'] for row in queue}) != len(queue):
@@ -237,6 +348,9 @@ def execute(source, output, target='claude/efx-m02'):
             if row['action'] != 'REVIEW_CONFLICT':
                 continue
             path = base64.b64decode(row['path_b64'],validate=True)
+            prior_row = dispositions.get((item['branch'],path.decode('utf-8','surrogateescape')))
+            if prior_row is None:
+                raise ValueError('MISSING_MODIFICATION_DISPOSITION')
             prior = ancestor_files.get(path.decode('utf-8','surrogateescape'))
             a,b = row['target'],row['source']
             sensitive = path.startswith((b'.github/',b'tools/',b'validators/',b'registers/',b'planning/',b'audit/')) or path.lower().endswith((b'.py',b'.sh',b'.js',b'.sql',b'.xlsm',b'.xlsb'))
@@ -245,7 +359,10 @@ def execute(source, output, target='claude/efx-m02'):
                 'ancestor_commits':ancestor,'target_blob':a.get('sha') if a else None,
                 'source_blob':b.get('sha') if b else None,
                 'target_unchanged_since_ancestor':unchanged,
-                'status':'HOLD_SENSITIVE_PATH' if sensitive else 'CANDIDATE_REPLACEMENT_REVIEW' if unchanged else 'HOLD_DIVERGENT_CONTENT',
+                'status': ('HOLD_SCOPE_OR_HISTORY' if branch_scope(item['branch']) != 'EFX_CANDIDATE'
+                           or prior_row['ownership'] != 'EFX_EXCLUSIVE' or prior_row['classification'] != 'HOLD'
+                           else 'HOLD_SENSITIVE_PATH' if sensitive
+                           else 'CANDIDATE_REPLACEMENT_REVIEW' if unchanged else 'HOLD_DIVERGENT_CONTENT'),
                 'apply_authorized':False})
     save('modification-reconciliation.json',{'target_commit':base,
         'rows':modification_queue,'canonical_mutation':False,'formal_closure':False})
@@ -302,9 +419,14 @@ def execute(source, output, target='claude/efx-m02'):
     ordered = consolidate_candidates(mirror,base,[staged_by_branch[item['branch']] for item in queue])
     if ordered != consolidated:
         raise ValueError('ORDER_DEPENDENT_CONSOLIDATION')
+    scope_exclusions = Counter()
+    for item in plans:
+        scope_exclusions.update(item['scope_excluded_counts'])
     save('wave-01-batch-execution.json', {
         'target_commit':base,'batches':batch_results,'global_candidate_tree':ordered['tree'],
         'accepted_count':len(ordered['accepted']),'conflict_count':len(ordered['conflicts']),
+        'scope_excluded_occurrences':sum(scope_exclusions.values()),
+        'scope_exclusion_counts':dict(sorted(scope_exclusions.items())),
         'order_independence_verified':True,'publication_authorized':False,
         'formal_closure':False})
     # Existing register transaction owns canonical writes; emit only pinned evidence.
