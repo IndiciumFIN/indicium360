@@ -83,6 +83,14 @@ class Pendencies(unittest.TestCase):
         self.assertFalse(found['deletion_authorized'])
         self.assertFalse(any(path.startswith('tests/') for path in found['unused_paths']))
 
+    def test_historical_baseline_pair_ignores_the_operational_sync(self):
+        from tools.program.program_run import historical_baseline
+        inventory, work = historical_baseline()
+        recorded = {row['path']: row['sha'] for row in inventory['entries'] if row['type'] == 'blob'}
+        self.assertEqual(inventory['commit'], work['source_commit'])
+        self.assertEqual(recorded, {row['path']: row['blob_sha'] for row in work['artifacts']})
+        self.assertEqual(len(recorded), 507)
+
 
 if __name__ == '__main__':
     unittest.main()

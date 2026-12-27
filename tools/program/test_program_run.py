@@ -211,15 +211,5 @@ class Tests(unittest.TestCase):
             self.assertFalse(result['canonical_writeback'])
 
 
-class HistoricalBaselineTest(unittest.TestCase):
-    def test_baseline_pair_is_consistent_and_independent_of_the_operational_sync(self):
-        from program_run import historical_baseline
-        inventory, work = historical_baseline()
-        recorded = {row['path']: row['sha'] for row in inventory['entries'] if row['type'] == 'blob'}
-        self.assertEqual(inventory['commit'], work['source_commit'])
-        self.assertEqual(recorded, {row['path']: row['blob_sha'] for row in work['artifacts']})
-        self.assertEqual(len(recorded), 507)
-
-
 if __name__ == '__main__':
     unittest.main()
