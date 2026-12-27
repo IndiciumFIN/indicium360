@@ -276,6 +276,31 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
         'publication_status': 'HOLD_AUTHENTICATED_AUDIT_AND_EQUIVALENCE',
         'canonical_writeback': False,
     }
+    # Functional acceptance is scoped to the obligation, not immutable file identity.
+    # This is an evidence review policy, never an automatic approval.
+    functional_review = []
+    for row in records:
+        if row['kind'] not in migration_kinds | {'EXEC', 'EXEC_CRITERION',
+                'LEGACY_CRITERION', 'GLOBAL_GATE', 'MODULE', 'PILOT',
+                'PILOT_DELIVERABLE', 'POLICY', 'NORMATIVE_REQUIREMENT',
+                'NORMATIVE_SOURCE', 'PILOT_NORMATIVE', 'ARTIFACT_STAGE',
+                'REGISTER_RECONCILIATION', 'CONTROL_FILE',
+                'BRANCH', 'BRANCH_ARTIFACT_OCCURRENCE'}:
+            continue
+        integrity_required = row['kind'] in {
+            'GLOBAL_GATE', 'POLICY', 'REGISTER_RECONCILIATION',
+            'BRANCH', 'BRANCH_ARTIFACT_OCCURRENCE', 'NORMATIVE_SOURCE'}
+        functional_review.append({
+            'kind': row['kind'], 'source': row['source'],
+            'original_ref': row['origin_ref'],
+            'candidate_exec_refs': row['candidate_exec_refs'],
+            'recorded_status': row['recorded_status'],
+            'acceptance_basis': 'CURRENT_FUNCTIONAL_OUTCOME',
+            'reuse_existing_evidence': True,
+            'require_scope_matched_evidence': True,
+            'integrity_review': 'REQUIRED' if integrity_required else 'ASSESS_APPLICABILITY',
+            'disposition': 'REVIEW_EVIDENCE_AND_RESIDUAL',
+            'formal_closure': False})
     counts = Counter(r['kind'] for r in records)
     for kind, expected in [('AUT_REQUIREMENT', 120), ('AUTOMATION_FRONT', 18),
                            ('TECHNICAL_PENDING', 24), ('GLOBAL_GATE', 20),
@@ -294,6 +319,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
             'branch_count': len(branches), 'm02_occurrence_proof_complete': bool(proof.get('complete')),
             'migration_queue': migration_queue, 'formal_plan_queue': formal_plan_queue,
             'active_plan_projection': plan_projection,
+            'functional_acceptance_review': functional_review,
             'counts_additive': False, 'record_count': len(records), 'records': records, 'findings': findings,
             'uncovered_scope': ['semantic equivalence and residual EXEC authorization',
                                 'historical product atomic activities and source packages not present in operational registers',
