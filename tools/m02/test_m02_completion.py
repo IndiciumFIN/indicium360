@@ -48,6 +48,10 @@ python3 missing.py
         found, missing = workflow_commands(source, files)
         self.assertEqual(found, files - {'tests/helper.py'})
         self.assertEqual(missing, {'COMMAND:missing.py'})
+        inline = source.replace('do\n    ', 'do ').replace("'test_*.py'\ndone", "'test_*.py'; done")
+        self.assertEqual(workflow_commands(inline, files), (found, missing))
+        dynamic = inline.replace('tools/m02 tests; do', '$unknown; do')
+        self.assertIn('TEST_DISCOVERY:$suite', workflow_commands(dynamic, files)[1])
 
 
     def test_resolves_and_reports_broken(self):
