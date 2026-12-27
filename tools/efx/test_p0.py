@@ -153,6 +153,7 @@ class HistoricalCounter(unittest.TestCase):
             {'commit': 'bad', 'error': 'UNREADABLE_LEDGER'}])
 
 
+
 class ExpandedFormalPlan(unittest.TestCase):
     def fixture(self):
         def row(number, status):
