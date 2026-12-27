@@ -499,18 +499,24 @@ def historical_candidate_evidence(ledger):
 
 def candidate_closure_criteria(ledger, plan):
     """Adapt EXEC38 candidate criterion census; never infer approval."""
-    historical = {e["id"]: e for e in ledger["entries"]}
+    population = {}
+    for rows in (ledger["entries"], plan["items"]):
+        seen = set()
+        for row in rows:
+            eid = row["id"]
+            if eid in seen:
+                raise ValueError("DUPLICATE_EXECUTION_ID:" + eid)
+            seen.add(eid)
+            population[eid] = {**population.get(eid, {}), **row}
     output = []
-    for row in plan["items"]:
-        if row["status"] not in {"PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"}:
-            continue
-        source = row if "formal_closure_check" in row else historical.get(row["id"], row)
+    for eid, source in sorted(population.items()):
         criteria = source.get("formal_closure_check", {}).get("criteria", [])
         ids = [c["id"] for c in criteria]
-        output.append({"id": row["id"], "missing": sorted({f"CHK-{i:02}" for i in range(1,14)} - set(ids)),
+        output.append({"id": eid, "missing": sorted({f"CHK-{i:02}" for i in range(1,14)} - set(ids)),
                        "duplicates": len(ids)-len(set(ids)),
                        "open": [c["id"] for c in criteria if c.get("status") not in {"APROVADO","NAO_APLICAVEL"}],
-                       "unsubstantiated": [c["id"] for c in criteria if c.get("status") == "APROVADO" and not c.get("evidence")]})
+                       "unsubstantiated": [c["id"] for c in criteria if c.get("status") == "APROVADO" and not c.get("evidence")],
+                       "criteria": criteria, "formal_closure": False})
     return output
 
 def validate_functional_evidence_batch(expected, rows, folder):
