@@ -54,12 +54,17 @@ def python_refs(path, text, files):
             for a in node.names:
                 names.append((f'{base}.{a.name}' if base else a.name, node.level))
     found, missing = set(), set()
+    # Discover imported aliases conservatively; never infer runtime variable values.
+    aliases = {'import_module', '__import__'}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module == 'importlib' and not node.level:
+            aliases.update(a.asname or a.name for a in node.names if a.name == 'import_module')
     # Literal dynamic imports are discoverable; computed targets remain explicit gaps.
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         fn = node.func
-        dynamic = (isinstance(fn, ast.Name) and fn.id in ('__import__', 'import_module')
+        dynamic = (isinstance(fn, ast.Name) and fn.id in aliases
                    or isinstance(fn, ast.Attribute) and fn.attr == 'import_module')
         if not dynamic:
             continue
