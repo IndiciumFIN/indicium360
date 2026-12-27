@@ -264,6 +264,18 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
          'candidate_exec_refs': row['candidate_exec_refs'],
          'holds': row['holds'], 'formal_closure': False}
         for row in records if row['kind'] == 'EXEC']
+    # Preserve canonical and original identities in one candidate plan projection.
+    # Unresolved identities are obligations, not newly allocated EXECs.
+    plan_projection = {
+        'source_commit': sha,
+        'ledger_version': ledger['version'],
+        'canonical_execution_ids': sorted(known),
+        'formal_obligations': formal_plan_queue,
+        'unresolved_identity_obligations': migration_queue,
+        'historical_snapshots_preserved': True,
+        'publication_status': 'HOLD_AUTHENTICATED_AUDIT_AND_EQUIVALENCE',
+        'canonical_writeback': False,
+    }
     counts = Counter(r['kind'] for r in records)
     for kind, expected in [('AUT_REQUIREMENT', 120), ('AUTOMATION_FRONT', 18),
                            ('TECHNICAL_PENDING', 24), ('GLOBAL_GATE', 20),
@@ -281,6 +293,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
             'observed_active_open': sum(r.get('population') == 'ACTIVE_OPEN' for r in records),
             'branch_count': len(branches), 'm02_occurrence_proof_complete': bool(proof.get('complete')),
             'migration_queue': migration_queue, 'formal_plan_queue': formal_plan_queue,
+            'active_plan_projection': plan_projection,
             'counts_additive': False, 'record_count': len(records), 'records': records, 'findings': findings,
             'uncovered_scope': ['semantic equivalence and residual EXEC authorization',
                                 'historical product atomic activities and source packages not present in operational registers',
