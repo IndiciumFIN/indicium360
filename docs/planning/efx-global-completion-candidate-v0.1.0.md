@@ -78,3 +78,27 @@ M01–M12: recuperar escopo oficial, vincular cada requisito e entregável à ca
 
 ## Critério por atividade
 Identidade, escopo, origem, dependências, artefatos, reuso, contrato, implementação, testes positivos/negativos, CI SHA/run/attempt, evidência, ressalvas, atualização transacional e aprovação aplicável. Estados de execução e certificação separados. HOLD não recebe crédito de conclusão. Recalibrar pesos antes da ratificação; preservar histórico. Sem exclusão ou publicação definitiva automática. Auditoria de conteúdo das 15 branches, inventário completo dos módulos, evidências e ZIPs ainda pendentes.
+
+
+## Auditoria de árvores — rodada 2
+Baseline operacional 2f73c881aeabb890af9c52bead5a6862ba686bb3. 15/15 árvores recursivas sem truncamento; comparação por caminho e blob SHA. Contagens não representam entregas únicas, perdas ou escopo aplicável.
+
+| Branch | Blobs | Caminhos ausentes na operacional | Caminhos comuns com hash diferente |
+|---|---:|---:|---:|
+| ChuchuBeleza | 170 | 0 | 0 |
+| claude/efx-m02 | 146 | 0 | 15 |
+| claude/efx-p0 | 165 | 0 | 20 |
+| test/efx-pilots | 104 | 0 | 7 |
+| main | 507 | 507 | 0 |
+| auto/efx/a-e12-01-limitacoes | 81 | 81 | 0 |
+| auto/efx/governanca-register | 156 | 156 | 0 |
+| claude/efx-fixes-main | 507 | 507 | 0 |
+| efx | 81 | 81 | 0 |
+| indicium360 | 40 | 40 | 0 |
+| plano/efx-controle-atividades-r7 | 81 | 81 | 0 |
+| plano/efx-homologacao | 70 | 70 | 0 |
+| plano/efx-testes-nativos | 71 | 71 | 0 |
+| plano/indicium360-recuperacao | 85 | 85 | 0 |
+| revert-3-plano/efx-controle-atividades-r7 | 71 | 71 | 0 |
+
+H04.01: censo estrutural comprovado; aceite integral HOLD. Próximos critérios: deduplicar por blob entre branches, mapear renomes, comparar conteúdo e ancestralidade, identificar requisitos e destinação por objeto; excluir insumos fora de escopo mediante justificativa. H02/H06: reconciliar as 42 ocorrências de divergência em caminhos comuns nas três candidatas, sem tratá-las como 42 arquivos únicos. H09/H14: validar equivalência e evidência antes de crédito. Nenhum peso realizado atribuído nesta rodada. Nenhuma alteração em main ou exclusão.

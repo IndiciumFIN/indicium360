@@ -308,3 +308,27 @@ Inventário de branches, políticas e 120 linhas AUT acima preservado como basel
 
 ## Revisão global — candidato v1.0.2
 Baseline f724c172c09fa93bc67ef2f918b55a09858ecef9. Censo atual: 15 branches (nova frente observada claude/efx-p0); substituir contagem histórica somente após reconciliação. Plano candidato: [efx-global-completion-candidate-v0.1.0.md](../../planning/efx-global-completion-candidate-v0.1.0.md). 16 camadas horizontais, cobertura vertical M01–M12, atividades candidatas com pesos provisórios e aceite. Não substitui plano canônico nem certifica progresso. Prioridade: concluir CI do extrator, auditar árvores completas e contratos por SHA, reconciliar escopos e ratificar denominador. Sem alterações de EXECs ou gates.
+
+
+## Auditoria de árvores — rodada 2
+Baseline operacional 2f73c881aeabb890af9c52bead5a6862ba686bb3. 15/15 árvores recursivas sem truncamento; comparação por caminho e blob SHA. Contagens não representam entregas únicas, perdas ou escopo aplicável.
+
+| Branch | Blobs | Caminhos ausentes na operacional | Caminhos comuns com hash diferente |
+|---|---:|---:|---:|
+| ChuchuBeleza | 170 | 0 | 0 |
+| claude/efx-m02 | 146 | 0 | 15 |
+| claude/efx-p0 | 165 | 0 | 20 |
+| test/efx-pilots | 104 | 0 | 7 |
+| main | 507 | 507 | 0 |
+| auto/efx/a-e12-01-limitacoes | 81 | 81 | 0 |
+| auto/efx/governanca-register | 156 | 156 | 0 |
+| claude/efx-fixes-main | 507 | 507 | 0 |
+| efx | 81 | 81 | 0 |
+| indicium360 | 40 | 40 | 0 |
+| plano/efx-controle-atividades-r7 | 81 | 81 | 0 |
+| plano/efx-homologacao | 70 | 70 | 0 |
+| plano/efx-testes-nativos | 71 | 71 | 0 |
+| plano/indicium360-recuperacao | 85 | 85 | 0 |
+| revert-3-plano/efx-controle-atividades-r7 | 71 | 71 | 0 |
+
+H04.01: censo estrutural comprovado; aceite integral HOLD. Próximos critérios: deduplicar por blob entre branches, mapear renomes, comparar conteúdo e ancestralidade, identificar requisitos e destinação por objeto; excluir insumos fora de escopo mediante justificativa. H02/H06: reconciliar as 42 ocorrências de divergência em caminhos comuns nas três candidatas, sem tratá-las como 42 arquivos únicos. H09/H14: validar equivalência e evidência antes de crédito. Nenhum peso realizado atribuído nesta rodada. Nenhuma alteração em main ou exclusão.
