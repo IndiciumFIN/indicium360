@@ -2,6 +2,7 @@ import copy
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tools.efx import checkpoints, counter, executors, p0, registers
@@ -67,6 +68,10 @@ class Controls(unittest.TestCase):
         repo = Repo(ROOT)
         found = counter.reconcile(repo)
         plan = copy.deepcopy(repo.plan)
+        if found['status'] == 'HOLD_HISTORY_INVALID':
+            self.assertEqual(found['patch'], [])
+            self.assertTrue(any('error' in row for row in found['transitions']))
+            return
         fixed = registers.apply(plan, found['patch'])
         self.assertEqual(fixed['remaining'], found['current']['open'])
 
@@ -121,6 +126,31 @@ class PlanResolution(unittest.TestCase):
             'items': [{'id': 'A', 'status': 'UNKNOWN'}], 'remaining': 1}}]}
         with self.assertRaisesRegex(ValueError, 'UNKNOWN_EXECUTION_STATUS'):
             counter.census(ledger)
+
+
+class HistoricalCounter(unittest.TestCase):
+    def test_invalid_history_blocks_candidate(self):
+        repo = Repo(ROOT)
+        with patch.object(counter, 'history', return_value=[{'error': 'UNREADABLE_LEDGER'}]):
+            result = counter.reconcile(repo)
+        self.assertEqual(result['status'], 'HOLD_HISTORY_INVALID')
+        self.assertEqual(result['patch'], [])
+
+    def test_legacy_missing_counter_is_recorded(self):
+        from unittest.mock import Mock
+        repo = Mock()
+        legacy = {'entries': [{'completion_plan': {
+            'items': [{'id': 'A', 'status': 'PLANEJADO'}]}}]}
+        repo.git.side_effect = [b'legacy', json.dumps(legacy).encode()]
+        self.assertEqual(counter.history(repo), [
+            {'commit': 'legacy', 'status': 'HISTORICAL_COUNTER_NOT_DECLARED'}])
+
+    def test_unreadable_history_is_recorded(self):
+        from unittest.mock import Mock
+        repo = Mock()
+        repo.git.side_effect = [b'bad', b'not json']
+        self.assertEqual(counter.history(repo), [
+            {'commit': 'bad', 'error': 'UNREADABLE_LEDGER'}])
 
 
 if __name__ == '__main__':
