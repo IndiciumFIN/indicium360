@@ -126,3 +126,28 @@ Baseline operacional 7e05b868e90fd9a0a803574a19c6214dbdb0721e. 15 árvores: 2335
 | test/efx-pilots | 5 |
 
 Priorizar revisão semântica dos 48 blobs exclusivos de plano/indicium360-recuperacao, 12 de claude/efx-p0, 7 de claude/efx-m02 e 7 de plano/efx-homologacao, sem inferir prioridade funcional pelo volume. H04.01/H04.02: diagnóstico de conteúdo concluído nesta fotografia, destinação e equivalência HOLD. H02/H06/H09/H12: classificar escopo, versões, contratos, testes e documentação. Nenhum crédito de conclusão global atribuído. Próximo passo: manifesto individual por SHA e mapeamento vertical, com validação CI. Não autoriza exclusão.
+
+
+## Decisão de escopo do mantenedor — 26/12/2026
+EFX e Indicium360 são projetos distintos e independentes. O nome do repositório não define o escopo. Este handoff e plano tratam exclusivamente do EFX. Produtos financeiros Indicium360, seus requisitos, entregáveis e homologação ficam fora do denominador EFX. Preservar suas branches e artefatos; nenhuma migração ou exclusão por inferência. Reuso transversal somente por contrato, aplicabilidade, teste e autorização quando sensível. Classificar objetos EFX, INDICIUM360, INSUMO_VALIDACAO, COMPARTILHAVEL_CANDIDATO ou HOLD_ESCOPO. Não atribuir peso a objetos sem escopo confirmado.
+
+### Entregas verticais recuperadas
+Fonte histórica imutável: https://github.com/IndiciumFIN/indicium360/blob/51770c9822edc39f90c3911108b32f18b57207f6/PLANO.md. Estados atuais não inferidos.
+
+| Entrega | Aceite específico a reconciliar | Peso candidato pp |
+|---|---|---:|
+| E01 | Cadastro e matriz bilíngue; divergências resolvidas | 4 |
+| E02 | Inativos excluídos da compilação e consulta; regressão | 2 |
+| E03 | Idiomas, perfis, variantes e contexto Excel | 5 |
+| E04 | 11 apontamentos de conflitos com parecer e evidência | 3 |
+| E05 | 54 casos G2 com evidência real | 4 |
+| E06 | 146 casos G3 com evidência real | 5 |
+| E07 | 146 casos G4 com evidência real | 5 |
+| E08 | Interface, contraste, zoom, teclado, leitor de tela | 3 |
+| E09 | CSP, hashes, build determinístico e restauração do produto | 3 |
+| E10 | Liberação funcional condicionada e retirada | 2 |
+| E11 | Quatro exercícios, direitos e validação | 2 |
+| E12 | 38 exemplos, direitos, revisão e validação | 2 |
+| Total | | 40 |
+
+Proposta de orçamento de contribuição: 45 pp capacidades horizontais EFX, 40 pp entregas verticais, 15 pp certificação global. Substitui apenas a proposta anterior de pesos, não o plano canônico. Pesos verticais acima são hipóteses de planejamento, não medidas empíricas; ratificar após inventário de critérios e dependências. Separar testes específicos do produto de infraestrutura de testes e decisão final de homologação. Cada critério tem um único proprietário de peso. Nenhuma nova EXEC criada; reconciliar E01–E12 com M01–M12 e EXECs antes de desmembrar. Fonte Indicium360 excluída: https://github.com/IndiciumFIN/indicium360/blob/df3496935e357856d544136fea0fe4bcd8343d5d/PLANO.md. Kernel histórico tools/normalizacao/kernel.py (2f903838a0b8883837bbc78022d881450c49b263) candidato a comparação de controles, não migração automática. Auditoria semântica integral e ratificação permanecem HOLD.
