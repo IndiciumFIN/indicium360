@@ -96,17 +96,25 @@ def reconciliation_diagnostics(ledger, plan):
     open_count = sum(counts.get(k, 0) for k in ("PARCIAL", "PLANEJADO", "PENDENTE", "EM_EXECUCAO"))
     queue = plan.get("document_review_queue", {})
     findings = queue.get("findings", []) + queue.get("third_round", {}).get("findings", []) + queue.get("fourth_round", {}).get("findings", [])
-    unknown = sorted({ref for f in findings for ref in f.get("candidate_refs", []) if ref not in ids})
+    known = set(ids) | {row["id"] for row in ledger.get("entries", [])}
+    orphan_refs = []
+    for row in plan["items"]:
+        for field in ("dependencies", "reuse_execution_refs", "merged_from"):
+            for ref in row.get(field, []):
+                if ref not in known:
+                    orphan_refs.append({"execution": row["id"], "field": field, "ref": ref})
+    unknown = sorted({ref for f in findings for ref in f.get("candidate_refs", []) if ref not in known})
     return {"status_counts": counts, "open_by_status": open_count,
             "declared_remaining": plan["remaining"], "remaining_delta": plan["remaining"] - open_count,
             "duplicate_execution_ids": sorted(k for k,v in Counter(ids).items() if v > 1),
             "findings_count": len(findings), "unmapped_findings": sorted(f["id"] for f in findings if not f.get("candidate_refs")),
             "unknown_execution_refs": unknown,
+            "orphan_execution_refs": orphan_refs,
             "disposition": "CANDIDATE_ONLY", "ledger_version": ledger["version"]}
 
 def candidate_remaining_patch(plan, diagnostics):
     """Return a guarded proposal; never rewrite historical counts automatically."""
-    if any(diagnostics[k] for k in ("duplicate_execution_ids", "unknown_execution_refs", "unmapped_findings")):
+    if any(diagnostics.get(k) for k in ("duplicate_execution_ids", "unknown_execution_refs", "unmapped_findings", "orphan_execution_refs")):
         return {"status": "HOLD_INVALID_REFERENCES", "operations": []}
     if diagnostics["remaining_delta"] == 0:
         return {"status": "NO_CHANGE", "operations": []}
