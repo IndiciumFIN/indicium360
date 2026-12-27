@@ -249,6 +249,21 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
                         prefix, num, detail = match.groups()
                         add({'A':'AUTOMATION_FRONT','PT':'TECHNICAL_PENDING','G':'GLOBAL_GATE'}[prefix],
                             path, [prefix + num], 'SOURCE_TEXT', detail, (), ['SOURCE_REQUIREMENT_REVIEW'], source_line=number)
+    migration_kinds = {'LEGACY_ACTIVITY', 'MASTER_PENDING', 'AUT_REQUIREMENT',
+                       'AUTOMATION_FRONT', 'TECHNICAL_PENDING', 'PLAN_PACKAGE',
+                       'EXEC_SUBACTIVITY', 'VERTICAL_DELIVERY'}
+    migration_queue = [
+        {'kind': row['kind'], 'source': row['source'], 'original_ref': row['origin_ref'],
+         'candidate_exec_refs': row['candidate_exec_refs'], 'detail': row['detail'],
+         'disposition': 'HOLD_EQUIVALENCE_REVIEW' if row['candidate_exec_refs']
+                        else 'HOLD_CANONICAL_MAPPING',
+         'canonical_id': None, 'original_identity_preserved': True}
+        for row in records if row['kind'] in migration_kinds]
+    formal_plan_queue = [
+        {'id': row['origin_ref'][0], 'population': row['population'],
+         'candidate_exec_refs': row['candidate_exec_refs'],
+         'holds': row['holds'], 'formal_closure': False}
+        for row in records if row['kind'] == 'EXEC']
     counts = Counter(r['kind'] for r in records)
     for kind, expected in [('AUT_REQUIREMENT', 120), ('AUTOMATION_FRONT', 18),
                            ('TECHNICAL_PENDING', 24), ('GLOBAL_GATE', 20),
@@ -265,6 +280,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
             'declared_active_open': plans[-1].get('remaining'),
             'observed_active_open': sum(r.get('population') == 'ACTIVE_OPEN' for r in records),
             'branch_count': len(branches), 'm02_occurrence_proof_complete': bool(proof.get('complete')),
+            'migration_queue': migration_queue, 'formal_plan_queue': formal_plan_queue,
             'counts_additive': False, 'record_count': len(records), 'records': records, 'findings': findings,
             'uncovered_scope': ['semantic equivalence and residual EXEC authorization',
                                 'historical product atomic activities and source packages not present in operational registers',
