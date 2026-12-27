@@ -752,6 +752,13 @@ def execute(m02, output):
     save('evidence-fingerprint-audit.json', evidence_fingerprint_audit(ROOT))
     save('aut03-architecture-inventory.json', aut03_inventory(ROOT, controls))
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
+    # Census is evidence only, available even if a subsequent functional suite fails.
+    from pending_inventory import build as build_pending_inventory
+    pending_inventory = build_pending_inventory(ROOT, m02, head, direct, planned, controls, ABSORPTION)
+    gap_report = {'source_commit': head, 'ledger_version': ledger['version'],
+                  'mode': 'DISCOVERY_ONLY', 'gaps': [], 'program_diagnostics_complete': False,
+                  'pending_inventory': pending_inventory, 'formal_closure': False, 'canonical_writeback': False}
+    save('automation-gap-report.json', gap_report)
     modules = {}
     matrix, modules['M01'] = m01_requirements(ROOT, ledger)
     save('m01-requirements.json', matrix)
@@ -809,13 +816,15 @@ def execute(m02, output):
                           'requirement': requirement, 'module_status': item['status'],
                           'execution_status': 'UNMAPPED',
                           'approval_inferred': False})
-    save('automation-gap-report.json', {
-        'source_commit': head, 'ledger_version': ledger['version'],
-        'mode': 'DISCOVERY_ONLY', 'gaps': queue,
-        'formal_closure': False, 'canonical_writeback': False})
+    gap_report['gaps'] = queue
+    gap_report['program_diagnostics_complete'] = True
+    save('automation-gap-report.json', gap_report)
     save('program-report.json', final)
     lines = ['# EFX program run (M01, M03-M12)', '', '| Module | Status | Remaining |', '|---|---|---|']
     lines += [f"| {n} | {m['status']} | {'; '.join(m['remaining'])[:300]} |" for n, m in final['modules'].items()]
+    lines += ['', '## Pending census (non-additive source populations)', '', '| Population | Records |', '|---|---:|']
+    lines += [f'| {kind} | {count} |' for kind, count in pending_inventory['counts_by_population'].items()]
+    lines += ['', 'Known source census only; global completeness, approval and writeback remain false.']
     (output / 'summary.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return final
 

@@ -620,3 +620,7 @@ Baseline 256fbcd4d67784d5350276037a5b9938755cfa62; Ledger v0.161.2. 97 IDs únic
 | EXEC-000097 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
 
 Inventário dos critérios concluído; avaliação de evidências e desmembramento ainda pendentes. Nenhuma mudança de estado ou criação de EXEC. Revisão global 4/12.
+
+
+## Censo automatizado de pendências — extensão candidata EXEC-000074 / EXEC-000094
+O relatório existente `program/automation-gap-report.json` passa a receber `pending_inventory`, com referências de origem (não IDs de novas EXECs), hashes das fontes, estados registrados, vínculos candidatos, populações não aditivas e lacunas explícitas. Reutiliza `program_run`, `rows_by_id`, diagnóstico de relações dos pilotos, inventário de automação, resolvedor de versões e prova de destinação M02. Fontes lidas pelo SHA operacional; não consulta branch excluída, não altera registros nem aprova critérios. O WF-01-Central JOB_006 act_070 gera o relatório, o manifesto existente o protege e o JOB_007 certifica a integridade da evidência, não a completude global. Ausência de fonte, escopo semântico e homologação permanecem HOLD. Testes de regressão entram na descoberta já existente de tools/program. Não criar novos workflows, nomes de atividade ou transações de writeback. A certificação de execução desta implementação depende do CI do commit.
