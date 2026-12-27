@@ -541,6 +541,37 @@ def validate_functional_evidence_batch(expected, rows, folder):
     return {"total": len(rows), "passed": sum(r["status"] == "PASSOU" for r in rows),
             "status": "EVIDENCE_CHECKED_NOT_CERTIFIED"}
 
+def propose_functional_criteria(ledger, plan, expected, rows, folder, scope):
+    """Produce criterion-level proposals from validated cases; no canonical mutation.
+
+    Scope is an explicit case-to-criterion contract, not inferred from CI success.
+    """
+    validate_functional_evidence_batch(expected, rows, folder)
+    if set(scope) != set(expected):
+        raise ValueError("FUNCTIONAL_SCOPE_COVERAGE_MISMATCH")
+    population = {r["id"]: r for r in candidate_closure_criteria(ledger, plan)}
+    grouped = {}
+    for row in rows:
+        binding = scope[row["id"]]
+        eid, criterion = binding["execution"], binding["criterion"]
+        if eid not in population or criterion not in {
+                c["id"] for c in population[eid]["criteria"]}:
+            raise ValueError("UNKNOWN_FUNCTIONAL_SCOPE")
+        grouped.setdefault((eid, criterion), []).append(row)
+    proposals = []
+    for (eid, criterion), cases in sorted(grouped.items()):
+        if criterion not in population[eid]["open"]:
+            continue
+        if all(c["status"] == "PASSOU" for c in cases):
+            proposals.append({"execution": eid, "criterion": criterion,
+                              "proposed_status": "APROVADO",
+                              "evidence": [{"case": c["id"], "build": c["build"],
+                                            "file": c["file"], "sha256": c["sha256"]}
+                                           for c in cases],
+                              "disposition": "HOLD_SCOPE_AUTHENTICATION_AND_PUBLICATION",
+                              "formal_closure": False})
+    return proposals
+
 def validate_candidate_review_structure(row, executors):
     """Structural review check only; does not authenticate reviewer identity."""
     for key in ("reviewer", "decision", "evidence"):
