@@ -308,7 +308,7 @@ jobs:
     if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
-      contents: write
+      contents: read
     steps:
       - id: JOB_008_exec_000091_act_010
         name: JOB_008_exec_000091_act_010 - actions/checkout
@@ -394,7 +394,7 @@ jobs:
           PY
       - id: JOB_008_exec_000091_act_040
         name: JOB_008_exec_000091_act_040 - Publish deterministic register transaction
-        if: "success() && github.ref == 'refs/heads/ChuchuBeleza'"
+        if: ${{ false }} # EXEC-081 requires authenticated authorization
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

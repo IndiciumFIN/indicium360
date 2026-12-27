@@ -1,0 +1,46 @@
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.efx.capability_inventory import census
+
+BODY = '    total = 0\n    for item in values:\n        if item > 0:\n            total += item * 2\n    return total\n'
+
+
+class CapabilityCatalogTest(unittest.TestCase):
+    def build(self, files):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        for name, text in files.items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding='utf-8')
+        return census(root)
+
+    def test_submodule_and_relative_imports_are_not_unused(self):
+        found = self.build({'pkg/__init__.py': '', 'pkg/a.py': 'from pkg import b\nfrom . import c\n',
+                            'pkg/b.py': '', 'pkg/c.py': ''})
+        self.assertEqual(found['unused_paths'], ['pkg/a.py'])
+
+    def test_catalog_duplicates_errors_and_languages(self):
+        found = self.build({'x.py': 'def one(values):\n' + BODY, 'y.py': 'def two(values):\n' + BODY,
+                            'bad.py': 'def (:\n', 's.sh': 'run() {\n  :\n}\n',
+                            'w.js': 'export function show() {}\n'})
+        self.assertEqual(found['duplicate_bodies'], [['x.py:one', 'y.py:two']])
+        self.assertEqual([e['path'] for e in found['parse_errors']], ['bad.py'])
+        self.assertEqual({r['name'] for r in found['records']}, {'one', 'two', 'run', 'show'})
+        self.assertIn('x.py:one', found['unreferenced_functions'])
+        self.assertFalse(found['deletion_authorized'])
+        self.assertFalse(found['certified'])
+
+    def test_ci_reachability_follows_imports(self):
+        found = self.build({'.github/workflows/ci.yml': 'run: python -m pkg.main\n', 'pkg/__init__.py': '',
+                            'pkg/main.py': 'from pkg.used import f\n', 'pkg/used.py': 'def f():\n    pass\n',
+                            'pkg/idle.py': ''})
+        self.assertEqual(found['not_in_ci_paths'], ['pkg/idle.py'])
+
+
+if __name__ == '__main__':
+    unittest.main()

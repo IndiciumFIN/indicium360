@@ -142,6 +142,7 @@ class EngineTests(unittest.TestCase):
                              ('--governance','--skip'),
                              ('--check-scope','--skip'),
                              ("outputs.eligible == 'true'", "outputs.eligible == 'false'"),
+                             ('${{ false }}','${{ true }}'),
                              ('timeout-minutes: 10','continue-on-error: true'),
                              ('act_020 - Validate', 'act_020 - Renamed'),
                              ('art_001_evidence_', 'art_009_evidence_'),

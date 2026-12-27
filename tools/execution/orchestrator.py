@@ -906,7 +906,8 @@ def run_checks():
         return normative
     for eid in ("EXEC-000084","EXEC-000086"):
         probe(eid, shared_normative)
-    covered = {r["execution"] for r in results}
+    # The completion gate appended below is itself the EXEC-000075 diagnostic.
+    covered = {r["execution"] for r in results} | {"EXEC-000075"}
     # A passing diagnostic is not evidence of completed automation.
     missing = sorted(open_ids - covered)
     failed = sorted({r["execution"] for r in results if r["returncode"]})
@@ -920,7 +921,6 @@ def run_checks():
                   "formal_closure": False, "candidate_closure_criteria": closure_criteria}
     results.append({"execution": "EXEC-000075", "returncode": 0,
                     "diagnostic_only": True, "completion_gate": completion})
-    covered.add("EXEC-000075")
     return {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
             "ledger_version": ledger["version"], "mode": "READ_ONLY_DIAGNOSTICS",
             "results": results, "open_without_diagnostic_handler": sorted(

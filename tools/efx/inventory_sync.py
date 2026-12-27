@@ -80,14 +80,23 @@ def reconcile(root):
 
 
 def apply(root):
+    from validators.inventory_checkpoints import inventory_fingerprints
     from validators.validate_registers import validate
     root = Path(root)
     documents = reconcile(root)
     errors = validate(documents['inventory'], documents['status'], documents['pilots'])
     if errors:
         return {'applied': False, 'errors': errors}
+    def encode(key):
+        return (json.dumps(documents[key], ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+    # Fingerprints depend on the exact inventory bytes, so they follow every rewrite of it.
+    raw = encode('inventory')
+    expected = inventory_fingerprints(documents['inventory'], documents['status'], raw)
+    documents['status']['artifacts'] = [
+        dict(row, stage_fingerprints=dict(row.get('stage_fingerprints') or {}, inventory=expected[row['path']]))
+        for row in documents['status']['artifacts']]
     for path, key in ((INVENTORY, 'inventory'), (STATUS, 'status'), (PILOTS, 'pilots')):
-        target = root / path
-        target.write_text(json.dumps(documents[key], ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        (root / path).write_bytes(raw if key == 'inventory' else encode(key))
     return {'applied': True, 'errors': [], 'head': documents['head'],
             'artifacts': len(documents['status']['artifacts'])}
