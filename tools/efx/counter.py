@@ -1,6 +1,7 @@
 """Automatic reconciliation of the declared versus computed open counter."""
 import collections
 import json
+import subprocess
 
 from tools.efx.executors import LEDGER, OPEN
 
@@ -48,11 +49,17 @@ def history(repo):
     for commit in log:
         try:
             ledger = json.loads(repo.git('show', commit + ':' + LEDGER))
-        except ValueError:
+        except (ValueError, subprocess.CalledProcessError, OSError):
             rows.append({'commit': commit, 'error': 'UNREADABLE_LEDGER'})
             continue
-        now = census(ledger)
-        if now is None or now['declared'] is None:
+        try:
+            plan = resolve_plan(ledger)
+            if plan is None or 'remaining' not in plan:
+                rows.append({'commit': commit, 'status': 'HISTORICAL_COUNTER_NOT_DECLARED'})
+                continue
+            now = census(ledger)
+        except (ValueError, KeyError, TypeError) as exc:
+            rows.append({'commit': commit, 'error': str(exc)})
             continue
         delta = now['declared'] - now['open']
         if delta != previous[0]:
@@ -65,7 +72,11 @@ def history(repo):
 def reconcile(repo):
     now = census(repo.ledger)
     delta = now['declared'] - now['open']
-    return {'current': now, 'delta': delta, 'transitions': history(repo),
+    transitions = history(repo)
+    if any('error' in row for row in transitions):
+        return {'current': now, 'delta': delta, 'transitions': transitions,
+                'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
+    return {'current': now, 'delta': delta, 'transitions': transitions,
             'patch': [] if not delta else [
                 {'op': 'test', 'path': '/remaining', 'value': now['declared']},
                 {'op': 'replace', 'path': '/remaining', 'value': now['open']}],
