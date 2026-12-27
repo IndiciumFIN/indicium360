@@ -280,3 +280,109 @@ Baseline 722193496c9ad6c04fcbeba8de566cb547d1d3fa. Ledger 0.161.2; Master Plan 0
 - EXEC-000066-A02-T02: Implement CI scope completeness gate with independent tree population and explicit exclusions — PENDENTE; sucessora EXEC-000075
 
 Revisão global: levantamento de EXECs concluído como inventário, mapeamento individual E01–E12/M01–M12/EXEC ainda parcial; não elevar percentual de etapas encerradas. Nenhum status operacional modificado. Dependências ausentes não significam independência. Não criar EXEC duplicada. Próximo: critérios específicos, caminho crítico, lacunas de handlers e destinação individual.
+
+
+## Auditoria integral dos critérios EXEC 001–097
+Baseline 256fbcd4d67784d5350276037a5b9938755cfa62; Ledger v0.161.2. 97 IDs únicos, 13 critérios por ID, 1261 critérios: 68 PARCIAL, 1193 PENDENTE, 0 APROVADO. Estados formais, não progresso técnico. 29 EXECs 069–097 possuem CHK-13 genérico idêntico; exigir aceite específico mensurável sem alterar escopo. 60 atividades legadas: 48 também no Master Plan, 72 critérios, 14 referências de dependência, 40 referências de artefatos. M01-INVENTORY DONE com aprovação PENDING e dois critérios NOT_ASSESSED. Não inferir absorção nem somar universos. 
+
+| EXEC | CHK-13 registrado |
+|---|---|
+| EXEC-000001 | Validar M01 contra registros válidos e divergentes; comprovar integração |
+| EXEC-000002 | Reconciliar 11 testes com casos e resultados do M01 |
+| EXEC-000003 | Comprovar resolução de versões e execução CI correspondente |
+| EXEC-000004 | Validar regressão e casos negativos do resolvedor |
+| EXEC-000005 | Comprovar retomada conservadora integrada sem reutilização inválida |
+| EXEC-000006 | Validar retomada, invalidação e regressão |
+| EXEC-000007 | Validar fingerprints de dependências e integração |
+| EXEC-000008 | Reconciliar fingerprints com inventário e origem |
+| EXEC-000009 | Validar testes de checkpoint e invalidação |
+| EXEC-000010 | Recalcular e conferir fingerprints persistidos |
+| EXEC-000011 | Reconciliar CI, fingerprints e registro de atividades |
+| EXEC-000012 | Reconciliar snapshot do laboratório com origem fixada |
+| EXEC-000013 | Validar cobertura do mapeamento de atividades |
+| EXEC-000014 | Comprovar testes positivos e negativos do mapeamento |
+| EXEC-000015 | Validar aciclicidade e critérios de encerramento |
+| EXEC-000016 | Reconciliar matriz normativa e cobertura dos pilotos |
+| EXEC-000017 | Reconciliar reabertura M01, plano e dossiê |
+| EXEC-000018 | Reconciliar registros normativos, pilotos e atualidade |
+| EXEC-000019 | Comprovar auditoria bidirecional e tratamento dos achados |
+| EXEC-000020 | Reconciliar censo de registros com árvore fixada |
+| EXEC-000021 | Validar migração de nomenclatura e referências |
+| EXEC-000022 | Validar resolvedor canônico e snapshots imutáveis |
+| EXEC-000023 | Validar contratos de diretórios e lacunas dos pilotos |
+| EXEC-000024 | Reconciliar inventário e decisões de reutilização |
+| EXEC-000025 | Validar seis validadores e extensão sem duplicação |
+| EXEC-000026 | Resolver sobreposições e testar compatibilidade |
+| EXEC-000027 | Validar controles de governança e registros |
+| EXEC-000028 | Validar controles editoriais e regressão |
+| EXEC-000029 | Completar contrato CONTROL e testar gatilho manual |
+| EXEC-000030 | Reconciliar estados e compatibilidade em português |
+| EXEC-000031 | Consolidar dicionário e consumidores |
+| EXEC-000032 | Reconciliar estados históricos e evidências |
+| EXEC-000033 | Validar adaptação do validador e regressão |
+| EXEC-000034 | Comprovar regressão bilíngue |
+| EXEC-000035 | Validar restrições de aprovação humana |
+| EXEC-000036 | Reconciliar vocabulário e contagens |
+| EXEC-000037 | Validar autorização por etapa |
+| EXEC-000038 | Validar restrições contextuais por etapa |
+| EXEC-000039 | Validar ampliação das restrições e regressão |
+| EXEC-000040 | Validar oito domínios e cardinalidades |
+| EXEC-000041 | Validar comparação histórica e casos negativos |
+| EXEC-000042 | Comprovar integração da comparação à CI |
+| EXEC-000043 | Validar reforço histórico e evidências |
+| EXEC-000044 | Validar separação e dependências dos jobs |
+| EXEC-000045 | Comprovar reutilização do validador na CI 01 |
+| EXEC-000046 | Validar integração do metamodelo e plano |
+| EXEC-000047 | Confirmar evidências da CI do metamodelo e dois jobs |
+| EXEC-000048 | Conferir reconciliação das evidências 001–015 sem inferir fechamento funcional |
+| EXEC-000049 | Conferir reconciliação das evidências 016–045 sem inferir fechamento funcional |
+| EXEC-000050 | Reconciliar ressalvas A01, 140 controles e quatro sobreposições |
+| EXEC-000051 | Consolidar dicionário, contratos e consumidores |
+| EXEC-000052 | Validar reabertura, identidade e transições |
+| EXEC-000053 | Migrar estados e comprovar regressão |
+| EXEC-000054 | Validar instâncias e templates dos 507 artefatos |
+| EXEC-000055 | Validar precisão interna, semântica e evidências |
+| EXEC-000056 | Reconciliar 5480 relações e universo de 137 pilotos |
+| EXEC-000057 | Completar mapeamento normativo e 62 vínculos preliminares ausentes |
+| EXEC-000058 | Reconciliar nomenclatura, diretórios, hashes, versões e dependências |
+| EXEC-000059 | Automatizar registros e falhas sem loops |
+| EXEC-000060 | Consolidar duas CIs e validar ponta a ponta |
+| EXEC-000061 | Auditar em ambos os sentidos e reconciliar ressalvas |
+| EXEC-000062 | Homologar pilotos e decisão de publicação com HOLD explícito |
+| EXEC-000063 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000050, EXEC-000051, EXEC-000052, EXEC-000053 |
+| EXEC-000064 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000054, EXEC-000055 |
+| EXEC-000065 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000056, EXEC-000057 |
+| EXEC-000066 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000058 |
+| EXEC-000067 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000059, EXEC-000060 |
+| EXEC-000068 | Reconciliar e validar integralmente critérios e pendências herdados de EXEC-000061, EXEC-000062 |
+| EXEC-000069 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000070 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000071 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000072 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000073 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000074 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000075 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000076 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000077 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000078 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000079 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000080 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000081 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000082 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000083 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000084 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000085 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000086 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000087 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000088 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000089 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000090 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000091 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000092 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000093 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000094 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000095 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000096 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+| EXEC-000097 | Reconciliar e validar critérios e pendências herdados, quando aplicáveis |
+
+Inventário dos critérios concluído; avaliação de evidências e desmembramento ainda pendentes. Nenhuma mudança de estado ou criação de EXEC. Revisão global 4/12.
