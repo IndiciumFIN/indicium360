@@ -145,7 +145,7 @@ def workflow_commands(text, files):
         if not hits and module.startswith(('tools.', 'validators.', 'tests.')):
             missing.add('MODULE:' + module)
     for line in text.splitlines():
-        if not re.search(r'\b-m\s+unittest\s+discover\b', line):
+        if not re.search(r'(?:^|\s)-m\s+unittest\s+discover\b', line):
             continue
         try:
             args = shlex.split(line.split('unittest discover', 1)[1])
