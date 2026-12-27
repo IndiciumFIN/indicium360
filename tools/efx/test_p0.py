@@ -172,6 +172,12 @@ class HistoricalCounter(unittest.TestCase):
         self.assertNotIn('origin', recorded)
         self.assertEqual(recorded['declared_remaining'], 42)
         self.assertEqual(recorded['operational_remaining'], 38)
+        found = counter.reconcile(repo)
+        self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
+        self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
+        self.assertEqual(found['origin']['delta'], 4)
+        self.assertFalse(found['origin']['applied'])
+        self.assertEqual(found['current']['declared'], 42)
 
 
 

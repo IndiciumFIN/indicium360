@@ -267,8 +267,15 @@ def reconcile(repo):
         obligations['legacy'] = {'status': 'HOLD_SOURCE', 'error': str(exc)}
     if any('error' in row for row in transitions):
         return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
-                'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
+                'origin': None, 'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
+    origin = next((row for row in transitions if row.get('delta') == delta and 'after' in row), None)
+    explained = None if origin is None else {
+        'commit': origin['commit'], 'ledger_version': origin.get('ledger_version'),
+        'declared': origin['after']['declared'], 'open': origin['after']['open'],
+        'delta': delta, 'applied': False,
+        'canonical_disposition': 'HISTORICAL_COUNTER_PRESERVED_ORIGIN_UNRESOLVED'}
     return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
+            'origin': explained,
             'patch': [] if not delta else [
                 {'op': 'test', 'path': '/remaining', 'value': now['declared']},
                 {'op': 'replace', 'path': '/remaining', 'value': now['open']}],

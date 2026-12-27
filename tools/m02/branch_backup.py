@@ -8,8 +8,11 @@ def run(*args):
     return subprocess.check_output(['git', *map(str,args)], stderr=subprocess.PIPE, timeout=180, env={**os.environ, 'GIT_NO_REPLACE_OBJECTS':'1','GIT_NO_LAZY_FETCH':'1','GIT_OPTIONAL_LOCKS':'0'})
 
 def sha(path):
-    with Path(path).open('rb') as f:
-        return hashlib.file_digest(f,'sha256').hexdigest()
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def tags(remote):
     result={}
