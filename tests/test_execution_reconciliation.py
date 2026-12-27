@@ -32,3 +32,18 @@ class ReconciliationTests(unittest.TestCase):
         p["operations"] = [{"op":"add","path":"/history/x","value":1}]
         with self.assertRaisesRegex(ValueError,"UNAUTHORIZED_FIELD"):
             validate_register_candidate(raw,p)
+
+    def test_historical_references_and_orphans(self):
+        ledger = {"version": "test", "entries": [{"id": "EXEC-000001"}]}
+        for field in ("dependencies", "reuse_execution_refs", "merged_from"):
+            with self.subTest(field=field):
+                row = {"id": "EXEC-000002", "status": "PARCIAL", field: ["EXEC-000001"]}
+                plan = {"remaining": 2, "items": [row]}
+                d = reconciliation_diagnostics(ledger, plan)
+                self.assertEqual(d["orphan_execution_refs"], [])
+                row[field].append("EXEC-999999")
+                d = reconciliation_diagnostics(ledger, plan)
+                self.assertEqual(d["orphan_execution_refs"], [
+                    {"execution": "EXEC-000002", "field": field, "ref": "EXEC-999999"}])
+                self.assertEqual(candidate_remaining_patch(plan, d),
+                                 {"status": "HOLD_INVALID_REFERENCES", "operations": []})
