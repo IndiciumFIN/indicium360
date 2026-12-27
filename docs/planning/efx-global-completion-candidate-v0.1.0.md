@@ -172,3 +172,111 @@ Baseline 200987a886436717059c9cdc7323570976122775. Fontes tools/program/program_
 | M12 | H15,H16 | E10 | backup externo e autorização individual |
 
 M02 possui dez gates e SEC_credentials; G06 ainda declara apenas referências literais, G09 não cobre cópia externa, LFS e metadados GitHub. G10 exige M01 fechado, revisão humana e EXECs oficiais. Não inferir PASS atual da leitura de código. Pilotos: 58/137 com artefatos, 79 sem; 507/507 referências válidas, 0 contratos/validadores/testes vinculados no plano; 5480 entregáveis potenciais PLANNED. Work status: 507 DONE, 1015 candidatos/parciais, 2534 pendentes de 4056 estágios. São indicadores de registro histórico, não conclusão EFX. CI 52035453953 FAIL; causa não investigada nesta rodada. Revisão global: 4/12 etapas integralmente concluídas; matriz módulo/vertical parcial, falta vínculo individual a critérios EXEC. Pesos não ratificados.
+
+
+## Rodada 7 — levantamento integral do plano ativo
+Baseline 722193496c9ad6c04fcbeba8de566cb547d1d3fa. Ledger 0.161.2; Master Plan 0.18.0. 51 itens ativos: 13 MERGED, 14 PARCIAL, 24 PLANEJADO; 38 abertos versus contador persistido 42 (delta 4, EXEC073). 50 registros diretos têm fechamento PENDENTE_VALIDACAO, não somar aos 38 sem reconciliar absorção. 494 critérios das 38 abertas (incluindo critérios diretos 047–049): 0 APROVADO, 9 PARCIAL, 485 PENDENTE. 48 frentes M01 PLANNED, não aditivas. 13 EXECs determinísticas, 25 híbridas. 
+
+| EXEC | Atividade | Estado | Dependências registradas | Grupo |
+|---|---|---|---|---|
+| EXEC-000047 | Confirmar CI do metamodelo e reconciliar falhas | PARCIAL | NÃO REGISTRADO | Q-01 |
+| EXEC-000048 | Reconciliar estados históricos EXEC 001–015 e evidências | PARCIAL | NÃO REGISTRADO | Q-01 |
+| EXEC-000049 | Reconciliar estados históricos EXEC 016–045 e evidências | PARCIAL | NÃO REGISTRADO | Q-01 |
+| EXEC-000063 | Fundação e governança | PARCIAL | NÃO REGISTRADO | Q-01 |
+| EXEC-000064 | Qualidade técnica e funcional | PARCIAL | NÃO REGISTRADO | Q-02 |
+| EXEC-000065 | Relacionamentos e normativos | PARCIAL | NÃO REGISTRADO | Q-03 |
+| EXEC-000066 | Integridade arquitetural | PARCIAL | NÃO REGISTRADO | Q-04 |
+| EXEC-000067 | Automação e integridade contínua | PARCIAL | NÃO REGISTRADO | Q-05 |
+| EXEC-000068 | Auditoria e homologação | PLANEJADO | NÃO REGISTRADO | Q-01 |
+| EXEC-000069 | Reconciliação integral do inventário das duas branches | PLANEJADO | EXEC-000068 | Q-04 |
+| EXEC-000070 | Classificação de conteúdos duplicados | PLANEJADO | EXEC-000069 | Q-06 |
+| EXEC-000071 | Artefatos sem vínculos obrigatórios | PLANEJADO | EXEC-000070 | Q-03 |
+| EXEC-000072 | Artefatos desnecessários e obsoletos | PLANEJADO | EXEC-000071 | Q-06 |
+| EXEC-000073 | Divergências entre registers | PLANEJADO | EXEC-000072 | Q-07 |
+| EXEC-000074 | Atividades, pendências e entregáveis | PLANEJADO | EXEC-000073 | Q-05 |
+| EXEC-000075 | Gate independente de completude | PLANEJADO | EXEC-000074 | Q-08 |
+| EXEC-000076 | Política de registro de novas atividades | PARCIAL | EXEC-000075 | Q-09 |
+| EXEC-000077 | Auditoria consolidada e homologação | PLANEJADO | EXEC-000076 | Q-01 |
+| EXEC-000078 | Segregação de identidades e permissões | PLANEJADO | EXEC-000063, EXEC-000067, EXEC-000077 | Q-08 |
+| EXEC-000079 | Agente auditor independente | PLANEJADO | EXEC-000078 | Q-08 |
+| EXEC-000080 | Autenticação de pareceres | PLANEJADO | EXEC-000079 | Q-08 |
+| EXEC-000081 | Publicação automática condicionada | PLANEJADO | EXEC-000080 | Q-08 |
+| EXEC-000082 | Auditoria pós-publicação | PLANEJADO | EXEC-000081 | Q-08 |
+| EXEC-000083 | Testes de segurança e homologação | PLANEJADO | EXEC-000082 | Q-08 |
+| EXEC-000084 | Reconciliar individualmente as 60 propostas normativas com as atividades existentes e namespaces; preservar origem e disposição de cada item | PLANEJADO | EXEC-000083 | Q-10 |
+| EXEC-000085 | Investigar metadados de licenciamento e fontes oficiais, incluindo REG-30; bloquear ingestão sem autorização comprovada | PLANEJADO | EXEC-000084 | Q-10 |
+| EXEC-000086 | Avaliar aplicabilidade, vigência e cobertura normativa por plataforma | PLANEJADO | EXEC-000085 | Q-10 |
+| EXEC-000087 | Homologar metamodelo normativo e contratos após confronto com estruturas existentes | PLANEJADO | EXEC-000086 | Q-10 |
+| EXEC-000088 | Verificar SHA-256 dos bytes do catálogo Python e reconciliar expectativas de proveniência | PLANEJADO | EXEC-000069 | Q-11 |
+| EXEC-000089 | Validar restauração Git e namespace dos diretórios sem duplicar controles | PARCIAL | EXEC-000069 | Q-04 |
+| EXEC-000090 | Integrar inventário dinâmico ao orquestrador reutilizando current_position e Kernel | PARCIAL |  | Q-04 |
+| EXEC-000091 | Integrar reconciliação automática de registers em modo candidato, com idempotência e proveniência | PARCIAL | EXEC-000090 | Q-07 |
+| EXEC-000092 | Integrar identidade de artefato, versões e aliases históricos sem renumeração | PLANEJADO | EXEC-000090 | Q-06 |
+| EXEC-000093 | Integrar validação referencial e contratos aplicáveis, incluindo lacuna EXEC | PLANEJADO | EXEC-000092 | Q-03 |
+| EXEC-000094 | Integrar descoberta de scripts, testes, workflows e cobertura CI | PARCIAL | EXEC-000090 | Q-02 |
+| EXEC-000095 | Integrar resolução de dependências e checkpoint_resume com invalidação transitiva | PARCIAL | EXEC-000090 | Q-05 |
+| EXEC-000096 | Integrar contratos do executor e auditor independente ao orquestrador | PLANEJADO | EXEC-000095 | Q-08 |
+| EXEC-000097 | Integrar publicação condicionada e auditoria pós-commit sem autorreferência | PLANEJADO | EXEC-000091, EXEC-000093, EXEC-000094, EXEC-000096 | Q-08 |
+
+### Frentes M01
+- M01-R01: inventory — PLANNED
+- M01-R02: architecture — PLANNED
+- M01-R03: architecture-layer — PLANNED
+- M01-R04: directory — PLANNED
+- M01-R05: technology — PLANNED
+- M01-R06: object-type — PLANNED
+- M01-R07: artifact-type — PLANNED
+- M01-R08: naming — PLANNED
+- M01-R09: identity — PLANNED
+- M01-R10: pilot — PLANNED
+- M01-R11: external-normative — PLANNED
+- M01-R12: internal-standard — PLANNED
+- M01-R13: applicability — PLANNED
+- M01-R14: requirement — PLANNED
+- M01-R15: metamodel — PLANNED
+- M01-R16: dictionary — PLANNED
+- M01-R17: template — PLANNED
+- M01-R18: template-field — PLANNED
+- M01-R19: field-rationale — PLANNED
+- M01-R20: contract — PLANNED
+- M01-R21: documentation — PLANNED
+- M01-R22: design-system — PLANNED
+- M01-R23: component — PLANNED
+- M01-R24: design-token — PLANNED
+- M01-R25: policy — PLANNED
+- M01-R26: rule — PLANNED
+- M01-R27: control — PLANNED
+- M01-R28: validator — PLANNED
+- M01-R29: updater — PLANNED
+- M01-R30: generator — PLANNED
+- M01-R31: dependency — PLANNED
+- M01-R32: package — PLANNED
+- M01-R33: script — PLANNED
+- M01-R34: test — PLANNED
+- M01-R35: workflow — PLANNED
+- M01-R36: evidence — PLANNED
+- M01-R37: license — PLANNED
+- M01-R38: migration — PLANNED
+- M01-R39: version — PLANNED
+- M01-R40: validity — PLANNED
+- M01-R41: risk-exception — PLANNED
+- M01-R42: approval — PLANNED
+- M01-R43: service-order — PLANNED
+- M01-R44: activity-deliverable — PLANNED
+- M01-R45: change — PLANNED
+- M01-R46: roadmap — PLANNED
+- M01-R47: artifact-work-status — PLANNED
+- M01-R48: planning-integrity — PLANNED
+
+### Subatividades explicitadas
+- EXEC-000063-A01-T01: Implement inherited criteria gate — PARCIAL
+- EXEC-000063-A01-T02: Reconcile source subactivities and evidence — PARCIAL
+- EXEC-000065-A01-T01: Reconcile source counts and verify canonical pilot version — CONCLUIDO
+- EXEC-000065-A01-T02: Resolve planned universe and existing contract relationships — PENDENTE
+- EXEC-000065-A01-T03: Implement and verify automated pilot relationship coverage diagnostic — CONCLUIDO
+- EXEC-000066-A01-T01: Validate diagnostic in CI — CONCLUIDO
+- EXEC-000066-A01-T02: Resolve collision without loss and reconcile CE/EFX boundary — PENDENTE
+- EXEC-000066-A02-T01: Reconcile 100 candidate paths with existing governance registers and classify scope — PENDENTE; sucessora EXEC-000069
+- EXEC-000066-A02-T02: Implement CI scope completeness gate with independent tree population and explicit exclusions — PENDENTE; sucessora EXEC-000075
+
+Revisão global: levantamento de EXECs concluído como inventário, mapeamento individual E01–E12/M01–M12/EXEC ainda parcial; não elevar percentual de etapas encerradas. Nenhum status operacional modificado. Dependências ausentes não significam independência. Não criar EXEC duplicada. Próximo: critérios específicos, caminho crítico, lacunas de handlers e destinação individual.
