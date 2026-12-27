@@ -148,7 +148,13 @@ def workflow_commands(text, files):
         if not re.search(r'(?:^|\s)-m\s+unittest\s+discover\b', line):
             continue
         try:
-            args = shlex.split(line.split('unittest discover', 1)[1])
+            lexer = shlex.shlex(line.split('unittest discover', 1)[1], posix=True, punctuation_chars=';&|')
+            lexer.whitespace_split = True
+            args = []
+            for token in lexer:
+                if token in (';', '&&', '||', '|', '&'):
+                    break
+                args.append(token)
             directory = args[args.index('-s') + 1] if '-s' in args else '.'
             pattern = args[args.index('-p') + 1] if '-p' in args else 'test*.py'
         except (ValueError, IndexError):
