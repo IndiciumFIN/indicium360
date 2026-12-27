@@ -718,7 +718,19 @@ def run_checks():
     reconciliation = reconciliation_diagnostics(ledger, plan)
     results.append({"execution":"EXEC-000091","returncode":int(bool(reconciliation["duplicate_execution_ids"] or reconciliation["unknown_execution_refs"] or reconciliation["unmapped_findings"])),"diagnostics":reconciliation})
     reconciliation["candidate_patch"] = candidate_remaining_patch(plan, reconciliation)
+    from tools.efx.counter import reconcile as reconcile_history
+    from tools.efx.executors import Repo
     try:
+        historical_counter = reconcile_history(Repo(ROOT))
+        reconciliation["historical_counter"] = historical_counter
+        if historical_counter["status"].startswith("HOLD"):
+            reconciliation["candidate_patch"] = {"status": historical_counter["status"], "operations": []}
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
+        reconciliation["candidate_patch"] = {"status": "HOLD_HISTORY_INVALID", "operations": []}
+        reconciliation["historical_counter_error"] = str(exc)
+    try:
+        if reconciliation["candidate_patch"]["status"].startswith("HOLD"):
+            raise ValueError(reconciliation["candidate_patch"]["status"])
         reconciliation["register_candidates"] = register_candidates(ROOT, ledger, plan, reconciliation)
         reconciliation["candidate_validation"] = validate_candidate_batch(ROOT, reconciliation["register_candidates"])
         reconciliation["materialized_candidates"] = materialize_candidate_batch(ROOT, reconciliation["register_candidates"])
