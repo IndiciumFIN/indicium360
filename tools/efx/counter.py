@@ -231,6 +231,8 @@ def legacy_obligations(repo):
 
 def history(repo):
     """Every committed ledger version where the difference changed."""
+    if repo.git('rev-parse', '--is-shallow-repository').decode().strip() == 'true':
+        return [{'error': 'SHALLOW_HISTORY'}]
     rows, previous = [], (0, None)
     log = repo.git('log', '--reverse', '--first-parent', '--format=%H', '--', LEDGER).decode().split()
     for commit in log:

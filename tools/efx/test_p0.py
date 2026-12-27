@@ -136,6 +136,20 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(result['status'], 'HOLD_HISTORY_INVALID')
         self.assertEqual(result['patch'], [])
 
+    def test_shallow_history_does_not_invent_an_origin(self):
+        from unittest.mock import Mock
+        repo = Mock()
+        repo.git.return_value = b'true\n'
+        self.assertEqual(counter.history(repo), [{'error': 'SHALLOW_HISTORY'}])
+        repo.ledger = {'entries': [], 'version': 'x'}
+        with patch.object(counter, 'census', return_value={'declared': 42, 'open': 38, 'items': 51, 'merged': 13}), \
+             patch.object(counter, 'formal_population', return_value={'pending': []}), \
+             patch.object(counter, 'legacy_obligations', return_value={'complete': False}):
+            result = counter.reconcile(repo)
+        self.assertEqual(result['status'], 'HOLD_HISTORY_INVALID')
+        self.assertIsNone(result['origin'])
+        self.assertEqual(result['patch'], [])
+
     def test_legacy_missing_counter_is_recorded(self):
         from unittest.mock import Mock
         repo = Mock()
@@ -173,11 +187,16 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(recorded['declared_remaining'], 42)
         self.assertEqual(recorded['operational_remaining'], 38)
         found = counter.reconcile(repo)
-        self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
-        self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
-        self.assertEqual(found['origin']['delta'], 4)
-        self.assertFalse(found['origin']['applied'])
         self.assertEqual(found['current']['declared'], 42)
+        if any(row[0] == 'ee9474ab813b081a9036764bcfed891f0b9cda1d' for row in reachable):
+            self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
+            self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
+            self.assertEqual(found['origin']['delta'], 4)
+            self.assertFalse(found['origin']['applied'])
+        else:
+            self.assertEqual(found['status'], 'HOLD_HISTORY_INVALID')
+            self.assertIsNone(found['origin'])
+            self.assertEqual(found['patch'], [])
 
 
 
