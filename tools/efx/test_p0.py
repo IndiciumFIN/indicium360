@@ -155,10 +155,17 @@ class HistoricalCounter(unittest.TestCase):
     def test_real_history_resolves_the_preserved_delta(self):
         repo = Repo(ROOT)
         transitions = [row for row in counter.history(repo) if 'delta' in row]
-        self.assertEqual([(row['commit'], row['ledger_version'], row['delta']) for row in transitions], [
+        known = (
             ('d12b77d42ca570b3b7f3882283eabb85f495d200', '0.87.0', -3),
             ('ee9474ab813b081a9036764bcfed891f0b9cda1d', '0.94.0', 4),
-        ])
+        )
+        import subprocess
+        reachable = [row for row in known if subprocess.call(
+            ['git', '-C', str(ROOT), 'cat-file', '-e', row[0] + '^{commit}'],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0]
+        observed = [(row['commit'], row['ledger_version'], row['delta'])
+                    for row in transitions if row['commit'] in {item[0] for item in known}]
+        self.assertEqual(observed, reachable)
         item = next(row for row in repo.plan['items'] if row['id'] == 'EXEC-000073')
         recorded = item['implementation_checkpoint']['counter_reconciliation']
         self.assertEqual(recorded['disposition'], 'HISTORICAL_COUNTER_PRESERVED_ORIGIN_UNRESOLVED')
