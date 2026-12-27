@@ -129,6 +129,20 @@ class PlanResolution(unittest.TestCase):
 
 
 class HistoricalCounter(unittest.TestCase):
+    def git_mock(self, **answers):
+        from unittest.mock import Mock
+
+        def git(*args):
+            if args[:2] == ('rev-parse', '--is-shallow-repository'):
+                return answers.get('shallow', b'false\n')
+            if args[0] not in answers:
+                raise AssertionError('unexpected git call: ' + ' '.join(args))
+            return answers[args[0]]
+
+        repo = Mock()
+        repo.git.side_effect = git
+        return repo
+
     def test_invalid_history_blocks_candidate(self):
         repo = Repo(ROOT)
         with patch.object(counter, 'history', return_value=[{'error': 'UNREADABLE_LEDGER'}]):
@@ -151,18 +165,14 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(result['patch'], [])
 
     def test_legacy_missing_counter_is_recorded(self):
-        from unittest.mock import Mock
-        repo = Mock()
         legacy = {'entries': [{'completion_plan': {
             'items': [{'id': 'A', 'status': 'PLANEJADO'}]}}]}
-        repo.git.side_effect = [b'legacy', json.dumps(legacy).encode()]
+        repo = self.git_mock(log=b'legacy\n', **{'show': json.dumps(legacy).encode()})
         self.assertEqual(counter.history(repo), [
             {'commit': 'legacy', 'status': 'HISTORICAL_COUNTER_NOT_DECLARED'}])
 
     def test_unreadable_history_is_recorded(self):
-        from unittest.mock import Mock
-        repo = Mock()
-        repo.git.side_effect = [b'bad', b'not json']
+        repo = self.git_mock(log=b'bad\n', **{'show': b'not json'})
         self.assertEqual(counter.history(repo), [
             {'commit': 'bad', 'error': 'UNREADABLE_LEDGER'}])
 
@@ -174,6 +184,9 @@ class HistoricalCounter(unittest.TestCase):
             ('ee9474ab813b081a9036764bcfed891f0b9cda1d', '0.94.0', 4),
         )
         import subprocess
+        shallow = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'rev-parse', '--is-shallow-repository'],
+            text=True).strip() == 'true'
         reachable = [row for row in known if subprocess.call(
             ['git', '-C', str(ROOT), 'cat-file', '-e', row[0] + '^{commit}'],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0]
@@ -188,15 +201,16 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(recorded['operational_remaining'], 38)
         found = counter.reconcile(repo)
         self.assertEqual(found['current']['declared'], 42)
-        if any(row[0] == 'ee9474ab813b081a9036764bcfed891f0b9cda1d' for row in reachable):
-            self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
-            self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
-            self.assertEqual(found['origin']['delta'], 4)
-            self.assertFalse(found['origin']['applied'])
-        else:
+        if shallow:
             self.assertEqual(found['status'], 'HOLD_HISTORY_INVALID')
             self.assertIsNone(found['origin'])
             self.assertEqual(found['patch'], [])
+            return
+        self.assertEqual(reachable, list(known))
+        self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
+        self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
+        self.assertEqual(found['origin']['delta'], 4)
+        self.assertFalse(found['origin']['applied'])
 
 
 
