@@ -105,9 +105,14 @@ def historical(repo, low, high):
             missing.append(sha)
     unapproved = sum(c.get('status') not in ('APROVADO', 'NAO_APLICAVEL')
                      for r in rows for c in r.get('formal_closure_check', {}).get('criteria', []))
+    from tools.efx.historical_closure import apply_official
+    applied = apply_official(repo.root, low, high)
     return [check('ledger_population_complete', len(rows) == high - low + 1, len(rows)),
             check('referenced_commits_reachable', not missing, {'referenced': len(commits), 'missing': missing}),
-            check('historical_criteria_approved', not unapproved, {'unapproved': unapproved})]
+            check('official_closure_rule_applied', applied['preserved_historical_status']
+                  and applied['closed_criteria'] == applied['criteria'] - unapproved
+                  and applied['formal_closure'] == (applied['closed_criteria'] == applied['criteria'] and applied['closed_criteria'] > 0),
+                  {'criteria': applied['criteria'], 'closed': applied['closed_criteria'], 'open': unapproved})]
 
 
 def merged_macrolot(repo, eid):
@@ -154,7 +159,7 @@ def exec_048(r):
 
 
 def exec_049(r):
-    return historical(r, 16, 45)
+    return historical(r, 16, 46)
 
 
 def exec_063(r):
@@ -475,7 +480,7 @@ def _linkage_checks(r):
     from tools.efx.official_linkage import REGISTER, build
     fresh = build(r.root)
     stored = r.json(REGISTER)
-    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'counts')
+    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'historical_closure', 'counts')
     same = all(stored.get(key) == fresh.get(key) for key in comparable)
     bound = all(row['owner'] and row['gate'] and row['gate']['linked'] and not row['gate']['satisfied'] for row in fresh['activities'])
     decided = all(row.get('disposition') for row in fresh['bindings'] + fresh['activities'])

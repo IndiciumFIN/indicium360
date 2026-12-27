@@ -187,10 +187,16 @@ def build(root):
                            'linked': sum(row['owner'] == identifier and row['disposition'] == 'RECONCILED' for row in bindings),
                            'discarded': sum(row['owner'] == identifier and str(row['disposition']).startswith('DISCARDED') for row in bindings),
                            'certified': False, 'formal_closure': False, 'conclusion': 'NOT_CERTIFIED'})
+    from tools.efx.historical_closure import apply_official
+    historical = {'001-015': apply_official(root, 1, 15), '016-046': apply_official(root, 16, 46)}
+    for item in historical.values():
+        item.pop('specific_criteria', None)
+        item.pop('shared_criteria', None)
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
     discarded = [row for row in bindings if str(row['disposition']).startswith('DISCARDED')]
-    return {'version': '0.2.0', 'status': 'RECONCILIATION_CLOSED_GATES_OPEN', 'certified': False, 'formal_closure': False,
+    return {'version': '0.3.0', 'status': 'RECONCILIATION_CLOSED_GATES_OPEN', 'certified': False, 'formal_closure': False,
             'source_commit': head, 'bindings': bindings, 'activities': activities, 'executions': executions,
+            'historical_closure': historical,
             'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
                        'reconciled': sum(row['disposition'] == 'RECONCILED' for row in bindings),
                        'discarded': len(discarded),
@@ -201,6 +207,7 @@ def build(root):
                        'gates_satisfied': sum(bool(row['gate'] and row['gate']['satisfied']) for row in activities),
                        'executions': len(executions),
                        'executions_certified': sum(row['certified'] for row in executions),
+                       'historical_criteria_closed': sum(item['closed_criteria'] for item in historical.values()),
                        'deliverables_not_individually_bound': sum(len(pilot.get('documentation') or []) for pilot in master.get('pilots') or [])}}
 
 

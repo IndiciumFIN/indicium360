@@ -1,9 +1,9 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "RECONCILIATION_CLOSED_GATES_OPEN",
   "certified": false,
   "formal_closure": false,
-  "source_commit": "5fa26661d41fccff66b8e164a1126188f6b723a8",
+  "source_commit": "77657234482479633dbef95519820a6d3a29402c",
   "bindings": [
     {
       "kind": "AUTOMATION_FRONT",
@@ -26904,6 +26904,28 @@
       "conclusion": "NOT_CERTIFIED"
     }
   ],
+  "historical_closure": {
+    "001-015": {
+      "low": 1,
+      "high": 15,
+      "rule": "APROVADO exige evidência file:path#sha256 conferida. NAO_APLICAVEL exige justificativa. CI posterior não fecha. O estado histórico é preservado.",
+      "preserved_historical_status": true,
+      "formal_closure": false,
+      "executions": 15,
+      "criteria": 195,
+      "closed_criteria": 0
+    },
+    "016-046": {
+      "low": 16,
+      "high": 46,
+      "rule": "APROVADO exige evidência file:path#sha256 conferida. NAO_APLICAVEL exige justificativa. CI posterior não fecha. O estado histórico é preservado.",
+      "preserved_historical_status": true,
+      "formal_closure": false,
+      "executions": 31,
+      "criteria": 403,
+      "closed_criteria": 0
+    }
+  },
   "counts": {
     "bindings": 669,
     "official": 413,
@@ -26916,6 +26938,7 @@
     "gates_satisfied": 0,
     "executions": 97,
     "executions_certified": 0,
+    "historical_criteria_closed": 0,
     "deliverables_not_individually_bound": 5480
   }
 }

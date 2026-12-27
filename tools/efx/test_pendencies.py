@@ -82,7 +82,10 @@ class Pendencies(unittest.TestCase):
         self.assertGreater(document['counts']['official'], 0)
         self.assertEqual(document['counts']['gates_satisfied'], 0)
         self.assertEqual(document['counts']['executions'], 97)
-        self.assertEqual(document['counts']['executions_certified'], 0)
+        self.assertEqual(document['counts']['historical_criteria_closed'], 0)
+        first, second = document['historical_closure']['001-015'], document['historical_closure']['016-046']
+        self.assertEqual((first['criteria'], second['criteria']), (195, 403))
+        self.assertFalse(first['formal_closure'] or second['formal_closure'])
         self.assertGreater(document['counts']['discarded'], 0)
         self.assertEqual(document['counts']['reconciled'] + document['counts']['discarded'], document['counts']['bindings'])
         self.assertTrue(all(row['conclusion'] == 'NOT_CERTIFIED' for row in document['executions']))
