@@ -1,0 +1,80 @@
+# Plano candidato de conclusão global EFX — v0.1.0
+
+Baseline f724c172c09fa93bc67ef2f918b55a09858ecef9. Estado CANDIDATE / HOLD de ratificação. Pesos são orçamento provisório de contribuição em pontos percentuais, não medição de progresso ou esforço; a distribuição final depende de inventário integral, complexidade, criticidade e dependências verificadas. Nenhuma nova EXEC atribuída. Referências abaixo são EXECs existentes candidatas a vinculação, não alteração de escopo. Cada pacote tem uma única camada proprietária; cruzamentos verticais não somam peso. Crédito somente por aceite verificável e sem duplicidade. Não atribuir zero a trabalho existente não auditado: estado NOT_ASSESSED. Não calcular progresso global antes de reconciliar denominador.
+
+## Atividades candidatas
+
+| Pacote | Camada | EXECs a reconciliar | Entrega e aceite | Peso pp | Estado |
+|---|---|---|---|---:|---|
+| H01.01 | Governança | 063 | Políticas e autoridades: reconciliar regras executáveis e exceções; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H01.02 | Governança | 076 | Novas atividades: deduplicar e registrar EXECs; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H01.03 | Governança | 048,049 | Reconciliar histórico 001–045 sem inferir fechamento; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H02.01 | Arquitetura | 066 | Inventariar camadas, interfaces e contratos arquiteturais; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H02.02 | Arquitetura | 093 | Validar contratos e referências cruzadas; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H02.03 | Arquitetura | 090 | Integrar inventário dinâmico ao kernel; comprovar contrato, teste, evidência CI e registro reconciliado | 2.34 | NOT_ASSESSED |
+| H03.01 | Metamodelagem | 047 | Validar metamodelos e CI; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H03.02 | Metamodelagem | 087 | Validar metamodelo normativo; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H03.03 | Metamodelagem | 074 | Individualizar tipos, templates e entregáveis; comprovar contrato, teste, evidência CI e registro reconciliado | 2.34 | NOT_ASSESSED |
+| H04.01 | Dados e metadados | 069 | Reconciliar árvores, blobs e inventários das 15 branches; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H04.02 | Dados e metadados | 070,072 | Classificar duplicidades, obsolescência e destinação; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H04.03 | Dados e metadados | 071,092 | Resolver vínculos, identidades, versões e aliases; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H04.04 | Dados e metadados | 073,091 | Reconciliar registers e contador por transação; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H05.01 | Segurança e IAM | 078 | Segregar identidades e permissões; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H05.02 | Segurança e IAM | 083 | Validar segurança e autorização de publicação; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H05.03 | Segurança e IAM | 088 | Validar proveniência e hashes de dependências; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H06.01 | Integração | 066,093 | Inventariar e validar interfaces entre módulos, APIs e eventos; comprovar contrato, teste, evidência CI e registro reconciliado | 1.66 | NOT_ASSESSED |
+| H06.02 | Integração | 069 | Integrar diferenças aprovadas sem perdas; comprovar contrato, teste, evidência CI e registro reconciliado | 1.66 | NOT_ASSESSED |
+| H06.03 | Integração | 074 | Testar contratos de integração ponta a ponta; comprovar contrato, teste, evidência CI e registro reconciliado | 1.68 | NOT_ASSESSED |
+| H07.01 | Motor de execução | 067 | Vincular EXEC, executor, critérios e correções determinísticas; comprovar contrato, teste, evidência CI e registro reconciliado | 3.00 | NOT_ASSESSED |
+| H07.02 | Motor de execução | 095 | Resolver DAG, ciclos, invalidação e checkpoints; comprovar contrato, teste, evidência CI e registro reconciliado | 3.00 | NOT_ASSESSED |
+| H07.03 | Motor de execução | 067,095 | Implementar retries seletivos, retomada e ondas; comprovar contrato, teste, evidência CI e registro reconciliado | 3.00 | NOT_ASSESSED |
+| H07.04 | Motor de execução | 096 | Contratos executor e auditor; fechamento por evidência; comprovar contrato, teste, evidência CI e registro reconciliado | 3.00 | NOT_ASSESSED |
+| H08.01 | DevSecOps | 094 | Descobrir scripts Ruby Shell Python e testes; resolver referências; comprovar contrato, teste, evidência CI e registro reconciliado | 2.66 | NOT_ASSESSED |
+| H08.02 | DevSecOps | 067,094 | Consolidar automações no WF-01 sem duplicação; comprovar contrato, teste, evidência CI e registro reconciliado | 2.66 | NOT_ASSESSED |
+| H08.03 | DevSecOps | 094 | Reconciliar 120 requisitos AUT com controles executáveis; comprovar contrato, teste, evidência CI e registro reconciliado | 2.68 | NOT_ASSESSED |
+| H09.01 | Qualidade | 064 | Qualificar testes específicos por EXEC e módulo; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H09.02 | Qualidade | 064 | Validar 346 casos funcionais e testes nativos aplicáveis; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H09.03 | Qualidade | 074 | Reconciliar 137 pilotos e 5480 entregáveis por aplicabilidade; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H09.04 | Qualidade | 075 | Validar completude, regressão e casos negativos; comprovar contrato, teste, evidência CI e registro reconciliado | 2.25 | NOT_ASSESSED |
+| H10.01 | Observabilidade | 067 | Medir duração, custo, falhas e desempenho; comprovar contrato, teste, evidência CI e registro reconciliado | 1.33 | NOT_ASSESSED |
+| H10.02 | Observabilidade | 090 | Vincular logs, run, tentativa, SHA e métricas; comprovar contrato, teste, evidência CI e registro reconciliado | 1.33 | NOT_ASSESSED |
+| H10.03 | Observabilidade | 074 | Calcular progresso por evidência sem contagem dupla; comprovar contrato, teste, evidência CI e registro reconciliado | 1.34 | NOT_ASSESSED |
+| H11.01 | Design System | 074 | Inventariar componentes, tokens e templates M01-R22–R24; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H11.02 | Design System | 064 | Validar acessibilidade e consistência dos produtos aplicáveis; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H12.01 | Gestão documental | 074 | Reconciliar documentação, templates, manuais e ZIPs candidatos; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H12.02 | Gestão documental | 048,049 | Gerar dossiês retrospectivos e evidências versionadas; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H13.01 | Normativos | 065,084 | Reconciliar relações e 60 propostas normativas; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H13.02 | Normativos | 085 | Validar fontes oficiais e licenças REG-30; comprovar contrato, teste, evidência CI e registro reconciliado | 2.33 | NOT_ASSESSED |
+| H13.03 | Normativos | 086 | Validar aplicabilidade, vigência e cobertura; comprovar contrato, teste, evidência CI e registro reconciliado | 2.34 | NOT_ASSESSED |
+| H14.01 | Auditoria e certificação | 068,075 | Auditar completude por módulo e EXEC; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H14.02 | Auditoria e certificação | 079,080 | Validar independência e autenticação de pareceres; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H14.03 | Auditoria e certificação | 077,082 | Certificar evidências consolidadas e pós-integração; comprovar contrato, teste, evidência CI e registro reconciliado | 2.00 | NOT_ASSESSED |
+| H15.01 | Continuidade | 089 | Validar backup, restauração e namespaces isolados; comprovar contrato, teste, evidência CI e registro reconciliado | 1.50 | NOT_ASSESSED |
+| H15.02 | Continuidade | 095 | Validar rollback, retenção e recuperação de checkpoints; comprovar contrato, teste, evidência CI e registro reconciliado | 1.50 | NOT_ASSESSED |
+| H16.01 | Releases | 081,097 | Validar publicação condicionada e auditoria pós-commit; comprovar contrato, teste, evidência CI e registro reconciliado | 1.50 | NOT_ASSESSED |
+| H16.02 | Releases | 082 | Certificar destinação e retirada de branches mediante autorização; comprovar contrato, teste, evidência CI e registro reconciliado | 1.50 | NOT_ASSESSED |
+
+## Cobertura vertical obrigatória
+M01–M12: recuperar escopo oficial, vincular cada requisito e entregável à camada proprietária, testar interfaces, aplicar gates e certificar por módulo. Cruzar M01-R01–R48, A01–A18, AUT01–AUT22 (120 requisitos), PT01–PT24, G01–G20, 137 pilotos e 40 tipos de documentação por piloto. Avaliar aplicabilidade individual; não criar 5480 atividades artificialmente. Desmembrar somente entregas com aceite independente. Registrar lacunas reais como novas EXECs após deduplicação e sequência oficial.
+
+## Branches — censo atual (não equivale a auditoria de conteúdo)
+| Branch | SHA | Destinação |
+|---|---|---|
+| ChuchuBeleza | f724c172c09fa93bc67ef2f918b55a09858ecef9 | OPERACIONAL |
+| auto/efx/a-e12-01-limitacoes | 49df6a2a6a7d6e3df6ad711efe61009508528a80 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| auto/efx/governanca-register | 2f903838a0b8883837bbc78022d881450c49b263 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| claude/efx-fixes-main | f370583a225b0a305b173b7268484c767cb8e85d | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| claude/efx-m02 | a57aea460474848e92c25340d5e9881e822b02f4 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| claude/efx-p0 | fedb8d8044c313fc5428cce60be82504e679026e | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| efx | b96cf86c88fc708ff604fca3e6808ad4fc1133ca | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| indicium360 | d9c82fbb1199ea3cdd743d277d6193fa4d00f5f9 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| main | 6dfec93cadf69ff8f872e324518e23db3871dea5 | PRESERVE; baseline histórica somente |
+| plano/efx-controle-atividades-r7 | 05f6702001221a282083aa06323060611c207f2e | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| plano/efx-homologacao | 51770c9822edc39f90c3911108b32f18b57207f6 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| plano/efx-testes-nativos | ed8b1ad5999f89cd7416934e9bb1a0901cd0e5d8 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| plano/indicium360-recuperacao | df3496935e357856d544136fea0fe4bcd8343d5d | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| revert-3-plano/efx-controle-atividades-r7 | a19a243d5ac961da6d83b08216cf0b8da5b58d7e | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+| test/efx-pilots | 613aaf8d3b69b84ee5250842bc5b506d6f361604 | HOLD; comparar árvores, commits, equivalência semântica e dependências |
+
+## Critério por atividade
+Identidade, escopo, origem, dependências, artefatos, reuso, contrato, implementação, testes positivos/negativos, CI SHA/run/attempt, evidência, ressalvas, atualização transacional e aprovação aplicável. Estados de execução e certificação separados. HOLD não recebe crédito de conclusão. Recalibrar pesos antes da ratificação; preservar histórico. Sem exclusão ou publicação definitiva automática. Auditoria de conteúdo das 15 branches, inventário completo dos módulos, evidências e ZIPs ainda pendentes.
