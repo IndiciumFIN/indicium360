@@ -42,6 +42,46 @@ def census(ledger, reference=None):
             'items': len(plan['items']), 'merged': counts['MERGED']}
 
 
+def mapping_census(ledger, master, linkage, handoff):
+    """Count reviews independently from the executable queue. Never allocate IDs."""
+    plan = master['active_execution_plan']
+    current = census(ledger, plan)
+    known = set(plan['execution_ids'])
+    queue = master['mapping_review']
+    owner = next(x['owner'] for x in master['activities'] if x['id'] == 'M01-R14')
+    if owner != queue['requirement_review_owner'] or owner not in known:
+        raise ValueError('INVALID_REVIEW_OWNER')
+    refs = set()
+    counts = collections.Counter()
+    holds = set()
+    for item in queue['items']:
+        ref = item['source_ref']
+        expected = 'HOLD_MAPPING' if ref.startswith('AUT-') else 'REVIEW_SCOPE'
+        if (not ref.startswith(('AUT-', 'SYNC-')) or ref in refs or item['official'] is not False
+                or item['status'] != expected or item['review_ref'] not in known
+                or not set(item['support_refs']) <= known):
+            raise ValueError('INVALID_MAPPING_REVIEW:' + ref)
+        refs.add(ref)
+        counts[expected] += 1
+        if expected == 'HOLD_MAPPING':
+            holds.add(ref)
+    if dict(counts) != queue['counts']:
+        raise ValueError('STALE_MAPPING_COUNTER')
+    source = {line.split('|')[1].strip() for line in handoff.splitlines()
+              if line.startswith('| AUT-') and line.rstrip('| ').endswith('HOLD_MAPPING')}
+    rows = [b for b in linkage['bindings'] if b['kind'] == 'AUT_REQUIREMENT']
+    pending = [b for b in rows if b['disposition'] == 'HOLD_MAPPING']
+    routed = {b['id'] for b in rows if b['id'] in source and b['disposition'] == 'RECONCILED'
+              and b['link_basis'] == 'SCOPE_RECONCILED' and b['owner'] in known}
+    if (holds != source - routed or holds != {b['id'] for b in pending}
+            or len(holds) != len(pending) or linkage['counts']['hold_mapping'] != len(holds)
+            or any(b['official'] or b['gate'] or b['owner'] != owner for b in pending)):
+        raise ValueError('MAPPING_POPULATION_MISMATCH')
+    return {'open_executions': current['open'], 'handoff_holds': len(source),
+            'scope_routed': sorted(routed), 'hold_mapping': len(holds),
+            'review_scope': counts['REVIEW_SCOPE'], 'proposal_count': len(refs)}
+
+
 def formal_population(ledger):
     """Read-only canonical obligation census; never rewrite historical plans."""
     plan = resolve_plan(ledger)

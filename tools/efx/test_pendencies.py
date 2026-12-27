@@ -87,7 +87,25 @@ class Pendencies(unittest.TestCase):
         self.assertEqual((first['criteria'], second['criteria']), (195, 403))
         self.assertFalse(first['formal_closure'] or second['formal_closure'])
         self.assertGreater(document['counts']['discarded'], 0)
-        self.assertEqual(document['counts']['reconciled'] + document['counts']['discarded'], document['counts']['bindings'])
+        counts = document['counts']
+        self.assertEqual(sum(counts[k] for k in ('reconciled', 'discarded', 'hold_mapping')), counts['bindings'])
+        from tools.efx.counter import mapping_census
+        from tools.efx.official_linkage import HANDOFF, MASTER
+        repo = Repo(ROOT)
+        master = repo.json(MASTER)
+        source = (ROOT / HANDOFF).read_text(encoding='utf-8')
+        result = mapping_census(repo.ledger, master, document, source)
+        self.assertEqual(result['open_executions'], master['active_execution_plan']['open_by_status'])
+        self.assertEqual(result['proposal_count'], result['hold_mapping'] + result['review_scope'])
+        self.assertEqual(result['handoff_holds'], result['hold_mapping'] + len(result['scope_routed']))
+        with self.assertRaisesRegex(ValueError, 'MAPPING_POPULATION_MISMATCH'):
+            mapping_census(repo.ledger, master, document, source + '\n| AUT-99.99 | novo | - | - | HOLD_MAPPING |')
+        master['mapping_review']['counts']['HOLD_MAPPING'] += 1
+        with self.assertRaisesRegex(ValueError, 'STALE_MAPPING_COUNTER'):
+            mapping_census(repo.ledger, master, document, source)
+        master['mapping_review']['items'].append(master['mapping_review']['items'][0])
+        with self.assertRaisesRegex(ValueError, 'INVALID_MAPPING_REVIEW'):
+            mapping_census(repo.ledger, master, document, source)
         self.assertTrue(all(row['conclusion'] == 'NOT_CERTIFIED' for row in document['executions']))
         self.assertFalse(document['certified'])
         self.assertTrue(all(row['gate'] and not row['gate']['satisfied'] for row in document['activities']))

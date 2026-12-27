@@ -478,7 +478,10 @@ def exec_092(r):
 
 def _linkage_checks(r):
     from tools.efx.official_linkage import REGISTER, build
+    from tools.efx.counter import mapping_census
+    from tools.efx.official_linkage import HANDOFF
     fresh = build(r.root)
+    reviews = mapping_census(r.ledger, r.json(MASTER), fresh, (r.root / HANDOFF).read_text(encoding='utf-8'))
     stored = r.json(REGISTER)
     comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'historical_closure', 'counts')
     same = all(stored.get(key) == fresh.get(key) for key in comparable)
@@ -487,7 +490,7 @@ def _linkage_checks(r):
     executions = fresh['executions']
     official = [row for row in fresh['bindings'] if row['official']]
     return [check('pendencies_linked_to_existing_executions', same and decided and fresh['counts']['gates_satisfied'] == 0 and not fresh['certified'] and fresh['counts']['executions_certified'] == 0,
-                  {'reconciled': fresh['counts']['reconciled'], 'discarded': fresh['counts']['discarded']}),
+                  {**reviews, 'reconciled': fresh['counts']['reconciled'], 'discarded': fresh['counts']['discarded']}),
             check('activity_artifacts_have_open_gates', bound and len(executions) == 97 and all(row['conclusion'] == 'NOT_CERTIFIED' for row in executions)
                   and all(row['owner'] in {item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']} for row in official),
                   {'activities': fresh['counts']['activities'], 'executions': len(executions)})]

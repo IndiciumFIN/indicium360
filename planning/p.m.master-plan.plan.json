@@ -1,5 +1,5 @@
 {
-  "version": "0.18.0",
+  "version": "0.18.1",
   "status": "DRAFT_REOPENED_M01",
   "source_commit": "6dfec93cadf69ff8f872e324518e23db3871dea5",
   "scope": "Initial expanded planning baseline; full source reconciliation pending",
@@ -36000,6 +36000,358 @@
           "individualization": "PENDING"
         }
       ]
+    }
+  },
+  "mapping_review": {
+    "schema_version": 1,
+    "baseline": "c9f91ef152d28955a5ec363f2dbd915461651918",
+    "requirement_review_owner": "EXEC-000074",
+    "scope": "Propostas para revisão, sem alteração do plano executável. SYNC é uma referência local.",
+    "items": [
+      {
+        "source_ref": "AUT-06.01",
+        "subject": "1FN",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Validar modelos e dependências com exemplos conformes e contraexemplos para a regra.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-06.02",
+        "subject": "2FN/3FN",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Validar modelos e dependências com exemplos conformes e contraexemplos para a regra.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-06.03",
+        "subject": "BCNF",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Validar modelos e dependências com exemplos conformes e contraexemplos para a regra.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-06.04",
+        "subject": "4FN/5FN",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Validar modelos e dependências com exemplos conformes e contraexemplos para a regra.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-06.05",
+        "subject": "decomposição sem perda e preservação de dependências",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Validar modelos e dependências com exemplos conformes e contraexemplos para a regra.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-12.01",
+        "subject": "Interface provedores",
+        "review_ref": "EXEC-000066",
+        "support_refs": [
+          "EXEC-000063",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Decidir aplicabilidade de IA ao motor determinístico e documentar escopo e limites antes de implementar.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-12.02",
+        "subject": "adaptador",
+        "review_ref": "EXEC-000066",
+        "support_refs": [
+          "EXEC-000063",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Decidir aplicabilidade de IA ao motor determinístico e documentar escopo e limites antes de implementar.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-12.03",
+        "subject": "escopo",
+        "review_ref": "EXEC-000066",
+        "support_refs": [
+          "EXEC-000063",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Decidir aplicabilidade de IA ao motor determinístico e documentar escopo e limites antes de implementar.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-12.04",
+        "subject": "validação de propostas",
+        "review_ref": "EXEC-000066",
+        "support_refs": [
+          "EXEC-000063",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Decidir aplicabilidade de IA ao motor determinístico e documentar escopo e limites antes de implementar.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-12.05",
+        "subject": "orçamento",
+        "review_ref": "EXEC-000066",
+        "support_refs": [
+          "EXEC-000063",
+          "EXEC-000093"
+        ],
+        "acceptance_proposal": "Decidir aplicabilidade de IA ao motor determinístico e documentar escopo e limites antes de implementar.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-13.05",
+        "subject": "Windows/Linux",
+        "review_ref": "EXEC-000064",
+        "support_refs": [
+          "EXEC-000094"
+        ],
+        "acceptance_proposal": "Comparar as mesmas suítes no Windows e Linux no mesmo SHA.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "AUT-17.03",
+        "subject": "custos",
+        "review_ref": "EXEC-000067",
+        "support_refs": [
+          "EXEC-000094"
+        ],
+        "acceptance_proposal": "Registrar consumo por execução e distinguir estimativa de custo medido.",
+        "status": "HOLD_MAPPING",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-01",
+        "subject": "Inventário integral",
+        "review_ref": "EXEC-000090",
+        "support_refs": [
+          "EXEC-000069"
+        ],
+        "acceptance_proposal": "Comparar árvore Git e inventário e justificar diferenças",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-02",
+        "subject": "Conciliação de fontes",
+        "review_ref": "EXEC-000073",
+        "support_refs": [
+          "EXEC-000091"
+        ],
+        "acceptance_proposal": "Detectar divergências entre registros e fonte independente",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-03",
+        "subject": "Requisitos omitidos",
+        "review_ref": "EXEC-000074",
+        "support_refs": [
+          "EXEC-000075"
+        ],
+        "acceptance_proposal": "Preservar os 12 HOLD_MAPPING e sinalizar descarte sem decisão",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-04",
+        "subject": "Impacto entre camadas",
+        "review_ref": "EXEC-000095",
+        "support_refs": [
+          "EXEC-000066"
+        ],
+        "acceptance_proposal": "Invalidar consumidores transitivos em mudança de contrato",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-05",
+        "subject": "Renomeações",
+        "review_ref": "EXEC-000092",
+        "support_refs": [
+          "EXEC-000058"
+        ],
+        "acceptance_proposal": "Preservar identidade e resolver referências antigas",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-06",
+        "subject": "Atividades e EXECs",
+        "review_ref": "EXEC-000074",
+        "support_refs": [
+          "EXEC-000076"
+        ],
+        "acceptance_proposal": "Distinguir vínculo oficial, candidato e ausente",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-07",
+        "subject": "Duplicidades",
+        "review_ref": "EXEC-000070",
+        "support_refs": [
+          "EXEC-000055"
+        ],
+        "acceptance_proposal": "Preservar referência canônica e verificar equivalência funcional",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-08",
+        "subject": "Busca de implementações",
+        "review_ref": "EXEC-000071",
+        "support_refs": [
+          "EXEC-000094"
+        ],
+        "acceptance_proposal": "Relacionar código, requisito, consumidor e teste",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-09",
+        "subject": "Branches e ZIPs",
+        "review_ref": "EXEC-000069",
+        "support_refs": [
+          "EXEC-000090"
+        ],
+        "acceptance_proposal": "Separar histórico, código inédito e variantes por origem",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-10",
+        "subject": "Metamodelos e dicionários",
+        "review_ref": "EXEC-000047",
+        "support_refs": [
+          "EXEC-000051"
+        ],
+        "acceptance_proposal": "Verificar campos, tipos, chaves e definições",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-11",
+        "subject": "Contratos e dependências",
+        "review_ref": "EXEC-000093",
+        "support_refs": [
+          "EXEC-000095"
+        ],
+        "acceptance_proposal": "Detectar referências inválidas e ciclos",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-12",
+        "subject": "Cobertura real no CI",
+        "review_ref": "EXEC-000094",
+        "support_refs": [
+          "EXEC-000064"
+        ],
+        "acceptance_proposal": "Separar alcance estático e execução observada",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-13",
+        "subject": "Atualização dos registros",
+        "review_ref": "EXEC-000091",
+        "support_refs": [
+          "EXEC-000059"
+        ],
+        "acceptance_proposal": "Reprocessar sem diferença nem laço de publicação",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-14",
+        "subject": "Documentação derivada",
+        "review_ref": "EXEC-000056",
+        "support_refs": [
+          "EXEC-000074"
+        ],
+        "acceptance_proposal": "Reconciliar relações documentais e localizar referências obsoletas",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-15",
+        "subject": "Publicação e reversão",
+        "review_ref": "EXEC-000097",
+        "support_refs": [
+          "EXEC-000081"
+        ],
+        "acceptance_proposal": "Bloquear publicação parcial e verificar recuperação em teste",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-16",
+        "subject": "Completude independente",
+        "review_ref": "EXEC-000075",
+        "support_refs": [
+          "EXEC-000079"
+        ],
+        "acceptance_proposal": "Falhar em caso de omissão reproduzida pelo gerador",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-17",
+        "subject": "Regressão de inventário",
+        "review_ref": "EXEC-000064",
+        "support_refs": [
+          "EXEC-000069"
+        ],
+        "acceptance_proposal": "Detectar redução injustificada da população",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      },
+      {
+        "source_ref": "SYNC-18",
+        "subject": "Implementação e certificação",
+        "review_ref": "EXEC-000075",
+        "support_refs": [
+          "EXEC-000068"
+        ],
+        "acceptance_proposal": "Bloquear conclusão sem evidência e decisão aplicável",
+        "status": "REVIEW_SCOPE",
+        "official": false
+      }
+    ],
+    "counts": {
+      "HOLD_MAPPING": 12,
+      "REVIEW_SCOPE": 18
     }
   }
 }

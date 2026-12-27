@@ -1,9 +1,9 @@
 {
-  "version": "0.3.0",
-  "status": "RECONCILIATION_CLOSED_GATES_OPEN",
+  "version": "0.3.1",
+  "status": "RECONCILIATION_PENDING_MAPPING",
   "certified": false,
   "formal_closure": false,
-  "source_commit": "77657234482479633dbef95519820a6d3a29402c",
+  "source_commit": "c9f91ef152d28955a5ec363f2dbd915461651918",
   "bindings": [
     {
       "kind": "AUTOMATION_FRONT",
@@ -1488,172 +1488,62 @@
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-06.01",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-06.02",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-06.03",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-06.04",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-06.05",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
@@ -2508,172 +2398,62 @@
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-12.01",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-12.02",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-12.03",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-12.04",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-12.05",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
@@ -2814,36 +2594,14 @@
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-13.05",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
@@ -3426,36 +3184,14 @@
     {
       "kind": "AUT_REQUIREMENT",
       "id": "AUT-17.03",
-      "owner": "EXEC-000094",
-      "link_basis": "GROUP_OWNER",
+      "owner": "EXEC-000074",
+      "link_basis": "REVIEW_ONLY",
       "official": false,
       "certified": false,
       "formal_closure": false,
-      "gate": {
-        "id": "GATE-EXEC-000094",
-        "execution": "EXEC-000094",
-        "criteria": 13,
-        "open": [
-          "CHK-01",
-          "CHK-02",
-          "CHK-03",
-          "CHK-04",
-          "CHK-05",
-          "CHK-06",
-          "CHK-07",
-          "CHK-08",
-          "CHK-09",
-          "CHK-10",
-          "CHK-11",
-          "CHK-12",
-          "CHK-13"
-        ],
-        "linked": true,
-        "satisfied": false,
-        "formal_closure": false
-      },
-      "disposition": "DISCARDED_OUT_OF_SCOPE",
-      "reason": "A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX."
+      "gate": null,
+      "disposition": "HOLD_MAPPING",
+      "reason": "Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação."
     },
     {
       "kind": "AUT_REQUIREMENT",
@@ -26859,7 +26595,7 @@
       "criteria": 13,
       "open_criteria": 13,
       "linked": 36,
-      "discarded": 13,
+      "discarded": 1,
       "certified": false,
       "formal_closure": false,
       "conclusion": "NOT_CERTIFIED"
@@ -26930,7 +26666,7 @@
     "bindings": 669,
     "official": 413,
     "reconciled": 594,
-    "discarded": 75,
+    "discarded": 63,
     "activities": 60,
     "activities_reconciled": 59,
     "activities_discarded": 1,
@@ -26939,6 +26675,7 @@
     "executions": 97,
     "executions_certified": 0,
     "historical_criteria_closed": 0,
-    "deliverables_not_individually_bound": 5480
+    "deliverables_not_individually_bound": 5480,
+    "hold_mapping": 12
   }
 }

@@ -81,10 +81,13 @@ def build(root):
     for row in master.get('activities') or []:
         add('FRONT', row['id'], row.get('owner'), 'DECLARED')
     handoff = (root / HANDOFF).read_text(encoding='utf-8')
+    source_holds = set()
     for line in handoff.splitlines():
         if not line.startswith('| AUT-'):
             continue
         cells = [cell.strip() for cell in line.strip('|').split('|')]
+        if cells[-1] == 'HOLD_MAPPING':
+            source_holds.add(cells[0])
         named = EXECUTION.search(cells[2])
         add('AUT_REQUIREMENT', cells[0], named.group(0) if named else 'EXEC-000094', 'DECLARED' if named else 'GROUP_OWNER')
     for line in handoff.splitlines():
@@ -133,15 +136,18 @@ def build(root):
                            'closure_criteria': criteria, 'certified': False, 'formal_closure': False})
     bindings.sort(key=lambda row: (row['kind'], row['id']))
     members = {row['id'] for row in bindings if row['kind'] == 'GROUP_MEMBER'}
-    out_of_scope = {f'AUT-06.0{i}' for i in range(1, 6)} | {f'AUT-12.0{i}' for i in range(1, 6)} | {'AUT-13.05', 'AUT-17.03'}
+    review_owner = owners['M01-R14']
+    if review_owner not in known:
+        raise ValueError('MISSING_REQUIREMENT_REVIEW_OWNER')
     for row in bindings:
         if row['kind'] in {'AUTOMATION_FRONT', 'TECHNICAL_PENDING', 'GLOBAL_GATE'} and row['id'] in members:
             row['disposition'] = 'DISCARDED_DUPLICATE'
             row['reason'] = 'O mesmo identificador já está reconciliado como membro do grupo.'
             row['retained_as'] = 'GROUP_MEMBER:' + row['id']
-        elif row['kind'] == 'AUT_REQUIREMENT' and row['id'] in out_of_scope:
-            row['disposition'] = 'DISCARDED_OUT_OF_SCOPE'
-            row['reason'] = 'A fonte não nomeia EXEC, controle nem artefato. Não é obrigação do EFX.'
+        elif (row['kind'] == 'AUT_REQUIREMENT' and row['id'] in source_holds
+              and row['id'] != 'AUT-15.01'):  # existing security review route below
+            row.update(owner=review_owner, link_basis='REVIEW_ONLY', official=False, gate=None,
+                       disposition='HOLD_MAPPING', reason='Mapeamento pendente no handoff. A EXEC de gestão não comprova implementação.')
         elif row['kind'] == 'AUT_REQUIREMENT' and row['id'] == 'AUT-21.03':
             row['disposition'] = 'DISCARDED_PROHIBITED'
             row['reason'] = 'A regra operacional proíbe criar branch. Não é atividade a executar.'
@@ -194,12 +200,14 @@ def build(root):
         item.pop('shared_criteria', None)
     head = subprocess.check_output(['git', '-C', str(root), 'rev-parse', 'HEAD'], text=True).strip()
     discarded = [row for row in bindings if str(row['disposition']).startswith('DISCARDED')]
-    return {'version': '0.3.0', 'status': 'RECONCILIATION_CLOSED_GATES_OPEN', 'certified': False, 'formal_closure': False,
+    holds = sum(row['disposition'] == 'HOLD_MAPPING' for row in bindings)
+    status = 'RECONCILIATION_PENDING_MAPPING' if holds else 'RECONCILIATION_CLOSED_GATES_OPEN'
+    return {'version': '0.3.1', 'status': status, 'certified': False, 'formal_closure': False,
             'source_commit': head, 'bindings': bindings, 'activities': activities, 'executions': executions,
             'historical_closure': historical,
             'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
                        'reconciled': sum(row['disposition'] == 'RECONCILED' for row in bindings),
-                       'discarded': len(discarded),
+                       'discarded': len(discarded), 'hold_mapping': holds,
                        'activities': len(activities),
                        'activities_reconciled': sum(row['disposition'] == 'RECONCILED' for row in activities),
                        'activities_discarded': sum(row['disposition'] != 'RECONCILED' for row in activities),
