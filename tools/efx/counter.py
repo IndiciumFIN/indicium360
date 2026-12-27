@@ -10,6 +10,15 @@ def census(ledger):
     if not plans:
         return None
     plan = plans[-1]
+    # EXEC-000073: reject malformed active populations before deriving counts.
+    ids = [r.get('id') for r in plan['items']]
+    if any(not isinstance(i, str) or not i.strip() for i in ids):
+        raise ValueError('INVALID_EXECUTION_ID')
+    if len(ids) != len(set(ids)):
+        raise ValueError('DUPLICATE_EXECUTION_ID')
+    declared = plan.get('remaining')
+    if type(declared) is not int or declared < 0:
+        raise ValueError('INVALID_REMAINING_COUNTER')
     counts = collections.Counter(r['status'] for r in plan['items'])
     return {'declared': plan.get('remaining'), 'open': sum(counts[s] for s in OPEN),
             'items': len(plan['items']), 'merged': counts['MERGED']}
