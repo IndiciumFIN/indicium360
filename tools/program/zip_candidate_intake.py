@@ -3,6 +3,7 @@
 Never executes ZIP members, promotes status, overwrites files or assigns identities.
 A byte match/declared link is a reuse lead, not functional acceptance.
 """
+import hashlib
 import json
 import re
 import subprocess
@@ -64,6 +65,16 @@ def reconcile(source, tree, census, commit):
         name = package['name']
         if name in package_index:
             raise ValueError('DUPLICATE_PACKAGE:' + name)
+        digest = package.get('source_sha256')
+        if not isinstance(digest, str) or re.fullmatch(r'[0-9a-f]{64}', digest) is None:
+            raise ValueError('INVALID_SOURCE_SHA256:' + name)
+        raw_zip = package.get('bytes')
+        if raw_zip is None:
+            verified = False
+        elif hashlib.sha256(raw_zip).hexdigest() != digest:
+            raise ValueError('SOURCE_SHA256_MISMATCH:' + name)
+        else:
+            verified = True
         member_index = defaultdict(list)
         counts = Counter()
         occurrences = []
@@ -86,7 +97,8 @@ def reconcile(source, tree, census, commit):
         visit(package['members'])
         package_index[name] = member_index
         all_counts.update(counts)
-        packages.append({'name': name, 'source_sha256': package['source_sha256'],
+        packages.append({'name': name, 'source_sha256': digest,
+                         'source_sha256_bytes_verified': verified,
                          'counts': dict(sorted(counts.items())), 'occurrences': occurrences})
 
     links = defaultdict(list)

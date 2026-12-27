@@ -56,25 +56,39 @@ class Tests(unittest.TestCase):
                     historical_inventory_check(tmp, h, w)
 
     def test_isolation_audit_never_promotes_incomplete_evidence(self):
+        import hashlib
         from program_run import isolation_audit
         head = 'a' * 40
-        evidence = {'source_commit': head, 'explicit_findings': [],
-                    'dependency_diagnostics': {'paths': [], 'unresolved': [], 'skipped': [],
-                                               'transitive_certification': False},
-                    'historical_objects': {'commit': head}, 'backup_sha256': 'b' * 64,
-                    'register_sha256': {str(i): 'c' * 64 for i in range(4)},
-                    'execution_refs': ['EXEC-000067']}
-        modules = {'M10': {'status': 'HOLD'}}
-        audit = isolation_audit(evidence, modules, head)
-        self.assertEqual(audit['status'], 'HOLD')
-        self.assertEqual(audit['remaining'], ['module_reconciliation', 'transitive_certification'])
-        self.assertFalse(audit['formal_closure'])
-        self.assertFalse(audit['canonical_writeback'])
-        evidence['dependency_diagnostics']['transitive_certification'] = True
-        modules['M10']['status'] = 'PASS_CANDIDATE'
-        self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'PASS_CANDIDATE')
-        evidence['source_commit'] = 'd' * 40
-        self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'FAIL')
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp) / 'backup.bundle'
+            bundle.write_bytes(b'bundle')
+            registers, paths = {}, {}
+            for i in range(4):
+                target = Path(tmp) / f'register-{i}'
+                target.write_bytes(f'register-{i}'.encode())
+                registers[str(i)] = hashlib.sha256(target.read_bytes()).hexdigest()
+                paths[str(i)] = str(target)
+            evidence = {'source_commit': head, 'explicit_findings': [],
+                        'dependency_diagnostics': {'paths': [], 'unresolved': [], 'skipped': [],
+                                                   'transitive_certification': False},
+                        'historical_objects': {'commit': head},
+                        'backup_sha256': hashlib.sha256(b'bundle').hexdigest(),
+                        'backup_path': str(bundle),
+                        'register_sha256': registers, 'register_paths': paths,
+                        'execution_refs': ['EXEC-000067']}
+            modules = {'M10': {'status': 'HOLD'}}
+            audit = isolation_audit(evidence, modules, head)
+            self.assertEqual(audit['status'], 'HOLD')
+            self.assertEqual(audit['remaining'], ['module_reconciliation', 'transitive_certification'])
+            self.assertFalse(audit['formal_closure'])
+            self.assertFalse(audit['canonical_writeback'])
+            evidence['dependency_diagnostics']['transitive_certification'] = True
+            modules['M10']['status'] = 'PASS_CANDIDATE'
+            self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'PASS_CANDIDATE')
+            evidence['backup_sha256'] = 'b' * 64
+            self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'FAIL')
+            evidence['source_commit'] = 'd' * 40
+            self.assertEqual(isolation_audit(evidence, modules, head)['status'], 'FAIL')
 
     def linked(self):
         planned = {}
@@ -142,6 +156,21 @@ class Tests(unittest.TestCase):
             self.assertNotIn('AUT-22',result['references'])
             self.assertFalse(any(g['implementation_verified'] for g in result['groups']))
             self.assertFalse(result['canonical_writeback'])
+
+    def test_capability_reconciliation_matches_tokens_without_certifying(self):
+        from program_run import CAPABILITIES, ROOT, automation_inventory, capability_reconciliation
+        result = capability_reconciliation(ROOT, automation_inventory(ROOT))
+        by_id = {row['id']: row for row in result['rows']}
+        self.assertEqual(len(CAPABILITIES), 88)
+        self.assertEqual(len(by_id), 88)
+        self.assertEqual(by_id['AUT-B01']['status'], 'IMPLEMENTATION_TOKEN')
+        self.assertEqual(by_id['AUT-A07']['status'], 'IMPLEMENTATION_TOKEN')
+        self.assertEqual(by_id['AUT-C05']['status'], 'IMPLEMENTATION_TOKEN')
+        self.assertEqual(by_id['AUT-H09']['status'], 'IMPLEMENTATION_TOKEN')
+        self.assertFalse(by_id['AUT-H09']['certified'])
+        self.assertTrue(all(not row['functional'] and not row['certified'] and not row['corrective_applied'] for row in result['rows']))
+        self.assertFalse(result['formal_closure'])
+        self.assertFalse(result['canonical_writeback'])
 
 
     def test_evidence_fingerprint_audit(self):

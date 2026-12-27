@@ -131,7 +131,9 @@ class ExecutionClosureTests(unittest.TestCase):
         check=row["formal_closure_check"]
         check["status"]="CONCLUIDO"
         check["audit_opinion"]={"execution_id":row["id"],"contract_version":"0.1.0","audited_commit":"a"*40,"executor_id":"executor","auditor_id":"auditor","criterion_ids":[c["id"] for c in check["criteria"]],"result":"PASS","evidence_refs":["proof"],"blocking_findings":[]}
-        self.assertEqual(validate_audit_opinion(row),["AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:EXEC-000001"])
+        self.assertEqual(validate_audit_opinion(row), [
+            "AUDIT_EVIDENCE_UNVERIFIED:EXEC-000001",
+            "AUDIT_PROVENANCE_GATE_NOT_IMPLEMENTED:EXEC-000001"])
 
     def test_preliminary_manifest_integrity(self):
         import hashlib

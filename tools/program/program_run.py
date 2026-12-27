@@ -338,6 +338,132 @@ def automation_inventory(root):
             'functional_coverage_inferred': False}
 
 
+CAPABILITIES = (
+    ('AUT-A01','A','diagnostic','history_objects'),
+    ('AUT-A02','A','diagnostic','artifact-register-reconciliation'),
+    ('AUT-A03','A','diagnostic','unregistered_candidates'),
+    ('AUT-A04','A','diagnostic','registered_not_in_candidate'),
+    ('AUT-A05','A','diagnostic','ALL_TRACKED_TREE_ENTRIES'),
+    ('AUT-A06','A','diagnostic',"if len(matches)>1 else 'EXACT'"),
+    ('AUT-A07','A','diagnostic','orphan_files'),
+    ('AUT-A08','A','diagnostic','obsolete_artifact'),
+    ('AUT-A09','A','diagnostic','REVIEW_NAMING_POLICY'),
+    ('AUT-A10','A','diagnostic','ci-impact-plan.json'),
+    ('AUT-B01','B','diagnostic','def census(remote'),
+    ('AUT-B02','B','diagnostic','--left-right'),
+    ('AUT-B03','B','diagnostic','patch_equivalent_candidates'),
+    ('AUT-B04','B','diagnostic','semantic_equivalence_verified'),
+    ('AUT-B05','B','diagnostic','ancestry_verified'),
+    ('AUT-B06','B','diagnostic','def addition_scope'),
+    ('AUT-B07','B','corrective','def stage_additions'),
+    ('AUT-B08','B','diagnostic','zip_candidate_inputs.json'),
+    ('AUT-B09','B','diagnostic','def reconcile(source, tree, census, commit)'),
+    ('AUT-B10','B','certifying','deletion_authorized'),
+    ('AUT-C01','C','diagnostic','completion_plan'),
+    ('AUT-C02','C','diagnostic','computed_open'),
+    ('AUT-C03','C','diagnostic','def history(repo)'),
+    ('AUT-C04','C','diagnostic','HOLD_NO_EXPLICIT_REFERENCE'),
+    ('AUT-C05','C','diagnostic','semantic_activity_dedup'),
+    ('AUT-C06','C','corrective','new_activity_policy'),
+    ('AUT-C07','C','diagnostic','candidate_closure_criteria'),
+    ('AUT-C08','C','diagnostic','DIAGNOSTIC_PASS_NOT_CLOSED'),
+    ('AUT-C09','C','diagnostic','EXEC_SPECIFIC_FUNCTIONAL_EVIDENCE_UNVERIFIED'),
+    ('AUT-C10','C','diagnostic','weighted_progress'),
+    ('AUT-D01','D','diagnostic','def resolve_dependency_impact'),
+    ('AUT-D02','D','diagnostic','ast.Import'),
+    ('AUT-D03','D','diagnostic','importlib'),
+    ('AUT-D04','D','corrective','deterministic_reference_repair'),
+    ('AUT-D05','D','diagnostic','cycle_or_blocked'),
+    ('AUT-D06','D','diagnostic','HOLD_MAIN_ISOLATION'),
+    ('AUT-D07','D','diagnostic','aut03-architecture-inventory'),
+    ('AUT-D08','D','certifying','transitive_certification'),
+    ('AUT-E01','E','diagnostic','def pilot_contracts'),
+    ('AUT-E02','E','diagnostic','pilot_artifact_link'),
+    ('AUT-E03','E','diagnostic','def pilot_contracts'),
+    ('AUT-E04','E','diagnostic','normative_mapping'),
+    ('AUT-E05','E','diagnostic','pilot_test_link'),
+    ('AUT-E06','E','diagnostic','pilot_validator_link'),
+    ('AUT-E07','E','diagnostic','def m08_dossiers'),
+    ('AUT-E08','E','certifying','pilot_functional_certification'),
+    ('AUT-E09','E','diagnostic','without_any_record'),
+    ('AUT-E10','E','diagnostic','implementation_without_requirement'),
+    ('AUT-F01','F','diagnostic','unittest'),
+    ('AUT-F02','F','diagnostic','functional_runs'),
+    ('AUT-F03','F','diagnostic','coverage_drop'),
+    ('AUT-F04','F','diagnostic','unittest.skip'),
+    ('AUT-F05','F','diagnostic','def tests_naming'),
+    ('AUT-F06','F','diagnostic','end_to_end_suite'),
+    ('AUT-F07','F','diagnostic','module_integration_suite'),
+    ('AUT-F08','F','diagnostic','expected-results'),
+    ('AUT-F09','F','diagnostic','normalizacao_'),
+    ('AUT-F10','F','certifying','implanted_functionality_certified'),
+    ('AUT-G01','G','diagnostic','register-reconciliation-input'),
+    ('AUT-G02','G','diagnostic','$schema'),
+    ('AUT-G03','G','diagnostic','register-reconciliation'),
+    ('AUT-G04','G','diagnostic','HOLD_CANONICAL_TRANSACTION'),
+    ('AUT-G05','G','corrective','CANDIDATE_REPLACEMENT_REVIEW'),
+    ('AUT-G06','G','corrective','publication_authorized'),
+    ('AUT-G07','G','diagnostic','register_version'),
+    ('AUT-G08','G','diagnostic','def active_ledger_identity'),
+    ('AUT-G09','G','diagnostic','rollback'),
+    ('AUT-G10','G','certifying','post_update_audit'),
+    ('AUT-H01','H','diagnostic','EFX workflow policy'),
+    ('AUT-H02','H','diagnostic','validate_workflows.rb'),
+    ('AUT-H03','H','diagnostic','POLICY_RECONCILIATION_REQUIRED'),
+    ('AUT-H04','H','diagnostic','ruleset'),
+    ('AUT-H05','H','certifying','EFX_APPROVAL_TOKEN'),
+    ('AUT-H06','H','diagnostic','ORCHESTRATOR_RC'),
+    ('AUT-H07','H','certifying','formal_closure'),
+    ('AUT-H08','H','certifying','module_certification'),
+    ('AUT-H09','H','certifying','global_platform_certification'),
+    ('AUT-H10','H','diagnostic','def backup('),
+    ('AUT-I01','I','diagnostic','source_commit'),
+    ('AUT-I02','I','diagnostic','GITHUB_RUN_ID'),
+    ('AUT-I03','I','diagnostic','BASE_SHA'),
+    ('AUT-I04','I','diagnostic','regression'),
+    ('AUT-I05','I','diagnostic','pending_inventory'),
+    ('AUT-I06','I','diagnostic','completeness_indicator'),
+    ('AUT-I07','I','diagnostic','Manifest mismatch'),
+    ('AUT-I08','I','diagnostic','handoff'),
+    ('AUT-I09','I','diagnostic','exec_stagnation'),
+    ('AUT-I10','I','diagnostic','central-result.json'),
+)
+
+
+def capability_reconciliation(root, controls):
+    """Match proposed capabilities to existing control text. A token is not a certification."""
+    root = Path(root)
+    texts = []
+    for row in controls['controls']:
+        path = root / row['path']
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding='utf-8')
+        except UnicodeError:
+            continue
+        start = text.find('CAPABILITIES = (')
+        end = text.find('def capability_reconciliation')
+        if start != -1 and end > start:
+            text = text[:start] + text[end:]
+        texts.append((row['path'], text))
+    rows = []
+    for identifier, group, layer, probe in CAPABILITIES:
+        hits = [path for path, text in texts if probe in text and not Path(path).name.startswith('test_')]
+        tests = [path for path, text in texts if probe in text and Path(path).name.startswith('test_')]
+        status = 'IMPLEMENTATION_TOKEN' if hits else 'TEST_ONLY' if tests else 'NOT_FOUND'
+        rows.append({'id': identifier, 'group': group, 'layer': layer, 'probe': probe,
+                     'status': status, 'implementation_paths': hits[:8], 'test_paths': tests[:8],
+                     'functional': False, 'corrective_applied': False, 'certified': False})
+    if len(rows) != 88 or len({row['id'] for row in rows}) != 88:
+        raise ValueError('CAPABILITY_CATALOG_INVALID')
+    counts = Counter(row['status'] for row in rows)
+    return {'scope': 'TRACKED_CONTROL_FILES', 'catalog': 88,
+            'counts': dict(counts), 'rows': rows,
+            'functional_coverage_inferred': False, 'corrective_applied': False,
+            'certified': False, 'formal_closure': False, 'canonical_writeback': False}
+
+
 def aut03_inventory(root, controls):
     """Discovery only: reuse the control inventory and inspect the complete tracked tree."""
     import ast
@@ -705,8 +831,26 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
 
 
 def isolation_audit(evidence, modules, head):
-    """Consolidate existing controls; incomplete coverage never becomes certification."""
+    """Consolidate existing controls; a 64-hex string is not a verified digest."""
     dependencies = evidence['dependency_diagnostics']
+    backup_digest = evidence.get('backup_sha256')
+    backup_path = evidence.get('backup_path')
+    try:
+        backup_ok = (isinstance(backup_digest, str) and re.fullmatch(r'[0-9a-f]{64}', backup_digest) is not None
+                     and backup_path is not None
+                     and hashlib.sha256(Path(backup_path).read_bytes()).hexdigest() == backup_digest)
+    except OSError:
+        backup_ok = False
+    registers = evidence.get('register_sha256')
+    register_paths = evidence.get('register_paths')
+    try:
+        register_ok = (isinstance(registers, dict) and isinstance(register_paths, dict)
+                       and len(registers) == 4 and set(registers) == set(register_paths)
+                       and all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
+                               and hashlib.sha256(Path(register_paths[key]).read_bytes()).hexdigest() == value
+                               for key, value in registers.items()))
+    except OSError:
+        register_ok = False
     checks = {
         'snapshot': evidence['source_commit'] == head,
         'explicit_references': not evidence['explicit_findings'],
@@ -714,9 +858,8 @@ def isolation_audit(evidence, modules, head):
         'dependency_resolution': not dependencies['unresolved'] and not dependencies['skipped'],
         'transitive_certification': dependencies['transitive_certification'] is True,
         'historical_objects': bool(evidence['historical_objects']),
-        'backup_fingerprint': bool(re.fullmatch(r'[0-9a-f]{64}', evidence['backup_sha256'])),
-        'register_fingerprints': len(evidence['register_sha256']) == 4 and all(
-            re.fullmatch(r'[0-9a-f]{64}', value) for value in evidence['register_sha256'].values()),
+        'backup_fingerprint': backup_ok,
+        'register_fingerprints': register_ok,
         'module_reconciliation': modules['M10']['status'] == 'PASS_CANDIDATE',
     }
     hard = ('snapshot', 'explicit_references', 'reachable_references', 'backup_fingerprint', 'register_fingerprints')
@@ -745,7 +888,14 @@ def execute(m02, output):
         (output / name).write_text(json.dumps(document, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
     controls = automation_inventory(ROOT)
+    reconciled = capability_reconciliation(ROOT, controls)
     save('automation-inventory.json', controls)
+    save('capability-reconciliation.json', reconciled)
+    from remaining_automations import run_remaining
+    from integrity_audit import head_inventory_candidate, run_integrity
+    save('remaining-automations.json', run_remaining(ROOT, ledger, counts=reconciled['counts'], backup=backup))
+    save('integrity-audit.json', run_integrity(ROOT))
+    save('integrity-head-candidate.json', head_inventory_candidate(ROOT))
     save('ci-workflow-inventory.json', ci_workflow_inventory(ROOT))
     save('kernel-integration-inventory.json', kernel_integration_inventory(ROOT))
     save('automation-traceability.json', automation_traceability(ROOT, ledger))

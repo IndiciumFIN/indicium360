@@ -239,8 +239,8 @@ def validate_audit_opinion(row, root=None):
     if result not in {"PASS", "FAIL", "HOLD"}:
         errors.append("INVALID_AUDIT_RESULT:" + eid)
     refs = opinion.get("evidence_refs", [])
-    if result == "PASS" and (not isinstance(refs, list) or not refs or
-            (root is not None and not all(validate_evidence_reference(x, root) for x in refs))):
+    if result == "PASS" and (not isinstance(refs, list) or not refs or root is None or
+            not all(validate_evidence_reference(x, root) for x in refs)):
         errors.append("AUDIT_EVIDENCE_UNVERIFIED:" + eid)
     if check["status"] == "CONCLUIDO":
         if result != "PASS" or opinion.get("blocking_findings") != []:
@@ -348,8 +348,8 @@ def validate_execution_closure(ledger, root=None):
                 errors.append("INVALID_CRITERION_STATUS:" + eid)
             if state == "APROVADO" and not (isinstance(c.get("evidence"), list) and c["evidence"] and all(isinstance(x, str) and x.strip() for x in c["evidence"])):
                 errors.append("MISSING_CRITERION_EVIDENCE:" + eid + ":" + c["id"])
-            if state == "APROVADO" and root is not None and not (
-                    isinstance(c.get("evidence"), list) and c["evidence"] and
+            if state == "APROVADO" and not (
+                    root is not None and isinstance(c.get("evidence"), list) and c["evidence"] and
                     all(validate_evidence_reference(x, root) for x in c["evidence"])):
                 errors.append("UNVERIFIED_CRITERION_EVIDENCE:" + eid + ":" + c["id"])
             if state == "NAO_APLICAVEL" and not str(c.get("justification") or "").strip():

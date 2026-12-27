@@ -50,7 +50,21 @@ class CandidateIntakeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'SOURCE_MISMATCH'):
             self.run_case()
 
+    def test_source_sha256_must_match_bytes_when_present(self):
+        self.source['packages'][0]['source_sha256'] = 'zz' + 'b' * 62
+        with self.assertRaisesRegex(ValueError, 'INVALID_SOURCE_SHA256'):
+            self.run_case()
+        payload = b'zip-bytes'
+        self.source['packages'][0]['source_sha256'] = 'b' * 64
+        self.source['packages'][0]['bytes'] = payload
+        with self.assertRaisesRegex(ValueError, 'SOURCE_SHA256_MISMATCH'):
+            self.run_case()
+        self.source['packages'][0]['source_sha256'] = __import__('hashlib').sha256(payload).hexdigest()
+        summary, packages, *_ = self.run_case()
+        self.assertTrue(packages[0]['source_sha256_bytes_verified'])
+        self.assertFalse(summary['formal_closure'])
+
     def test_missing_links_never_count_as_identified(self):
         self.source['links'][0][2] = 'test.py; missing.py'
-        s,*_ = self.run_case()
-        self.assertEqual(s['matrix_links_identified'],0)
+        s, *_ = self.run_case()
+        self.assertEqual(s['matrix_links_identified'], 0)

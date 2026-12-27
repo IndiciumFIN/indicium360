@@ -135,6 +135,11 @@ class Formats(unittest.TestCase):
     def test_manifest(self):
         data = {'d/a': b'1', 'd/SHA256SUMS': (hashlib.sha256(b'1').hexdigest() + '  ./a\n').encode()}
         self.assertEqual(manifest(data, data.get)[0]['status'], 'PASS')
+        data['d/extra'] = b'x'
+        missed = manifest(data, data.get)[0]
+        self.assertEqual(missed['status'], 'FAIL')
+        self.assertIn('d/extra', missed['mismatches'])
+        del data['d/extra']
         data['d/a'] = b'2'
         self.assertEqual(manifest(data, data.get)[0]['mismatches'], ['d/a'])
 

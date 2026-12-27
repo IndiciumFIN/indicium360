@@ -94,7 +94,7 @@ def manifest(entries, read):
     results = []
     for name in sorted(p for p in entries if posixpath.basename(p) == 'SHA256SUMS'):
         base = posixpath.dirname(name)
-        listed, bad = 0, []
+        listed, bad, covered = 0, [], set()
         for line in read(name).decode('utf-8', 'replace').splitlines():
             if not line.strip():
                 continue
@@ -103,7 +103,10 @@ def manifest(entries, read):
             listed += 1
             if target not in entries or hashlib.sha256(read(target)).hexdigest() != expected:
                 bad.append(target)
-        under = [p for p in entries if not base or p.startswith(base + '/')]
-        results.append({'manifest': name, 'listed': listed, 'files_in_scope': len(under) - 1,
+            else:
+                covered.add(target)
+        under = [p for p in entries if p != name and (not base or p.startswith(base + '/'))]
+        bad.extend(p for p in under if p not in covered and p not in bad)
+        results.append({'manifest': name, 'listed': listed, 'files_in_scope': len(under),
                         'mismatches': bad, 'status': 'FAIL' if bad else 'PASS'})
     return results

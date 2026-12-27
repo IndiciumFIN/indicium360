@@ -121,6 +121,27 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(queue[0]['formal_closure'])
         self.assertIn('OPEN_PR_AND_BRANCH_PROTECTION_UNVERIFIED',queue[0]['holds'])
 
+    def test_non_ancestral_plan_prepares_without_applying(self):
+        from disposition import build
+        from consolidation_ci import retirement_queue, non_ancestral_plan
+        self.git('checkout','-q','--detach',self.target)
+        (self.p/'only-side').write_text('divergent')
+        side=self.commit()
+        self.git('checkout','-q',self.source)
+        branches={'ChuchuBeleza':self.source,'claude/efx-m02':side,'indicium360':side,'efx':self.source}
+        rows=build(self.p,branches)
+        plan=non_ancestral_plan(retirement_queue(self.p,branches,'ChuchuBeleza',rows))
+        actions={row['branch']:row['action'] for row in plan['rows']}
+        self.assertEqual(actions['claude/efx-m02'],'PREPARE_OURS_RETENTION')
+        self.assertEqual(actions['indicium360'],'DO_NOT_ABSORB')
+        self.assertEqual(actions['efx'],'ALREADY_RETAINED')
+        self.assertEqual(plan['prepare_ours_retention'],1)
+        self.assertEqual(plan['do_not_absorb'],1)
+        self.assertFalse(plan['merge_executed'])
+        self.assertFalse(plan['canonical_mutation'])
+        self.assertTrue(all(not row['apply_authorized'] and not row['deletion_authorized'] for row in plan['rows']))
+        self.assertEqual(self.git('rev-parse','HEAD'),self.source)
+
     def test_retirement_rejects_unrestored_or_other_project(self):
         from disposition import build
         from consolidation_ci import retirement_queue

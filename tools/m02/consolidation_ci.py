@@ -56,6 +56,28 @@ def branch_reference_paths(mirror, target_commit, name):
     return sorted(set(paths))
 
 
+def non_ancestral_plan(queue):
+    """Classify branches that are not ancestors. Never merge or delete."""
+    rows = []
+    for row in queue:
+        if row['ancestry_verified']:
+            action = 'ALREADY_RETAINED'
+        elif row['scope'] == 'EFX_CANDIDATE':
+            action = 'PREPARE_OURS_RETENTION'
+        else:
+            action = 'DO_NOT_ABSORB'
+        rows.append({'branch': row['branch'], 'source_commit': row['source_commit'],
+            'target_commit': row['target_commit'], 'scope': row['scope'], 'action': action,
+            'strategy': 'ours' if action == 'PREPARE_OURS_RETENTION' else None,
+            'apply_authorized': False, 'deletion_authorized': False, 'formal_closure': False})
+    if any(row['apply_authorized'] or row['deletion_authorized'] or row['formal_closure'] for row in rows):
+        raise ValueError('NON_ANCESTRAL_AUTOMATION_OVERREACH')
+    return {'non_ancestral': sum(row['action'] != 'ALREADY_RETAINED' for row in rows),
+        'prepare_ours_retention': sum(row['action'] == 'PREPARE_OURS_RETENTION' for row in rows),
+        'do_not_absorb': sum(row['action'] == 'DO_NOT_ABSORB' for row in rows),
+        'merge_executed': False, 'canonical_mutation': False, 'rows': rows}
+
+
 def retirement_queue(mirror, branches, target, rows, backup=None, history=None, plans=None):
     """Prove Git retention independently of deletion or functional certification."""
     from collections import Counter
@@ -308,6 +330,7 @@ def execute(source, output, target='claude/efx-m02'):
                       'eligible_additions': len(accepted_scope), 'apply_authorized': False})
     retirement = retirement_queue(mirror, branches, target, rows, backup, history, plan_rows)
     save('retirement-queue.json', retirement)
+    save('non-ancestral-plan.json', non_ancestral_plan(retirement))
     retirement_by_branch = {row['branch']: row for row in retirement}
     save('selective-plan-index.json', plans)
     # Prioritize existing selective plans without changing their authorization.
