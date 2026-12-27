@@ -1,12 +1,12 @@
 """M02-G06: derive dependency edges from pinned blobs. Static only; nothing is executed."""
-import ast, base64, json, posixpath, re
+import ast, base64, fnmatch, json, posixpath, re, shlex
 from commit_divergence import git
 from tree_inventory import inventory
 
 LIMIT = 4 * 1024 * 1024
 MARKDOWN = re.compile(r'\]\(([^)\s#?]+)')
 WEB = re.compile(r'''(?:\bsrc|\bhref)\s*=\s*["']([^"'#?]+)|(?:\bfrom|\bimport|require\()\s*["'](\.{1,2}/[^"']+)["']''')
-WORKFLOW = re.compile(r'(?:python3?(?:\s+-[A-Za-z]+)*|node|bash|sh)\s+([\w./-]+\.(?:py|cjs|js|sh))')
+WORKFLOW = re.compile(r'(?:python3?(?:\s+-[A-Za-z]+)*|node|ruby|bash|sh)\s+([\w./-]+\.(?:py|cjs|js|rb|sh))')
 MODULE = re.compile(r'python3?(?:\s+-[A-Za-z]+)*\s+-m\s+([A-Za-z_][\w.]*)')
 
 
@@ -126,6 +126,238 @@ def strings(value):
     elif isinstance(value, list):
         for item in value:
             yield from strings(item)
+
+
+def workflow_commands(text, files):
+    """Resolve literal commands and the bounded literal suite loop; never execute."""
+    found, missing = set(), set()
+    for ref in WORKFLOW.findall(text):
+        target = posixpath.normpath(ref)
+        if target in files:
+            found.add(target)
+        else:
+            missing.add('COMMAND:' + ref)
+    for module in MODULE.findall(text):
+        stem = module.replace('.', '/')
+        candidates = [stem + '.py', stem + '/__main__.py']
+        hits = [p for p in candidates if p in files]
+        found.update(hits)
+        if not hits and module.startswith(('tools.', 'validators.', 'tests.')):
+            missing.add('MODULE:' + module)
+    for line in text.splitlines():
+        if not re.search(r'\b-m\s+unittest\s+discover\b', line):
+            continue
+        try:
+            args = shlex.split(line.split('unittest discover', 1)[1])
+            directory = args[args.index('-s') + 1] if '-s' in args else '.'
+            pattern = args[args.index('-p') + 1] if '-p' in args else 'test*.py'
+        except (ValueError, IndexError):
+            missing.add('TEST_DISCOVERY:' + line.strip())
+            continue
+        dirs = [directory]
+        if directory.startswith('
+    doc = inventory(repo, commit)
+    files = {}
+    for row in doc['entries']:
+        if row['type'] == 'blob' and row['mode'] != '120000':
+            files[base64.b64decode(row['path_b64']).decode('utf-8', 'surrogateescape')] = row
+    edges, unresolved, skipped = set(), [], []
+    for path, row in sorted(files.items()):
+        suffix = posixpath.splitext(path)[1].lower()
+        if suffix not in ('.py', '.json', '.md', '.html', '.js', '.cjs', '.mjs', '.jsx', '.yml', '.yaml'):
+            continue
+        if row['size'] > LIMIT:
+            skipped.append([path, 'SIZE_LIMIT'])
+            continue
+        found, missing = set(), set()
+        try:
+            text = git(repo, 'cat-file', 'blob', row['sha'])[1].decode('utf-8-sig')
+            if suffix == '.py':
+                found, missing = python_refs(path, text, files)
+            elif suffix == '.json':
+                for value in strings(json.loads(text)):
+                    ref = value.split('#')[0]
+                    if ref in files and '/' in ref:
+                        found.add(ref)
+                    elif ref.startswith(('./', '../')):
+                        hit, bad = relative(path, ref, files)
+                        if hit:
+                            found.add(hit)
+                        elif bad:
+                            missing.add(ref)
+            elif suffix in ('.yml', '.yaml'):
+                if path.startswith('.github/workflows/'):
+                    for ref in re.findall(r'(?m)^\s*(?:-\s*)?uses:\s*["\']?(\./[^\s"\'#]+)', text):
+                        target = posixpath.normpath(ref)
+                        candidates = [target, target + '/action.yml', target + '/action.yaml']
+                        hits = [candidate for candidate in candidates if candidate in files]
+                        if hits:
+                            found.update(hits)
+                        else:
+                            missing.add(ref)
+                    commands, gaps = workflow_commands(text, files)
+                    found.update(commands)
+                    missing.update(gaps)
+            else:
+                pattern = MARKDOWN if suffix == '.md' else WEB
+                for match in pattern.findall(text):
+                    ref = match if isinstance(match, str) else match[0] or match[1]
+                    hit, bad = relative(path, ref, files)
+                    if hit:
+                        found.add(hit)
+                    elif bad:
+                        missing.add(ref)
+        except (UnicodeError, ValueError, SyntaxError, RecursionError):
+            skipped.append([path, 'UNPARSEABLE'])
+            continue
+        edges.update((path, target) for target in found if target != path)
+        unresolved += [[path, ref] for ref in sorted(missing)]
+    declarations = [{'source': enc(a), 'target': enc(b)} for a, b in sorted(edges)]
+    return {'commit': commit, 'edges': sorted(map(list, edges)), 'declarations': declarations,
+            'unresolved': unresolved, 'skipped': skipped, 'coverage': 'STATIC_LITERAL_REFERENCES'}
+):
+            variable = directory.lstrip('
+    doc = inventory(repo, commit)
+    files = {}
+    for row in doc['entries']:
+        if row['type'] == 'blob' and row['mode'] != '120000':
+            files[base64.b64decode(row['path_b64']).decode('utf-8', 'surrogateescape')] = row
+    edges, unresolved, skipped = set(), [], []
+    for path, row in sorted(files.items()):
+        suffix = posixpath.splitext(path)[1].lower()
+        if suffix not in ('.py', '.json', '.md', '.html', '.js', '.cjs', '.mjs', '.jsx', '.yml', '.yaml'):
+            continue
+        if row['size'] > LIMIT:
+            skipped.append([path, 'SIZE_LIMIT'])
+            continue
+        found, missing = set(), set()
+        try:
+            text = git(repo, 'cat-file', 'blob', row['sha'])[1].decode('utf-8-sig')
+            if suffix == '.py':
+                found, missing = python_refs(path, text, files)
+            elif suffix == '.json':
+                for value in strings(json.loads(text)):
+                    ref = value.split('#')[0]
+                    if ref in files and '/' in ref:
+                        found.add(ref)
+                    elif ref.startswith(('./', '../')):
+                        hit, bad = relative(path, ref, files)
+                        if hit:
+                            found.add(hit)
+                        elif bad:
+                            missing.add(ref)
+            elif suffix in ('.yml', '.yaml'):
+                if path.startswith('.github/workflows/'):
+                    for ref in re.findall(r'(?m)^\s*(?:-\s*)?uses:\s*["\']?(\./[^\s"\'#]+)', text):
+                        target = posixpath.normpath(ref)
+                        candidates = [target, target + '/action.yml', target + '/action.yaml']
+                        hits = [candidate for candidate in candidates if candidate in files]
+                        if hits:
+                            found.update(hits)
+                        else:
+                            missing.add(ref)
+                    for ref in WORKFLOW.findall(text):
+                        if ref in files:
+                            found.add(ref)
+                    for module in MODULE.findall(text):
+                        ref = module.replace('.', '/') + '.py'
+                        if ref in files:
+                            found.add(ref)
+            else:
+                pattern = MARKDOWN if suffix == '.md' else WEB
+                for match in pattern.findall(text):
+                    ref = match if isinstance(match, str) else match[0] or match[1]
+                    hit, bad = relative(path, ref, files)
+                    if hit:
+                        found.add(hit)
+                    elif bad:
+                        missing.add(ref)
+        except (UnicodeError, ValueError, SyntaxError, RecursionError):
+            skipped.append([path, 'UNPARSEABLE'])
+            continue
+        edges.update((path, target) for target in found if target != path)
+        unresolved += [[path, ref] for ref in sorted(missing)]
+    declarations = [{'source': enc(a), 'target': enc(b)} for a, b in sorted(edges)]
+    return {'commit': commit, 'edges': sorted(map(list, edges)), 'declarations': declarations,
+            'unresolved': unresolved, 'skipped': skipped, 'coverage': 'STATIC_LITERAL_REFERENCES'}
+).strip('{}')
+            loops = re.findall(r'(?m)^\s*for\s+' + re.escape(variable) + r'\s+in\s+([\w./ -]+);\s*do\s*
+    doc = inventory(repo, commit)
+    files = {}
+    for row in doc['entries']:
+        if row['type'] == 'blob' and row['mode'] != '120000':
+            files[base64.b64decode(row['path_b64']).decode('utf-8', 'surrogateescape')] = row
+    edges, unresolved, skipped = set(), [], []
+    for path, row in sorted(files.items()):
+        suffix = posixpath.splitext(path)[1].lower()
+        if suffix not in ('.py', '.json', '.md', '.html', '.js', '.cjs', '.mjs', '.jsx', '.yml', '.yaml'):
+            continue
+        if row['size'] > LIMIT:
+            skipped.append([path, 'SIZE_LIMIT'])
+            continue
+        found, missing = set(), set()
+        try:
+            text = git(repo, 'cat-file', 'blob', row['sha'])[1].decode('utf-8-sig')
+            if suffix == '.py':
+                found, missing = python_refs(path, text, files)
+            elif suffix == '.json':
+                for value in strings(json.loads(text)):
+                    ref = value.split('#')[0]
+                    if ref in files and '/' in ref:
+                        found.add(ref)
+                    elif ref.startswith(('./', '../')):
+                        hit, bad = relative(path, ref, files)
+                        if hit:
+                            found.add(hit)
+                        elif bad:
+                            missing.add(ref)
+            elif suffix in ('.yml', '.yaml'):
+                if path.startswith('.github/workflows/'):
+                    for ref in re.findall(r'(?m)^\s*(?:-\s*)?uses:\s*["\']?(\./[^\s"\'#]+)', text):
+                        target = posixpath.normpath(ref)
+                        candidates = [target, target + '/action.yml', target + '/action.yaml']
+                        hits = [candidate for candidate in candidates if candidate in files]
+                        if hits:
+                            found.update(hits)
+                        else:
+                            missing.add(ref)
+                    for ref in WORKFLOW.findall(text):
+                        if ref in files:
+                            found.add(ref)
+                    for module in MODULE.findall(text):
+                        ref = module.replace('.', '/') + '.py'
+                        if ref in files:
+                            found.add(ref)
+            else:
+                pattern = MARKDOWN if suffix == '.md' else WEB
+                for match in pattern.findall(text):
+                    ref = match if isinstance(match, str) else match[0] or match[1]
+                    hit, bad = relative(path, ref, files)
+                    if hit:
+                        found.add(hit)
+                    elif bad:
+                        missing.add(ref)
+        except (UnicodeError, ValueError, SyntaxError, RecursionError):
+            skipped.append([path, 'UNPARSEABLE'])
+            continue
+        edges.update((path, target) for target in found if target != path)
+        unresolved += [[path, ref] for ref in sorted(missing)]
+    declarations = [{'source': enc(a), 'target': enc(b)} for a, b in sorted(edges)]
+    return {'commit': commit, 'edges': sorted(map(list, edges)), 'declarations': declarations,
+            'unresolved': unresolved, 'skipped': skipped, 'coverage': 'STATIC_LITERAL_REFERENCES'}
+, text)
+            dirs = loops[0].split() if len(loops) == 1 else []
+            if not dirs:
+                missing.add('TEST_DISCOVERY:' + directory)
+        for folder in dirs:
+            prefix = posixpath.normpath(folder)
+            prefix = '' if prefix == '.' else prefix + '/'
+            hits = {p for p in files if p.startswith(prefix)
+                    and fnmatch.fnmatchcase(posixpath.basename(p), pattern)}
+            found.update(hits)
+            if not hits:
+                missing.add('TEST_DISCOVERY:' + folder)
+    return found, missing
 
 
 def extract(repo, commit):

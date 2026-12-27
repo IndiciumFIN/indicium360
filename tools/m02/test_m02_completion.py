@@ -34,6 +34,22 @@ class Repo(unittest.TestCase):
 
 
 class Dependencies(Repo):
+    def test_workflow_command_discovery(self):
+        from dependency_extraction import workflow_commands
+        files = {'tools/efx/__main__.py', 'tools/program/validate.rb',
+                 'tools/m02/test_a.py', 'tests/test_b.py', 'tests/helper.py'}
+        source = """python3 -B -m tools.efx
+ruby tools/program/validate.rb
+for suite in tools/m02 tests; do
+    python3 -B -m unittest discover -s "$suite" -p 'test_*.py'
+done
+python3 missing.py
+"""
+        found, missing = workflow_commands(source, files)
+        self.assertEqual(found, files - {'tests/helper.py'})
+        self.assertEqual(missing, {'COMMAND:missing.py'})
+
+
     def test_resolves_and_reports_broken(self):
         head = self.commit({'pkg/a.py': 'from pkg import b\nfrom .gone import x\nimport os\n', 'pkg/b.py': '',
                             'docs/r.md': '[ok](../pkg/b.py) [no](missing.md) [web](https://example.invalid/x.md)',
