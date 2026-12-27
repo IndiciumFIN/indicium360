@@ -332,3 +332,27 @@ Baseline operacional 2f73c881aeabb890af9c52bead5a6862ba686bb3. 15/15 árvores re
 | revert-3-plano/efx-controle-atividades-r7 | 71 | 71 | 0 |
 
 H04.01: censo estrutural comprovado; aceite integral HOLD. Próximos critérios: deduplicar por blob entre branches, mapear renomes, comparar conteúdo e ancestralidade, identificar requisitos e destinação por objeto; excluir insumos fora de escopo mediante justificativa. H02/H06: reconciliar as 42 ocorrências de divergência em caminhos comuns nas três candidatas, sem tratá-las como 42 arquivos únicos. H09/H14: validar equivalência e evidência antes de crédito. Nenhum peso realizado atribuído nesta rodada. Nenhuma alteração em main ou exclusão.
+
+
+## Rodada 3 — deduplicação global por blob
+Baseline operacional 7e05b868e90fd9a0a803574a19c6214dbdb0721e. 15 árvores: 2335 ocorrências, 693 blobs distintos, 1642 repetições, 917 caminhos distintos, 43 caminhos com múltiplos hashes, 194 blobs com múltiplos caminhos, 523 blobs ausentes por conteúdo na operacional. Não equivale a 523 entregas faltantes. Exclusividade abaixo significa hash presente somente naquela branch, não relevância funcional.
+
+| Branch | Blobs exclusivos |
+|---|---:|
+| ChuchuBeleza | 25 |
+| auto/efx/a-e12-01-limitacoes | 0 |
+| auto/efx/governanca-register | 4 |
+| claude/efx-fixes-main | 4 |
+| claude/efx-m02 | 7 |
+| claude/efx-p0 | 12 |
+| efx | 0 |
+| indicium360 | 1 |
+| main | 4 |
+| plano/efx-controle-atividades-r7 | 5 |
+| plano/efx-homologacao | 7 |
+| plano/efx-testes-nativos | 0 |
+| plano/indicium360-recuperacao | 48 |
+| revert-3-plano/efx-controle-atividades-r7 | 0 |
+| test/efx-pilots | 5 |
+
+Priorizar revisão semântica dos 48 blobs exclusivos de plano/indicium360-recuperacao, 12 de claude/efx-p0, 7 de claude/efx-m02 e 7 de plano/efx-homologacao, sem inferir prioridade funcional pelo volume. H04.01/H04.02: diagnóstico de conteúdo concluído nesta fotografia, destinação e equivalência HOLD. H02/H06/H09/H12: classificar escopo, versões, contratos, testes e documentação. Nenhum crédito de conclusão global atribuído. Próximo passo: manifesto individual por SHA e mapeamento vertical, com validação CI. Não autoriza exclusão.
