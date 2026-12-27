@@ -36,6 +36,30 @@ class Pendencies(unittest.TestCase):
         self.assertFalse(result['formal_closure'])
         self.assertFalse(result['canonical_writeback'])
 
+    def test_individualization_enumerates_without_certifying(self):
+        from tools.efx.individualization import census, expand
+        master = json.loads((ROOT / 'planning/p.m.master-plan.plan.json').read_text())
+        known = {row['id'] for row in Repo(ROOT).ledger['entries']} | {row['id'] for row in Repo(ROOT).plan['items']}
+        row = census(ROOT, master, known)
+        self.assertEqual(expand('A01-A18'), ['A%02d' % n for n in range(1, 19)])
+        self.assertEqual(len(expand('LEGACY-001-046')), 46)
+        self.assertEqual(row['packages'], 47)
+        self.assertEqual(row['certified'], 0)
+        self.assertIsNone(row['progress'])
+        self.assertFalse(row['formal_closure'])
+        self.assertEqual(row['pilots'], 137)
+        self.assertEqual(row['pilots_without_contract'], 137)
+        self.assertEqual(row['deliverable_slots'], 5480)
+        self.assertEqual(row['deliverables_assessed'], 0)
+        self.assertEqual(row['members']['AUT01-AUT22'], 22)
+        self.assertEqual(row['unknown_execution_refs'], [])
+        self.assertTrue(all(not item['creates_execution'] and not item['certified'] for item in row['package_rows']))
+
+    def test_superseded_publication_keeps_its_classification(self):
+        text = (ROOT / '.github/workflows/efx-m02.yml').read_text()
+        self.assertIn("not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE')", text)
+        self.assertNotIn("get('publication') != 'PUBLISHED'", text)
+
 
 if __name__ == '__main__':
     unittest.main()

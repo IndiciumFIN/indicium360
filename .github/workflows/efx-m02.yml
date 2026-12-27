@@ -459,7 +459,7 @@ jobs:
           from pathlib import Path
           path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
           proof = json.loads(path.read_text())
-          if proof.get('publication') != 'PUBLISHED':
+          if proof.get('publication') not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE'):
               proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
                            formal_approval=False)
           path.write_text(json.dumps(proof, indent=2) + '\n')

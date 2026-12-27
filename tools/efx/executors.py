@@ -283,16 +283,30 @@ def exec_073(r):
 
 
 def exec_074(r):
+    from tools.efx.individualization import census
     from tools.program.program_run import automation_traceability
     groups = automation_traceability(r.root, r.ledger)['groups']
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
+    known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
+    row = census(r.root, r.json(MASTER), known)
     return [check('traceability_computed', groups, len(groups)),
-            check('every_group_has_explicit_reference', not unlinked, unlinked)]
+            check('every_group_has_explicit_reference', not unlinked, unlinked),
+            check('horizontal_packages_enumerated', row['packages'] == 47 and not row['unknown_package_owners'],
+                  {'packages': row['packages'], 'unknown': row['unknown_package_owners'][:10]}),
+            check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None, row['counts'])]
 
 
 def exec_075(r):
+    from tools.efx.individualization import census
     listed = set(filter(None, r.git('ls-files', '-z').decode('utf-8', 'surrogateescape').split('\0')))
-    return [check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())})]
+    known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
+    row = census(r.root, r.json(MASTER), known)
+    return [check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())}),
+            check('completeness_refuses_credit_before_assessment',
+                  row['progress'] is None and row['deliverables_assessed'] == 0
+                  and row['pilots_without_contract'] == row['pilots'] == 137 and row['deliverable_slots'] == 5480,
+                  {'pilots': row['pilots'], 'without_contract': row['pilots_without_contract'],
+                   'deliverables': row['deliverable_slots'], 'assessed': row['deliverables_assessed']})]
 
 
 def exec_076(r):
@@ -435,12 +449,17 @@ def exec_092(r):
 
 
 def exec_093(r):
+    from tools.efx.individualization import census
     from tools.execution.orchestrator import dependency_diagnostics, reconciliation_diagnostics
     deps = dependency_diagnostics(r.ledger, r.plan)
     rec = reconciliation_diagnostics(r.ledger, r.plan)
+    known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
+    row = census(r.root, r.json(MASTER), known)
     return [check('references_resolve', not deps['unresolved'] and not rec['unknown_execution_refs'],
                   {'unresolved': deps['unresolved'], 'unknown': rec['unknown_execution_refs']}),
-            check('findings_mapped', not rec['unmapped_findings'], rec['unmapped_findings'])]
+            check('findings_mapped', not rec['unmapped_findings'], rec['unmapped_findings']),
+            check('individualized_refs_resolve', not row['unknown_execution_refs'] and row['packages'] == 47,
+                  {'unknown': row['unknown_execution_refs'], 'members': row['counts']['members']})]
 
 
 def exec_094(r):
