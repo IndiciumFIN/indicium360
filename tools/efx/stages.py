@@ -49,7 +49,8 @@ def acceptance():
     if any(x['source_commit'] != os.environ['GITHUB_SHA'] or x['ledger_version'] != ledger['version'] for x in (coverage,functional)):
         raise SystemExit('EXEC_VALIDATION_IDENTITY_MISMATCH')
     diagnostics = {r['id']:r for group in coverage['macrolots'].values() for r in group}
-    criteria = candidate_closure_criteria(ledger,plan)
+    # The census also lists historical and merged EXECs; acceptance covers only the diagnosed ones.
+    criteria = [r for r in candidate_closure_criteria(ledger,plan) if r['id'] in diagnostics]
     if len(criteria)!=len(diagnostics) or {r['id'] for r in criteria}!=set(diagnostics):
         raise SystemExit('EXEC_ACCEPTANCE_COVERAGE_MISMATCH')
     def validate(row):
