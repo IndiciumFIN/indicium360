@@ -187,12 +187,15 @@ def exec_064(r):
 def exec_065(r):
     _, rows = r.statuses('validators.validate_registers')
     link = next((x for x in rows if x.get('control') == 'PILOT_RELATIONSHIP_COVERAGE'), {})
+    artifacts = r.json(WORK)['artifacts']
+    explicit = [a for a in artifacts if a.get('pilot_assignment') in ('INHERITED', 'NO_HISTORICAL_IDENTITY')]
     return merged_macrolot(r, 'EXEC-000065') + [
         module_check(r, 'validators.lab_activity_mapping'),
         check('pilots_linked', link and not link['unlinked_pilots'],
               {'pilots': link.get('pilot_count'), 'unlinked': len(link.get('unlinked_pilots', []))}),
         check('pilots_with_contract_ref', link and not link['without_explicit_contract_ref'],
-              len(link.get('without_explicit_contract_ref', [])))]
+              len(link.get('without_explicit_contract_ref', []))),
+        check('pilot_assignment_not_inferred', len(explicit) == len(artifacts) and explicit, len(explicit))]
 
 
 def exec_066(r):
@@ -339,8 +342,12 @@ def exec_078(r):
 
 
 def exec_079(r):
+    import tools.efx.auditor as auditor
+    source = Path(auditor.__file__).read_text(encoding='utf-8')
+    read_only = 'formal_closure' in source and not any(token in source for token in ('commit-tree', 'git push', 'git commit'))
     return [module_check(r, 'validators.validate_registers'),
-            check('authenticated_auditor_deployed', False, 'no auditor identity exists in the repository')]
+            check('independent_auditor_is_read_only', read_only, 'tools/efx/auditor.py'),
+            check('authenticated_auditor_deployed', False, 'no authenticated auditor identity exists')]
 
 
 def exec_080(r):
@@ -426,11 +433,17 @@ def exec_089(r):
 
 
 def exec_090(r):
+    from tools.efx.historical_scope import census
     from tools.execution.orchestrator import inventory_diagnostics
     a, b = inventory_diagnostics(), inventory_diagnostics()
+    scope = census(r.root)
+    separated = (scope['population'] == 507 and sum(scope['counts'].values()) == 507
+                 and scope['operational_overlap'] == 0 and scope['certified'] is False
+                 and scope['dispensed'] == 0 and not scope['formal_closure'])
     return [check('inventory_deterministic', a == b, a['candidate_inventory_digest']),
             check('inventory_covers_git_tree', a['candidate_count'] == len(r.tree()),
-                  {'inventory': a['candidate_count'], 'git': len(r.tree())})]
+                  {'inventory': a['candidate_count'], 'git': len(r.tree())}),
+            check('historical_scope_separated', separated, scope['counts'])]
 
 
 def exec_091(r):

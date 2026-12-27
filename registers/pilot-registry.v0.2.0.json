@@ -1,14 +1,14 @@
 {
   "version": "0.2.0",
   "status": "DRAFT",
-  "source_commit": "7619f626925050e068cc48960fa715b7d15bfb10",
+  "source_commit": "c057e3d7d11603f71af4a19c5d590c37143345e3",
   "pilots": [
     {
       "id": "PIL-ACTIVITY_REGISTER",
       "type": "ACTIVITY_REGISTER",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 1,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -78,7 +78,7 @@
       "type": "GITHUB_WORKFLOW",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 4,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -218,7 +218,7 @@
       "type": "MARKDOWN",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 5,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -278,7 +278,7 @@
       "type": "PYTHON_TOOL",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 82,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -338,7 +338,7 @@
       "type": "REGISTER_COMMITS",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 90,
+      "source_count": 0,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
@@ -1369,6 +1369,16 @@
       "status": "DRAFT",
       "approval": "PENDING",
       "source_count": 0,
+      "contract_ref": null,
+      "validator_ref": null,
+      "tests_ref": null
+    },
+    {
+      "id": "PIL-UNASSIGNED",
+      "type": "UNASSIGNED",
+      "status": "DRAFT",
+      "approval": "PENDING",
+      "source_count": 190,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null

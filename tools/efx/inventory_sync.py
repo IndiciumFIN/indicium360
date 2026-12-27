@@ -1,11 +1,14 @@
-"""Align the inventory and work-status fingerprints with the git tree.
+"""Align the operational inventory with the git tree without erasing history.
 
-New rows stay at candidate classification. Human approval stays pending.
+Files without a historical identity stay explicitly unassigned. Suffix votes
+are not pilot evidence. Human approval stays pending.
 """
 import json
 import subprocess
 from collections import Counter
 from pathlib import Path
+
+from tools.efx.historical_scope import UNASSIGNED, census
 
 INVENTORY = 'MAIN-INVENTORY.json'
 STATUS = 'registers/work-status/r.w.artifact-work-status.register.json'
@@ -32,46 +35,42 @@ def reconcile(root):
     pilots = json.loads((root / PILOTS).read_text(encoding='utf-8'))
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
     tree = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], cwd=root, text=True).strip()
-    rows = git_rows(root)
+    history = census(root)
+    inherited = {row['path']: row for row in history['rows']}
     by_path = {row['path']: row for row in status['artifacts']}
-    suffix_types = {}
-    for row in status['artifacts']:
-        suffix_types.setdefault(Path(row['path']).suffix.lower(), Counter())[row['semantic_candidate']] += 1
-    pilots_by_type = {}
-    for pilot in pilots['pilots']:
-        pilots_by_type.setdefault(pilot['type'], pilot['id'])
-    fallback = next(iter(pilots_by_type))
-    entries = []
-    artifacts = []
-    for row in rows:
-        path, kind, oid = row['path'], row['type'], row['sha']
+    if not any(row['id'] == UNASSIGNED for row in pilots['pilots']):
+        pilots['pilots'].append({'id': UNASSIGNED, 'type': 'UNASSIGNED', 'status': 'DRAFT',
+                                 'approval': 'PENDING', 'source_count': 0, 'contract_ref': None,
+                                 'validator_ref': None, 'tests_ref': None})
+    entries, artifacts = [], []
+    for row in git_rows(root):
         entries.append(row)
-        if kind != 'blob':
+        if row['type'] != 'blob':
             continue
-        current = by_path.get(path)
-        if current:
-            current = dict(current)
-            current['blob_sha'] = oid
-            semantic = current['semantic_candidate']
-            pilot_ref = current['pilot_ref']
+        path, oid = row['path'], row['sha']
+        previous = by_path.get(path)
+        origin = inherited.get(path)
+        if origin:
+            current = dict(previous or {})
+            current.update(path=path, blob_sha=oid, pilot_ref=origin['pilot_ref'],
+                           semantic_candidate=origin['semantic_candidate'],
+                           pilot_assignment='INHERITED')
         else:
-            ranked = suffix_types.get(Path(path).suffix.lower())
-            semantic = ranked.most_common(1)[0][0] if ranked else fallback
-            if semantic not in pilots_by_type:
-                semantic = fallback
-            pilot_ref = pilots_by_type[semantic]
-            current = {'path': path, 'blob_sha': oid, 'semantic_candidate': semantic,
-                       'pilot_ref': pilot_ref,
-                       'stages': {stage: 'DONE' if stage == 'inventory' else 'PENDING'
-                                  for stage in status['stages']}}
+            current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
+                       'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
+        stages = (previous or {}).get('stages') or {stage: 'DONE' if stage == 'inventory' else 'PENDING'
+                                                    for stage in status['stages']}
+        current['stages'] = stages
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
     inventory = dict(inventory, commit=head, tree_sha=tree,
                      counts={'total': files + directories, 'files': files, 'directories': directories},
                      entries=entries)
-    status = dict(status, source_commit=head, artifacts=artifacts)
     counts = Counter(row['pilot_ref'] for row in artifacts)
+    scope = {key: value for key, value in history.items() if key != 'rows'}
+    scope['rows'] = history['rows']
+    status = dict(status, source_commit=head, artifacts=artifacts, historical_scope=scope)
     pilots = dict(pilots, source_commit=head,
                   pilots=[dict(row, source_count=counts[row['id']]) for row in pilots['pilots']])
     return {'inventory': inventory, 'status': status, 'pilots': pilots, 'head': head}

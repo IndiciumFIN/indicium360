@@ -60,6 +60,18 @@ class Pendencies(unittest.TestCase):
         self.assertIn("not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE')", text)
         self.assertNotIn("get('publication') != 'PUBLISHED'", text)
 
+    def test_historical_population_is_not_operational(self):
+        from tools.efx.historical_scope import LABELS, census
+        scope = census(ROOT)
+        self.assertEqual(scope['population'], 507)
+        self.assertEqual(sum(scope['counts'].values()), 507)
+        self.assertEqual(scope['operational_overlap'], 0)
+        self.assertEqual(scope['dispensed'], 0)
+        self.assertFalse(scope['certified'])
+        self.assertFalse(scope['restored'])
+        self.assertTrue(set(scope['counts']) <= set(LABELS))
+        self.assertGreater(scope['historical_pilots_with_artifacts'], 5)
+
 
 if __name__ == '__main__':
     unittest.main()
