@@ -1,0 +1,66 @@
+name: efx-apply-counter-origin
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ChuchuBeleza
+          fetch-depth: 1
+      - name: Record the historical origin without rewriting the counter
+        run: |
+          python3 << 'PY'
+          from pathlib import Path
+          path = Path('registers/execution/r.e.execution-ledger.register.json')
+          text = path.read_text(encoding='utf-8')
+          old = '                "disposition": "HISTORICAL_COUNTER_PRESERVED_ORIGIN_UNRESOLVED",'
+          new = '''                "origin": {
+                    "status": "RESOLVED",
+                    "canonical_remaining": "PRESERVED",
+                    "formal_closure": false,
+                    "publication_authorized": false,
+                    "transitions": [
+                      {
+                        "commit": "d12b77d42ca570b3b7f3882283eabb85f495d200",
+                        "ledger_version": "0.87.0",
+                        "event": "REOPENED_HISTORICAL_EXECUTIONS",
+                        "subject": "fix(governance): reconcile active plan with reopened historical executions",
+                        "identities": ["EXEC-000047", "EXEC-000048", "EXEC-000049"],
+                        "status_change": "CONCLUIDO_TO_PARCIAL",
+                        "declared_remaining": 13,
+                        "open_before": 13,
+                        "open_after": 16,
+                        "delta_before": 0,
+                        "delta_after": -3
+                      },
+                      {
+                        "commit": "ee9474ab813b081a9036764bcfed891f0b9cda1d",
+                        "ledger_version": "0.94.0",
+                        "event": "STRUCTURAL_MERGE_WITHOUT_CLOSURE",
+                        "subject": "refactor(execution): merge 13 original scopes into EXEC-063 through EXEC-068 without closure inference",
+                        "merged": ["EXEC-000050", "EXEC-000051", "EXEC-000052", "EXEC-000053", "EXEC-000054", "EXEC-000055", "EXEC-000056", "EXEC-000057", "EXEC-000058", "EXEC-000059", "EXEC-000060", "EXEC-000061", "EXEC-000062"],
+                        "added": ["EXEC-000063", "EXEC-000064", "EXEC-000065", "EXEC-000066", "EXEC-000067", "EXEC-000068"],
+                        "declared_remaining": 13,
+                        "open_before": 16,
+                        "open_after": 9,
+                        "delta_before": -3,
+                        "delta_after": 4
+                      }
+                    ],
+                    "invariant": "From ledger 0.94.0 through 0.161.2, declared remaining and computed open moved by the same amount, so delta stayed 4.",
+                    "arithmetic": "Delta +4 is not four missing activities. Reopening EXEC-047/048/049 left remaining at 13 while open rose to 16 (delta -3). The later structural merge removed 13 open identities and added 6 without changing remaining, so open became 9 and delta became +4. Later expansions preserved that residue: 42 declared versus 38 open."
+                  },
+                  "disposition": "HISTORICAL_COUNTER_PRESERVED_ORIGIN_RESOLVED",'''
+          if text.count(old) != 1:
+              raise SystemExit(f'marker count {text.count(old)}')
+          path.write_text(text.replace(old, new, 1), encoding='utf-8')
+          PY
+          git config user.name "IndiciumFIN"
+          git config user.email "leivis.melo@gmail.com"
+          git add registers/execution/r.e.execution-ledger.register.json
+          git commit -m "docs(efx): resolve the historical origin of the preserved 42 versus 38 counter"
+          git push origin HEAD:ChuchuBeleza
