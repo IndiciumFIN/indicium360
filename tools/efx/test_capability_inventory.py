@@ -93,8 +93,12 @@ class CapabilityCatalogTest(unittest.TestCase):
             self.assertEqual(report['fetch'], 'PARTIAL_FETCH')
             self.assertEqual(report['segregated'], ['indicium360'])
             self.assertEqual(report['distinct_divergent'], 1)
+            self.assertEqual(report['distinct_absent'], 1)
+            self.assertEqual(report['distinct_renamed'], 0)
             self.assertFalse(report['deletion_authorized'] or report['copied'] or report['certified'])
             efx = {row['branch']: row for row in report['rows'] if row['status'] == 'EFX'}
+            self.assertEqual(efx['efx']['absent_path_and_blob'], 1)
+            self.assertEqual(efx['efx']['renamed_blob'], 0)
             self.assertEqual(efx['efx']['disposition'], 'REVIEW_REQUIRED')
             self.assertEqual(efx['ChuchuBeleza']['disposition'], 'BASELINE')
 

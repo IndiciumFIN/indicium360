@@ -29,6 +29,7 @@ def _tree(root, ref):
 
 def reconcile(root, base='HEAD'):
     base_tree = _tree(root, base)
+    base_blobs = set(base_tree.values())
     names = []
     for ref in _git(root, 'for-each-ref', '--format=%(refname)', 'refs/remotes/origin').decode().split():
         if ref and not ref.endswith('/HEAD'):
@@ -36,23 +37,29 @@ def reconcile(root, base='HEAD'):
     present = set(names)
     rows = []
     distinct = set()
+    distinct_absent = set()
+    distinct_renamed = set()
     for name in sorted(present):
         other = _tree(root, f'origin/{name}')
-        absent = [path for path in other if path not in base_tree]
+        renamed = [path for path in other if path not in base_tree and other[path] in base_blobs]
+        absent = [path for path in other if path not in base_tree and other[path] not in base_blobs]
         different = [path for path in other if path in base_tree and other[path] != base_tree[path]]
         segregated = name in SEGREGATED
         if not segregated:
-            distinct.update((path, other[path]) for path in absent + different)
+            distinct.update((path, other[path]) for path in absent + renamed + different)
+            distinct_absent.update((path, other[path]) for path in absent)
+            distinct_renamed.update((path, other[path]) for path in renamed)
         if segregated:
             disposition = 'SEGREGATED'
-        elif absent or different:
+        elif absent or renamed or different:
             disposition = 'REVIEW_REQUIRED'
         elif name == 'ChuchuBeleza':
             disposition = 'BASELINE'
         else:
             disposition = 'ALIGNED'
         rows.append({'branch': name, 'status': 'SEGREGATED' if segregated else 'EFX',
-                     'files': len(other), 'path_absent': len(absent),
+                     'files': len(other), 'path_absent': len(absent) + len(renamed),
+                     'absent_path_and_blob': len(absent), 'renamed_blob': len(renamed),
                      'same_path_different': len(different), 'disposition': disposition,
                      'deletion_authorized': False, 'copied': False})
     return {'baseline': base, 'expected_branches': sorted(EXPECTED),
@@ -61,5 +68,6 @@ def reconcile(root, base='HEAD'):
             'branches': len(rows),
             'efx_branches': sum(row['status'] == 'EFX' for row in rows),
             'segregated': sorted(row['branch'] for row in rows if row['status'] == 'SEGREGATED'),
-            'distinct_divergent': len(distinct), 'deletion_authorized': False,
+            'distinct_divergent': len(distinct), 'distinct_absent': len(distinct_absent),
+            'distinct_renamed': len(distinct_renamed), 'deletion_authorized': False,
             'copied': False, 'formal_closure': False, 'certified': False, 'rows': rows}
