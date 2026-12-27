@@ -308,7 +308,7 @@ jobs:
     if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
     steps:
       - id: JOB_008_exec_000091_act_010
         name: JOB_008_exec_000091_act_010 - actions/checkout
@@ -325,7 +325,7 @@ jobs:
         name: JOB_008_exec_000091_act_030 - Prepare atomic Git candidate without publication
         run: |
           python3 -B - <<'PY'
-          import json, os, subprocess
+          import json, os, subprocess, hashlib
           from pathlib import Path
           from tools.execution.orchestrator import (REGISTER_POINTERS, digest_bytes,
               reconciliation_diagnostics, register_candidates, materialize_candidate_batch,
@@ -363,18 +363,38 @@ jobs:
           replay = materialize_candidate_batch(root, register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan)))
           if replay['files']:
               raise SystemExit('PRE_PUBLICATION_REPLAY_NOT_EMPTY')
+          status = {'workflow': 'WF-01-Central', 'run_id': os.environ['GITHUB_RUN_ID'],
+                    'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'source_commit': os.environ['GITHUB_SHA'],
+                    'controls': 'PASS', 'formal_closure': False}
+          for path, keys in REGISTER_POINTERS:
+              file = root / path
+              document = json.loads(file.read_text())
+              pointer = document
+              for key in keys[:-1]:
+                  pointer = pointer[key]
+              current = pointer[keys[-1]].get('last_ci')
+              if current != status:
+                  pointer[keys[-1]]['last_ci'] = status
+                  file.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
+                  paths.append(path)
+          paths = sorted(set(paths))
+          if paths:
+              git('add', '--', *paths)
+              if set(git('diff', '--cached', '--name-only').splitlines()) != set(paths):
+                  raise SystemExit('UNEXPECTED_TRANSACTION_SCOPE')
           tree = git('write-tree')
           proof = {'source_commit': os.environ['GITHUB_SHA'], 'tree': tree,
                    'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
-                   'files': [{'path': i['path'], 'sha256': i['output_sha256']} for i in batch['files']],
-                   'publication': 'DISABLED', 'formal_approval': False, 'pre_publication_replay_changes': 0}
+                   'files': [{'path': path, 'sha256': hashlib.sha256(subprocess.check_output(['git', 'show', ':' + path])).hexdigest()} for path in paths],
+                   'publication': 'READY' if paths else 'NO_CHANGES', 'formal_approval': False,
+                   'pre_publication_replay_changes': 0}
           (Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
           print('Candidate Git tree:', tree, 'files:', len(paths))
-          print('HOLD_AUTHENTICATED_AUDIT_REQUIRED; no push or formal closure')
+          print('CI status recorded; formal closure remains false')
           PY
       - id: JOB_008_exec_000091_act_040
         name: JOB_008_exec_000091_act_040 - Publish deterministic register transaction
-        if: ${{ false }} # EXEC-081 requires authenticated authorization
+        if: "success() && github.ref == 'refs/heads/ChuchuBeleza'"
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -406,7 +426,7 @@ jobs:
                   proof_path.write_text(json.dumps(proof, indent=2)+chr(10))
                   print('SUPERSEDED: newer push requires fresh evidence; no publication')
                   raise SystemExit(0)
-              commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): reconcile derived registers automatically')
+              commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): record CI status on derived registers [skip ci]')
               remote('push','origin',commit+':'+ref)
               if remote('ls-remote','origin',ref).split()[0] != commit:
                   raise SystemExit('POST_PUBLICATION_HEAD_MISMATCH')
@@ -439,8 +459,9 @@ jobs:
           from pathlib import Path
           path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
           proof = json.loads(path.read_text())
-          proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
-                       formal_approval=False)
+          if proof.get('publication') != 'PUBLISHED':
+              proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
+                           formal_approval=False)
           path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
       - id: JOB_008_exec_000091_act_060

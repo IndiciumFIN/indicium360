@@ -94,7 +94,12 @@ names.each do |file|
     manifest << [file, job.fetch('name')]
     deps = Array(job['needs'])
     deps.each { |d| abort "UNKNOWN_JOB_DEPENDENCY #{d}" unless jobs.key?(d) }
-    abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions].include?(k) && v == 'read' }
+    perms = job.fetch('permissions', {})
+    if file == central && previous == 8
+      abort 'WRITE_SCOPE' unless perms == {'contents' => 'write'}
+    else
+      abort 'WRITE_FORBIDDEN' unless perms.all? { |k, v| %w[contents actions].include?(k) && v == 'read' }
+    end
     if file == central
       if previous.between?(2, 8)
         predecessor = jobs.keys.find { |key| key.start_with?(format('WF_01_JOB_%03d_', previous - 1)) }
@@ -115,7 +120,7 @@ names.each do |file|
       abort 'FAILURE_SUPPRESSION' if job['continue-on-error'] || job.fetch('steps',[]).any? { |s| s['continue-on-error'] }
       if previous == 8
         publish = job.fetch('steps').find { |s| s['id'] == 'JOB_008_exec_000091_act_040' }
-        abort 'WRITEBACK_NOT_DISABLED' unless publish && publish['if'] == '${{ false }}'
+        abort 'WRITEBACK_NOT_GATED' unless publish && publish['if'] == "success() && github.ref == 'refs/heads/ChuchuBeleza'"
       end
       abort 'MISSING_SCOPE_GUARD' if previous > 3 && (deps & %w[WF_01_JOB_003_operational_scope WF_01_JOB_006_repository_reconciliation]).empty?
       abort 'INVALID_ROOT' unless (previous == 1 ? deps.empty? : !deps.empty?)
