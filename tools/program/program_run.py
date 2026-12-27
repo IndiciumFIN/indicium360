@@ -748,6 +748,40 @@ def epic_inventory(markdown, planned, tracked):
             'missing':sorted(expected-seen),'implementation_verified':False}
 
 
+def identifier_links(master, known):
+    """Candidate links from other identifiers to existing EXECs. Not certification."""
+    errors = []
+
+    def check(namespace, row):
+        rid = row.get('id')
+        refs = row.get('execution_refs') or []
+        owner = row.get('owner')
+        if not refs or owner not in refs or len(refs) != len(set(refs)):
+            errors.append(f'OWNER_NOT_IN_REFS:{namespace}:{rid}')
+        if any(ref not in known for ref in refs):
+            errors.append(f'UNKNOWN_EXEC:{namespace}:{rid}')
+        if row.get('certified') or row.get('formal_closure'):
+            errors.append(f'PREMATURE_CERTIFICATION:{namespace}:{rid}')
+
+    for row in master.get('activities', []):
+        check('FRONT', row)
+        if row.get('link_status') != 'CANDIDATE':
+            errors.append('UNMARKED_FRONT:' + row.get('id', ''))
+    recon = master.get('identifier_reconciliation') or {}
+    if recon.get('status') != 'CANDIDATE' or recon.get('certified') or recon.get('formal_closure'):
+        errors.append('PREMATURE_RECONCILIATION')
+    for namespace, rows in sorted(recon.get('links', {}).items()):
+        seen = set()
+        for row in rows:
+            if row.get('id') in seen:
+                errors.append(f'DUPLICATE_LINK:{namespace}:{row.get("id")}')
+            seen.add(row.get('id'))
+            check(namespace, row)
+    return {'errors': errors, 'certified': False, 'formal_closure': False,
+            'fronts': len(master.get('activities', [])),
+            'groups': {key: len(rows) for key, rows in sorted(recon.get('links', {}).items())}}
+
+
 def policy_inventory(root, ledger):
     """EXEC-000094. Measure the checked-out tree without running any discovered code."""
     from tools.efx.executors import EXECUTORS, OPEN
@@ -762,6 +796,8 @@ def policy_inventory(root, ledger):
     direct, planned = rows_by_id(ledger)
     plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
     active = {k:v for k,v in planned.items() if v['status'] in OPEN}
+    known = set(direct) | set(planned)
+    links = identifier_links(master, known)
     counts = reconciliation_diagnostics(ledger, plan)
     deps = dependency_diagnostics(ledger, plan)
     criteria = candidate_closure_criteria(ledger, plan)
@@ -819,6 +855,7 @@ def policy_inventory(root, ledger):
         'open_without_direct_job_label':sorted(set(active)-set(jobs.values())),
         'open_without_executor':sorted(set(active)-set(EXECUTORS)),
         'open':len(active),'declared':plan['remaining'],'delta':counts['remaining_delta'],
+        'identifier_errors':links['errors'],'identifier_reconciliation':links,
         'criteria':dict(states),'closure_validation_errors':validate_execution_closure(ledger,root),
         'criterion_schema_gaps':[r['id'] for r in criteria if r['missing'] or r['duplicates'] or r['unsubstantiated']],
         'dependency_cycles':len(deps['cycles']),'unresolved_dependencies':len(deps['unresolved']),

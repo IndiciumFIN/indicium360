@@ -8,289 +8,698 @@
       "id": "M01-R01",
       "subject": "inventory",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000069",
+      "execution_refs": [
+        "EXEC-000069",
+        "EXEC-000090"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R02",
       "subject": "architecture",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000066",
+      "execution_refs": [
+        "EXEC-000066"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R03",
       "subject": "architecture-layer",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000066",
+      "execution_refs": [
+        "EXEC-000066"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R04",
       "subject": "directory",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000066",
+      "execution_refs": [
+        "EXEC-000066",
+        "EXEC-000089"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R05",
       "subject": "technology",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000066",
+      "execution_refs": [
+        "EXEC-000066",
+        "EXEC-000090"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R06",
       "subject": "object-type",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000047",
+      "execution_refs": [
+        "EXEC-000047",
+        "EXEC-000074"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R07",
       "subject": "artifact-type",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000071",
+      "execution_refs": [
+        "EXEC-000071",
+        "EXEC-000074"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R08",
       "subject": "naming",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000063",
+      "execution_refs": [
+        "EXEC-000063",
+        "EXEC-000092"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R09",
       "subject": "identity",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000092",
+      "execution_refs": [
+        "EXEC-000092"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R10",
       "subject": "pilot",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000065",
+      "execution_refs": [
+        "EXEC-000065",
+        "EXEC-000074"
+      ],
+      "layer": "H09",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R11",
       "subject": "external-normative",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000084",
+      "execution_refs": [
+        "EXEC-000084",
+        "EXEC-000085"
+      ],
+      "layer": "H13",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R12",
       "subject": "internal-standard",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000063",
+      "execution_refs": [
+        "EXEC-000063",
+        "EXEC-000086"
+      ],
+      "layer": "H13",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R13",
       "subject": "applicability",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000086",
+      "execution_refs": [
+        "EXEC-000086"
+      ],
+      "layer": "H13",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R14",
       "subject": "requirement",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074",
+        "EXEC-000093"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R15",
       "subject": "metamodel",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000047",
+      "execution_refs": [
+        "EXEC-000047",
+        "EXEC-000087"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R16",
       "subject": "dictionary",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000051",
+      "execution_refs": [
+        "EXEC-000051",
+        "EXEC-000063"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R17",
       "subject": "template",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000054",
+      "execution_refs": [
+        "EXEC-000054",
+        "EXEC-000074"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R18",
       "subject": "template-field",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000054",
+      "execution_refs": [
+        "EXEC-000054",
+        "EXEC-000074"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R19",
       "subject": "field-rationale",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000054",
+      "execution_refs": [
+        "EXEC-000054",
+        "EXEC-000074"
+      ],
+      "layer": "H03",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R20",
       "subject": "contract",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000093",
+      "execution_refs": [
+        "EXEC-000093"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R21",
       "subject": "documentation",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074"
+      ],
+      "layer": "H12",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R22",
       "subject": "design-system",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074"
+      ],
+      "layer": "H11",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R23",
       "subject": "component",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000064",
+      "execution_refs": [
+        "EXEC-000064",
+        "EXEC-000074"
+      ],
+      "layer": "H11",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R24",
       "subject": "design-token",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074"
+      ],
+      "layer": "H11",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R25",
       "subject": "policy",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000063",
+      "execution_refs": [
+        "EXEC-000063"
+      ],
+      "layer": "H01",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R26",
       "subject": "rule",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000063",
+      "execution_refs": [
+        "EXEC-000063"
+      ],
+      "layer": "H01",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R27",
       "subject": "control",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000094",
+      "execution_refs": [
+        "EXEC-000094"
+      ],
+      "layer": "H08",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R28",
       "subject": "validator",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000067",
+      "execution_refs": [
+        "EXEC-000067",
+        "EXEC-000094"
+      ],
+      "layer": "H07",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R29",
       "subject": "updater",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000091",
+      "execution_refs": [
+        "EXEC-000091"
+      ],
+      "layer": "H07",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R30",
       "subject": "generator",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000067",
+      "execution_refs": [
+        "EXEC-000067",
+        "EXEC-000094"
+      ],
+      "layer": "H07",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R31",
       "subject": "dependency",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000095",
+      "execution_refs": [
+        "EXEC-000095"
+      ],
+      "layer": "H07",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R32",
       "subject": "package",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000066",
+      "execution_refs": [
+        "EXEC-000066",
+        "EXEC-000090"
+      ],
+      "layer": "H02",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R33",
       "subject": "script",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000094",
+      "execution_refs": [
+        "EXEC-000094"
+      ],
+      "layer": "H08",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R34",
       "subject": "test",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000064",
+      "execution_refs": [
+        "EXEC-000064",
+        "EXEC-000094"
+      ],
+      "layer": "H09",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R35",
       "subject": "workflow",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000067",
+      "execution_refs": [
+        "EXEC-000067",
+        "EXEC-000094"
+      ],
+      "layer": "H08",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R36",
       "subject": "evidence",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000075",
+      "execution_refs": [
+        "EXEC-000075",
+        "EXEC-000082"
+      ],
+      "layer": "H14",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R37",
       "subject": "license",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000085",
+      "execution_refs": [
+        "EXEC-000085"
+      ],
+      "layer": "H13",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R38",
       "subject": "migration",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000092",
+      "execution_refs": [
+        "EXEC-000092"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R39",
       "subject": "version",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000092",
+      "execution_refs": [
+        "EXEC-000092"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R40",
       "subject": "validity",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000086",
+      "execution_refs": [
+        "EXEC-000086"
+      ],
+      "layer": "H13",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R41",
       "subject": "risk-exception",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000063",
+      "execution_refs": [
+        "EXEC-000063",
+        "EXEC-000075"
+      ],
+      "layer": "H01",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R42",
       "subject": "approval",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000080",
+      "execution_refs": [
+        "EXEC-000080"
+      ],
+      "layer": "H14",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R43",
       "subject": "service-order",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000076",
+      "execution_refs": [
+        "EXEC-000076"
+      ],
+      "layer": "H01",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R44",
       "subject": "activity-deliverable",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074"
+      ],
+      "layer": "H12",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R45",
       "subject": "change",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000076",
+      "execution_refs": [
+        "EXEC-000076",
+        "EXEC-000092"
+      ],
+      "layer": "H01",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R46",
       "subject": "roadmap",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000074",
+      "execution_refs": [
+        "EXEC-000074"
+      ],
+      "layer": "H10",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R47",
       "subject": "artifact-work-status",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000091",
+      "execution_refs": [
+        "EXEC-000091"
+      ],
+      "layer": "H04",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     },
     {
       "id": "M01-R48",
       "subject": "planning-integrity",
       "status": "PLANNED",
-      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending"
+      "acceptance": "Inventory, identities, deliverables, dependencies and applicability reconciled; owner approval pending",
+      "owner": "EXEC-000075",
+      "execution_refs": [
+        "EXEC-000075",
+        "EXEC-000076"
+      ],
+      "layer": "H14",
+      "link_status": "CANDIDATE",
+      "certified": false,
+      "formal_closure": false
     }
   ],
   "policies": {
@@ -34892,6 +35301,705 @@
       "work_status_commit": "a37430d03ed0cc8d5a53f0b76e730c4ec23b41e7",
       "next": "Reconcile register reconciliation and control reuse; verify CI before I03",
       "formal_closure": false
+    }
+  },
+  "identifier_reconciliation": {
+    "status": "CANDIDATE",
+    "certified": false,
+    "formal_closure": false,
+    "basis": "scope affinity; not requirement-level proof",
+    "owner_rule": "one execution owner; other refs stay related and are not new activities",
+    "links": {
+      "vertical": [
+        {
+          "id": "E01",
+          "owner": "EXEC-000047",
+          "execution_refs": [
+            "EXEC-000047",
+            "EXEC-000064",
+            "EXEC-000065",
+            "EXEC-000071",
+            "EXEC-000074",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E02",
+          "owner": "EXEC-000047",
+          "execution_refs": [
+            "EXEC-000047",
+            "EXEC-000064",
+            "EXEC-000075",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E03",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000066",
+            "EXEC-000074",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E04",
+          "owner": "EXEC-000069",
+          "execution_refs": [
+            "EXEC-000069",
+            "EXEC-000070",
+            "EXEC-000073",
+            "EXEC-000075"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E05",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000067",
+            "EXEC-000074",
+            "EXEC-000075",
+            "EXEC-000094"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E06",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000067",
+            "EXEC-000074",
+            "EXEC-000075",
+            "EXEC-000094"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E07",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000067",
+            "EXEC-000074",
+            "EXEC-000075",
+            "EXEC-000094"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E08",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000074",
+            "EXEC-000075"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E09",
+          "owner": "EXEC-000078",
+          "execution_refs": [
+            "EXEC-000078",
+            "EXEC-000083",
+            "EXEC-000088",
+            "EXEC-000089",
+            "EXEC-000094",
+            "EXEC-000095"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E10",
+          "owner": "EXEC-000068",
+          "execution_refs": [
+            "EXEC-000068",
+            "EXEC-000077",
+            "EXEC-000078",
+            "EXEC-000079",
+            "EXEC-000080",
+            "EXEC-000081",
+            "EXEC-000082",
+            "EXEC-000083",
+            "EXEC-000096",
+            "EXEC-000097"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E11",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000074",
+            "EXEC-000085",
+            "EXEC-000086"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "E12",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000074",
+            "EXEC-000085",
+            "EXEC-000086"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        }
+      ],
+      "layer": [
+        {
+          "id": "H01",
+          "owner": "EXEC-000063",
+          "execution_refs": [
+            "EXEC-000063",
+            "EXEC-000075",
+            "EXEC-000076"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H02",
+          "owner": "EXEC-000066",
+          "execution_refs": [
+            "EXEC-000066",
+            "EXEC-000089",
+            "EXEC-000090",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H03",
+          "owner": "EXEC-000047",
+          "execution_refs": [
+            "EXEC-000047",
+            "EXEC-000074",
+            "EXEC-000051",
+            "EXEC-000063",
+            "EXEC-000054",
+            "EXEC-000087",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H04",
+          "owner": "EXEC-000069",
+          "execution_refs": [
+            "EXEC-000069",
+            "EXEC-000090",
+            "EXEC-000063",
+            "EXEC-000092",
+            "EXEC-000091"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H05",
+          "owner": "EXEC-000083",
+          "execution_refs": [
+            "EXEC-000083",
+            "EXEC-000078",
+            "EXEC-000088",
+            "EXEC-000089",
+            "EXEC-000094",
+            "EXEC-000095"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H06",
+          "owner": "EXEC-000066",
+          "execution_refs": [
+            "EXEC-000066",
+            "EXEC-000064",
+            "EXEC-000074",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H07",
+          "owner": "EXEC-000067",
+          "execution_refs": [
+            "EXEC-000067",
+            "EXEC-000094",
+            "EXEC-000091",
+            "EXEC-000095",
+            "EXEC-000075"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H08",
+          "owner": "EXEC-000094",
+          "execution_refs": [
+            "EXEC-000094",
+            "EXEC-000067"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H09",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064",
+            "EXEC-000065",
+            "EXEC-000074",
+            "EXEC-000094"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H10",
+          "owner": "EXEC-000074",
+          "execution_refs": [
+            "EXEC-000074"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H11",
+          "owner": "EXEC-000074",
+          "execution_refs": [
+            "EXEC-000074",
+            "EXEC-000064"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H12",
+          "owner": "EXEC-000074",
+          "execution_refs": [
+            "EXEC-000074"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H13",
+          "owner": "EXEC-000086",
+          "execution_refs": [
+            "EXEC-000086",
+            "EXEC-000084",
+            "EXEC-000085",
+            "EXEC-000063"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H14",
+          "owner": "EXEC-000075",
+          "execution_refs": [
+            "EXEC-000075",
+            "EXEC-000082",
+            "EXEC-000080",
+            "EXEC-000076"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H15",
+          "owner": "EXEC-000089",
+          "execution_refs": [
+            "EXEC-000089",
+            "EXEC-000078",
+            "EXEC-000083"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "H16",
+          "owner": "EXEC-000097",
+          "execution_refs": [
+            "EXEC-000097",
+            "EXEC-000068",
+            "EXEC-000077",
+            "EXEC-000096"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        }
+      ],
+      "module": [
+        {
+          "id": "M01",
+          "owner": "EXEC-000063",
+          "execution_refs": [
+            "EXEC-000063"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M02",
+          "owner": "EXEC-000069",
+          "execution_refs": [
+            "EXEC-000069"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M03",
+          "owner": "EXEC-000076",
+          "execution_refs": [
+            "EXEC-000076"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M04",
+          "owner": "EXEC-000065",
+          "execution_refs": [
+            "EXEC-000065"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M05",
+          "owner": "EXEC-000086",
+          "execution_refs": [
+            "EXEC-000086"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M06",
+          "owner": "EXEC-000064",
+          "execution_refs": [
+            "EXEC-000064"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M07",
+          "owner": "EXEC-000067",
+          "execution_refs": [
+            "EXEC-000067"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M08",
+          "owner": "EXEC-000074",
+          "execution_refs": [
+            "EXEC-000074"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M09",
+          "owner": "EXEC-000070",
+          "execution_refs": [
+            "EXEC-000070"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M10",
+          "owner": "EXEC-000094",
+          "execution_refs": [
+            "EXEC-000094"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M11",
+          "owner": "EXEC-000077",
+          "execution_refs": [
+            "EXEC-000077"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "M12",
+          "owner": "EXEC-000089",
+          "execution_refs": [
+            "EXEC-000089"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        }
+      ],
+      "group": [
+        {
+          "id": "A01-A18",
+          "owner": "EXEC-000067",
+          "execution_refs": [
+            "EXEC-000067",
+            "EXEC-000090",
+            "EXEC-000091",
+            "EXEC-000092",
+            "EXEC-000093",
+            "EXEC-000094",
+            "EXEC-000095",
+            "EXEC-000096",
+            "EXEC-000097"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "AUT01-AUT22",
+          "owner": "EXEC-000094",
+          "execution_refs": [
+            "EXEC-000094",
+            "EXEC-000067",
+            "EXEC-000095",
+            "EXEC-000096",
+            "EXEC-000097"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "PT01-PT24",
+          "owner": "EXEC-000075",
+          "execution_refs": [
+            "EXEC-000075",
+            "EXEC-000064",
+            "EXEC-000066",
+            "EXEC-000067"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "G01-G20",
+          "owner": "EXEC-000075",
+          "execution_refs": [
+            "EXEC-000075",
+            "EXEC-000068",
+            "EXEC-000077",
+            "EXEC-000082"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "PIL",
+          "owner": "EXEC-000065",
+          "execution_refs": [
+            "EXEC-000065",
+            "EXEC-000071",
+            "EXEC-000074",
+            "EXEC-000086",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "D01-D40",
+          "owner": "EXEC-000074",
+          "execution_refs": [
+            "EXEC-000074",
+            "EXEC-000093"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "REG",
+          "owner": "EXEC-000073",
+          "execution_refs": [
+            "EXEC-000073",
+            "EXEC-000084",
+            "EXEC-000085",
+            "EXEC-000086",
+            "EXEC-000087",
+            "EXEC-000091"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "JOB",
+          "owner": "EXEC-000094",
+          "execution_refs": [
+            "EXEC-000094",
+            "EXEC-000067",
+            "EXEC-000096"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "ART",
+          "owner": "EXEC-000069",
+          "execution_refs": [
+            "EXEC-000069",
+            "EXEC-000071",
+            "EXEC-000072",
+            "EXEC-000074",
+            "EXEC-000092"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        },
+        {
+          "id": "LEGACY-001-046",
+          "owner": "EXEC-000048",
+          "execution_refs": [
+            "EXEC-000048",
+            "EXEC-000049",
+            "EXEC-000063",
+            "EXEC-000064",
+            "EXEC-000065",
+            "EXEC-000066",
+            "EXEC-000067",
+            "EXEC-000068"
+          ],
+          "status": "CANDIDATE",
+          "certified": false,
+          "formal_closure": false,
+          "individualization": "PENDING"
+        }
+      ]
     }
   }
 }

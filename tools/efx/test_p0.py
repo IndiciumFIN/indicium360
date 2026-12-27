@@ -312,5 +312,22 @@ class ExpandedFormalPlan(unittest.TestCase):
                          {r['id'] for r in counter.formal_population(repo.ledger)['pending']})
 
 
+class IdentifierReconciliation(unittest.TestCase):
+    def test_other_ids_point_at_existing_execs_without_certification(self):
+        import json
+        from tools.program.program_run import identifier_links
+        repo = Repo(ROOT)
+        master = json.loads((ROOT / 'planning/p.m.master-plan.plan.json').read_text())
+        known = {row['id'] for row in repo.ledger['entries']} | {row['id'] for row in repo.plan['items']}
+        report = identifier_links(master, known)
+        self.assertEqual(report['errors'], [])
+        self.assertFalse(report['certified'])
+        self.assertFalse(report['formal_closure'])
+        self.assertEqual(report['fronts'], 48)
+        self.assertEqual(report['groups'], {'group': 10, 'layer': 16, 'module': 12, 'vertical': 12})
+        self.assertTrue(all(row['status'] == 'PLANNED' and row['link_status'] == 'CANDIDATE'
+                            for row in master['activities']))
+
+
 if __name__ == '__main__':
     unittest.main()

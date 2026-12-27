@@ -217,6 +217,8 @@ def policy_preflight(sha):
         errors.append('RULESET_DRIFT')
     if any(row['status'] != 'HOLD_EVIDENCE' for row in report['policies'].values()):
         errors.append('CHECK_POLICY_MAPPING')
+    if report['identifier_errors']:
+        errors.append('IDENTIFIER_RECONCILIATION')
     if report['closure_validation_errors']:
         errors.append('CLOSURE_STRUCTURE_OR_EVIDENCE')
     report['blocking_errors'] = errors
