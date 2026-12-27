@@ -86,5 +86,40 @@ class RegisterTests(unittest.TestCase):
         self.p["pilots"][0]["source_count"]+=1
         self.check("COUNT_MISMATCH")
 
+
+class FunctionalCriterionTests(unittest.TestCase):
+    def test_scoped_proposals(self):
+        import tempfile
+        import hashlib
+        from tools.execution.orchestrator import propose_functional_criteria
+        eid = "EXEC-000001"
+        ledger = {"entries": [{"id": eid, "formal_closure_check": {
+            "criteria": [{"id": "CHK-08", "status": "PENDENTE"}]}}]}
+        plan = {"items": []}
+        with tempfile.TemporaryDirectory() as folder:
+            payload = b"functional fixture"
+            (Path(folder) / "result.txt").write_bytes(payload)
+            row = {"id": "case-1", "executor": "fixture", "build": "fixture",
+                   "observed": "fixture", "file": "result.txt",
+                   "sha256": hashlib.sha256(payload).hexdigest(), "status": "PASSOU"}
+            scope = {"case-1": {"execution": eid, "criterion": "CHK-08"}}
+            def propose(rows, bindings=scope):
+                return propose_functional_criteria(ledger, plan, ["case-1"],
+                                                   rows, folder, bindings)
+            result = propose([row])
+            self.assertEqual(result[0]["proposed_status"], "APROVADO")
+            self.assertFalse(result[0]["formal_closure"])
+            self.assertEqual(propose([{**row, "status": "FALHOU"}]), [])
+            with self.assertRaisesRegex(ValueError, "UNKNOWN_FUNCTIONAL_SCOPE"):
+                propose([row], {"case-1": {"execution": eid, "criterion": "CHK-99"}})
+            with self.assertRaisesRegex(ValueError, "FUNCTIONAL_CASE_COVERAGE_MISMATCH"):
+                propose([])
+            with self.assertRaisesRegex(ValueError, "EVIDENCE_HASH_MISMATCH"):
+                propose([{**row, "sha256": "0" * 64}])
+            with self.assertRaisesRegex(ValueError, "FUNCTIONAL_SCOPE_COVERAGE_MISMATCH"):
+                propose([row], {})
+            ledger["entries"][0]["formal_closure_check"]["criteria"][0]["status"] = "APROVADO"
+            self.assertEqual(propose([row]), [])
+
 if __name__ == "__main__":
     unittest.main()
