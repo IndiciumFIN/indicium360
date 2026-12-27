@@ -11,6 +11,21 @@ PACKAGE_ROW = re.compile(r'^\| (H\d{2}\.\d{2}) \| [^|]+ \| ([^|]+) \|', re.M)
 VERTICAL_GATES = {'E05': 'G2', 'E06': 'G3', 'E07': 'G4'}
 
 
+def exact_bind(requirements, implementations):
+    """Bind only an explicit unique reference. Ambiguity stays HOLD_MAPPING."""
+    index = {}
+    for row in implementations:
+        for ref in set(row.get('requirement_refs') or []):
+            index.setdefault(ref, []).append(row['id'])
+    found = []
+    for requirement in sorted(set(requirements)):
+        candidates = sorted(set(index.get(requirement, [])))
+        found.append({'id': requirement, 'candidates': candidates,
+                      'status': 'CANDIDATE' if len(candidates) == 1 else 'HOLD_MAPPING',
+                      'certified': False, 'formal_closure': False})
+    return found
+
+
 def expand(identifier):
     matched = SAME_PREFIX.fullmatch(identifier)
     hyphen = identifier.startswith('LEGACY-')

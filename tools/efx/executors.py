@@ -304,12 +304,13 @@ def exec_073(r):
 
 
 def exec_074(r):
-    from tools.efx.individualization import census
+    from tools.efx.individualization import census, exact_bind
     from tools.program.program_run import automation_traceability
     groups = automation_traceability(r.root, r.ledger)['groups']
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
     row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
+    bound = exact_bind([item['id'] for item in row['layers'] + row['modules'] + row['verticals']], [])
     return [check('traceability_computed', groups, len(groups)),
             check('every_group_has_explicit_reference', not unlinked, unlinked),
             check('horizontal_packages_enumerated', row['packages'] == 47 and not row['duplicate_packages'] and not row['unknown_package_owners'],
@@ -322,6 +323,8 @@ def exec_074(r):
             check('layers_and_modules_enumerated', len(row['layers']) == 16 and len(row['modules']) == 12
                   and all(not item['certified'] and not item['creates_execution'] for item in row['layers'] + row['modules']),
                   {'layers': len(row['layers']), 'modules': len(row['modules'])}),
+            check('architecture_has_no_inferred_binding', len(bound) == 40 and all(item['status'] == 'HOLD_MAPPING' and not item['certified'] for item in bound),
+                  {'hold': len(bound)}),
             check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts']),
             *_linkage_checks(r)]
 
@@ -534,10 +537,16 @@ def exec_094(r):
 
 
 def exec_095(r):
-    from tools.execution.orchestrator import dependency_diagnostics
+    from tools.execution.orchestrator import dependency_diagnostics, downstream_impact
     deps = dependency_diagnostics(r.ledger, r.plan)
+    edges = {item['id']: [dep for dep in item.get('dependencies') or [] if isinstance(dep, str)]
+             for item in r.ledger['entries'] + r.plan['items']}
+    seed = [item['id'] for item in r.plan['items'] if item['status'] in OPEN][:1]
+    affected = downstream_impact(edges, seed)
     return [check('dependency_graph_acyclic_and_resolved', not deps['cycles'] and not deps['unresolved'],
                   {'cycles': deps['cycles'], 'unresolved': deps['unresolved']}),
+            check('shadow_rerun_does_not_approve', bool(seed) and set(seed) <= set(affected),
+                  {'seed': seed, 'affected': len(affected), 'shadow_only': True, 'publication': 'DISABLED'}),
             check('transitive_invalidation_available', (r.root / 'tools/efx/checkpoints.py').is_file(), None)]
 
 

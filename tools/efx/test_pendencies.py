@@ -56,6 +56,11 @@ class Pendencies(unittest.TestCase):
         self.assertEqual(len(row['verticals']), 12)
         self.assertEqual(len(row['layers']), 16)
         self.assertEqual(len(row['modules']), 12)
+        from tools.efx.individualization import exact_bind
+        bound = exact_bind(['H01', 'H02'], [{'id': 'one', 'requirement_refs': ['H01']}, {'id': 'two', 'requirement_refs': ['H01']}])
+        self.assertEqual([item['status'] for item in bound], ['HOLD_MAPPING', 'HOLD_MAPPING'])
+        self.assertEqual(exact_bind(['H01'], [{'id': 'one', 'requirement_refs': ['H01']}])[0]['status'], 'CANDIDATE')
+        self.assertTrue(all(not item['certified'] for item in bound))
         self.assertTrue(all(not item['certified'] and item['tests'] == [] for item in row['layers'] + row['modules']))
         self.assertEqual({item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']}, {'E05': 54, 'E06': 146, 'E07': 146})
         self.assertEqual(row['legacy_named'], 46)

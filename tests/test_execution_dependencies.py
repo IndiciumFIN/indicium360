@@ -13,3 +13,8 @@ class DependencyTests(unittest.TestCase):
             {"id":"b","status":"PLANEJADO","dependencies":["a","missing"]}]})
         self.assertTrue(result["cycles"])
         self.assertEqual(result["unresolved"],[["b","missing"]])
+
+    def test_shadow_impact_follows_dependents_only(self):
+        from tools.execution.orchestrator import downstream_impact
+        self.assertEqual(downstream_impact({'a': [], 'b': ['a'], 'c': ['b']}, ['a']), ['a', 'b', 'c'])
+        self.assertEqual(downstream_impact({'a': [], 'b': ['a'], 'c': []}, ['c']), ['c'])

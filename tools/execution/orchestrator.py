@@ -476,6 +476,16 @@ def dependency_diagnostics(ledger, plan):
     return {"cycles": cycles, "unresolved": unresolved, "active": active,
             "publication": "DISABLED", "formal_approval": "NOT_INFERRED"}
 
+
+def downstream_impact(edges, changed):
+    """Executions reached by a change. Shadow only: nothing is approved."""
+    affected = set(changed)
+    while True:
+        grown = affected | {key for key, deps in edges.items() if affected.intersection(deps)}
+        if grown == affected:
+            return sorted(affected)
+        affected = grown
+
 def historical_candidate_evidence(ledger):
     """Adapt EFX_Dossie_001_049 candidate; immutable Git evidence only."""
     import re
