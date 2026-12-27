@@ -157,7 +157,7 @@ def workflow_commands(text, files):
         dirs = [directory]
         if directory.startswith('$'):
             variable = directory.lstrip('$').strip('{}')
-            loops = re.findall(r'(?m)^\s*for\s+' + re.escape(variable) + r'\s+in\s+([\w./ -]+);\s*do\s*$', text)
+            loops = re.findall(r'(?m)^\s*for\s+' + re.escape(variable) + r'\s+in\s+([\w./ -]+);[ \t]*do(?:[ \t]+|[ \t]*$)', text)
             dirs = loops[0].split() if len(loops) == 1 else []
             if not dirs:
                 missing.add('TEST_DISCOVERY:' + directory)
