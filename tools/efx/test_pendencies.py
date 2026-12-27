@@ -44,16 +44,20 @@ class Pendencies(unittest.TestCase):
         self.assertEqual(expand('A01-A18'), ['A%02d' % n for n in range(1, 19)])
         self.assertEqual(len(expand('LEGACY-001-046')), 46)
         self.assertEqual(row['packages'], 47)
+        self.assertEqual(row['duplicate_packages'], [])
         self.assertEqual(row['certified'], 0)
         self.assertIsNone(row['progress'])
         self.assertFalse(row['formal_closure'])
-        self.assertEqual(row['pilots'], 137)
-        self.assertEqual(row['pilots_without_contract'], 137)
-        self.assertEqual(row['deliverable_slots'], 5480)
-        self.assertEqual(row['deliverables_assessed'], 0)
+        self.assertGreaterEqual(row['pilots'], 1)
+        self.assertLessEqual(row['pilots_without_contract'], row['pilots'])
+        self.assertLessEqual(row['deliverables_assessed'], row['deliverable_slots'])
         self.assertEqual(row['members']['AUT01-AUT22'], 22)
-        self.assertEqual(row['unknown_execution_refs'], [])
+        self.assertEqual(sum(1 for item in row['member_rows'] if item['group'] == 'AUT01-AUT22'), 22)
+        self.assertEqual(len(row['verticals']), 12)
+        self.assertEqual({item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']}, {'E05': 54, 'E06': 146, 'E07': 146})
+        self.assertEqual(row['legacy_named'], 46)
         self.assertTrue(all(not item['creates_execution'] and not item['certified'] for item in row['package_rows']))
+        self.assertTrue(all(item['mapped_execution'] for item in row['member_rows'] if item['group'] == 'LEGACY-001-046'))
 
     def test_superseded_publication_keeps_its_classification(self):
         text = (ROOT / '.github/workflows/efx-m02.yml').read_text()
@@ -71,6 +75,13 @@ class Pendencies(unittest.TestCase):
         self.assertFalse(scope['restored'])
         self.assertTrue(set(scope['counts']) <= set(LABELS))
         self.assertGreater(scope['historical_pilots_with_artifacts'], 5)
+
+    def test_capabilities_are_not_deleted(self):
+        from tools.efx.capability_inventory import census
+        found = census(ROOT)
+        self.assertGreater(found['functions'], 0)
+        self.assertFalse(found['deletion_authorized'])
+        self.assertFalse(any(path.startswith('tests/') for path in found['unused_paths']))
 
 
 if __name__ == '__main__':

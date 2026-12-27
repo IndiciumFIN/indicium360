@@ -58,8 +58,11 @@ def reconcile(root):
         else:
             current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
                        'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
-        stages = (previous or {}).get('stages') or {stage: 'DONE' if stage == 'inventory' else 'PENDING'
-                                                    for stage in status['stages']}
+        changed = previous and previous.get('blob_sha') not in (None, oid)
+        if changed or not (previous or {}).get('stages'):
+            stages = {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in status['stages']}
+        else:
+            stages = previous['stages']
         current['stages'] = stages
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)

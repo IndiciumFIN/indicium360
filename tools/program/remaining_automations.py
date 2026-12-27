@@ -80,6 +80,8 @@ def pilot_validator_link(pilots, links):
 
 
 def pilot_functional_certification(pilot_id):
+    if isinstance(pilot_id, (list, tuple)):
+        return _hold('AUT-E08', pilot_ids=len(pilot_id), status='HOLD')
     return _hold('AUT-E08', pilot_id=pilot_id, status='HOLD')
 
 
@@ -194,6 +196,29 @@ def _head_blobs(root):
     return tree
 
 
+def _previous_test_count(root):
+    try:
+        text = subprocess.check_output(['git', '-C', str(root), 'grep', '-h', 'def test_', 'HEAD^', '--', '*.py'], text=True, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return len(re.findall(r'(?m)^[ \t]*def test_', text))
+
+
+def _previous_statuses(root, identifiers):
+    try:
+        raw = subprocess.check_output(['git', '-C', str(root), 'show', 'HEAD^:registers/execution/r.e.execution-ledger.register.json'], stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    try:
+        ledger = json.loads(raw)
+    except ValueError:
+        return []
+    plans = [entry['completion_plan'] for entry in ledger.get('entries', []) if entry.get('completion_plan', {}).get('items')]
+    if not plans:
+        return []
+    return [{'id': item.get('id'), 'status': item.get('status')} for item in plans[-1]['items'] if item.get('id') in identifiers]
+
+
 def run_remaining(root, ledger, counts=None, backup=None):
     root = Path(root)
     plans = [entry['completion_plan'] for entry in ledger.get('entries', [])
@@ -203,17 +228,26 @@ def run_remaining(root, ledger, counts=None, backup=None):
     sources = []
     imported = set()
     entrypoints = set()
+    unresolved = []
     for path in sorted([*root.glob('tools/**/*.py'), *root.glob('tests/**/*.py')]):
         relative = path.relative_to(root).as_posix()
         text = path.read_text(encoding='utf-8', errors='replace')
         modules.append(relative)
         sources.append((relative, text))
-        if path.name == '__main__.py':
+        if path.name == '__main__.py' or path.name.startswith('test_'):
             entrypoints.add(relative)
         for module in _imported_modules(text):
+            if module.split('.')[0] not in ('tools', 'validators', 'tests'):
+                continue
             candidate = module.replace('.', '/') + '.py'
+            package = module.replace('.', '/') + '/__init__.py'
             if (root / candidate).is_file():
                 imported.add(candidate)
+            elif (root / package).is_file():
+                imported.add(package)
+            else:
+                unresolved.append(candidate)
+    unresolved = sorted(set(unresolved))
     workflow_dir = root / '.github' / 'workflows'
     if workflow_dir.is_dir():
         for workflow in workflow_dir.glob('*.yml'):
@@ -225,6 +259,7 @@ def run_remaining(root, ledger, counts=None, backup=None):
     recorded, artifact_links = {}, {}
     pilots, test_links, validator_links = [], {}, {}
     plan_path = root / 'planning' / 'p.m.master-plan.plan.json'
+    module_ids = []
     if plan_path.is_file():
         master = json.loads(plan_path.read_text(encoding='utf-8'))
         for pilot in master.get('pilots', []):
@@ -233,6 +268,7 @@ def run_remaining(root, ledger, counts=None, backup=None):
                 test_links[pilot['id']] = [pilot['tests_ref']]
             if pilot.get('validator_ref'):
                 validator_links[pilot['id']] = [pilot['validator_ref']]
+        module_ids = [row.get('id') for row in ((master.get('identifier_reconciliation') or {}).get('links') or {}).get('module') or []]
     if work.is_file():
         document = json.loads(work.read_text(encoding='utf-8'))
         for row in document.get('artifacts', []):
@@ -240,29 +276,34 @@ def run_remaining(root, ledger, counts=None, backup=None):
                 recorded.setdefault(row['path'], row['blob_sha'])
             if row.get('pilot_ref') and row.get('path'):
                 artifact_links.setdefault(row['pilot_ref'], []).append(row['path'])
+    current_blobs = _head_blobs(root)
+    current_tests = sum(len(re.findall(r'(?m)^[ \t]*def test_', text)) for _path, text in sources)
+    previous_tests = _previous_test_count(root)
+    observations = [{'id': item.get('id'), 'status': item.get('status')} for item in items]
+    observations += _previous_statuses(root, {row['id'] for row in observations})
     reports = [
         orphan_files(modules, imported, entrypoints),
-        obsolete_artifact(recorded, _head_blobs(root)),
+        obsolete_artifact(recorded, current_blobs),
         semantic_activity_dedup([{'id': item.get('id'), 'activity': item.get('activity', '')} for item in items]),
         new_activity_policy([item.get('activity', '') for item in items], 'capacidade ainda nao registrada'),
         weighted_progress(items),
-        deterministic_reference_repair([], []),
+        deterministic_reference_repair(unresolved, modules),
         pilot_artifact_link(pilots, artifact_links),
         pilot_test_link(pilots, test_links),
         pilot_validator_link(pilots, validator_links),
-        pilot_functional_certification(None),
-        implementation_without_requirement([], []),
-        coverage_drop(None, None),
+        pilot_functional_certification(pilots),
+        implementation_without_requirement(modules, sorted(entrypoints)),
+        coverage_drop(previous_tests, current_tests),
         disabled_tests(sources),
         end_to_end_suite([path for path, _ in sources]),
         module_integration_suite([path for path, _ in sources]),
         implanted_functionality_certified(),
         rollback_plan(backup),
-        post_update_audit({}, {}),
-        module_certification([]),
+        post_update_audit(recorded, {path: current_blobs.get(path) for path in recorded}),
+        module_certification(module_ids),
         global_platform_certification(),
         completeness_indicator(counts or {}),
-        exec_stagnation([{'id': item.get('id'), 'status': item.get('status')} for item in items]),
+        exec_stagnation(observations),
     ]
     if any(row.get('certified') or row.get('formal_closure') or row.get('canonical_writeback') for row in reports):
         raise ValueError('REMAINING_AUTOMATION_OVERREACH')

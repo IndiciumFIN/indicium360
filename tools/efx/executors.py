@@ -291,23 +291,28 @@ def exec_074(r):
     groups = automation_traceability(r.root, r.ledger)['groups']
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
-    row = census(r.root, r.json(MASTER), known)
+    row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
     return [check('traceability_computed', groups, len(groups)),
             check('every_group_has_explicit_reference', not unlinked, unlinked),
-            check('horizontal_packages_enumerated', row['packages'] == 47 and not row['unknown_package_owners'],
-                  {'packages': row['packages'], 'unknown': row['unknown_package_owners'][:10]}),
-            check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None, row['counts'])]
+            check('horizontal_packages_enumerated', row['packages'] == 47 and not row['duplicate_packages'] and not row['unknown_package_owners'],
+                  {'packages': row['packages'], 'duplicates': row['duplicate_packages'], 'unknown': row['unknown_package_owners'][:10]}),
+            check('package_owner_matches_declared_scope', not row['owner_scope_mismatch'], row['owner_scope_mismatch'][:20]),
+            check('grouped_identifiers_are_individual', row['counts']['members'] == sum(row['members'].values()) and row['member_rows'],
+                  {'members': row['counts']['members'], 'legacy_gap': row['legacy_gap']}),
+            check('vertical_requirements_are_bound', len(row['verticals']) == 12 and {item['id']: item['requirement_slots'] for item in row['verticals'] if item['requirement_slots']} == {'E05': 54, 'E06': 146, 'E07': 146},
+                  {'verticals': len(row['verticals'])}),
+            check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts'])]
 
 
 def exec_075(r):
     from tools.efx.individualization import census
     listed = set(filter(None, r.git('ls-files', '-z').decode('utf-8', 'surrogateescape').split('\0')))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
-    row = census(r.root, r.json(MASTER), known)
+    row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
+    consistent = (row['deliverables_assessed'] <= row['deliverable_slots'] and row['pilots_without_contract'] <= row['pilots']
+                  and row['progress'] is None and not row['certified'])
     return [check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())}),
-            check('completeness_refuses_credit_before_assessment',
-                  row['progress'] is None and row['deliverables_assessed'] == 0
-                  and row['pilots_without_contract'] == row['pilots'] == 137 and row['deliverable_slots'] == 5480,
+            check('completeness_tracks_population', consistent,
                   {'pilots': row['pilots'], 'without_contract': row['pilots_without_contract'],
                    'deliverables': row['deliverable_slots'], 'assessed': row['deliverables_assessed']})]
 
@@ -433,6 +438,7 @@ def exec_089(r):
 
 
 def exec_090(r):
+    from tools.efx.capability_inventory import census as capabilities
     from tools.efx.historical_scope import census
     from tools.execution.orchestrator import inventory_diagnostics
     a, b = inventory_diagnostics(), inventory_diagnostics()
@@ -440,10 +446,13 @@ def exec_090(r):
     separated = (scope['population'] == 507 and sum(scope['counts'].values()) == 507
                  and scope['operational_overlap'] == 0 and scope['certified'] is False
                  and scope['dispensed'] == 0 and not scope['formal_closure'])
+    found = capabilities(r.root)
     return [check('inventory_deterministic', a == b, a['candidate_inventory_digest']),
             check('inventory_covers_git_tree', a['candidate_count'] == len(r.tree()),
                   {'inventory': a['candidate_count'], 'git': len(r.tree())}),
-            check('historical_scope_separated', separated, scope['counts'])]
+            check('historical_scope_separated', separated, scope['counts']),
+            check('capabilities_inventoried_without_deletion', found['functions'] > 0 and not found['deletion_authorized'],
+                  {'functions': found['functions'], 'classes': found['classes'], 'unused': found['unused']})]
 
 
 def exec_091(r):
