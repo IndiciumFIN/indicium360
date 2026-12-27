@@ -155,7 +155,24 @@ def workflow_commands(text, files):
             missing.add('TEST_DISCOVERY:' + line.strip())
             continue
         dirs = [directory]
-        if directory.startswith('
+        if directory.startswith('$'):
+            variable = directory.lstrip('$').strip('{}')
+            loops = re.findall(r'(?m)^\s*for\s+' + re.escape(variable) + r'\s+in\s+([\w./ -]+);\s*do\s*$', text)
+            dirs = loops[0].split() if len(loops) == 1 else []
+            if not dirs:
+                missing.add('TEST_DISCOVERY:' + directory)
+        for folder in dirs:
+            prefix = posixpath.normpath(folder)
+            prefix = '' if prefix == '.' else prefix + '/'
+            hits = {p for p in files if p.startswith(prefix)
+                    and fnmatch.fnmatchcase(posixpath.basename(p), pattern)}
+            found.update(hits)
+            if not hits:
+                missing.add('TEST_DISCOVERY:' + folder)
+    return found, missing
+
+
+def extract(repo, commit):
     doc = inventory(repo, commit)
     files = {}
     for row in doc['entries']:
