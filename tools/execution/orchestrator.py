@@ -297,8 +297,11 @@ def stage_candidate_batch(root, batch):
         ledger_path = Path(root) / LEDGER.relative_to(ROOT)
         ledger_raw = ledger_path.read_bytes()
         ledger = json.loads(ledger_raw)
-        plan = [e["completion_plan"] for e in ledger["entries"]
-                if e.get("completion_plan", {}).get("items")][-1]
+        from tools.efx.counter import resolve_plan
+        reference = json.loads((staging / REGISTER_POINTERS[0][0]).read_bytes())["active_execution_plan"]
+        plan = resolve_plan(ledger, reference)
+        if plan is None:
+            raise ValueError("ACTIVE_PLAN_MISSING")
         replay = register_candidates(staging, ledger, plan,
                                      reconciliation_diagnostics(ledger, plan))
         if any(p["operations"] for p in replay):
@@ -555,7 +558,11 @@ def candidate_restore_snapshot(root, commit):
 
 def run_checks():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-    plan = [e["completion_plan"] for e in ledger["entries"] if e.get("completion_plan", {}).get("items")][-1]
+    from tools.efx.counter import resolve_plan
+    reference = json.loads((ROOT / REGISTER_POINTERS[0][0]).read_bytes())["active_execution_plan"]
+    plan = resolve_plan(ledger, reference)
+    if plan is None:
+        raise ValueError("ACTIVE_PLAN_MISSING")
     states = {e["id"]: e["status"] for e in plan["items"]}
     results = []
     for eid, modules in CHECKS:
