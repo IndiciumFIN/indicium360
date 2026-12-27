@@ -19,3 +19,18 @@ class LabMappingTests(unittest.TestCase):
     def test_source(self):
         self.reg["mapping"]["source_commit"]="other"
         self.assertIn("SOURCE_COMMIT_MISMATCH",validate(self.lab,self.reg))
+
+    def test_empty_scope_rejected(self):
+        self.lab["entries"]=[]
+        self.reg["mapping"]["entries"]=[]
+        self.reg["activities"]=[]
+        self.assertIn("EMPTY_OR_INVALID_SCOPE",validate(self.lab,self.reg))
+    def test_truncated_scope_rejected(self):
+        self.lab["truncated"]=True
+        self.assertIn("EMPTY_OR_TRUNCATED_INVENTORY",validate(self.lab,self.reg))
+    def test_duplicate_inventory_path_rejected(self):
+        self.lab["entries"].append(dict(path="a",sha="c",type="tree"))
+        self.assertIn("ARTIFACT_IDENTITY_MISMATCH",validate(self.lab,self.reg))
+    def test_duplicate_reverse_reference_rejected(self):
+        self.reg["activities"][0]["artifact_refs"]=["a","a"]
+        self.assertIn("DUPLICATE_ARTIFACT_REFS:A",validate(self.lab,self.reg))

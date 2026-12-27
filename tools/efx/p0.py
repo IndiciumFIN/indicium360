@@ -89,6 +89,9 @@ def run(root, out, store_dir):
     save(out / 'counter.json', counter.reconcile(repo))
     formal_plan = counter.expanded_formal_plan(repo.ledger, repo.plan)
     save(out / 'formal-plan.json', formal_plan)
+    from tools.efx.criterion_proposals import project_evidence
+    evidence = project_evidence(repo.ledger, repo.plan, head, results)
+    save(out / 'all-criterion-evidence.json', evidence)
     save(out / 'transaction.json', transaction)
     failed = sum(not c['ok'] for r in results.values() for c in r['checks'])
     summary = {'source_commit': head, 'open': len(results),
@@ -99,6 +102,8 @@ def run(root, out, store_dir):
                'counter_delta': counter.census(repo.ledger)['declared'] - len(results),
                'transaction': transaction['status'], 'reused_checkpoints': len(reused),
                'formal_plan_population': len(formal_plan['items']),
+               'criterion_evidence_population': evidence['criteria_count'],
+               'criteria_with_new_observations': evidence['with_new_observations'],
                'formal_plan_pending': len(formal_plan['pending_formal_ids']),
                'formal_plan_lanes': formal_plan['counts'],
                'formal_closure': False, 'publication_authorized': False}

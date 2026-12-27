@@ -164,6 +164,42 @@ def collect(root, store_dir, workflow=None):
     return repo.git('rev-parse', 'HEAD').decode().strip(), rows
 
 
+def project_evidence(ledger, plan, head, results):
+    """Cover every existing criterion; only scope-matched executor observations
+    can enrich current implementation evidence. A CI run is not yet complete
+    inside its own job. Historical or merged rows need their original evidence."""
+    from tools.execution.orchestrator import candidate_closure_criteria
+    output = []
+    for row in candidate_closure_criteria(ledger, plan):
+        eid = row['id']
+        checks = results.get(eid, {}).get('checks', [])
+        if row['missing'] or row['duplicates']:
+            raise ValueError('INCOMPLETE_CRITERION_POPULATION:' + eid)
+        for criterion in row['criteria']:
+            cid, state = criterion['id'], criterion['status']
+            observations = []
+            residual = ['scope-matched functional or implementation evidence required']
+            if cid == 'CHK-07':
+                observations = [{'source_commit': head, 'executor_check': c['name'], 'observed': c['observed']}
+                                for c in checks if c['ok']]
+                residual = ['failed check: ' + c['name'] for c in checks if not c['ok']]
+                residual.append('complete delivery scope not inferred from diagnostic checks' if checks
+                                else 'no current per-EXEC executor; reconcile historical or merged evidence')
+            elif cid == 'CHK-09':
+                residual = ['successful completed run tied to this criterion not yet authenticated']
+            elif cid in UNSOURCED:
+                residual = [UNSOURCED[cid]]
+            output.append({'execution': eid, 'criterion': cid, 'description': criterion.get('description'),
+                           'recorded_status': state, 'recorded_evidence': criterion.get('evidence', []),
+                           'new_observations': observations, 'residual': residual,
+                           'proposed_status': 'PARCIAL' if state == 'PENDENTE' and observations else state,
+                           'formal_closure': False, 'canonical_writeback': False})
+    return {'source_commit': head, 'status': 'HOLD_REVIEW', 'criteria': output,
+            'executions': len({r['execution'] for r in output}), 'criteria_count': len(output),
+            'with_new_observations': sum(bool(r['new_observations']) for r in output),
+            'formal_closure': False, 'canonical_writeback': False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output')

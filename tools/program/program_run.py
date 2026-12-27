@@ -759,6 +759,10 @@ def execute(m02, output):
                   'mode': 'DISCOVERY_ONLY', 'gaps': [], 'program_diagnostics_complete': False,
                   'pending_inventory': pending_inventory, 'formal_closure': False, 'canonical_writeback': False}
     save('automation-gap-report.json', gap_report)
+    # Reconcile all supplied candidate ZIP observations without executing archival code.
+    from zip_candidate_intake import generate as generate_zip_candidates
+    zip_summary = generate_zip_candidates(ROOT, head, pending_inventory, save)
+    gap_report['zip_candidate_intake'] = zip_summary
     modules = {}
     matrix, modules['M01'] = m01_requirements(ROOT, ledger)
     save('m01-requirements.json', matrix)
@@ -824,7 +828,13 @@ def execute(m02, output):
     lines += [f"| {n} | {m['status']} | {'; '.join(m['remaining'])[:300]} |" for n, m in final['modules'].items()]
     lines += ['', '## Pending census (non-additive source populations)', '', '| Population | Records |', '|---|---:|']
     lines += [f'| {kind} | {count} |' for kind, count in pending_inventory['counts_by_population'].items()]
-    lines += ['', 'Known source census only; global completeness, approval and writeback remain false.']
+    lines += ['', '## ZIP candidate reconciliation', '',
+              f"Packages: {zip_summary['packages_read']}; member occurrences: {zip_summary['member_occurrences']}; "
+              f"EXEC dossiers: {zip_summary['executions']}; fronts: {zip_summary['fronts']}; "
+              f"criteria: {zip_summary['criteria']}; rejected SHA-only checks: {zip_summary['rejected_sha_only_criteria']}.",
+              'Missing packages: ' + (', '.join(zip_summary['missing_packages']) or 'none'),
+              'Candidate links and byte matches do not prove functional completion.', '',
+              'Known source census only; global completeness, approval and writeback remain false.']
     (output / 'summary.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return final
 

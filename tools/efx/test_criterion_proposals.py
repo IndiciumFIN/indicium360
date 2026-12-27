@@ -60,6 +60,20 @@ class CriterionProposalTests(unittest.TestCase):
     def test_approved_criteria_are_left_alone(self):
         self.assertEqual(cp.build(HEAD, [row(status='APROVADO')], CI), [])
 
+    def test_project_evidence_includes_historical_and_merged(self):
+        def record(eid, status):
+            return {'id': eid, 'status': status, 'formal_closure_check': {'criteria': [
+                {'id': c, 'status': 'PENDENTE', 'description': 'criterion'} for c in cp.CRITERIA]}}
+        a, b, c = (record('EXEC-00000%d' % i, s) for i, s in
+                   [(1, 'CONCLUIDO'), (2, 'MERGED'), (3, 'PENDENTE')])
+        report = cp.project_evidence({'entries': [a]}, {'items': [b, c]}, HEAD,
+                                     {c['id']: {'checks': [GOOD_CHECK]}})
+        self.assertEqual(report['criteria_count'], 39)
+        self.assertEqual(report['executions'], 3)
+        self.assertEqual(report['with_new_observations'], 1)
+        self.assertEqual(sum(r['proposed_status'] == 'PARCIAL' for r in report['criteria']), 1)
+        self.assertFalse(report['formal_closure'])
+
 
 if __name__ == '__main__':
     unittest.main()

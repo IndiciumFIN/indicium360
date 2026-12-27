@@ -38,6 +38,18 @@ class CandidateEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "COVERAGE_MISMATCH"):
             self.check([self.row, self.row])
 
+    def test_empty_case_inventory_cannot_pass(self):
+        with self.assertRaisesRegex(ValueError, "COVERAGE_MISMATCH"):
+            validate_functional_evidence_batch([], [], self.root)
+
+    def test_duplicate_expected_case_cannot_pass(self):
+        with self.assertRaisesRegex(ValueError, "COVERAGE_MISMATCH"):
+            validate_functional_evidence_batch(["CASE-1", "CASE-1"], [self.row], self.root)
+
+    def test_blank_case_identity_cannot_pass(self):
+        with self.assertRaisesRegex(ValueError, "COVERAGE_MISMATCH"):
+            validate_functional_evidence_batch([" "], [dict(self.row, id=" ")], self.root)
+
     def test_hash_mismatch(self):
         with self.assertRaisesRegex(ValueError, "HASH_MISMATCH"):
             self.check([dict(self.row, sha256="0" * 64)])

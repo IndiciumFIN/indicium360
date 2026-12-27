@@ -531,8 +531,13 @@ def validate_functional_evidence_batch(expected, rows, folder):
     from pathlib import Path
     import re
     root = Path(folder).resolve()
+    expected = list(expected)
     ids = [row["id"] for row in rows]
-    if len(ids) != len(set(ids)) or set(ids) != set(expected):
+    # An absent case inventory or repeated expected identity must not pass
+    # simply because sets collapse duplicates or both sides are empty.
+    if (not expected or any(not isinstance(x, str) or not x.strip() for x in expected + ids)
+            or len(expected) != len(set(expected)) or len(ids) != len(set(ids))
+            or set(ids) != set(expected)):
         raise ValueError("FUNCTIONAL_CASE_COVERAGE_MISMATCH")
     for row in rows:
         for key in ("executor", "build", "observed", "file", "sha256"):
