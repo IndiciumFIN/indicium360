@@ -270,6 +270,16 @@ def reconcile(repo):
     if any('error' in row for row in transitions):
         return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
                 'origin': None, 'patch': [], 'status': 'HOLD_HISTORY_INVALID'}
+    if not delta:
+        prior = next((row for row in reversed(transitions)
+                      if row.get('delta') not in (None, 0) and 'after' in row), None)
+        explained = None if prior is None else {
+            'commit': prior['commit'], 'ledger_version': prior.get('ledger_version'),
+            'declared': prior['after']['declared'], 'open': prior['after']['open'],
+            'delta': prior['delta'], 'applied': True,
+            'canonical_disposition': 'HISTORICAL_COUNTER_RECONCILED'}
+        return {'current': now, 'delta': delta, 'transitions': transitions, 'formal_obligations': obligations,
+                'origin': explained, 'patch': [], 'status': 'CONSISTENT'}
     origin = next((row for row in transitions if row.get('delta') == delta and 'after' in row), None)
     explained = None if origin is None else {
         'commit': origin['commit'], 'ledger_version': origin.get('ledger_version'),

@@ -229,7 +229,7 @@ def policy_preflight(sha):
         raise SystemExit('INTEGRITY_GATE ' + ','.join(errors))
     if any(r['unverified'] for r in report['rulesets'].values()):
         print('::warning::RULESET_FIELDS_UNVERIFIED — administrative certification on hold')
-    if report['delta'] or not report['pointer']['blob_matches']:
+    if report['delta'] or not report['pointer']['blob_matches'] or not report['pointer']['counter_matches_active_plan']:
         print('::warning::REGISTER_RECONCILIATION_REQUIRED — no publication or closure')
 
 

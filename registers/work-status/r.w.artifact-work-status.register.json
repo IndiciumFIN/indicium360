@@ -19386,7 +19386,7 @@
     "active_execution_plan": {
       "ref": "registers/execution/r.e.execution-ledger.register.json",
       "version": "0.161.2",
-      "blob_sha": "46f51327815f7929cbfff99b74aa903bc9886ff5",
+      "blob_sha": "ca1824f73177264ce71ca0e72cb2706584d64f24",
       "commit": "8a8348cbb09b579d8cffea2625ad73f323407da7",
       "active_plan_selector": "latest entries[].completion_plan",
       "execution_ids": [
@@ -19447,7 +19447,7 @@
         "MERGED": 13,
         "PLANEJADO": 24
       },
-      "declared_remaining": 42,
+      "declared_remaining": 38,
       "remaining_reconciliation": "EXEC-000073",
       "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
       "automation_authorization": {

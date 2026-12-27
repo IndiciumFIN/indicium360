@@ -381,10 +381,11 @@
       "completeness": "EXEC-000075"
     },
     "remaining": {
-      "declared": 42,
+      "declared": 38,
       "open_by_status": 38,
-      "delta": 4,
-      "resolution": "EXEC-000073"
+      "delta": 0,
+      "resolution": "EXEC-000073",
+      "active_plan": "latest entries[].completion_plan"
     },
     "closure": "NAO_CONCLUIDO",
     "decision": "REUSE_EXISTING_CONTROLS",
@@ -437,7 +438,7 @@
       "PLANEJADO": 24
     },
     "open_by_status": 38,
-    "declared_remaining": 42,
+    "declared_remaining": 38,
     "verified_ci": {
       "run_id": 51718260975,
       "commit": "0246b7cabddc8fa93e1c57b4c36240df3a3e0f85",

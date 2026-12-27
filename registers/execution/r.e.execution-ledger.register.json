@@ -13092,7 +13092,8 @@
               "ci": "PENDENTE_VERIFICACAO",
               "counter_reconciliation": {
                 "source_blob": "fedb2ad53ec76a93a7686579433adf05ebe24fe8",
-                "declared_remaining": 42,
+                "previous_declared_remaining": 42,
+                "declared_remaining": 38,
                 "operational_remaining": 38,
                 "status_counts": {
                   "PARCIAL": 14,
@@ -13145,8 +13146,14 @@
                   "EXEC-000096",
                   "EXEC-000097"
                 ],
-                "delta": 4,
-                "disposition": "HISTORICAL_COUNTER_PRESERVED_ORIGIN_UNRESOLVED",
+                "delta": 0,
+                "historical_delta": 4,
+                "origin_commit": "ee9474ab813b081a9036764bcfed891f0b9cda1d",
+                "applied": true,
+                "formal_closure": false,
+                "evidence_ci": "52094281119",
+                "evidence_base": "8b926543e095102a493b5188956eeb4f1a0d8d42",
+                "disposition": "HISTORICAL_COUNTER_RECONCILED",
                 "scope": "Active completion plan only"
               }
             }
@@ -15996,7 +16003,7 @@
             }
           }
         ],
-        "remaining": 42,
+        "remaining": 38,
         "new_activity_policy": "Toda atividade nova identificada recebe EXEC própria após verificação de duplicidade; preservar escopo original, evidências e rastreabilidade. Adiamento não implica homologação global.",
         "automation_authorization": {
           "status": "CONDICIONAL_NAO_ATIVADA",

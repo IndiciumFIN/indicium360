@@ -195,22 +195,31 @@ class HistoricalCounter(unittest.TestCase):
         self.assertEqual(observed, reachable)
         item = next(row for row in repo.plan['items'] if row['id'] == 'EXEC-000073')
         recorded = item['implementation_checkpoint']['counter_reconciliation']
-        self.assertEqual(recorded['disposition'], 'HISTORICAL_COUNTER_PRESERVED_ORIGIN_UNRESOLVED')
-        self.assertNotIn('origin', recorded)
-        self.assertEqual(recorded['declared_remaining'], 42)
+        self.assertEqual(recorded['disposition'], 'HISTORICAL_COUNTER_RECONCILED')
+        self.assertEqual(recorded['origin_commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
+        self.assertEqual(recorded['previous_declared_remaining'], 42)
+        self.assertEqual(recorded['declared_remaining'], 38)
         self.assertEqual(recorded['operational_remaining'], 38)
+        self.assertTrue(recorded['applied'])
+        self.assertFalse(recorded['formal_closure'])
         found = counter.reconcile(repo)
-        self.assertEqual(found['current']['declared'], 42)
+        plans = [entry['completion_plan'] for entry in repo.ledger['entries']
+                 if entry.get('completion_plan', {}).get('items')]
+        self.assertIs(repo.plan, plans[-1])
+        self.assertEqual(found['current']['declared'], plans[-1]['remaining'])
+        self.assertEqual(found['current']['declared'], 38)
+        self.assertEqual(found['current']['open'], 38)
         if shallow:
             self.assertEqual(found['status'], 'HOLD_HISTORY_INVALID')
             self.assertIsNone(found['origin'])
             self.assertEqual(found['patch'], [])
             return
         self.assertEqual(reachable, list(known))
-        self.assertEqual(found['status'], 'CANDIDATE_CORRECTION')
+        self.assertEqual(found['status'], 'CONSISTENT')
         self.assertEqual(found['origin']['commit'], 'ee9474ab813b081a9036764bcfed891f0b9cda1d')
         self.assertEqual(found['origin']['delta'], 4)
-        self.assertFalse(found['origin']['applied'])
+        self.assertTrue(found['origin']['applied'])
+        self.assertEqual(found['patch'], [])
 
 
 
