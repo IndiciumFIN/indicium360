@@ -1,6 +1,6 @@
 {
   "version": "0.119.0",
-  "source_commit": "941bb29018567cc1505425293eda604e6b167a13",
+  "source_commit": "158be7803f3010e2b15574cb99f2847fce1262a6",
   "classification_version": "0.2.0",
   "identity_key": [
     "path",
@@ -40,7 +40,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "39466c1002007d6fcc78a9e0769a46406459b1ea302f8a7276cf095fcef8e57d"
+        "inventory": "702d7a7d4c3a30636d4f56125b88a1476274851cc0bdf9f6560a59e51f21da9f"
       }
     },
     {
@@ -60,7 +60,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "631684df554cfd4e122800a84a08591004080cdcabfecd6bdd311bc3f8bf021d"
+        "inventory": "4266edbf72ef10d5decfb5c2be6bc76f2fdd0410f64757698c517167888b6b39"
       }
     },
     {
@@ -80,7 +80,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "252b685628fa4e537437dda2ee3f1ff263ab56e7e9e1821ecbb954dad507d070"
+        "inventory": "a87466eb326e4bc480146845a22ad4be168628e420f7ee2536c402a75ba98f2b"
       }
     },
     {
@@ -100,7 +100,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5ee7b839eaa73fb59cb21d347f3d8f8f4afe673708b8803c8959479ef70b6eb0"
+        "inventory": "8f1cb05e3eb5c84c6efb2c36a488dc4d5bee2defaf45891fc53448a756fa2d5e"
       }
     },
     {
@@ -120,7 +120,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "76509b3d47225e3e0c1d18822d8244af080b517da4b792575c4eb2c07b034348"
+        "inventory": "d437b47118cf7dc871cac05f155e6c016e8c86a44664205cde423921dd396298"
       }
     },
     {
@@ -140,7 +140,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "dded6f2682f0e77764f1cb76938dd44ea10603d9c56ef796d1efa8f4e379e9ed"
+        "inventory": "fde69b59d61a1980f1fb0545fffee419c3e9b5e665f70123e0d84ac68da00889"
       }
     },
     {
@@ -160,7 +160,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "48f708faf10de09466dcabce283834060055de2787546a7c47552db3c3394c23"
+        "inventory": "0a95e9cfa95190fc28155a25b2c537460ba3694e791fcf470a5f9a697c2fb25b"
       }
     },
     {
@@ -180,12 +180,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "20fdfc30d76af84d56d6f28863c82eed81525930a3f694d1bd0eac6e6588b666"
+        "inventory": "f84edd0783917c54f52b65c979c76c460116cb8a49ca51e8dfb2b455e9ddacdf"
       }
     },
     {
       "path": "MAIN-INVENTORY.json",
-      "blob_sha": "e928fe4b161adba2c85bda89b45173ddf0e0828c",
+      "blob_sha": "65d3fdf4016df619a9cd53ab077a1862225624cf",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -200,7 +200,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "11fb3345a0f0d4e00a1c71925c3716d7edbb42cf0c637ded54c12266ff28343c"
+        "inventory": "3d224b44712edc260dcc189a68a7b820a45170bd60227b979e90585b2b8756af"
       }
     },
     {
@@ -220,7 +220,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "32ef39f1d5c940c18e268f573e67fe57b5b385f76de2737fdd32d007ff878eed"
+        "inventory": "88c97e52d970d80763a47be7be871f5190f2daa6c57c62fa4cbe5d9261e3350a"
       }
     },
     {
@@ -240,7 +240,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4937c8427eaef0ed84758a7d47cedc276d60f0340b3adc51f874e6d213963e50"
+        "inventory": "e734b970987c83fab08606ccc6619389dfd802504d4ac6d7f86a34c1ac51dd3c"
       }
     },
     {
@@ -260,7 +260,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cf02d41724cce1983a3978fc3ffe16c899764f3e22e2c44099eb7c6abae43e80"
+        "inventory": "89979d644e21a93f9f2f9fd7fd618a7f5d3d8aa1ac7d658da314f7f30e3c5b25"
       }
     },
     {
@@ -280,7 +280,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "53457324570cf69207b32e6ebcc5dc52638cd41b489fb0bda6d21aa67bfab968"
+        "inventory": "ad3fb5d5b099538d07940c186dde0fab481b1137b4a9e7762d22829848cbc495"
       }
     },
     {
@@ -300,7 +300,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a8434ef6a8a1179d20233723f64832f4b28fcdbeb11792a650a3ab9f37125d99"
+        "inventory": "31f62dcc9b4f5316612419adbeabddc87a1cf331dc1a181f2728ec3ececa378b"
       }
     },
     {
@@ -320,7 +320,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "840395bf868f34ef648972e0047638ef0ae0f678bd59fca29e77a7ef4e3f3584"
+        "inventory": "7a94b5f4cc781a8972fa4ec95d1a26b6d5ae50060556026b69ab97f23d27ee9c"
       }
     },
     {
@@ -340,7 +340,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "df67173c9995b82a7b472b7f680c1aab3b1a6aca7f18cd1f4cf73a61fcfac787"
+        "inventory": "4a17ee6f4b4533b39bfd282cd798c6fb8a7edfe80856df3fcd04197afeb6161d"
       }
     },
     {
@@ -360,7 +360,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "be824c7718e4a2ab48b73d0f90c19feaf3c996cae49fe53f09020e2ad89af9cb"
+        "inventory": "4ceddd12674e972b6e80aff24ed549d27f9ab43c1975c6a2e338b65faeeb524c"
       }
     },
     {
@@ -380,7 +380,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "18c1ae6cbfe0a6a274795532fce7c35a5cd55332773ddf5062a14f82ed75875c"
+        "inventory": "a83da283d01a9ee562a2f5188aa1d6460c411c673039434db61772caa942781d"
       }
     },
     {
@@ -400,7 +400,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d31c4025727fd99a6c29e88d889bb2196d8c2fd6c1e4bb8fe4c5ed20c78dddca"
+        "inventory": "0078a6d7f31e49c0a0fadbd6bdabe64aa1736558fedd3696e357550e609a69e5"
       }
     },
     {
@@ -420,7 +420,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "9b2f15c6e0e2970f533cb8a18eb62781d5b327cd81c817fc9a8a91a1cc06a8dd"
+        "inventory": "388462e29a0fcfd78a3d802f3c3518e6a0d48d2e115cf3b9d4006ac1f9d58e8d"
       }
     },
     {
@@ -440,7 +440,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f961cf71bc2eac32486f00d6a1ecae3645872c75dd25bbea44560bbfdec6d4a1"
+        "inventory": "c8a0021dc796f43e331f071b0c9ac6d5da052f91743a29a12a9d58dcd38c4e34"
       }
     },
     {
@@ -460,7 +460,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "32ff29db66775d296d06ee8c172d7013b4dab199aed0be71ef2205d2dbf6b792"
+        "inventory": "24ed931a5756fff84476076e3df8e56f7794dc3303a1661a365c9f4ab3920aa6"
       }
     },
     {
@@ -480,7 +480,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "534fcfc674f964c11415968759e86f631adf5ae272a313d9d8d5f015c83ffcbe"
+        "inventory": "c3def3402d8e4345710b0fb9a1861858b2824c4f464dd090f531d56ef45afca8"
       }
     },
     {
@@ -500,7 +500,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "38a5e7decba60cca15ccf0cc9e91ffb3458aa2b0ea91258a736a924fee2736c9"
+        "inventory": "8963b9dfb92918db7d78a81d38acc92dfb7b85ffb9147ed24d94c47cfa3c19ca"
       }
     },
     {
@@ -520,7 +520,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6aee34b50cc4fd1346a078cf9daba324cfbe4c3df24e9d2e9dd1bcf1c13a717e"
+        "inventory": "8364c88a0d674da4a95d9b64bd45f729899d157c09ce932d24bacae60bc2777f"
       }
     },
     {
@@ -540,7 +540,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a8c0cfd5ca0f158a8b3c577c948e4fa43f03e69abe6184f7ac1333761e2dbe94"
+        "inventory": "55c85f2b5d33476bfdab96479ba28919d93654a1ffce3343967a17f444e45ee2"
       }
     },
     {
@@ -560,7 +560,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "16405ba2c4755de48f11c0d09c79d36051f59adfbe7fdd14a264c0c58f51ddfe"
+        "inventory": "fe009b237810256704db32e17dc0d3843acb9e40ec115f842490b038d094822e"
       }
     },
     {
@@ -580,7 +580,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "faefd2ad8ff5619f75dc635691d004c5ed0c961168f5ac46372222454d7358e5"
+        "inventory": "1eeb02177ea44bf388d0e8e385575b62c5637237abb272d51eca7e6b03cead8f"
       }
     },
     {
@@ -600,7 +600,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "fd4824f320db5d9249f0b2c73908327bb86af93986fa86c57351fb46d80ea40c"
+        "inventory": "6204c1af505f28b74404e92253105ff6d77267b6b651b7d2339c9abab0e2bcdf"
       }
     },
     {
@@ -620,7 +620,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "146622b9312bd9949aa03ba36fb79b76c778f9b165be44749385b3f17f1d0fc9"
+        "inventory": "079a321041745b032ab98501b636f9ded4727b2921a4515dcb784e1e6d6ce24b"
       }
     },
     {
@@ -640,7 +640,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "14b219d83ddda85c272e166f59379b50ebf74e515d31284e7a497ee1ab54da3c"
+        "inventory": "00a22207baf295f22b9cd7c9609b6c6282432a8b90a8897637ed2cec0947e52c"
       }
     },
     {
@@ -660,7 +660,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "440e78cca93cc3aa953a5910ecb84344dc61634f0f1b4fc15be27d6a487c86e8"
+        "inventory": "b6963da4aed22a88be0b8387af19ebb88fd9db3990927c085033a7aac85e668c"
       }
     },
     {
@@ -680,7 +680,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d50c3ecc73fa4f4c5f38514b40d4c7327b8aedd2f63b490cf5ba36fffa8efa87"
+        "inventory": "390c08c05c195b328c6e06e335ea77fa0fb1929403d004c73769c07a81b4ad6e"
       }
     },
     {
@@ -700,7 +700,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f65352effad23bcfd905591a61c7e2292b5680dfc954fc831e982f44715f742f"
+        "inventory": "a30b2acfef9590ecf940ff2c0dbe784c4a70de11236d9441b6ff18924984fc40"
       }
     },
     {
@@ -720,7 +720,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6479328aeefcf4fab5c43e4d8319dd7df203154990337729d511c181b629cab6"
+        "inventory": "28d7905ad455e60510a7bafc68ba93f2f8955853bac79a64b40523e47e79a268"
       }
     },
     {
@@ -740,7 +740,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "eb23f19d1420e7896e31f207f0e7651dc5e95880dbd085d8530c13153d7d9784"
+        "inventory": "cc21e4607059026ce329459337a8a755a73b106808d0fb022fb2fdc7ca85d43d"
       }
     },
     {
@@ -760,7 +760,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "ec5a40f939e31751d164ff686db828b5ea147415845c1c5368ee16cddc55608c"
+        "inventory": "a4e471f6f22dc7c79439ee164103bbe6d7994831be3adac4f84d8a70a5525d25"
       }
     },
     {
@@ -780,7 +780,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "12154bf05b08457953bc24a57f20de5b710cb7164d3492eec310a4d111073c0c"
+        "inventory": "d58d67758419ecd77d7502ae8ede409d35c695c9a152a20518ecbb36089b0726"
       }
     },
     {
@@ -800,7 +800,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6ccdcfe05b32ddd6563e55ed536161840c82425d2069470e4a32aa3c6f7103a1"
+        "inventory": "bbff86fd21a5dee88e52d2971cc3106d481b4146ddc44e59e09e22363e21a12e"
       }
     },
     {
@@ -820,7 +820,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cbc978280f95fa9b5f5619bb5c0c4dbda15cd132cde5804b2ec494239237cd47"
+        "inventory": "3e3001a6e75736e7aff9a1f4ec6d43217ecdfd4baf72e6abc0609e6686b880b6"
       }
     },
     {
@@ -840,7 +840,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7556e1e4d2a6b62befcbaf79d861dc1d64ad39be534e2f95ec26f644535f271f"
+        "inventory": "52de991acb8274cac89a345f87e295b22b828b8c9b98be80fd029082a087b65f"
       }
     },
     {
@@ -860,7 +860,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "084bc4ca0f9059253b2bc0096ed91eefa13e921931c2687ae399245287bf5f85"
+        "inventory": "9b442c2b5832ef65cd0815cf37bd37e9e818ec06d37b78a47748d3eb572d78be"
       }
     },
     {
@@ -880,7 +880,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "fba4ef839821ab933f6bce09ca26560a587944e59da7ce9c8e9fb816e78c3428"
+        "inventory": "099c982df27dd52a023045ca842870ca61a74be42a7f1e72386a2719e21e5396"
       }
     },
     {
@@ -900,7 +900,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6f39b43ebfaa6949f29b7cbc45b173de6724b14b1e4aab056b32574d48052b83"
+        "inventory": "9ad8b1d2f84b31ca9f0de95145b09dd8f083c8dd12fcb119ed2631d9159016a3"
       }
     },
     {
@@ -920,7 +920,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "2f9133e3b60c0f95e74747b3af2c0028e5d379b17325e6a7afee4341223cd80e"
+        "inventory": "f9774a6d70171964bbbe02e34931af060c72cedcaa2215187f8739ac22bdfc14"
       }
     },
     {
@@ -940,7 +940,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "22213eeb347d0387ebe8f3db63d6c0dc63e037a60a48475897cdc1e706c8d8dc"
+        "inventory": "79a1e707e0a21e77f872f453e9d2071d7eec6269e6d9233287f5c293bc6a96f1"
       }
     },
     {
@@ -960,7 +960,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "56207f78cde2dc65ff907a8da242915eaf6c49467c9e6a2de19f86fdc738b9be"
+        "inventory": "9709443e0c364f92e10a4dd6d2902e1d73ae95bccaa691c5066d6bbdd4d3ca0d"
       }
     },
     {
@@ -980,7 +980,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "252d9e02bbc94819df12d627b12238dde28786b7a71bff15aa8cc41bde92ef5e"
+        "inventory": "ce2a84b7d17e7f7a6c081a9b2561922f21e8dbcc86476d3c9828e1be128ec07c"
       }
     },
     {
@@ -1000,7 +1000,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e1977bfead2d007ac505c1b2fbb462c07a66afd140df28d76f63ea35b7dbc5d7"
+        "inventory": "1f348e67061c92b8f2d9e1a5ad130579a57e0e6991bfe9b72142229014c22847"
       }
     },
     {
@@ -1020,7 +1020,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "704b10ba92d47a88464c439eaa78899ccd8f3f84fc04b0a44e811c59cf5bf95d"
+        "inventory": "401c54b7d6ba5991f53456b2b602fa3b0d97b70b08b23efc482f95f81ac6de76"
       }
     },
     {
@@ -1040,7 +1040,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "580d8480fb4fb84cce2e9b1c58f58c4cd0a50b227fa04a95a20e0837381fb773"
+        "inventory": "79f817b677111bb325372ac5211197d449f8ebe9268a44e038e9fe1b272d3039"
       }
     },
     {
@@ -1060,7 +1060,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "3e552ec05840ef703c1e09dd8d82005a24ecb92e4692813c6037f3dc4d9e2f68"
+        "inventory": "4b78d576c7b83d4569cbc8bef090580abd1de0aaa1fa4778ff51f0c0e7cccef8"
       }
     },
     {
@@ -1080,7 +1080,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6d0f72dfc0a53ab546c946f3d4941a445f3ad33f89c51bb928ad198955cb369c"
+        "inventory": "c26018f0acbc923fe672712e208772c767316dfd4fa281a10980531b1f623dff"
       }
     },
     {
@@ -1100,7 +1100,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "78095f3c204e88fbf4e83c38ea4fd48faee00067bef4bae9dcc3a8132cb88da1"
+        "inventory": "8039f83809b44ad3f14d647c07ee457930c88c1de4624537251ca094bf0a9c92"
       }
     },
     {
@@ -1120,7 +1120,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e3404802a5ac8706e6e1407dde92f1d74f2841d1eca6afcc04f2ab20289c1b73"
+        "inventory": "fae05a5ba587decf02b258a7c6634f8371f18242067945761894a0c0815d20e7"
       }
     },
     {
@@ -1140,7 +1140,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "9eb175711eb91667ecb9a25c5694f77ce4e2e25f148726349704fe6f773010ad"
+        "inventory": "4f7c66721b982d9a6d7dcd7b70c88e75452d788051bc9bb7fb689958184c0b34"
       }
     },
     {
@@ -1160,7 +1160,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "40c919ba42a7b2486e1bb347dee452716e7845c8f042f55ede4a95275a73ef80"
+        "inventory": "d3ad464961f43d68dc00283adb96463b1d44a9fe0b7bb7dd8bf02972c762cb2c"
       }
     },
     {
@@ -1180,7 +1180,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "69899cc8cadec9e37bcce776064fc501fbda0eb9b6dbd7081c583ceb8f6b2144"
+        "inventory": "1b319489075ec215747033aa6542dab6be359008116058fff882e811681e51f4"
       }
     },
     {
@@ -1200,7 +1200,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5e37d79486d68d67ae870636f9acbcfe32bbb58059d42860c97de51510333913"
+        "inventory": "af5bc6a68ccaa6bdad1791fa0626774016182a599d7f3552bd6af3fd798359ae"
       }
     },
     {
@@ -1220,7 +1220,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "168ff82c3d55ae800ea6184fb194eac3924dad89a812e93c002fbe8fa0878c24"
+        "inventory": "bf7d3cd397a22b41e3ef28d27aed68a990d8a17b18da25b3878ffe0c46578e44"
       }
     },
     {
@@ -1240,7 +1240,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6c2d21b5aee9fb38b76fc76b70ef088912ee174db7698a7a0b5ba9d441da8e17"
+        "inventory": "fb860deec82f25da5ab1f93fa2017e5d45355d11824fa6b80ee329b3c63a3dbc"
       }
     },
     {
@@ -1260,7 +1260,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4f6326acfdf9b1ccfed8441bdcbdc9c273e75b98e660752436ff502543ff6bbe"
+        "inventory": "07728753d99a269ae9ae559ab1f545c8c0a4eab1ebd964dea782c901f5a3ac0a"
       }
     },
     {
@@ -1280,7 +1280,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7330a9402b44995ca477056054a6937e5aa743f6a2de3445110e76c53e5a00ac"
+        "inventory": "fa2d5c37f18b1f0c9f83c25535ddb8aa61a433cfe3c00d46cfeb4b6e5e02c564"
       }
     },
     {
@@ -1300,7 +1300,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "0712bf8970dc22900c9e56f5ca25a83411b8846f525a2605b0ff1f8e1a900789"
+        "inventory": "18c53627c94ff704ff039dc83a638c452ac382211a03b74d3859b39d64140fed"
       }
     },
     {
@@ -1320,7 +1320,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7d4dcf8719ef8187b0fad164bb55cab67b89af9938d69de4219e8fe1bc310544"
+        "inventory": "c1b3fdf32218cc2e33f9e7a04ebc4d246ac53932ed17d40ecf69679e6ef3b4be"
       }
     },
     {
@@ -1340,7 +1340,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "99c8fbb85c2db6343bf2083bec3ead812d02f64c066f761d34b03cd6e2992d66"
+        "inventory": "60f4bae025260859406580265443e1749058883c18f18e7fa7feaea3800d982e"
       }
     },
     {
@@ -1360,7 +1360,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1953fed048b897b6eabdb73e032659ce159141d4790b7de1828a0e786252e015"
+        "inventory": "f58617f497d0ba28c4a04a8b0f0450dc8985f4a02e9b741e2c0da5e16d9d30ec"
       }
     },
     {
@@ -1380,7 +1380,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "dd561db9032e58138ed43c05440eca3597427747a1cdca1975341ac1f155043c"
+        "inventory": "eae5b3aa08944eb3877cde46fe5bfc04fe1e5155a5e1505e5ae33547c6e28112"
       }
     },
     {
@@ -1400,7 +1400,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cf6aa304bd20e56e1056d15e7483b5e794a87b988ee33215d1f7c3501148914d"
+        "inventory": "72f9c7d50d4679b280ed1d1f56708818980393e64d378dc8fcbff54136d18444"
       }
     },
     {
@@ -1420,7 +1420,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "77eb8e306e51e0a758ae15208809fa0b8de6abde9e44e559cc1fea763b1cb982"
+        "inventory": "9f45df2704364476ceb1b15dfd26890b20c349dd9f730238412b67adbd0e5670"
       }
     },
     {
@@ -1440,7 +1440,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "80de9430c6c702ddab7ed107f02e4737e50d8b31197f0f73cf28ed7e218fc8ed"
+        "inventory": "96d7608e718b6da43eacd323c006c6bc25255234ddc1f12c96ed38968bb7ef5b"
       }
     },
     {
@@ -1460,7 +1460,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "c1559dc3333409e72960733c245742c4bcc759cb12ce45ea12439dfbd86a7d03"
+        "inventory": "5e886215e28eed1e3110f93ae16a788b314b97387774256e7d0041fffc07528d"
       }
     },
     {
@@ -1480,7 +1480,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a3ad1ee0503acc659232ab9caf27cfa57f3e3605c834f9e99c6ee5338c565080"
+        "inventory": "f0c38cc66fa17324d807c44299f9e92ac580ca5316d4a6963ca196d918c06d48"
       }
     },
     {
@@ -1500,7 +1500,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "0cc91e249bf7eb4dc5b16cb8079ca4de68b7a2d84407ac9464dc88b45854f85f"
+        "inventory": "e4626da61f2d2470ee8ff71fe53fed583f4efdbf4a1a087c956f634cc22ae50d"
       }
     },
     {
@@ -1520,7 +1520,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f40118ce5333a73161e29fb0f2fe54585c08d48dee4b38bf6a3ea5b571ab7665"
+        "inventory": "8ebcc242cf35a6774d38ce04fb55b83661db56ddcfadf6a25307cfceef899ca3"
       }
     },
     {
@@ -1540,7 +1540,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "db06a6070abed7708f2ab2c3b2e30d3ea08726ae80bbf85d9f7fa69bc5c3724e"
+        "inventory": "07e37bfd302301488eaa55c9da103ab723794ce1647e12097ce1d8a860cf539f"
       }
     },
     {
@@ -1560,7 +1560,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "40151611f930ea33ee30d8e3c716f1ae505cfcb5c05f6db397031e8a9cb75a69"
+        "inventory": "84d16c6d821b963c599a36b3e96ff9380cf220bc93fabdf462bbe6b3dbd7d642"
       }
     },
     {
@@ -1580,7 +1580,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "0f7406eb45e0e3ab65a32aaeb4a6b9fa816043a9542ed4f1ddf2ed1719f2484b"
+        "inventory": "22b90c794819a6affbd064f7359bc5aacd81bbe0330b381776f2c5449574991f"
       }
     },
     {
@@ -1600,7 +1600,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "da2d2be26b72aa4ccc1cecb1780003c3dfc9ae26524770475bcff12df9e95f01"
+        "inventory": "2c24a85978ab93fc6624a30a668787c3d0eaaee4fadb0f4fd84431c89ae6b86e"
       }
     },
     {
@@ -1620,7 +1620,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "3f40f4a3ccb071f51793214e6f547905a48ec9f8d3642811cd552ece15dd4d28"
+        "inventory": "f6726d808e9eadf19730d1c5aa6b5ca06af5b3d05a2208c3e48e3226fd2b2838"
       }
     },
     {
@@ -1640,7 +1640,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "855e1b8c58bf62cae26d60850a16867a7266d0470cd4b47996a4a51f57716977"
+        "inventory": "23bffbff455b15257e8847041e38a32a0347e90c5f055c212a5388e7bbd33bfd"
       }
     },
     {
@@ -1660,7 +1660,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "3951ddff28c5366d71ad8ee519abe133ca7d6b3029c386cdbf529b6dc639caa6"
+        "inventory": "3593d0b03b5ae145044fccc045c66c24a52a8f93c447c1e244fbb84658c87f70"
       }
     },
     {
@@ -1680,7 +1680,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4fe1cf20716cd61997f6bcab47d64d428fcdb1a445c07255e0ff6e57a3b05e46"
+        "inventory": "caf3e0e04d7ebcb1ebee35966f47b8fd6c678403621a60dd6dd2a66e067a59a2"
       }
     },
     {
@@ -1700,7 +1700,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d4e0482402e9414b1d5e052ffb5a5a23ce4bf611e8511834b6c431670c952432"
+        "inventory": "25fcd814e6eb7783a28578629b2ae607d7d45427966e1983afc29dcb30fc2973"
       }
     },
     {
@@ -1720,7 +1720,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "ed059e14e29ec0e9c8ed64e97afd779d497ac314be2e1f8c1082d7b759ac0b9b"
+        "inventory": "8f0522327c06dd19b5fc927bf3227d46f228efe76c43746ce4563585f063c2e0"
       }
     },
     {
@@ -1740,7 +1740,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "04374cdd085e87cd223d2d119eb9ae9891d9e33c6de108552a304e77881f145c"
+        "inventory": "4d27055ca058e75a5de2660de11c978bab9a077055801f574c88fc122d82ce3f"
       }
     },
     {
@@ -1760,7 +1760,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "86a5548f087d4aa34532151b4b72df5889d4ea27feb6d41937edd35d125a6056"
+        "inventory": "7f7554506fba14b457d921c83b1c749963712b36ecd9c47888aea7b0b7c2fdac"
       }
     },
     {
@@ -1780,12 +1780,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "89bd2975858203681ec9c82b5802d8d149e50831753510e8012ffa169045374f"
+        "inventory": "58fa25c6d09cd15f7e959cced7792172c8aaa0bdcd0874c4dbd7f6c84f444e5d"
       }
     },
     {
       "path": "registers/pilot-registry.v0.2.0.json",
-      "blob_sha": "680bf66b7c2b21f2653d42384e1793c75b78bd6a",
+      "blob_sha": "80ee4914fae7f487a24407b1f5c7512a94b28541",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -1800,7 +1800,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "19fb3cd8216532090eefe0a42a73094ec1828c6f5d0f9d5ccc697fe08447e147"
+        "inventory": "447898b165f4caf312c6fdb2a3e8fdd09fd7128188385c5eafeee554d7eb2f45"
       }
     },
     {
@@ -1820,12 +1820,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "923a8e5c335ee25fe04e66c1d235b175bc52ccaf69875deaf2796be9d8eba61a"
+        "inventory": "95d4eff046dcd7c52026d9a44da5aa94f7962e2c5be464e84cdc6134251d5147"
       }
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
-      "blob_sha": "b4735e992ee7e199df935c26b7c78e4c7db170cc",
+      "blob_sha": "75d67a932bf0094ec1c754fbe692bacbf585ec96",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -1840,7 +1840,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "673b6a2c328227770f6f6c8c6d668326d2550a34e54857034e4c653c9efc0286"
+        "inventory": "5fdcb81255e1fd9fdc22de7f6f0e29e782bdb1a4304a65dbb301d5300f8ee79c"
       }
     },
     {
@@ -1860,7 +1860,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "39ec96c7c75a7d0600ac657435ee60f308469d1ddafdad2f9ea1dc92bfad2943"
+        "inventory": "3052da258345c4d6352467aaf5fa498ccc7beb3ab04f4d41d11c18c30add21fe"
       }
     },
     {
@@ -1880,7 +1880,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "86f47503b1de62c475a427d66f998acf681482d75fb4b4e9ed20de139feb1dbb"
+        "inventory": "cd0034eae722a396d9e9456d619d6cd5bed9c3370025bd416a7e3666698377ab"
       }
     },
     {
@@ -1900,7 +1900,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "ee574cf4e93a6597e0353c4b941bcb43b29ab237bd7cc47d748cc77636a24b8b"
+        "inventory": "1814cc468eb652165e32363a6bbede11643b6c323f872bf27d3138fe895ba834"
       }
     },
     {
@@ -1920,7 +1920,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f61faa33aaae71baf73fed914fbfdc822db56b3ec8af1197a3bd4559c7e5b6aa"
+        "inventory": "eb320e6d658d570840f300b4aa9f7a2f71ee767520d44ee11eeed0bfb41c61fa"
       }
     },
     {
@@ -1940,7 +1940,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1e8103acf8b6e7ec313ae490d1bdf1b27bc761fbab1389669d3f31b9f79bf3ce"
+        "inventory": "c41fce7baa4a8bcaca4c6e8167df038fb5638532e5ba1040a95c132dbd87d48e"
       }
     },
     {
@@ -1960,7 +1960,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "382b44b40d8841597cd809569b99ac1cea8b80762fcf132de9999218cc7e7705"
+        "inventory": "2f5d571b691c033149647bfb2d5cba3bc0c99f2aa96d63403a5e1c185b84a050"
       }
     },
     {
@@ -1980,7 +1980,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cbed3c0b0df7ff26eabad03c6294af3c1f0c91807ed9b8b4a3279cf63cfc5ade"
+        "inventory": "5e6520085b75caa9ddeb53c65fc052a16d3b980241e232515d7730e8c9ebff00"
       }
     },
     {
@@ -2000,7 +2000,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cc3c1254461aba2fdb6ef4cba27bb75ea7939190028bb985e661d36d40dcad67"
+        "inventory": "2955375bf1e54e46b680e56d7be7ff7ac8cbcec6b813493fb11541066d2327dd"
       }
     },
     {
@@ -2020,7 +2020,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "14c3576f80ec909a871345cd29d4690f955dd2109e63dcb726a3c09cc70adafa"
+        "inventory": "729364bdea8f2c83932caa6006a801b975f472c958d4d7d2a310f24e85a75910"
       }
     },
     {
@@ -2040,7 +2040,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "52a2800fbe3ba5debc6bdd25e7b2e0a2fbbaf770e3001b53f3888002cad1d08b"
+        "inventory": "28bba4cb8620c1da940183f4d103d63c24c10a421366764588d8dfb7597d9b48"
       }
     },
     {
@@ -2060,7 +2060,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "873ff99eb1e77c60846b4963ab2909ed37f9c026777fa66d15b41ed69e023532"
+        "inventory": "4461cb5b411f3a6ab11141680be5733e338dea576fd7036e6ccb5b318ab320d2"
       }
     },
     {
@@ -2080,7 +2080,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "2c15dff762258c5041e285057e0f718e13bfcaf3e78550f5b7952b5abc4c8e73"
+        "inventory": "892f622137ef76c12a38580d4bf9b72715b573a614eed6fb47907d82f742e002"
       }
     },
     {
@@ -2100,7 +2100,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7bee4ca889e3004714c5fd384a45a7d2f4bc625128485c3580a7ed0403e43aed"
+        "inventory": "24ce818a3deaeae41db0988475fe31138f5bf00b742e939e21a0f9288081ac84"
       }
     },
     {
@@ -2120,7 +2120,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "8677ab6e788e6626dd49a859faa40f20c7a25f9fc4ce4fee3a704f3509493370"
+        "inventory": "379c68a8ea32c61a1acdcf12426df303d47a0574c47a9b3ba764a8fe005e5106"
       }
     },
     {
@@ -2140,7 +2140,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "00849f761fd02e0295bf3133395f8a93a594b31dc56f69f886fc43be14db0670"
+        "inventory": "5be5bd3d75c9283161f3a56b625d51b28bf1c0734b5ed830fbed8edfa1ae225d"
       }
     },
     {
@@ -2160,7 +2160,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5a83b4736cdab89ba4b30e0a30a61a71c498e51e7a9952b32436ad562a4f94cc"
+        "inventory": "a7637ec949561264dd35c626dc7e455b521f0d06e0d25cf68cc7ee024afa58ba"
       }
     },
     {
@@ -2180,7 +2180,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e224ae1b96de96308a6f45ca91d6a3cd791418d470c20f257100889fb7b34204"
+        "inventory": "0c84cd2347888fe2dd9f63abfa52b9da2a87570534a34c117a6e401536e92678"
       }
     },
     {
@@ -2200,7 +2200,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5a0798121f0fbab6c93788709771e6be0119d58be3977d1eddd2737e6404ab29"
+        "inventory": "8742b9ef2679967f453c4d7bb0908da6a3c6926f68070444fff6412af75f060a"
       }
     },
     {
@@ -2220,7 +2220,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e97c8165e79e25af1286b660273d2ec18868054ea5535304ab1aab7f12191c52"
+        "inventory": "cb887922b1f28e219e46522fc0b8ec98c21b3c79c951b8c0313def04906155da"
       }
     },
     {
@@ -2240,7 +2240,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cad377879b037ca67b6462005a591097ec5fa142094df20e1ed8ea074422a4ab"
+        "inventory": "9e760e3062066687082523cebff77a7da5a945595485c1833cbb3c455facc1e0"
       }
     },
     {
@@ -2260,7 +2260,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1cfc3411d558b32afe00146c08653779cb65dd05a061b6cd2b98c2d22c94b753"
+        "inventory": "d2558a80630b476ded3e00e3cb4d85f18566a5270ec0c93321403f0efbed6c2e"
       }
     },
     {
@@ -2280,7 +2280,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "43429866eb78fd4d167a028a6b192506dd4af6197a27758f4d8fccf136d6be59"
+        "inventory": "1b778931265d698ed6fac006ca66b60c3e155b3cb06f46928da786353c87f41d"
       }
     },
     {
@@ -2300,7 +2300,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "939474c780f3256f2b54ce58c555b4df060cfe813079a61f9e983fec01e353b7"
+        "inventory": "ed3c6bc1d84e10e3cb31b68c8e711c3b86037e0651cfb19ac5072afe9561c35b"
       }
     },
     {
@@ -2320,12 +2320,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "053ad37b1e04bb4b902d6fbe83c0177ea71044bc33706a1a93dc935f2f9ee1e7"
+        "inventory": "3e4f683070092dd7e6ba9f7e1fb8ec39bb9afbe1580839f1c1256ba9a17882f7"
       }
     },
     {
       "path": "tools/efx/capability_inventory.py",
-      "blob_sha": "dc783c35c900477292f989229dd3e05b726ea70f",
+      "blob_sha": "8e7f8d3c1747ad7e9e6cec2652149dfff395e6ac",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -2340,7 +2340,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e5fd7fe73d3c8e43ee8ad69dfbb340f5b47e95764b5b67e9f836e33c48a7f03c"
+        "inventory": "087a9769fb3d0c1940a1471c694926ad4fbbe492765db420074cdf922db0cb38"
       }
     },
     {
@@ -2360,7 +2360,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "94d1db0e65ee56029c0418803f4e75de11181957dabe8865ce155d84ceb20913"
+        "inventory": "8920403b4c5b8b7fe7c8610f75ef31151f295a2727d962466e69774c0d5b018c"
       }
     },
     {
@@ -2380,7 +2380,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e011b6586565e149fd14d7d7eb26f3899e4a4ed9716f7ce973692a412fd25cad"
+        "inventory": "ac7d95ab8bdeb5fc6e901a5fc44c01e8c1775b3321872c74b934f4c4ba464fee"
       }
     },
     {
@@ -2400,7 +2400,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d1f4a7a7963a711b9167815abb68764fae3c7378a4db378d9f7d74530e347db8"
+        "inventory": "3bd5c57dd59e3fadf8aa3e265558e5013aafce8888823a207b6855a8972c1f80"
       }
     },
     {
@@ -2420,7 +2420,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "09fce08a4050d28d8130800389e10e7344b2fc7ae8b3dd9019400fab331cb6d3"
+        "inventory": "d70ff0684a7e2ac35016067b4a0ad9320fb083b289861a0da71b1bddbda964f5"
       }
     },
     {
@@ -2440,7 +2440,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "21f2b4bf92f96b2de972ab92ed908b7c84ce0a2caaf6a519017991f4b068a3fc"
+        "inventory": "9d071f5ccc10169a0acdd9ab0579258c8148f65230ec31df47e6bfc567cae6b3"
       }
     },
     {
@@ -2460,7 +2460,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cbf6dcc2374921182e72aae5efcb33fe347c8242e46427aa5888b8466a58784b"
+        "inventory": "fff86516d4f1a63ae71393abd8983b8dbaa80326484aed2c8ee8a296d3a4badb"
       }
     },
     {
@@ -2480,7 +2480,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "02de51deb8ad72177456aab4f81ec08e79e421eb51d9eec4798ea6d242f4a1fc"
+        "inventory": "4c81f3289731a86261f13a029ac1ec5126ef8005b636473ba60e47f4d95d7b29"
       }
     },
     {
@@ -2500,12 +2500,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "ca54470173b2910136b5cbeda533d2ff8f9263708bf76ef7172b1dbe5a6fc8fa"
+        "inventory": "32889ad032a4ff0e19b63098e6c9658b9125becea8c3c21c6a5954dd10b09241"
       }
     },
     {
       "path": "tools/efx/inventory_sync.py",
-      "blob_sha": "7edf341482e7160f656e8082bd476af8c6a7c683",
+      "blob_sha": "0cf8ae91dee0cc1d571c42d48c7372e929ca6ddc",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -2520,7 +2520,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f0559c060ae64cc28880f29fc8214ca05420828ebf1ea762c76f7445e8061ccc"
+        "inventory": "9e4449e9f70887a84d18caa001b422c949d9035d9c0566f014e5051e5872ea32"
       }
     },
     {
@@ -2540,7 +2540,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a3c0c8a79bace5f9df353d824cfd99b20e9f236c2d0d9e1bcb4059f0fba2d323"
+        "inventory": "9dcefb1e71a4507e45be17254f0050e34802e9c007813bde9ca39033b8cf3849"
       }
     },
     {
@@ -2560,7 +2560,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "20e25bcec03a986c853905f5b09130ab2d7d677e3ff9571155838217c08b604e"
+        "inventory": "a48da5bbd665c49ce9f53c6c01ca823de87d036f77933386049580f5b0ed97cc"
       }
     },
     {
@@ -2580,7 +2580,27 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "2009f9e83554cb8151f65766d8716cf5483dafe67d766c3b0d8a0fbbdf06d285"
+        "inventory": "f2d702dabef36e094d6006101c21181f0a686d8aa269fa91deb6af265619714a"
+      }
+    },
+    {
+      "path": "tools/efx/runtime_coverage.py",
+      "blob_sha": "e7bca1cb6327cf45bc8eb1bb42cc91eae296296a",
+      "semantic_candidate": "UNASSIGNED",
+      "pilot_ref": "PIL-UNASSIGNED",
+      "pilot_assignment": "NO_HISTORICAL_IDENTITY",
+      "stages": {
+        "inventory": "DONE",
+        "classification": "PENDING",
+        "content_review": "PENDING",
+        "pilot_mapping": "PENDING",
+        "normative_mapping": "PENDING",
+        "contract_validation": "PENDING",
+        "technical_completion": "PENDING",
+        "human_approval": "PENDING"
+      },
+      "stage_fingerprints": {
+        "inventory": "4cdb570713c9c980d598b3711ecb92ec812806b799d5878f899305efb667ef5b"
       }
     },
     {
@@ -2600,7 +2620,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "cfc80dd719ab1e1443c137cdeb10c49fea8c1f4097e1638754e7923bd3042fc2"
+        "inventory": "33cd0846e42d975fddbf25d9dc6eb187b7e2bcc31132bb61528644f60f4015d2"
       }
     },
     {
@@ -2620,7 +2640,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "49929af26f383266624b83dc00be64053860dcdc541a56c91903cd57065cf934"
+        "inventory": "afb0f89950b608f5f3df8102b8b8fb96deb3e10e423342e63363df712a4ecebc"
       }
     },
     {
@@ -2640,7 +2660,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1a9c30f15638b041d8c1a1f752e31d651422ead8229e8ef1eb4e984c129c6cc7"
+        "inventory": "0a062ebc6213ac5a976671af7248551f6de1b478fa19fb8566c83a4c1973119d"
       }
     },
     {
@@ -2660,7 +2680,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "2dc97f958b4d7abce1252e6bf0fe9fa71bd36f6a688d9387c73e7e30afa6a90f"
+        "inventory": "03a9188ddc75da192a3c8a683eeeb5c932a41f600f481b5d57b6e897ea275c4e"
       }
     },
     {
@@ -2680,7 +2700,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f1d89ae2e7ce0c360614bda6801b637445208670e70bc8ae259516d2d48bcca1"
+        "inventory": "a55a404a9b32a8da273d9a36cf1ca0fdd3f475cb7af9fe6dde441a154446d03b"
       }
     },
     {
@@ -2700,7 +2720,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7bd7f5040534e1f26e70c604d1df62a6145252f2346913f5745f293114d3d30a"
+        "inventory": "b4af0e1e233e31b0da1ed315b640d4d5db86db95382c06bd3c8579f81ce11d64"
       }
     },
     {
@@ -2720,7 +2740,47 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "14ea2f03a2453ea88069d403518671dff42e566945c9a264583cb7796b3b32d4"
+        "inventory": "9ed4a47f7d27a49322ee3e78dfa2fb99f8dfcaeeab4d99ef8cd79f9b8bbc191c"
+      }
+    },
+    {
+      "path": "tools/efx/test_runtime_coverage.py",
+      "blob_sha": "df9f4c5b7b84337c5acd9adc1d1104af5ec5931a",
+      "semantic_candidate": "UNASSIGNED",
+      "pilot_ref": "PIL-UNASSIGNED",
+      "pilot_assignment": "NO_HISTORICAL_IDENTITY",
+      "stages": {
+        "inventory": "DONE",
+        "classification": "PENDING",
+        "content_review": "PENDING",
+        "pilot_mapping": "PENDING",
+        "normative_mapping": "PENDING",
+        "contract_validation": "PENDING",
+        "technical_completion": "PENDING",
+        "human_approval": "PENDING"
+      },
+      "stage_fingerprints": {
+        "inventory": "7c7c6a6883c2a65b67f2e88de998a91bb02717f47db8030a17a94ac60d6ebc8c"
+      }
+    },
+    {
+      "path": "tools/efx/trace/sitecustomize.py",
+      "blob_sha": "31d7803ddb5cb5657bd031cb178e9c06ac3d6a94",
+      "semantic_candidate": "UNASSIGNED",
+      "pilot_ref": "PIL-UNASSIGNED",
+      "pilot_assignment": "NO_HISTORICAL_IDENTITY",
+      "stages": {
+        "inventory": "DONE",
+        "classification": "PENDING",
+        "content_review": "PENDING",
+        "pilot_mapping": "PENDING",
+        "normative_mapping": "PENDING",
+        "contract_validation": "PENDING",
+        "technical_completion": "PENDING",
+        "human_approval": "PENDING"
+      },
+      "stage_fingerprints": {
+        "inventory": "304c9885a4db1b667a81407a4b139a087ea9fb7f82d6a2f915924b6c3b0e7a7b"
       }
     },
     {
@@ -2740,7 +2800,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "fe19e241d905fc3ca82dc4de012bff33f729f89a1ccc1c9174db020e0486b3b4"
+        "inventory": "9bb237203e6f0c55ba90be4842a7652ea5d3db7662d216884db867ed90bc1ff0"
       }
     },
     {
@@ -2760,7 +2820,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "00349c813def58544003df6c0ebffbe5e23d745559a8471ed631be87195d01c0"
+        "inventory": "48595e1ffa4ce4b31817783d4d7cd367c78bf119999bd2055f2ab66c35020849"
       }
     },
     {
@@ -2780,7 +2840,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "42da89ee7cd62fdbc1f081f691311e6756a9de89cc86b54b028832305a0b7527"
+        "inventory": "9382f9b7bacc3243ce162519b525f37bef5504c482aa97a2311228de280ef15f"
       }
     },
     {
@@ -2800,7 +2860,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a05d76cbaadd12ab0b617442a511993436b020a5d22995f15f0adc276367ddaf"
+        "inventory": "1c1ae20a0d2cfa973f3d15250c4f842e09c8e88043af743465e353279c36fe6a"
       }
     },
     {
@@ -2820,7 +2880,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "251c75bfb3a2aece4404cebc4aaa8304b42c4902ae34464ff1417f8b83932b5f"
+        "inventory": "8023efb12311dc76af4fb0f991209634ee53671659d8b9a9e198b3e266efa719"
       }
     },
     {
@@ -2840,7 +2900,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "704dedc1b7aa1d8069d3e4f5b3e956c73e7f9f536c6bc369e222b7932dc2039e"
+        "inventory": "f53c28f8a0fd34c456bb95838a5f4af9cec1fa6d90018659f283f43ae2aa9641"
       }
     },
     {
@@ -2860,7 +2920,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "2ba6cef934b7a3a2c2756f935638432a765cc234a30419ae889583be5fdfb70d"
+        "inventory": "da16a1c8ea18a0b22d913edaf18df6485ddce97f8622cfb392ae6b2fb38b8f05"
       }
     },
     {
@@ -2880,7 +2940,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "8338e79cca97ce2d6dda05287b0a25bf876be2497204d4432e7df0d00daa59ac"
+        "inventory": "46b530dda446cf0ac8b41a6bc7a7d295ad9cda736ec729bc5da2f33baca028af"
       }
     },
     {
@@ -2900,7 +2960,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "06e4a3cc89d0a8b5ed99a0e57217285206dc634ea90d43ba942dbeebb27cdf74"
+        "inventory": "f138da797fbcf1c8b17d8582a2fac43f70b3d55bf639cd0df79e4b22b77f6917"
       }
     },
     {
@@ -2920,7 +2980,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e1d07f588879fdbfffe0cc790256560bbdb5d88f0293d4f699088b37b43cdee9"
+        "inventory": "6909d13a68788adff07f82b0ce8631a00080278ed39e0809292835dc84a3f130"
       }
     },
     {
@@ -2940,7 +3000,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "eab2efb398d0d4f1a4188d0f695ef2a06066d638a1348b74b311772ec80e0e81"
+        "inventory": "1a8c811b74739a70fbcb3fb8e1b36586060c4eb436fddb6228c7697d2a23df69"
       }
     },
     {
@@ -2960,7 +3020,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1f05f4861e5036d614f10619fe080fb6e3ff0c2281a4f002229acd574fe137e4"
+        "inventory": "3044888517c7c3b92644fefb414192d55476df66073fa05d440b995261ae18f0"
       }
     },
     {
@@ -2980,7 +3040,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "a799d4ebf151afb3df1e071e6c546ab17b3f8490e1ca887ea720a02f46236b1d"
+        "inventory": "2ff8b31ec12bc9cfcb88d72d35438438dddb0f41a8700a286235a364940fc311"
       }
     },
     {
@@ -3000,7 +3060,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "8c4f2f0e97678e3ca3a719029d61242fe53d639f08d0007acd7ee30b3da0a880"
+        "inventory": "856d73f274e647046c69af17d68f8a23373ff0c1e1c028b17fb12b78c727f930"
       }
     },
     {
@@ -3020,7 +3080,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6996a4fde67dd11e7a6b326f23818848271c99af7c82cc3e9788de8a1294c88c"
+        "inventory": "2b77b191d1956a1eeac88074bd659f6dc23a30257d5bca3360f8790976f04f7c"
       }
     },
     {
@@ -3040,7 +3100,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4ff20832b2faa02ce4aa7ba6366616534f8193d764b64f579cde479d106aad22"
+        "inventory": "5e3468499f019c7fa64afa2cfb3487b6e1bbfa912deda390650de42d852898b7"
       }
     },
     {
@@ -3060,7 +3120,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "ad80b230a66f500fa10188fc1e856c45fa9d4abcced3580d5e54e94f02321f1f"
+        "inventory": "6a7053aacc46e75f3f57c7bf898c1ec087d5924bcb1abb7af88419bcd45a3b93"
       }
     },
     {
@@ -3080,7 +3140,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d24882b85e89472eae3c7a1e32d6df51c116432f57ec31b3bf89a48bbef13a70"
+        "inventory": "9bb4771096334e99e349301473379de0db549f301fbb7bca267325701724587d"
       }
     },
     {
@@ -3100,7 +3160,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "026d5f06df3327ed3947ecd20de141a626308569ba65eedc101e001eaa17c7b0"
+        "inventory": "18d46efea7ee24fcc874c0aac426ce8feddba23882ab31814f256e92295ddf24"
       }
     },
     {
@@ -3120,7 +3180,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5630903931dbeec3c128d23dbe15a264cf55755cba679942d3b16f66a9198a5e"
+        "inventory": "3a1da5da6531657e0122de2c310e4f2d447b1e8f1f5e865322a64f0b3003c656"
       }
     },
     {
@@ -3140,7 +3200,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "279777c51e7c2f224f5da494873f8cb0d4a1c3461b8be13e92dbfde90df37c5a"
+        "inventory": "ecdb702d010646a76626e32c793cdc16a06fefdabd49e5fde338f66fbf0a6877"
       }
     },
     {
@@ -3160,7 +3220,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4590e60076fec89f2886a16d738f5b73fa22b19bd200723c6e0af6197350fd83"
+        "inventory": "5ad796933a38a22e402c9a21f0d076436ef7eaab7c1d53f0889fde5db6d67012"
       }
     },
     {
@@ -3180,7 +3240,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "59db2b28e2f09482bcb8e5aae0c307c24b50760e7570064b03892142a78b5d22"
+        "inventory": "f52f90e5b7e62b563b91a239280e6aa0519e8f3831505215e57bc60d6fbe4f90"
       }
     },
     {
@@ -3200,7 +3260,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "3817fc3c0c6fbb0d6b911de5f25a0681fca81ad0f6666a077b70b40e09b07808"
+        "inventory": "b4f959d2a423c9ef737e393b2f63d346081d12c681fa5aa9a810a8e25babcd27"
       }
     },
     {
@@ -3220,7 +3280,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d1db5ba32fe990bcec6af6360417c5a838cd84757b361c9023a257194ca413e0"
+        "inventory": "2b907c27aac3a749e8033a8514a1528bda7210bbad69b90e3bda2474d68d7ccf"
       }
     },
     {
@@ -3240,7 +3300,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "23e9089a62bad814cdda7d8110f9d6656b5a25085be39394a582c487d64a93f3"
+        "inventory": "537c3c644580da9b6184f789a23be764c851abd6c242127e769eb19637ea0807"
       }
     },
     {
@@ -3260,7 +3320,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d72d54325bfc29d33f62e492dad480f3d86fad0f24c5fe85769c85b925cf5250"
+        "inventory": "e45ba1d5d3811d961f18b5a630a82be353e286d66e569e57c7bb45eebdd0fcf7"
       }
     },
     {
@@ -3280,7 +3340,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "03b7a95f36d737a2176f28d1d176a0969dfeb6aa9cf11db6d29349c37ad0efdf"
+        "inventory": "d8401e54d9eadd144415d1bcdda13a9ba343b3842df127a9877c4f592766c50d"
       }
     },
     {
@@ -3300,7 +3360,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "53dcbd05c3db2408e32c0686304e013fafaab434a4e6ca6c801ec6d6fa0018ba"
+        "inventory": "83b191da3c29107622113b42fc3ebb5301ddf253e206b774e817b0da5cf14de3"
       }
     },
     {
@@ -3320,7 +3380,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "042cca5e86124e7f9f1f9ee86d10ee55f4e9bf8de1c1d002fcd325e4e4b0930f"
+        "inventory": "c88d3d8c6f096518fcf4b36db0a46e57d278f3166e01f79cb69180fd00e526ec"
       }
     },
     {
@@ -3340,7 +3400,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "63722bf876b1135b31bf98beb5546f0af26abc9e63419a761adc28634551813b"
+        "inventory": "091c23eee22733b21cf035569cf0911128ad1db1c782cb70d0947e9e0a7245e7"
       }
     },
     {
@@ -3360,7 +3420,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "99d304f03526edee43c9aa41fc2129e1047f4dcb33f92c2a1f587c79fb674d22"
+        "inventory": "855c7723a6ffad4b641e1134843ec9d731ab3369422020e413f44f56e54342ee"
       }
     },
     {
@@ -3380,7 +3440,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "5206b188d3b9bc67172bca328fa331645a35f1940d02953c82f30eeda06841ea"
+        "inventory": "7e47d3f3cd5f66774ac5eaad749942e860d0b3af1508356ca5aa8b9690fcdbb9"
       }
     },
     {
@@ -3400,7 +3460,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "c73e5887690b622081f5b37b3ea48efb9088bc7a6f9b0f3321085cd665614690"
+        "inventory": "01686de8a401024288d8cad29faac41bc31f0a5bea37bad06f95f1d5be9b2e6d"
       }
     },
     {
@@ -3420,7 +3480,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "964e245fa08938b379c29d7ed81d7d055d66869f7e8f53ed1b85656f96dd6c92"
+        "inventory": "42798b13135dd6ba9f8b5b00de00540c6537dfa65b8d8ff4929c5d6c56603e6c"
       }
     },
     {
@@ -3440,7 +3500,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "463fbc3482eed9570308b0c16ff38a92955ce927cf1d5eb320223a31412e79f4"
+        "inventory": "2d9ffd5e99cedf444d281dcbc020f4cb6c8dbe6e2d27f8807f2b5cfa6cd0faeb"
       }
     },
     {
@@ -3460,7 +3520,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "85ceb9c3726b288d49ade4bbd22a714cd5f99fc47acef000dfee9d1936799885"
+        "inventory": "831a1d104b459c23bf20d6fc3b0d6322e46bebf8ca0384bb8a222498bb73d36e"
       }
     },
     {
@@ -3480,7 +3540,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "108bcd27ae14ceaa8efb1f877c71217f14680bfb480d58accdf0b82135577604"
+        "inventory": "81392b19de6861927335d424f24836110399dec53f889ed90d8c1ef76a7e4829"
       }
     },
     {
@@ -3500,7 +3560,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1b4bbef90f835f1ce915b03f8bba522981c0d4c440d854d2a43fba020035afe8"
+        "inventory": "08cdece0205302a9c857bc3c4215e899199e45153012891e6ba58155585d0307"
       }
     },
     {
@@ -3520,7 +3580,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "202ae26049f8edb376645eaf9392659e7f0559cfb50c641ba7009ebad8bac2f6"
+        "inventory": "d95e19fb91e6e1bf837c5686b769b67ddc9d324792c40ad548e6d3a10903b7a8"
       }
     },
     {
@@ -3540,7 +3600,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "b96bad39cfb1600dd10ba172186f93c101519ac6ffc67d1634dbdb7c86ebe0ac"
+        "inventory": "42bd1092ca43951f47a2fe1a804559bb5fe8e5a5a597b46cdcee6b7337cafc75"
       }
     },
     {
@@ -3560,7 +3620,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "261015acb7de3439bb4bc62d6af02774be70c53e95f55ea7c8fd8d9c88e9c0d1"
+        "inventory": "f43159e3ed0c6085b2e8aedeb967a7f8da16f7a9c225025889f6bd26f5b65edd"
       }
     },
     {
@@ -3580,12 +3640,12 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "67d7c21a1737ca7a2fb6f2970cb43fefe9abf2014c79b7dc8febc6d7459ac111"
+        "inventory": "027fa56a70b9f4ebb69e77b37b5acc91de205ebff6fba295c12c00092b3885a0"
       }
     },
     {
       "path": "tools/program/program_run.py",
-      "blob_sha": "a2ed21c59c480d06575cb20e09b7b3e6ee5f7dfd",
+      "blob_sha": "f31957058585fc0377c9f1127d6bd4da3c3f1fce",
       "semantic_candidate": "UNASSIGNED",
       "pilot_ref": "PIL-UNASSIGNED",
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
@@ -3600,7 +3660,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "d8357fca0c674fe14329ab08c3ff5fe6178f1403551e43d837cb508deeadf86c"
+        "inventory": "a85c3f90673fa195e9832abf3b93b48ecc8af2af56533b3ef6b9c5f31bc12436"
       }
     },
     {
@@ -3620,7 +3680,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "97fe8907edf8f8a02c2061608399dd947b6a06e26944f0f5b36d74e27e4f585f"
+        "inventory": "d469d4df6fb64068a103ef56c02c1246e8072f2db0803965b4adf7a53c034ebc"
       }
     },
     {
@@ -3640,7 +3700,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "c6b6e2000d3b2e35419f36ae2f8f8e5330fcc3ba5688e8c1c078e1a29f857eb0"
+        "inventory": "42e76d4c75b21512d59bb6d2c03ff73a16ae4ea56c95be6efb5ad42b17af7b62"
       }
     },
     {
@@ -3660,7 +3720,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "6d4ab3e3e5dd284e04cb85baa7353e5c737556a4519842b55ed7fef13f9df763"
+        "inventory": "6071707d97edfe7c2c8c8d7b0d4406d337c43ef9ee37eea21ded9f5bea639d84"
       }
     },
     {
@@ -3680,7 +3740,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e7ade459a1563d2778c29eafb1c28a47cb6e3a70b607bfb4cb695bb99de33400"
+        "inventory": "02f76c6a07570179a89df280a241d1a21da714dc23e08a3d3b50504b0e36402c"
       }
     },
     {
@@ -3700,7 +3760,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "f84cff03753cfeeda84698d7d5835a7eb0180cc19ce10766eb93d55f177a1a36"
+        "inventory": "3adfe70a77974a2929d89cb2bfb3b250ec3a0d229a3d3d648a6772f8c50e5fc9"
       }
     },
     {
@@ -3720,7 +3780,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "1e43de1e1cac378c9b690524429fe3c190574c293cd50f5f60d01221ca9316cc"
+        "inventory": "a7f197bfe47d5caa930c21f919307b9d7ef68c97d57245cf4ef76a868f5e7e62"
       }
     },
     {
@@ -3740,7 +3800,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7215d0ca5e10755ebaf17861859e713761239c9fb8328a566156be40f1c40eb6"
+        "inventory": "bc8c85bfe2e3fe2cf409dbe3c27d55abc6d7e3b696f5982531fa5cc9c11b3f34"
       }
     },
     {
@@ -3760,7 +3820,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "7e1b5c3209b4c2fb99f18d15d1005197bd294c5c1d27c58b02debbcec4193a34"
+        "inventory": "e6a713c978a9f2c11baa452a0ccea15ff997f3e22f20b778c4288eedc04abee5"
       }
     },
     {
@@ -3780,7 +3840,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "101db64531a1bc7a8da47cdf59afbbc3a9a9bf521142d055765c0bebd434d04a"
+        "inventory": "2a6906602bf62f3adfcb437439f57e4f07f452b9ef67d009cca5e9a5fc053593"
       }
     },
     {
@@ -3800,7 +3860,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "e8d5cd137c5cc16ff0b2ec8b05d2a869852a604a92eeda096d72391c62bd821f"
+        "inventory": "90393d1f2f0adde9b66b3b63d26a7655456a3b509a8d00b2b93b80d9b50c12c5"
       }
     },
     {
@@ -3820,7 +3880,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "97999209b21645b12a1bf9a19a80a8d542c451ba4e0d9895b8c30b5fe686efe5"
+        "inventory": "c55160a729a25a024d315a85cf064148c619d95eb4677e6699fe9cfbbf1d4291"
       }
     },
     {
@@ -3840,7 +3900,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "73fb63b0bb2192741a5526d9639e307a1baf0cdea0778fafacfacce7cd6fc59a"
+        "inventory": "242e9c806852f198d68090f8a70e0ee1769b2d8fc02fb9064a996db24410cb4e"
       }
     },
     {
@@ -3860,7 +3920,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "37af533b9d1c3c1b5704062e32b3870a2e745096fcf9867b27023e93b624695d"
+        "inventory": "1e717df064414cad19b83ededf9416d549eef97dfc2c4b976a1336a7e156f8f2"
       }
     },
     {
@@ -3880,7 +3940,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "064d4172d5888261cc255ff3beab5c0c08f587879a7e6ab032c86cc3a663c01a"
+        "inventory": "26ffe8c9c4c1f95c5acba9ecd7c008993c02674cb741fa8a1e9327b2b5854de0"
       }
     },
     {
@@ -3900,7 +3960,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "33b7ac9a761fa9a0a1591828ccaecac3b7347f6458732cfe60520166ea5197b1"
+        "inventory": "b9d2a07af32eaed5de198bcc16d91f23d7b416e503cf84f01370504197f5b849"
       }
     },
     {
@@ -3920,7 +3980,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "04b95e9ee10c7e504f071d32fa4438b173c4611fdd99caec2c324ba497e98a94"
+        "inventory": "7a4120170af3d15eef092fa7c23abb36fea9801d0ba99573462a32e5efcdf3a4"
       }
     },
     {
@@ -3940,7 +4000,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "da75d13a7a53eb936d4578ee37a1b989720145ce65f996191f4f97b840da5242"
+        "inventory": "605d8dd25316a5e7c56656352b11505a6e4b6e4090e13e0e88c0e90872a5097f"
       }
     },
     {
@@ -3960,7 +4020,7 @@
         "human_approval": "PENDING"
       },
       "stage_fingerprints": {
-        "inventory": "4d4bade497c9af6c059a2caedf7862e0cfcbcb55cd5c3434c627a629598c619a"
+        "inventory": "73d82afe076a8bad3a613f3cec655db64c81ad524cee55117b62296abce1c8ae"
       }
     }
   ],

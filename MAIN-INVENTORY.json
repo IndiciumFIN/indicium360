@@ -1,13 +1,13 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "941bb29018567cc1505425293eda604e6b167a13",
-  "tree_sha": "7323412b495d9278d71b9dfcf00b176eb6fca165",
+  "commit": "158be7803f3010e2b15574cb99f2847fce1262a6",
+  "tree_sha": "8ec8970930e1a88fbe2e5759a225cefc3683402e",
   "truncated": false,
   "counts": {
-    "total": 245,
-    "files": 197,
-    "directories": 48
+    "total": 249,
+    "files": 200,
+    "directories": 49
   },
   "entries": [
     {
@@ -88,8 +88,8 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "e928fe4b161adba2c85bda89b45173ddf0e0828c",
-      "size": 46548
+      "sha": "65d3fdf4016df619a9cd53ab077a1862225624cf",
+      "size": 46549
     },
     {
       "path": "audit",
@@ -290,7 +290,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "22b70fa2e058caaea8f399d14b91b70e960c095c"
+      "sha": "7cbb2c2b91e73fb64d173c4b152fe979ff4c39c0"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -810,7 +810,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "680bf66b7c2b21f2653d42384e1793c75b78bd6a",
+      "sha": "80ee4914fae7f487a24407b1f5c7512a94b28541",
       "size": 32940
     },
     {
@@ -824,13 +824,13 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "022b732bdffd7ca592f7ea0a6887d6dd99125f68"
+      "sha": "beea3b0add39d3a14de766ff3826041631cf0a9a"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "b4735e992ee7e199df935c26b7c78e4c7db170cc",
+      "sha": "75d67a932bf0094ec1c754fbe692bacbf585ec96",
       "size": 380453
     },
     {
@@ -1036,13 +1036,13 @@
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "0719a9bf7e57487ff3efd7a55f046f0f385b0d3a"
+      "sha": "1be5c6e207c7eaea72a6bfe4b6266dd4170c113a"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "6fa41bf6db3967110a1d27eba6d5689f99e4fac9"
+      "sha": "95a13bef899c5a49816c1dba888288742979bbbd"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -1083,8 +1083,8 @@
       "path": "tools/efx/capability_inventory.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "dc783c35c900477292f989229dd3e05b726ea70f",
-      "size": 11613
+      "sha": "8e7f8d3c1747ad7e9e6cec2652149dfff395e6ac",
+      "size": 11791
     },
     {
       "path": "tools/efx/checkpoints.py",
@@ -1146,8 +1146,8 @@
       "path": "tools/efx/inventory_sync.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "7edf341482e7160f656e8082bd476af8c6a7c683",
-      "size": 5049
+      "sha": "0cf8ae91dee0cc1d571c42d48c7372e929ca6ddc",
+      "size": 5858
     },
     {
       "path": "tools/efx/official_linkage.py",
@@ -1169,6 +1169,13 @@
       "mode": "100644",
       "sha": "600fbb710d252d7cc733c526365c1e59f49883d8",
       "size": 4367
+    },
+    {
+      "path": "tools/efx/runtime_coverage.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e7bca1cb6327cf45bc8eb1bb42cc91eae296296a",
+      "size": 2631
     },
     {
       "path": "tools/efx/stages.py",
@@ -1218,6 +1225,26 @@
       "mode": "100644",
       "sha": "e74eb5933a39c9e0161ec920636148c6aed88a03",
       "size": 8739
+    },
+    {
+      "path": "tools/efx/test_runtime_coverage.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "df9f4c5b7b84337c5acd9adc1d1104af5ec5931a",
+      "size": 2075
+    },
+    {
+      "path": "tools/efx/trace",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "602520c61ca540d5e6756d1324385b81bfaf8737"
+    },
+    {
+      "path": "tools/efx/trace/sitecustomize.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "31d7803ddb5cb5657bd031cb178e9c06ac3d6a94",
+      "size": 963
     },
     {
       "path": "tools/execution",
@@ -1508,7 +1535,7 @@
       "path": "tools/program",
       "type": "tree",
       "mode": "040000",
-      "sha": "2eb84eafc863b6711fd36b3c364c04484ceacf22"
+      "sha": "a6eaaed1d31cc75a1f7b4a1a857b672883fd1484"
     },
     {
       "path": "tools/program/ci_impact.py",
@@ -1542,8 +1569,8 @@
       "path": "tools/program/program_run.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "a2ed21c59c480d06575cb20e09b7b3e6ee5f7dfd",
-      "size": 61949
+      "sha": "f31957058585fc0377c9f1127d6bd4da3c3f1fce",
+      "size": 62168
     },
     {
       "path": "tools/program/remaining_automations.py",
