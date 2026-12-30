@@ -70,6 +70,8 @@ def python_records(path, tree):
             args = '' if isinstance(child, ast.ClassDef) else ast.dump(child.args)
             records.append({
                 'path': path, 'name': name, 'line': child.lineno, 'language': 'python',
+                # Code objects of decorated functions start at the first decorator.
+                'first_line': min([child.lineno] + [d.lineno for d in child.decorator_list]),
                 'kind': 'class' if isinstance(child, ast.ClassDef) else 'function',
                 'declared_purpose': (ast.get_docstring(child) or '').strip().split('\n')[0],
                 'calls': sorted({getattr(c.func, 'attr', getattr(c.func, 'id', None))

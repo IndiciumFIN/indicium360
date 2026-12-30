@@ -1013,6 +1013,9 @@ def execute(m02, output):
     from tools.efx.capability_inventory import branch_only_sources, census as capability_census
     save('capability-catalog.json', {'source_commit': head, **capability_census(ROOT),
                                      'branch_only_sources': branch_only_sources(ROOT)})
+    from tools.efx.runtime_coverage import measure
+    if not os.environ.get('EFX_TRACE_DIR'):  # never measure from inside a measured run
+        save('runtime-coverage.json', {'source_commit': head, **measure(ROOT)})
     from zip_candidate_intake import generate as generate_zip_candidates
     zip_summary = generate_zip_candidates(ROOT, head, pending_inventory, save)
     gap_report['zip_candidate_intake'] = zip_summary

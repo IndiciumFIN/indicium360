@@ -79,6 +79,27 @@ def reconcile(root):
     return {'inventory': inventory, 'status': status, 'pilots': pilots, 'head': head}
 
 
+def write_all(contents):
+    """Replace several files as one unit: stage all, then swap; restore every original on failure."""
+    originals = {target: target.read_bytes() if target.exists() else None for target in contents}
+    staged = {target: target.with_name(target.name + '.tmp') for target in contents}
+    try:
+        for target, data in contents.items():
+            staged[target].write_bytes(data)
+        for target in contents:
+            staged[target].replace(target)
+    except OSError:
+        for target, data in originals.items():
+            if data is None:
+                target.unlink(missing_ok=True)
+            else:
+                target.write_bytes(data)
+        raise
+    finally:
+        for temporary in staged.values():
+            temporary.unlink(missing_ok=True)
+
+
 def apply(root):
     from validators.inventory_checkpoints import inventory_fingerprints
     from validators.validate_registers import validate
@@ -96,7 +117,7 @@ def apply(root):
     documents['status']['artifacts'] = [
         dict(row, stage_fingerprints=dict(row.get('stage_fingerprints') or {}, inventory=expected[row['path']]))
         for row in documents['status']['artifacts']]
-    for path, key in ((INVENTORY, 'inventory'), (STATUS, 'status'), (PILOTS, 'pilots')):
-        (root / path).write_bytes(raw if key == 'inventory' else encode(key))
+    write_all({root / path: raw if key == 'inventory' else encode(key)
+               for path, key in ((INVENTORY, 'inventory'), (STATUS, 'status'), (PILOTS, 'pilots'))})
     return {'applied': True, 'errors': [], 'head': documents['head'],
             'artifacts': len(documents['status']['artifacts'])}
