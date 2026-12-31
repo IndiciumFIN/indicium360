@@ -215,7 +215,6 @@ def live_rules():
         'EFX-RS-002-UPDATE-FREEZE':30582157,
         'EFX-RS-003-DELETION-PROTECTION':30582164,
         'EFX-RS-004-MAIN-ISOLATION':30582172,
-        'EFX-RS-005-OPERATIONAL-WRITE-ALLOWED':30601320,
         'EFX-RS-006-OPERATIONAL-PROTECTION':30943962,
     }
     files = sorted(Path('.github/rulesets').glob('*.json'))

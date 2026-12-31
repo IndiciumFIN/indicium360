@@ -255,9 +255,6 @@ ruleset = JSON.parse(File.read('.github/rulesets/EFX-RS-006-OPERATIONAL-PROTECTI
 rules = ruleset.fetch('rules')
 required_check = rules.find { |rule| rule['type'] == 'required_status_checks' }
 review_rule = rules.find { |rule| rule['type'] == 'pull_request' }
-operational_ruleset = JSON.parse(File.read('.github/rulesets/EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.json'))
-operational_rules = operational_ruleset.fetch('rules')
-operational_review = operational_rules.find { |rule| rule['type'] == 'pull_request' }
 abort 'RULESET_SCOPE_INVALID' unless ruleset['name'] == 'EFX-RS-006-OPERATIONAL-PROTECTION' &&
   ruleset['target'] == 'branch' && ruleset['enforcement'] == 'active' &&
   ruleset['bypass_actors'] == [] &&
@@ -270,16 +267,6 @@ abort 'RULESET_REVIEW_INVALID' unless review_rule &&
   review_rule.dig('parameters','required_approving_review_count') == 1 &&
   rules.map { |rule| rule['type'] }.include?('deletion') &&
   rules.map { |rule| rule['type'] }.include?('non_fast_forward')
-abort 'OPERATIONAL_RULESET_SCOPE_INVALID' unless operational_ruleset['name'] == 'EFX-RS-005-OPERATIONAL-WRITE-ALLOWED' &&
-  operational_ruleset['target'] == 'branch' && operational_ruleset['enforcement'] == 'active' &&
-  operational_ruleset['bypass_actors'] == [] &&
-  operational_ruleset.dig('conditions','ref_name','include') == ['~ALL'] &&
-  operational_ruleset.dig('conditions','ref_name','exclude') == ['refs/heads/main','refs/heads/ChuchuBeleza']
-abort 'OPERATIONAL_RULESET_REVIEW_INVALID' unless operational_review &&
-  operational_review.dig('parameters','required_approving_review_count') == 1 &&
-  !operational_rules.any? { |rule| rule['type'] == 'required_status_checks' } &&
-  operational_rules.map { |rule| rule['type'] }.include?('deletion') &&
-  operational_rules.map { |rule| rule['type'] }.include?('non_fast_forward')
 baseline = JSON.parse(<<~'APPROVED')
 [
 ["ci-workflow-integrity.yml","WF-01-Workflow-Integrity"],

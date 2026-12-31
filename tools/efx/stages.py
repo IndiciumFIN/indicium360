@@ -115,13 +115,16 @@ def dependencies():
 def readiness():
     import json, os
     from pathlib import Path
+    from tools.m02.m02_run import operational_pin
     root = Path(os.environ['RUNNER_TEMP'])
     coverage = json.loads((root / 'program/macrolot-coverage.json').read_text())
     wave = json.loads((root / 'consolidation/wave-01-batch-execution.json').read_text())
     reconciliation = json.loads((root / 'consolidation/artifact-register-reconciliation.json').read_text())
     ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
     plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
-    if coverage['source_commit'] != os.environ['GITHUB_SHA'] or wave['target_commit'] != os.environ['GITHUB_SHA']:
+    # Coverage describes the candidate; in a PR the wave is measured against the pinned operational base.
+    target = operational_pin(os.environ) or os.environ['GITHUB_SHA']
+    if coverage['source_commit'] != os.environ['GITHUB_SHA'] or wave['target_commit'] != target:
         raise SystemExit('WAVE_SOURCE_IDENTITY_MISMATCH')
     rows = [r for group in coverage['macrolots'].values() for r in group]
     status = {r['id']:r['status'] for r in rows}

@@ -113,8 +113,7 @@ class EngineTests(unittest.TestCase):
             shutil.copytree('.github/workflows', folder)
             rulesets = root / '.github/rulesets'
             rulesets.mkdir(parents=True)
-            for name in ('EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.json',
-                         'EFX-RS-006-OPERATIONAL-PROTECTION.json'):
+            for name in ('EFX-RS-006-OPERATIONAL-PROTECTION.json',):
                 shutil.copyfile(Path('.github/rulesets') / name, rulesets / name)
             ledger = root / engine.LEDGER
             ledger.parent.mkdir(parents=True)
