@@ -143,8 +143,8 @@ def pipeline(root, identity, actions, stop, resume):
             break
 
 
-def protection_diff(expected, observed):
-    """Compare only data returned. Never assume omitted bypass or update options."""
+def protection_diff(expected, observed, *, repository_fork=None):
+    """Fail closed on omissions except an inapplicable upstream option on a proven non-fork."""
     drift, unknown = [], []
     for key in ('name','target','enforcement','bypass_actors'):
         if key not in observed:
@@ -159,14 +159,40 @@ def protection_diff(expected, observed):
     actual = {r['type']:r for r in observed.get('rules',[])}
     if sorted(r['type'] for r in expected['rules']) != sorted(r['type'] for r in observed.get('rules',[])):
         drift.append('rules')
+    limitations = []
     for rule in expected['rules']:
         attrs = actual.get(rule['type'],{}).get('parameters',{})
         for key,value in rule.get('parameters',{}).items():
             if key not in attrs:
-                unknown.append(key)
+                # This option is specifically "pull changes from upstream".
+                # No upstream exists on a verified non-fork. Keep the explicit
+                # false in the deployment contract; never infer a bypass or a
+                # false value, and reject an explicit conflicting value.
+                if (
+                    key == 'update_allows_fetch_and_merge' and value is False
+                    and rule['type'] == 'update' and repository_fork is False
+                    and expected['name'] == 'EFX-RS-004-MAIN-ISOLATION'
+                    and expected['target'] == 'branch'
+                    and expected['enforcement'] == 'active'
+                    and expected['bypass_actors'] == []
+                    and refs(expected) == {'include':['refs/heads/main'],'exclude':[]}
+                    and sorted(r['type'] for r in expected['rules'])
+                        == ['creation','deletion','non_fast_forward','update']
+                    and actual.get('update') in ({'type':'update'}, {'type':'update','parameters':{}})
+                    and not drift and not unknown
+                ):
+                    limitations.append(key + ':NOT_RETURNED_NON_FORK_NO_UPSTREAM')
+                else:
+                    unknown.append(key)
+            elif key == 'update_allows_fetch_and_merge':
+                if type(value) is not bool or attrs[key] is not value:
+                    drift.append(key)
             elif value != attrs[key]:
                 drift.append(key)
-    return {'drift':drift,'unverified':unknown}
+    result = {'drift':drift,'unverified':unknown}
+    if limitations:
+        result['api_readback_limitations'] = limitations
+    return result
 
 
 def live_rules():
@@ -183,6 +209,25 @@ def live_rules():
     if {file.stem for file in files} != set(ids):
         raise ValueError('RULESET_COUNT')
     token = os.getenv('EFX_APPROVAL_TOKEN')
+    # Establish fork status from authenticated repository metadata. An absent,
+    # invalid or inaccessible response never relaxes ruleset validation.
+    repository_fork = None
+    meta_client = http.client.HTTPSConnection('api.github.com',timeout=6)
+    try:
+        meta_headers = {'User-Agent':'EFX','Accept':'application/vnd.github+json'}
+        if token:
+            meta_headers['Authorization'] = 'Bearer ' + token
+        meta_client.request('GET','/repos/IndiciumFIN/indicium360',headers=meta_headers)
+        meta_response = meta_client.getresponse()
+        if token and meta_response.status == 200:
+            meta = json.loads(meta_response.read())
+            if (meta.get('full_name') == 'IndiciumFIN/indicium360'
+                    and type(meta.get('fork')) is bool):
+                repository_fork = meta['fork']
+    except (OSError,http.client.HTTPException,ValueError,KeyError,TypeError):
+        pass
+    finally:
+        meta_client.close()
     results = {}
     for file in files:
         rid = ids[file.stem]
@@ -202,7 +247,7 @@ def live_rules():
                 results[rid] = {'unverified':['HTTP_'+str(response.status)],'drift':[]}
                 continue
             observed = json.loads(response.read())
-            results[rid] = protection_diff(expected,observed)
+            results[rid] = protection_diff(expected,observed,repository_fork=repository_fork)
             if observed.get('id') != rid or observed.get('source') != 'IndiciumFIN/indicium360':
                 results[rid]['drift'].append('identity')
         except (OSError,http.client.HTTPException,ValueError,KeyError,TypeError):

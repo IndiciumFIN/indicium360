@@ -238,6 +238,45 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(result['unverified'],['bypass_actors'])
         self.assertEqual(result['drift'],['enforcement','update_allows_fetch_and_merge'])
 
+    def test_rs004_omission_only_nonfork_no_upstream(self):
+        import copy
+        expected = dict(name='EFX-RS-004-MAIN-ISOLATION', target='branch',
+                        enforcement='active', bypass_actors=[],
+                        conditions={'ref_name':{'include':['refs/heads/main'],'exclude':[]}},
+                        rules=[{'type':'creation'},
+                               {'type':'update','parameters':{'update_allows_fetch_and_merge':False}},
+                               {'type':'deletion'},{'type':'non_fast_forward'}])
+        observed = copy.deepcopy(expected)
+        observed['rules'][1].pop('parameters')
+        key = 'update_allows_fetch_and_merge'
+        result = engine.protection_diff(expected,observed,repository_fork=False)
+        self.assertEqual(result, {'drift':[], 'unverified':[],
+                                  'api_readback_limitations':[key+':NOT_RETURNED_NON_FORK_NO_UPSTREAM']})
+        for fork in (True,None,0):
+            self.assertIn(key, engine.protection_diff(expected,observed,repository_fork=fork)['unverified'])
+        for change in ('missing_bypass','bypass','disabled','other_branch','missing_update'):
+            modified = copy.deepcopy(observed)
+            if change == 'missing_bypass':
+                modified.pop('bypass_actors')
+            elif change == 'bypass':
+                modified['bypass_actors'] = [{'actor_type':'RepositoryRole','actor_id':5}]
+            elif change == 'disabled':
+                modified['enforcement'] = 'disabled'
+            elif change == 'other_branch':
+                modified['conditions']['ref_name']['include'] = ['refs/heads/other']
+            else:
+                modified['rules'].pop(1)
+            result = engine.protection_diff(expected,modified,repository_fork=False)
+            self.assertNotIn('api_readback_limitations',result)
+            self.assertTrue(result['drift'] or result['unverified'])
+        observed['rules'][1]['parameters'] = {key:True}
+        self.assertIn(key,engine.protection_diff(expected,observed,repository_fork=False)['drift'])
+        observed['rules'][1]['parameters'] = {key:0}
+        self.assertIn(key,engine.protection_diff(expected,observed,repository_fork=False)['drift'])
+        observed['rules'][1]['parameters'] = {key:False}
+        self.assertEqual(engine.protection_diff(expected,observed,repository_fork=False),
+                         {'drift':[],'unverified':[]})
+
     def test_policy_preflight_blocks_unverified_rulesets(self):
         from tools.program import program_run
         with tempfile.TemporaryDirectory() as directory:
