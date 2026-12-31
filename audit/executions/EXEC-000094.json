@@ -1,0 +1,141 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000094",
+  "activity": "Integrar descoberta de scripts, testes, workflows e cobertura CI",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "3954606f9511a249dacd4f7098a130bf2778815d",
+    "5435caac9a98dd4929a135e68133ad554b1fc319",
+    "01197c69b2d671cd517a900b873679c070762d64",
+    "98f0c2ab335439ce2a143b1da457b3f31ae11cc7",
+    "db81d4902330997bc8f996229753b84c2552a336",
+    "f21197f8e69480da5f33a3a3469d582d398adf6d",
+    "5ea50d5531b25a03826e74ff103aa11e1dff400b",
+    "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b",
+    "5f753a8225d3ed9d19bf2edf1eb6f891951b47a6"
+  ],
+  "commit_subjects": [
+    "EFX: enumerate pending source obligations in existing program evidence (EXEC-000074 / EXEC-000094)",
+    "fix(efx): isolate operational census and pin candidate evidence with drift checks (EXEC-000047, EXEC-000067, EXEC-000069, EXEC-000094)",
+    "fix(efx): enforce sequential central checks before reconciliation (EXEC-000067, EXEC-000094)",
+    "feat(efx): reconcile all 120 draft requirements and block incompatible branch dispositions (EXEC-000094)",
+    "feat(efx): audit policy coverage before scope hold and guard CI conditions (EXEC-000094)",
+    "feat(efx): enforce owner-approved CI names and sequences across four existing workflows (EXEC-000094)",
+    "refactor(efx): adopt WF-01-Central and enforce matching JOB, EXEC and act IDs (EXEC-000094)",
+    "feat(efx): centralize Actions in existing M02 and validate EXEC, PR and kernel scope (EXEC-000067, EXEC-000094)",
+    "feat(EFX): centralize M02 execution controls and validate branch census, dependency layers and scoped resume"
+  ],
+  "affected_artifacts": [
+    ".github/workflows/ci-workflow-integrity.yml",
+    ".github/workflows/efx-m02.yml",
+    ".github/workflows/efx-p0.yml",
+    ".github/workflows/pilot-candidate.yml",
+    "docs/handoff/efx-handoff-integral-v1.0.0.md",
+    "docs/handoff/efx-motor-auditoria-20261226.md",
+    "tests/test_candidate_evidence_regression.py",
+    "tools/efx/__main__.py",
+    "tools/efx/executors.py",
+    "tools/efx/stages.py",
+    "tools/efx/test_engine.py",
+    "tools/execution/orchestrator.py",
+    "tools/m02/branch_backup.py",
+    "tools/m02/branch_census.py",
+    "tools/m02/disposition.py",
+    "tools/m02/m02_run.py",
+    "tools/m02/test_m02_completion.py",
+    "tools/program/hold_review.py",
+    "tools/program/pending_inventory.py",
+    "tools/program/program_run.py",
+    "tools/program/test_pending_inventory.py",
+    "tools/program/validate_workflows.rb"
+  ],
+  "dependencies": [
+    "EXEC-000090"
+  ],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}
