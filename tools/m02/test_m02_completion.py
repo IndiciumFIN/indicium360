@@ -5,9 +5,30 @@ from dependency_extraction import extract
 from disposition import build, prove
 from format_validation import manifest, validate
 from identity import path_collisions, resolve_aliases
-from m02_run import execute
+from m02_run import execute, operational_pin
 from ownership import classify_path
 from secret_scan import scan, scan_bytes
+
+
+class PinSelection(unittest.TestCase):
+    def test_pr_uses_operational_base_not_merge_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            event = Path(d) / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'ChuchuBeleza', 'sha': 'a'*40}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event), 'GITHUB_SHA': 'b'*40}
+            self.assertEqual(operational_pin(env), 'a'*40)
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'main', 'sha': 'a'*40}}}))
+            with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_BASE'):
+                operational_pin(env)
+
+    def test_operational_push_and_local(self):
+        self.assertIsNone(operational_pin({}))
+        env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+               'GITHUB_REF': 'refs/heads/ChuchuBeleza', 'GITHUB_SHA': 'b'*40}
+        self.assertEqual(operational_pin(env), 'b'*40)
+        with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_REF'):
+            operational_pin(dict(env, GITHUB_REF='refs/heads/main'))
 
 
 class Repo(unittest.TestCase):

@@ -147,12 +147,27 @@ def summary(report):
     return '\n'.join(lines) + '\n'
 
 
+def operational_pin(env):
+    """A PR merge SHA is not an operational branch commit."""
+    if env.get('GITHUB_ACTIONS') != 'true':
+        return None
+    if env.get('GITHUB_EVENT_NAME') == 'pull_request':
+        event = json.loads(Path(env['GITHUB_EVENT_PATH']).read_bytes())
+        base = event['pull_request']['base']
+        if base['ref'] != 'ChuchuBeleza':
+            raise ValueError('INVALID_OPERATIONAL_BASE')
+        return base['sha']
+    if env.get('GITHUB_REF') != 'refs/heads/ChuchuBeleza':
+        raise ValueError('INVALID_OPERATIONAL_REF')
+    return env['GITHUB_SHA']
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('remote')
     parser.add_argument('output')
     args = parser.parse_args()
-    pinned = os.environ['GITHUB_SHA'] if os.environ.get('GITHUB_ACTIONS') == 'true' else None
+    pinned = operational_pin(os.environ)
     result = execute(args.remote, args.output, pinned=pinned)
     (Path(args.output) / 'summary.md').write_text(summary(result))
     print(summary(result))
