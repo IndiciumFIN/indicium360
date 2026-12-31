@@ -1,5 +1,6 @@
 import base64, io, struct, tempfile, unittest, zipfile, zlib, hashlib, json
 from pathlib import Path
+from unittest.mock import patch
 from branch_backup import run
 from dependency_extraction import extract
 from disposition import build, prove
@@ -37,6 +38,28 @@ class PinSelection(unittest.TestCase):
         self.assertEqual(operational_pin(env), 'b'*40)
         with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_REF'):
             operational_pin(dict(env, GITHUB_REF='refs/heads/main'))
+
+    def test_consolidation_uses_operational_pin(self):
+        import os
+        import consolidation_ci
+
+        branches = {'ChuchuBeleza': 'a'*40, 'side': 'b'*40}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, output = root / 'source', root / 'output'
+            source.mkdir()
+            (source / 'report.json').write_text(json.dumps({'branches': branches}))
+            event = root / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {
+                'ref': 'ChuchuBeleza', 'sha': branches['ChuchuBeleza']}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event)}
+            with patch.dict(os.environ, env), patch.object(
+                    consolidation_ci, 'build', side_effect=RuntimeError('BUILD_SENTINEL')) as build:
+                with self.assertRaisesRegex(RuntimeError, 'BUILD_SENTINEL'):
+                    consolidation_ci.execute(source, output)
+            build.assert_called_once_with(source / 'mirror.git', branches,
+                                          target='ChuchuBeleza')
 
 
 class Repo(unittest.TestCase):
