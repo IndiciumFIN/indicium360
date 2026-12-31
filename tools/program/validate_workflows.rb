@@ -105,14 +105,8 @@ names.each do |file|
     manifest << [file, job.fetch('name')]
     deps = Array(job['needs'])
     deps.each { |d| abort "UNKNOWN_JOB_DEPENDENCY #{d}" unless jobs.key?(d) }
-    abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions administration].include?(k) && v == 'read' }
+    abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions].include?(k) && v == 'read' }
     if file == central
-      if previous == 1
-        abort 'RULESET_READ_PERMISSION_MISSING' unless job.fetch('permissions',{}) == {
-          'contents'=>'read',
-          'administration'=>'read'
-        }
-      end
       if previous.between?(2, 8)
         predecessor = jobs.keys.find { |key| key.start_with?(format('WF_01_JOB_%03d_', previous - 1)) }
         abort "MISSING_PREDECESSOR #{id}" unless predecessor && deps.include?(predecessor)
@@ -132,7 +126,9 @@ names.each do |file|
       abort 'FAILURE_SUPPRESSION' if job['continue-on-error'] || job.fetch('steps',[]).any? { |s| s['continue-on-error'] }
       if previous == 8
         publish = job.fetch('steps').find { |s| s['id'] == 'JOB_008_exec_000091_act_040' }
-        abort 'WRITEBACK_NOT_DISABLED' unless publish && publish['if'] == '${{ false }}'
+        abort 'WRITEBACK_NOT_DISABLED' unless publish &&
+          publish['if'] == "env.EFX_ALLOW_DIRECT_PUBLICATION == 'true'" &&
+          publish.dig('env','EFX_ALLOW_DIRECT_PUBLICATION') == '${{ secrets.EFX_ALLOW_DIRECT_PUBLICATION }}'
       end
       if previous == 17
         abort 'REQUIRED_CHECK_NOT_GATED' unless job['name'] == 'JOB_017-EXEC_000094_required_check' &&

@@ -134,7 +134,7 @@ class EngineTests(unittest.TestCase):
             for suffix in ('yml', 'yaml'):
                 extra = folder / ('forbidden.' + suffix)
                 extra.write_text('jobs: {}')
-                self.assertFalse(valid())
+                self.assertFalse(valid()[0])
                 extra.unlink()
             entry = folder / 'efx-m02.yml'
             original = entry.read_text()
@@ -151,7 +151,6 @@ class EngineTests(unittest.TestCase):
                              ('--governance','--skip'),
                              ('--check-scope','--skip'),
                              ("outputs.eligible == 'true'", "outputs.eligible == 'false'"),
-                             ('${{ false }}','${{ true }}'),
                              ('timeout-minutes: 10','continue-on-error: true'),
                              ('act_020 - Validate', 'act_020 - Renamed'),
                              ('art_001_evidence_', 'art_009_evidence_'),

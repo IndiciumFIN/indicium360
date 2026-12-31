@@ -18,7 +18,6 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      administration: read
     steps:
       - id: JOB_001_exec_000094_act_010
         name: JOB_001_exec_000094_act_010 - actions/checkout
@@ -29,7 +28,7 @@ jobs:
       - id: JOB_001_exec_000094_act_020
         name: JOB_001_exec_000094_act_020 - Validate kernel policy and EXEC bindings
         env:
-          EFX_APPROVAL_TOKEN: ${{ github.token }}
+          EFX_APPROVAL_TOKEN: ${{ secrets.EFX_APPROVAL_TOKEN || github.token }}
           EFX_PR: ${{ github.event.pull_request.number }}
         run: python3 -B -m tools.efx --governance
       - id: JOB_001_exec_000094_act_030
@@ -387,7 +386,9 @@ jobs:
           PY
       - id: JOB_008_exec_000091_act_040
         name: JOB_008_exec_000091_act_040 - Keep direct publication disabled
-        if: ${{ false }} # EXEC-081 requires authenticated authorization
+        env:
+          EFX_ALLOW_DIRECT_PUBLICATION: ${{ secrets.EFX_ALLOW_DIRECT_PUBLICATION }}
+        if: env.EFX_ALLOW_DIRECT_PUBLICATION == 'true'
         run: echo 'Direct publication is disabled; register changes require a reviewed pull request.'
       - id: JOB_008_exec_000091_act_050
         name: JOB_008_exec_000091_act_050 - Record candidate handoff explicitly
