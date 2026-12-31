@@ -1,13 +1,13 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "ac060e3c99a57245e35a7e294db9cd4fd968332a",
-  "tree_sha": "2a9a46ebf8d6d698892f4d71d528b7300902efbc",
+  "commit": "1ab7dd3058b816692d26b8eaf2a63f20b6e3c263",
+  "tree_sha": "f05d3733a7bd680a0d344a70ef0b3069509349c9",
   "truncated": false,
   "counts": {
-    "total": 269,
-    "files": 217,
-    "directories": 52
+    "total": 367,
+    "files": 314,
+    "directories": 53
   },
   "entries": [
     {
@@ -190,14 +190,14 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "947f696be74090d0cd72351237e485f75efd7633",
-      "size": 47250
+      "sha": "00fdcbc313161a26a3e2c97c923b35c5eadd2619",
+      "size": 51285
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "cc5bd0b4558e037ae0fc54fa7450d340abca5d45"
+      "sha": "67ef8137bc1d4b97c9af9c4dc9e23282f8552805"
     },
     {
       "path": "audit/au.r.control-reuse-assessment.report.json",
@@ -212,6 +212,691 @@
       "mode": "100644",
       "sha": "f50f63df2605d504708a1d229a3dae39ec97b9c7",
       "size": 2250
+    },
+    {
+      "path": "audit/executions",
+      "type": "tree",
+      "mode": "040000",
+      "sha": "fac8437303220c528feb304c437f3024be55fdcc"
+    },
+    {
+      "path": "audit/executions/EXEC-000001.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b21a45451d636f71f4d90bbb457ad468537dae8",
+      "size": 3039
+    },
+    {
+      "path": "audit/executions/EXEC-000002.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b71fe37170ba6a6dba1f6e18cb378bf8490eb789",
+      "size": 2991
+    },
+    {
+      "path": "audit/executions/EXEC-000003.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "24d09647db3f9152218da9e33c0dfcb2f878f26a",
+      "size": 2797
+    },
+    {
+      "path": "audit/executions/EXEC-000004.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fd1603ea52f6d668f792b59b5e46c43c49da240a",
+      "size": 2787
+    },
+    {
+      "path": "audit/executions/EXEC-000005.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0e9df072386b754b59fdc7f6cac761a75ab18dc3",
+      "size": 2867
+    },
+    {
+      "path": "audit/executions/EXEC-000006.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6e3b60a4625985a3736cc0d8acb556ccb0e5def5",
+      "size": 2754
+    },
+    {
+      "path": "audit/executions/EXEC-000007.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "24cccec5fc674824c97c82a1aa6687822eeaf6a5",
+      "size": 2821
+    },
+    {
+      "path": "audit/executions/EXEC-000008.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8cd810ee00fed5bebc1fd5eec40965af6c6971d1",
+      "size": 2835
+    },
+    {
+      "path": "audit/executions/EXEC-000009.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "66f704eecb60325ea11a9521b03a3e3007c454ef",
+      "size": 2782
+    },
+    {
+      "path": "audit/executions/EXEC-000010.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fe5c7f600efd90b9f7d06e40b64c4d486bf155a2",
+      "size": 2781
+    },
+    {
+      "path": "audit/executions/EXEC-000011.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f61d1af6d6d8a8e81daf2921b3bf7eeb181918bb",
+      "size": 2837
+    },
+    {
+      "path": "audit/executions/EXEC-000012.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f0973cf3f4b4fbcfe0cc387e6434e713e0d58a39",
+      "size": 2813
+    },
+    {
+      "path": "audit/executions/EXEC-000013.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "77a10981c7eefd6d64c99d00c6412a66f1640343",
+      "size": 2818
+    },
+    {
+      "path": "audit/executions/EXEC-000014.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "10c3faba340f3143ef2b078cf85b8d89dc6592a1",
+      "size": 2772
+    },
+    {
+      "path": "audit/executions/EXEC-000015.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b2654e08f1233890a7ff7c0ce72d407ae6999afe",
+      "size": 2830
+    },
+    {
+      "path": "audit/executions/EXEC-000016.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e458c7328282a9aa58ef56ec201aa567a12040e9",
+      "size": 2757
+    },
+    {
+      "path": "audit/executions/EXEC-000017.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c0b76cf6fba837ddb065ad889074632d5733d21e",
+      "size": 2784
+    },
+    {
+      "path": "audit/executions/EXEC-000018.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4fc57637d574b9d91313129aa86792ccdbd010d9",
+      "size": 2816
+    },
+    {
+      "path": "audit/executions/EXEC-000019.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "887dc3ec487d18a0da2e33dfc23e25560ee50a3a",
+      "size": 2838
+    },
+    {
+      "path": "audit/executions/EXEC-000020.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f35a5a41cb4a09e812d9bc383bb39bb8c7bc5b48",
+      "size": 2808
+    },
+    {
+      "path": "audit/executions/EXEC-000021.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d4e7d91ca2d2788f0864ec385fb3847f89626a37",
+      "size": 2833
+    },
+    {
+      "path": "audit/executions/EXEC-000022.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "45065cd618992fca3666a9802167ae0d00dc5758",
+      "size": 2782
+    },
+    {
+      "path": "audit/executions/EXEC-000023.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ef3fa7754e1e597f1e410ea68ad8eae46d9213f5",
+      "size": 2793
+    },
+    {
+      "path": "audit/executions/EXEC-000024.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "26ab90c231e53ee8d1eff8683abbef98e0cd257d",
+      "size": 2815
+    },
+    {
+      "path": "audit/executions/EXEC-000025.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "11f80665240df232f7721817aca05f78fdc9c923",
+      "size": 2824
+    },
+    {
+      "path": "audit/executions/EXEC-000026.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0314b75f5d324081219bbddfacdcb88de0da0af2",
+      "size": 2808
+    },
+    {
+      "path": "audit/executions/EXEC-000027.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c6d445b4f61da2768b4e84c3c5d522ebcf2ca039",
+      "size": 2764
+    },
+    {
+      "path": "audit/executions/EXEC-000028.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d0b1d3ba0e12f34068b3cf005c0e1e3e76f86dea",
+      "size": 2788
+    },
+    {
+      "path": "audit/executions/EXEC-000029.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c46da2846a08ed4a69e6c64d74d5b9030f5729bc",
+      "size": 2807
+    },
+    {
+      "path": "audit/executions/EXEC-000030.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "760d82ca879ad80840e5555e7b8ced65766eb700",
+      "size": 2856
+    },
+    {
+      "path": "audit/executions/EXEC-000031.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "be447b76deb863d18b0ded71317616856d800aef",
+      "size": 2805
+    },
+    {
+      "path": "audit/executions/EXEC-000032.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6848fecf5541a69baba924159c6fd0dacd41b934",
+      "size": 2823
+    },
+    {
+      "path": "audit/executions/EXEC-000033.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "536b66540db9b2fbea1a01c283dbfb229e36f0ae",
+      "size": 2825
+    },
+    {
+      "path": "audit/executions/EXEC-000034.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f712b684561ac0256887ef201bbf782742640b4b",
+      "size": 2764
+    },
+    {
+      "path": "audit/executions/EXEC-000035.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fa43d703d4de0399a27456c0ebedc7985ad35294",
+      "size": 2868
+    },
+    {
+      "path": "audit/executions/EXEC-000036.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "aab05d3f2b63a66d62bc3841b4a47a317dbf2bd7",
+      "size": 2835
+    },
+    {
+      "path": "audit/executions/EXEC-000037.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e33e358fafb07df4c68b83c5df574aba9f3431e2",
+      "size": 2809
+    },
+    {
+      "path": "audit/executions/EXEC-000038.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e85d30a6a60e431fc1dfdd663945c3106dcf8c0f",
+      "size": 2821
+    },
+    {
+      "path": "audit/executions/EXEC-000039.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b583c7e5af40340404f44febe9f640ee1b175bea",
+      "size": 2815
+    },
+    {
+      "path": "audit/executions/EXEC-000040.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "854627c7e43777c572c7e5f9ddd46a6582b53c1a",
+      "size": 2821
+    },
+    {
+      "path": "audit/executions/EXEC-000041.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3c8681b60b7d2982c2d2695109985db1216d3f6d",
+      "size": 2824
+    },
+    {
+      "path": "audit/executions/EXEC-000042.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c0b1f1599f570f0511db24aed9777653d6af2013",
+      "size": 2799
+    },
+    {
+      "path": "audit/executions/EXEC-000043.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1fa9ee8ca18e71dedd2baa204b2be9b1b70f7b65",
+      "size": 2823
+    },
+    {
+      "path": "audit/executions/EXEC-000044.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "33dc9a7cd368c0d87ad7f6eb503a6a858219aca0",
+      "size": 2772
+    },
+    {
+      "path": "audit/executions/EXEC-000045.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "15cc7abf7b888d21f2a70e84cd72a30dc3eaf992",
+      "size": 2815
+    },
+    {
+      "path": "audit/executions/EXEC-000046.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "54d7490abdf3eade7eb967894db616b8bba0424c",
+      "size": 2618
+    },
+    {
+      "path": "audit/executions/EXEC-000047.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c4f376aff1434d2956022e9c54236aa6407866fd",
+      "size": 6430
+    },
+    {
+      "path": "audit/executions/EXEC-000048.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bf7369f572c036dd3954f822c1feca26afe979f6",
+      "size": 15924
+    },
+    {
+      "path": "audit/executions/EXEC-000049.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1568f9392add9c95c48d045046f689b8a05389dc",
+      "size": 27037
+    },
+    {
+      "path": "audit/executions/EXEC-000050.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7bf5f9449be86e664ceec483f5d5cecc1c6f9372",
+      "size": 2649
+    },
+    {
+      "path": "audit/executions/EXEC-000051.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4464e9bd006ae8cafba55a1381b7dad719ed843e",
+      "size": 2852
+    },
+    {
+      "path": "audit/executions/EXEC-000052.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e527e6451e123ce5f6e893008fe93bfc5af62673",
+      "size": 2854
+    },
+    {
+      "path": "audit/executions/EXEC-000053.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "27ef359abfa99f421ec9e031061d76402a30f52a",
+      "size": 2844
+    },
+    {
+      "path": "audit/executions/EXEC-000054.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "52655f0cfda7c5b43d6b2e2e80a46a77998daaa1",
+      "size": 2842
+    },
+    {
+      "path": "audit/executions/EXEC-000055.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c9923b5ddc52aa504a516bd7ff530e1019767754",
+      "size": 2858
+    },
+    {
+      "path": "audit/executions/EXEC-000056.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ba3c548127fb3d6e7ebff2b753c873b8b7229057",
+      "size": 2846
+    },
+    {
+      "path": "audit/executions/EXEC-000057.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4a48bf80631d9337c1247681f144bc9f53f04172",
+      "size": 2869
+    },
+    {
+      "path": "audit/executions/EXEC-000058.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "132366296eb48d5106ac7be978a1d29558654008",
+      "size": 2856
+    },
+    {
+      "path": "audit/executions/EXEC-000059.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "39c7d1f46ff2761bbcbafe52965845fe98b5179e",
+      "size": 2859
+    },
+    {
+      "path": "audit/executions/EXEC-000060.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "135e0f58a6dc798c613b2ff6176035fbfd75cab1",
+      "size": 2849
+    },
+    {
+      "path": "audit/executions/EXEC-000061.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "72b6d30aae602faf9b3e6be196e0c7ce53c2f40f",
+      "size": 2862
+    },
+    {
+      "path": "audit/executions/EXEC-000062.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "85665e2fc2f234b25ed5af21aa3cf2192de943e9",
+      "size": 2865
+    },
+    {
+      "path": "audit/executions/EXEC-000063.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "59410f5391163971331ce3f045748a53495a1252",
+      "size": 12592
+    },
+    {
+      "path": "audit/executions/EXEC-000064.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ecea24b71c7d07ea8e773b50b6fa94b150af075b",
+      "size": 8408
+    },
+    {
+      "path": "audit/executions/EXEC-000065.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eaf3ea42239052019630b02bbbd51806162d5e4f",
+      "size": 11104
+    },
+    {
+      "path": "audit/executions/EXEC-000066.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ea4553109b75aca2c0e99657bea04fe71c493b37",
+      "size": 12095
+    },
+    {
+      "path": "audit/executions/EXEC-000067.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f798b73cd09eceaca4826e7cf9e7b26c58215ebc",
+      "size": 26620
+    },
+    {
+      "path": "audit/executions/EXEC-000068.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "45ce352867e4b6c51d33c184306bc27d066e6865",
+      "size": 2821
+    },
+    {
+      "path": "audit/executions/EXEC-000069.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1e3a15d60c554aacec7c86b2e7447e484d644b78",
+      "size": 4675
+    },
+    {
+      "path": "audit/executions/EXEC-000070.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bc0fc48730c858b4af78448f17691271e523c46c",
+      "size": 2857
+    },
+    {
+      "path": "audit/executions/EXEC-000071.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "57ce0f45e2953d1dfb2ec829238aac05dde52083",
+      "size": 20206
+    },
+    {
+      "path": "audit/executions/EXEC-000072.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ce741fd8e2f0ce04cde9586e71107d4bf548f998",
+      "size": 2854
+    },
+    {
+      "path": "audit/executions/EXEC-000073.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5d362a6e26d4de62a371738326183c31ddba4e58",
+      "size": 3337
+    },
+    {
+      "path": "audit/executions/EXEC-000074.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d871386dbb4f533aa604fe38e84d1d00ecc53e9",
+      "size": 3348
+    },
+    {
+      "path": "audit/executions/EXEC-000075.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fb388b27e47a4f60cd0c978a298c2d2ec5fe58d7",
+      "size": 3333
+    },
+    {
+      "path": "audit/executions/EXEC-000076.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c811641c8b2f50db1899abdaa5250e679ef110b5",
+      "size": 10992
+    },
+    {
+      "path": "audit/executions/EXEC-000077.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "696f2de1c505d41f2cb962c9eb7869d93946056f",
+      "size": 3055
+    },
+    {
+      "path": "audit/executions/EXEC-000078.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b9e85529900b6931b5be64253c2b1e2ce69941c0",
+      "size": 3092
+    },
+    {
+      "path": "audit/executions/EXEC-000079.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "296eda84001282cd9dd131b3c00f24654ec237a8",
+      "size": 2844
+    },
+    {
+      "path": "audit/executions/EXEC-000080.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "17d6359728e86e8ddf6f3fc2f087a78b9779139d",
+      "size": 2844
+    },
+    {
+      "path": "audit/executions/EXEC-000081.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "de7e5826ccd181c2d8bcda00499ebeed7f94be85",
+      "size": 3339
+    },
+    {
+      "path": "audit/executions/EXEC-000082.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "416b39d6d198b8cabd9235ead3600e0d4fefd961",
+      "size": 2844
+    },
+    {
+      "path": "audit/executions/EXEC-000083.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c41220f965089b950227188dfbc1dc1a7a24bb42",
+      "size": 2853
+    },
+    {
+      "path": "audit/executions/EXEC-000084.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7ce2ce4bd70469fd54c87e218c0858f74fd0eb74",
+      "size": 2959
+    },
+    {
+      "path": "audit/executions/EXEC-000085.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "26cf86581fb7c793c429abc2fe12f18daafdf779",
+      "size": 3107
+    },
+    {
+      "path": "audit/executions/EXEC-000086.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ef48f41e5ae96926021246f4f725a0be1e397d9",
+      "size": 2887
+    },
+    {
+      "path": "audit/executions/EXEC-000087.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "09ef0088e621771979e66f9b0913809dfba0b1ec",
+      "size": 2901
+    },
+    {
+      "path": "audit/executions/EXEC-000088.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3bdf21d269bb3e54c214e0c2636a66b038659689",
+      "size": 3075
+    },
+    {
+      "path": "audit/executions/EXEC-000089.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "13bd705468817c2b3c8fcabf3670ef5cf0c8973a",
+      "size": 12947
+    },
+    {
+      "path": "audit/executions/EXEC-000090.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "db1ab70fd2ccd1f0307db773b461afdd91bfef91",
+      "size": 9026
+    },
+    {
+      "path": "audit/executions/EXEC-000091.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d4ac6b53187c1229d6f9579b762d8c5c7b9afba",
+      "size": 14477
+    },
+    {
+      "path": "audit/executions/EXEC-000092.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4f519c21cdf93dd90c5513a840fc914263c8a43f",
+      "size": 2898
+    },
+    {
+      "path": "audit/executions/EXEC-000093.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b580caa7806ef851a4767ff1e1fff9735618ad79",
+      "size": 3064
+    },
+    {
+      "path": "audit/executions/EXEC-000094.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7cf96569624d514c0f17bdc9df784fa120a4e1e4",
+      "size": 47613
+    },
+    {
+      "path": "audit/executions/EXEC-000095.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "17dd4ec6f9af3be427b290ffaa78c02ae0eb4c36",
+      "size": 9049
+    },
+    {
+      "path": "audit/executions/EXEC-000096.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1604edba2efe9a43e062696dbd0c32a9b0f707db",
+      "size": 2886
+    },
+    {
+      "path": "audit/executions/EXEC-000097.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9feb4c3727ad436b1636d1ae71288a2cc089b547",
+      "size": 2953
     },
     {
       "path": "audit/version",
@@ -392,7 +1077,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "cc05ee8b9f43b2ad9b015975531063dfe4f84a29"
+      "sha": "5991cadddf03bce44530d8a3a33a2cd0bbed6fd8"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -919,7 +1604,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "23907725b66252527400d47826d6400d8f26bee9",
+      "sha": "8482740a25e27057762c85130698ce527c135542",
       "size": 32940
     },
     {
@@ -933,14 +1618,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "889514960d6df81e87986a5e8e3d199d6de13e18"
+      "sha": "f2ee314616411f0eb1e994ffb019e4bb91c2bf9f"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "545e6785cd442a0b52ca72076d091d3db83345e3",
-      "size": 420624
+      "sha": "e306da7a065b55b1d4fa22268d2ab04c58ebad3a",
+      "size": 433087
     },
     {
       "path": "registers/work-status/version",
