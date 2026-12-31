@@ -135,6 +135,86 @@
       "Nenhum artefato afetado foi vinculado ao dossier.",
       "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
       "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
-    ]
+    ],
+    "candidate_cross_references": [
+      {
+        "sha": "7619f626925050e068cc48960fa715b7d15bfb10",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/7619f626925050e068cc48960fa715b7d15bfb10",
+        "subject": "feat(efx): link fronts, layers, modules and verticals to existing EXECs",
+        "files": [
+          {
+            "path": "planning/p.m.master-plan.plan.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/planning/p.m.master-plan.plan.json"
+          },
+          {
+            "path": "tools/efx/__main__.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/efx/__main__.py"
+          },
+          {
+            "path": "tools/efx/test_p0.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/efx/test_p0.py"
+          },
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/program/program_run.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52097288598,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52097288598",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "cancelled"
+          }
+        ],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Master/Handoff vinculam M01-R23 e AUT-13.01/AUT-13.04 aos testes test_p0.py e test_program_run.py. Os commits de qualidade são correlatos; faltam matriz de aceite e prova direta para EXEC-064."
+      },
+      {
+        "sha": "eeb28fb62decf3f69cf79055fc1538ea016a41a0",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/eeb28fb62decf3f69cf79055fc1538ea016a41a0",
+        "subject": "fix(efx): bind existing hold controls to their current EXECs",
+        "files": [
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/eeb28fb62decf3f69cf79055fc1538ea016a41a0/tools/program/program_run.py"
+          },
+          {
+            "path": "tools/program/test_program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/eeb28fb62decf3f69cf79055fc1538ea016a41a0/tools/program/test_program_run.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52092644970,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52092644970",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Master/Handoff vinculam M01-R23 e AUT-13.01/AUT-13.04 aos testes test_p0.py e test_program_run.py. Os commits de qualidade são correlatos; faltam matriz de aceite e prova direta para EXEC-064."
+      }
+    ],
+    "plan_and_register_links": [
+      {
+        "path": "planning/p.m.master-plan.plan.json",
+        "line_refs": [
+          335
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/planning/p.m.master-plan.plan.json"
+      },
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "line_refs": [
+          201,
+          204
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/docs/handoff/efx-handoff-integral-v1.0.0.md"
+      }
+    ],
+    "activity_assessment": "Master/Handoff vinculam M01-R23 e AUT-13.01/AUT-13.04 aos testes test_p0.py e test_program_run.py. Os commits de qualidade são correlatos; faltam matriz de aceite e prova direta para EXEC-064."
   }
 }
