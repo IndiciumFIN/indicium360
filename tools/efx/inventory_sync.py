@@ -124,6 +124,8 @@ def apply(root, output, ownership=None):
         raise ValueError('CANDIDATE_OUTPUT_MUST_BE_OUTSIDE_REPOSITORY')
     documents = reconcile(root)
     if ownership is not None:
+        if ownership['status'] != 'CANDIDATE_MAPPING_COMPLETE':
+            return {'applied': False, 'errors': ['HOLD_OWNERSHIP_MAPPING'], 'canonical_writeback': False}
         if ownership['source_commit'] != documents['head']:
             raise ValueError('OWNERSHIP_SNAPSHOT_MISMATCH')
         owned = {row['path']: row for row in ownership['artifacts']}
@@ -163,4 +165,5 @@ def apply(root, output, ownership=None):
     output.mkdir(parents=True, exist_ok=True)
     write_all(outputs)
     return {'applied': True, 'errors': [], 'head': documents['head'],
-            'artifacts': len(documents['status']['artifacts']), 'canonical_writeback': False}
+            'artifacts': len(documents['status']['artifacts']), 'canonical_writeback': False,
+            'counter_status': counter['status'], 'counter_delta': counter['delta']}

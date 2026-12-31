@@ -173,15 +173,77 @@ def reconcile(tree, contract, ledger, master, activities, historical, previous_l
             'certified': False, 'formal_closure': False, 'canonical_writeback': False}
 
 
-def build(root):
-    from tools.efx.inventory_sync import git_rows
-    from tools.efx.historical_scope import census
+def validate_pr_dossier(root, base):
+    """Opt-in v2 candidate PR structure check; does not approve or create criteria."""
     root = Path(root)
-    rows = git_rows(root)
-    contract = read(root, CONTRACT)
-    ledger = read(root, LEDGER)
+    ledger, contract = population(read(root, LEDGER)), read(root, CONTRACT)
+    activity_owners = {r['id']: r['owner'] for r in read(root, MASTER)['activities']}
+    raw = subprocess.check_output(['git', '-C', str(root), 'diff', '--name-status', '--no-renames', '-z', base, 'HEAD'])
+    fields = list(filter(None, raw.decode('utf-8').split('\0')))
+    if len(fields) % 2:
+        raise ValueError('INVALID_PR_DIFF')
+    changed = {fields[i+1]: fields[i] for i in range(0, len(fields), 2)}
+    dossiers = []
+    for path, disposition in changed.items():
+        if disposition == 'D' or not path.startswith('audit/executions/') or not path.endswith('.json'):
+            continue
+        doc = read(root, path)
+        standard = doc.get('candidate_pr_standard')
+        if standard:
+            dossiers.append((path, doc, standard))
+    if not dossiers:
+        return {'status':'HOLD_STANDARD_NOT_RATIFIED', 'dossiers':0, 'errors':[]}
+    errors, covered = [], set()
+    for path, doc, standard in dossiers:
+        owner = doc.get('exec')
+        canonical = {row['id']:row for row in ledger.get(owner, {}).get('formal_closure_check', {}).get('criteria', [])}
+        if len(canonical) != 13 or standard.get('status') != 'PENDING_RATIFICATION':
+            errors.append('INVALID_EXEC_OR_STANDARD:'+path)
+        lots = {r['lot']:r for r in standard['lots']}
+        if len(lots) != len(standard['lots']) or not lots:
+            errors.append('INVALID_LOT_IDENTITY:'+path)
+        mapping = {r['id']:r for r in standard['criteria_mapping']}
+        if len(mapping) != len(standard['criteria_mapping']) or set(mapping) != set(canonical):
+            errors.append('CRITERIA_POPULATION_MISMATCH:'+path)
+        for cid,row in mapping.items():
+            expected = {lot for lot,r in lots.items() if cid in r['criteria']}
+            if cid not in canonical or set(row['lots']) != expected or not expected or not row.get('acceptance_evidence'):
+                errors.append('CRITERION_NOT_MAPPED:'+cid)
+            elif row['description'] != canonical[cid]['description'] or row['canonical_status'] != canonical[cid]['status']:
+                errors.append('CANONICAL_CRITERION_DRIFT:'+cid)
+        for lot,row in lots.items():
+            if (row['related_exec'] not in ledger or
+                (row['canonical_activity_ref'] != row['related_exec'] and activity_owners.get(row['canonical_activity_ref']) != row['related_exec'])
+                or not row.get('acceptance') or not row['artifacts'] or not set(row['criteria']) <= set(canonical)):
+                errors.append('INVALID_LOT:'+lot)
+            if any(not (root / artifact).is_file() for artifact in row['artifacts']):
+                errors.append('MISSING_LOT_ARTIFACT:'+lot)
+        for row in standard['changed_artifacts']:
+            artifact = row['path']
+            expected = {lot for lot,r in lots.items() if artifact in r['artifacts']}
+            if (artifact not in changed or not expected or expected != set(row['lots'])
+                    or row['action'] != ('CREATE' if changed[artifact]=='A' else 'UPDATE')):
+                errors.append('UNRECONCILED_PR_ARTIFACT:'+artifact)
+            if artifact != path:
+                actual = subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD:'+artifact],text=True).strip()
+                if row['candidate_blob_sha'] != actual:
+                    errors.append('ARTIFACT_BLOB_MISMATCH:'+artifact)
+            elif row['candidate_blob_sha'] is not None:
+                errors.append('SELF_REFERENTIAL_DOSSIER:'+path)
+            covered.add(artifact)
+        if standard['certificate']['status'] != 'NOT_ISSUED' or standard['certificate']['formal_closure']:
+            errors.append('CERTIFICATE_NOT_AUTHORIZED:'+path)
+    if covered != set(changed):
+        errors.append('PR_DIFF_NOT_FULLY_COVERED')
+    return {'status':'FAIL' if errors else 'PASS_CANDIDATE_STANDARD', 'dossiers':len(dossiers),
+            'changed_artifacts':len(changed), 'criteria_count':sum(len(d[2]['criteria_mapping']) for d in dossiers),
+            'errors':sorted(set(errors)), 'formal_closure':False}
+
+
+def evidence_declarations(root, rows, contract, ledger):
     # Individual EXEC PR evidence already declares its owner. Accept only exact schema,
     # matching path, and a valid Ledger ID; arbitrary new files still block.
+    contract = dict(contract, artifacts=list(contract['artifacts']))
     declared = {row['path'] for row in contract['artifacts']}
     known = population(ledger)
     for row in rows:
@@ -189,12 +251,24 @@ def build(root):
         if row['type'] != 'blob' or path in declared or not path.startswith('audit/executions/') or not path.endswith('.json'):
             continue
         evidence = read(root, path)
+        if not isinstance(evidence, dict):
+            continue
         owner = evidence.get('exec')
         if (owner in known and path == 'audit/executions/' + owner + '.json'
                 and evidence.get('formal_closure_authorized') is False and evidence.get('publication_authorized') is False):
             contract['artifacts'].append({'path': path, 'owner': owner, 'activity_ref': owner,
                                           'reason': 'Explicit EXEC in individual evidence record; publication disabled.',
                                           'consumer_execs': []})
+    return contract
+
+
+def build(root):
+    from tools.efx.inventory_sync import git_rows
+    from tools.efx.historical_scope import census
+    root = Path(root)
+    rows = git_rows(root)
+    ledger = read(root, LEDGER)
+    contract = evidence_declarations(root, rows, read(root, CONTRACT), ledger)
     document = reconcile(rows, contract, ledger, read(root, MASTER),
                          read(root, ACTIVITY), census(root), read(root, LINKAGE))
     work = read(root, 'registers/work-status/r.w.artifact-work-status.register.json')

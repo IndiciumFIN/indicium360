@@ -318,6 +318,31 @@ def workflow_gate(scope=False):
             print('Certificate: NOT_ISSUED; ownership is not functional acceptance.', file=out)
         if ownership['status'] != 'CANDIDATE_MAPPING_COMPLETE':
             raise SystemExit('ARTIFACT_OWNERSHIP_GATE ' + json.dumps(ownership['new_activity_review']))
+        # PR is read-only: validate the six generated documents in the runner temp dir,
+        # log only their identities, and discard them; operational publication stays gated.
+        if pr:
+            from tools.efx.artifact_ownership import validate_pr_dossier
+            event_payload = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_bytes())
+            pr_check = validate_pr_dossier(Path.cwd(), event_payload['pull_request']['base']['sha'])
+            print('EFX_PR_STANDARD ' + json.dumps(pr_check, sort_keys=True))
+            if pr_check['errors']:
+                raise SystemExit('PR_STANDARD_VALIDATION_FAILED')
+            import tempfile
+            from tools.efx.inventory_sync import apply as export_inventory
+            with tempfile.TemporaryDirectory(prefix='efx-ownership-', dir=os.environ['RUNNER_TEMP']) as folder:
+                result = export_inventory(Path.cwd(), Path(folder), ownership)
+                if not result['applied']:
+                    raise SystemExit('HOLD_INVENTORY_RECONCILIATION ' + json.dumps(result))
+                evidence = {p.name: digest(p) for p in sorted(Path(folder).glob('candidate-*.json'))}
+                if len(evidence) != 6:
+                    raise SystemExit('CANDIDATE_TRANSACTION_INCOMPLETE')
+                summary = {'source_commit': sha, 'counts': ownership['counts'],
+                           'transaction': result, 'sha256': evidence, 'formal_closure': False}
+                print('EFX_ARTIFACT_TRANSACTION ' + json.dumps(summary, sort_keys=True))
+                with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+                    print('### Read-only candidate transaction', file=out)
+                    print(json.dumps(summary, sort_keys=True), file=out)
+
     holds = []
     isolation_findings = []
     dependency_diagnostics = None
@@ -347,6 +372,18 @@ def workflow_gate(scope=False):
         holds = sorted(set(holds + [row['path'] for row in isolation_findings]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print('eligible=' + str(not holds and not pr).lower(), file=output)
+        if pr:
+            from tools.efx.runtime_coverage import measure
+            projection = Path('.efx-projection-inputs').resolve()
+            if projection.is_dir():
+                os.environ['EFX_PROJECTION_REPO'] = str(projection)
+            observed = measure(Path.cwd())
+            summary = {k:v for k,v in observed.items() if not k.endswith('_functions')}
+            summary['source_commit'] = sha
+            print('EFX_RUNTIME_COVERAGE ' + json.dumps(summary, sort_keys=True))
+            if not observed['runtime_gate_passed']:
+                raise SystemExit('HOLD_RUNTIME_COVERAGE')
+
     result = dict(sha=sha, run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                   event=event, pr=os.getenv('EFX_PR'), phase='scope' if scope else 'governance',
                   holds=holds, isolation_findings=isolation_findings, dependency_diagnostics=dependency_diagnostics, formal_closure=False, publication_authorized=False)
