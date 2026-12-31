@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 from disposition import build, prove, files
+from m02_run import operational_pin
 
 def branch_scope(name):
     """Branch labels are a routing guard, never proof of artifact ownership."""
@@ -237,6 +239,11 @@ def execute(source, output, target='claude/efx-m02'):
     report = json.loads((source / 'report.json').read_text())
     branches = report['branches']
     mirror = source / 'mirror.git'
+    pinned = operational_pin(os.environ)
+    if pinned is not None:
+        target = 'ChuchuBeleza'
+        if branches.get(target) != pinned or 'main' in branches:
+            raise ValueError(f'OPERATIONAL_SNAPSHOT_MISMATCH: expected={pinned} observed={branches.get(target)}')
     base = branches[target]
     output.mkdir(parents=True, exist_ok=False)
     rows = build(mirror, branches, target=target)
