@@ -244,12 +244,28 @@ def queue():
     print(json.dumps({'open':len(rows),'batches':len(output['batches']),'counter_delta':diag['remaining_delta'],'patch_status':patch['status']}))
 
 
+PILOT_TAG = 'refs/tags/backup/2026-12-31/test/efx-pilots'
+PILOT_SHA = '613aaf8d3b69b84ee5250842bc5b506d6f361604'
+
+
+def pilot_baseline(git):
+    """Resolve the preserved historical pilot baseline."""
+    import subprocess
+    try:
+        base = git('rev-parse', '--verify', PILOT_TAG + '^{commit}').decode().strip()
+    except subprocess.CalledProcessError:
+        raise SystemExit('PILOT_BASELINE_TAG_MISSING: ' + PILOT_TAG)
+    if base != PILOT_SHA:
+        raise SystemExit('PILOT_BASELINE_MISMATCH: ' + base)
+    return base
+
+
 def baseline():
     import json, os, subprocess, hashlib, re
     from pathlib import Path
     def git(*args):
         return subprocess.check_output(['git', *args])
-    base = git('rev-parse','refs/remotes/origin/test/efx-pilots').decode().strip()
+    base = pilot_baseline(git)
     head = os.environ['GITHUB_SHA']
     commits = git('rev-list',base+'..'+head).decode().splitlines()
     paths = git('diff','--no-renames','--name-only','-z',base,head).decode().split(chr(0))
