@@ -7,7 +7,16 @@
   "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
   "source_commits": [],
   "commit_subjects": [],
-  "affected_artifacts": [],
+  "affected_artifacts": [
+    "governance/g.artifact-execution-ownership.contract.json",
+    "tools/efx/artifact_ownership.py",
+    "tools/efx/test_artifact_ownership.py",
+    "tools/efx/executors.py",
+    "tools/efx/inventory_sync.py",
+    "tools/efx/official_linkage.py",
+    "tools/program/program_run.py",
+    "tools/efx/__main__.py"
+  ],
   "dependencies": [
     "EXEC-000070"
   ],
@@ -15,84 +24,111 @@
   "criteria": [
     {
       "id": "CHK-01",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Escopo identificado",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-02",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Atividades e subatividades reconciliadas",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-03",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Entregáveis identificados e versionados",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-04",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Dependências verificadas",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-05",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Reutilização de controles avaliada",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-06",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Contratos aplicáveis validados",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-07",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Implementação técnica comprovada",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-08",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Testes aplicáveis comprovados",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-09",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "CI vinculada ao escopo",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-10",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Ressalvas formalizadas",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-11",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Registros reconciliados",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-12",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Revisão e homologação aplicável",
       "status": "PENDENTE",
       "evidence": []
     },
     {
       "id": "CHK-13",
-      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
       "status": "PENDENTE",
       "evidence": []
     }
   ],
   "evidence": null,
   "publication_authorized": false,
-  "formal_closure_authorized": false
+  "formal_closure_authorized": false,
+  "candidate_activities": [
+    {
+      "activity": "M01-R07",
+      "action": "One primary owner for every tracked path; preserve consumer links."
+    },
+    {
+      "activity": "M01-R44",
+      "action": "Reconcile activity and pilot deliverables bidirectionally."
+    },
+    {
+      "activity": "M01-R48",
+      "action": "Independent census and negative tests; no certificate without authenticated evidence."
+    }
+  ],
+  "candidate_related_execs": [
+    "EXEC-000065",
+    "EXEC-000069",
+    "EXEC-000072",
+    "EXEC-000074",
+    "EXEC-000075",
+    "EXEC-000076",
+    "EXEC-000090",
+    "EXEC-000091",
+    "EXEC-000093",
+    "EXEC-000094"
+  ],
+  "candidate_criteria_status": "PENDING_GITHUB_ACTIONS_AND_ACCEPTANCE"
 }

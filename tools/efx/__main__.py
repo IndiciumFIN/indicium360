@@ -171,16 +171,27 @@ def protection_diff(expected, observed):
 
 def live_rules():
     import http.client
-    ids = (30582148,30582157,30582164,30582172)
-    files = sorted(Path('.github/rulesets').glob('*.json'))
-    if len(files) != len(ids):
-        raise ValueError('RULESET_COUNT')
+    manifest = json.loads(Path('governance/g.efx-rulesets-observation.contract.json').read_bytes())
+    entries = manifest['rulesets']
+    ids = {entry['id'] for entry in entries}
+    if ids != {30582148, 30582157, 30582164, 30582172, 30601320, 30943962} or len(ids) != len(entries):
+        raise ValueError('RULESET_IDENTITY')
+    # The separately protected main and mandatory reviewed PR are not relaxed.
+    by_id = {entry['id']: entry for entry in entries}
+    isolation, protection = by_id[30582172], by_id[30943962]
+    if (isolation['enforcement'] != 'active' or isolation['bypass_actors']
+            or {r['type'] for r in isolation['rules']} != {'creation', 'update', 'deletion', 'non_fast_forward'}
+            or isolation['conditions']['ref_name'] != {'include':['refs/heads/main'],'exclude':[]}
+            or protection['enforcement'] != 'active' or protection['bypass_actors']
+            or {r['type'] for r in protection['rules']} != {'deletion', 'non_fast_forward', 'pull_request'}
+            or set(protection['conditions']['ref_name']['include']) != {'refs/heads/main','refs/heads/ChuchuBeleza'}
+            or protection['conditions']['ref_name']['exclude']
+            or next(r['parameters']['required_approving_review_count'] for r in protection['rules'] if r['type']=='pull_request') < 1):
+        raise ValueError('INVALID_RULESET_CONTRACT')
     token = os.getenv('EFX_APPROVAL_TOKEN')
     results = {}
-    for file,rid in zip(files,ids):
-        expected = json.loads(file.read_bytes())
-        if expected['name'] != file.stem or expected['enforcement'] != 'active' or expected['bypass_actors']:
-            raise ValueError('INVALID_RULESET_CONTRACT')
+    for expected in entries:
+        rid = expected['id']
         client = http.client.HTTPSConnection('api.github.com',timeout=6)
         try:
             headers = {'User-Agent':'EFX','Accept':'application/vnd.github+json'}
@@ -299,6 +310,14 @@ def workflow_gate(scope=False):
         naming_errors = validate_activity_names_at_root(Path.cwd())
         if naming_errors:
             raise SystemExit(json.dumps(naming_errors))
+        from tools.efx.artifact_ownership import build as build_ownership
+        ownership = build_ownership(Path.cwd())
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+            print('### EXEC-000071 / EXEC-000074 / EXEC-000075 — Artifact ownership candidate', file=out)
+            print(json.dumps(ownership['counts'], ensure_ascii=False), file=out)
+            print('Certificate: NOT_ISSUED; ownership is not functional acceptance.', file=out)
+        if ownership['status'] != 'CANDIDATE_MAPPING_COMPLETE':
+            raise SystemExit('ARTIFACT_OWNERSHIP_GATE ' + json.dumps(ownership['new_activity_review']))
     holds = []
     isolation_findings = []
     dependency_diagnostics = None

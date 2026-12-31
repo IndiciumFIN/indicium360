@@ -56,24 +56,39 @@ def reconcile(root):
                            semantic_candidate=origin['semantic_candidate'],
                            pilot_assignment='INHERITED')
         else:
-            current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
-                       'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
+            current = dict(previous or {})
+            current.update(path=path, blob_sha=oid, semantic_candidate='UNASSIGNED',
+                           pilot_ref=UNASSIGNED, pilot_assignment='NO_HISTORICAL_IDENTITY')
         changed = previous and previous.get('blob_sha') not in (None, oid)
         if changed or not (previous or {}).get('stages'):
             stages = {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in status['stages']}
         else:
             stages = previous['stages']
         current['stages'] = stages
+        if changed:
+            current['stage_fingerprints'] = {}
+            # Existing metadata is retained for review; a changed blob is not accepted evidence.
+            current['ownership_evidence_status'] = 'REVIEW_CHANGED_BLOB'
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
-    inventory = dict(inventory, commit=head, tree_sha=tree,
+    inventory = dict(inventory, ref='ChuchuBeleza', commit=head, tree_sha=tree,
+                     snapshot_semantics='OBSERVED_INPUT_TREE_NOT_SELF_REFERENTIAL',
                      counts={'total': files + directories, 'files': files, 'directories': directories},
                      entries=entries)
     counts = Counter(row['pilot_ref'] for row in artifacts)
     scope = {key: value for key, value in history.items() if key != 'rows'}
     scope['rows'] = history['rows']
-    status = dict(status, source_commit=head, artifacts=artifacts, historical_scope=scope)
+    retired = { (row['path'], row['blob_sha']): row for row in status.get('retired_operational_artifacts', [])}
+    present = {row['path'] for row in artifacts}
+    for path, previous in by_path.items():
+        if path not in present:
+            retired[(path, previous['blob_sha'])] = dict(previous, disposition='REMOVED_FROM_OPERATIONAL_TREE',
+                                                        disposition_exec='EXEC-000072', primary_exec='EXEC-000072',
+                                                        activity_ref='EXEC-000072',
+                                                        deletion_authorized=False)
+    status = dict(status, source_commit=head, artifacts=artifacts, historical_scope=scope,
+                  retired_operational_artifacts=[retired[key] for key in sorted(retired)])
     pilots = dict(pilots, source_commit=head,
                   pilots=[dict(row, source_count=counts[row['id']]) for row in pilots['pilots']])
     return {'inventory': inventory, 'status': status, 'pilots': pilots, 'head': head}
@@ -100,11 +115,24 @@ def write_all(contents):
             temporary.unlink(missing_ok=True)
 
 
-def apply(root):
+def apply(root, output, ownership=None):
     from validators.inventory_checkpoints import inventory_fingerprints
     from validators.validate_registers import validate
     root = Path(root)
+    output = Path(output).resolve()
+    if output == root.resolve() or root.resolve() in output.parents:
+        raise ValueError('CANDIDATE_OUTPUT_MUST_BE_OUTSIDE_REPOSITORY')
     documents = reconcile(root)
+    if ownership is not None:
+        if ownership['source_commit'] != documents['head']:
+            raise ValueError('OWNERSHIP_SNAPSHOT_MISMATCH')
+        owned = {row['path']: row for row in ownership['artifacts']}
+        for row in documents['status']['artifacts']:
+            link = owned[row['path']]
+            if link['blob_sha'] != row['blob_sha']:
+                raise ValueError('OWNERSHIP_BLOB_MISMATCH')
+            row.update(primary_exec=link['primary_exec'], activity_ref=link['activity_ref'],
+                       ownership_status=link['status'], consumer_execs=link['consumer_execs'])
     errors = validate(documents['inventory'], documents['status'], documents['pilots'])
     if errors:
         return {'applied': False, 'errors': errors}
@@ -117,7 +145,22 @@ def apply(root):
     documents['status']['artifacts'] = [
         dict(row, stage_fingerprints=dict(row.get('stage_fingerprints') or {}, inventory=expected[row['path']]))
         for row in documents['status']['artifacts']]
-    write_all({root / path: raw if key == 'inventory' else encode(key)
-               for path, key in ((INVENTORY, 'inventory'), (STATUS, 'status'), (PILOTS, 'pilots'))})
+    from tools.efx.official_linkage import build as build_linkage
+    from tools.efx.counter import reconcile as reconcile_counter
+    from tools.efx.executors import Repo, MASTER
+    linked = build_linkage(root)
+    repo = Repo(root)
+    master = dict(repo.json(MASTER))
+    master['artifact_execution_coverage_candidate'] = {'source_commit': documents['head'],
+        'counts': ownership['counts'] if ownership else {}, 'formal_closure': False}
+    linked['artifact_execution_coverage_candidate'] = ownership
+    counter = reconcile_counter(repo)
+    counter['artifact_execution_coverage_candidate'] = master['artifact_execution_coverage_candidate']
+    outputs = {output / ('candidate-' + key + '.json'): raw if key == 'inventory' else encode(key)
+               for key in ('inventory', 'status', 'pilots')}
+    for key, data in (('activity-linkage', linked), ('master-plan', master), ('counter', counter)):
+        outputs[output / ('candidate-' + key + '.json')] = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+    output.mkdir(parents=True, exist_ok=True)
+    write_all(outputs)
     return {'applied': True, 'errors': [], 'head': documents['head'],
-            'artifacts': len(documents['status']['artifacts'])}
+            'artifacts': len(documents['status']['artifacts']), 'canonical_writeback': False}

@@ -1,0 +1,1885 @@
+{
+  "version": "0.1.0",
+  "status": "CANDIDATE_PENDING_ACCEPTANCE",
+  "baseline_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "ownership_rule": "One primary lifecycle EXEC for every explicit tracked path; unknown paths HOLD and require deduplicated review.",
+  "artifacts": [
+    {
+      "path": ".github/rulesets/EFX-RS-005-OPERATIONAL-PROTECTION.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": []
+    },
+    {
+      "path": ".github/workflows/ci-workflow-integrity.yml",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados.",
+      "consumer_execs": []
+    },
+    {
+      "path": ".github/workflows/efx-m02.yml",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados.",
+      "consumer_execs": []
+    },
+    {
+      "path": ".github/workflows/efx-p0.yml",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados.",
+      "consumer_execs": []
+    },
+    {
+      "path": ".github/workflows/pilot-candidate.yml",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados.",
+      "consumer_execs": []
+    },
+    {
+      "path": "MAIN-INVENTORY.json",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git e baseline operacional.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000090",
+        "EXEC-000091"
+      ]
+    },
+    {
+      "path": "audit/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/au.r.reconciliation-audit.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/executions/EXEC-000071.json",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Dossiê individual de rastreabilidade e controle de propriedade por EXEC.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.1.0/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.2.0/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.3.0/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.4.0/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.5.0/au.r.control-reuse-assessment.report.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Evidência de auditoria e reuso dos controles.",
+      "consumer_execs": []
+    },
+    {
+      "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R46",
+      "reason": "Planejamento, handoff e entregáveis do programa.",
+      "consumer_execs": []
+    },
+    {
+      "path": "docs/handoff/efx-motor-auditoria-20261226.md",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Integração e operação do motor de automação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "docs/planning/efx-global-completion-candidate-v0.1.0.md",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R46",
+      "reason": "Planejamento, handoff e entregáveis do programa.",
+      "consumer_execs": []
+    },
+    {
+      "path": "docs/strategy/indicium360-efx-potencial-estrategico-v1.0.0.md",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": []
+    },
+    {
+      "path": "governance/g.artifact-execution-ownership.contract.json",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Dossiê individual de rastreabilidade e controle de propriedade por EXEC.",
+      "consumer_execs": [
+        "EXEC-000065",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000076",
+        "EXEC-000093"
+      ]
+    },
+    {
+      "path": "governance/g.efx-rulesets-observation.contract.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": [
+        "EXEC-000078",
+        "EXEC-000094"
+      ]
+    },
+    {
+      "path": "governance/naming/g.n.directory-location.contract.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": []
+    },
+    {
+      "path": "governance/naming/g.n.naming-migration.register.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": []
+    },
+    {
+      "path": "governance/naming/g.n.pilot-pending.report.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Governança: regras e política aplicável; revisão do mantenedor.",
+      "consumer_execs": []
+    },
+    {
+      "path": "planning/p.m.master-plan.plan.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R46",
+      "reason": "Planejamento, handoff e entregáveis do programa.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000091"
+      ]
+    },
+    {
+      "path": "registers/activity-registry.v0.1.0.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Catálogo e vínculo de atividades.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/activity-registry.v0.2.0.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Catálogo e vínculo de atividades.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/activity-registry.v0.3.0.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Catálogo e vínculo de atividades.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/activity-registry.v0.4.0.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Catálogo e vínculo de atividades.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-classification.v0.1.0.json",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Identificação e classificação de artefatos segundo o controle de vínculos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-classification.v0.2.0.json",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Identificação e classificação de artefatos segundo o controle de vínculos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.1.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.10.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.11.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.12.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.13.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.14.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.15.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.16.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.17.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.18.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.19.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.2.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.20.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.21.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.22.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/artifact-work-status.v0.3.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.4.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.5.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.6.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.7.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.8.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/artifact-work-status.v0.9.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/automation-references.json",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Integração e operação do motor de automação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.1.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.10.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.11.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.12.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.13.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.14.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.15.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.16.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.17.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.18.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.19.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.2.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.20.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution-ledger.v0.3.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.4.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.5.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.6.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.7.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.8.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution-ledger.v0.9.0.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "registers/execution/r.e.activity-linkage.register.json",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Catálogo e vínculo de atividades.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000091",
+        "EXEC-000093"
+      ]
+    },
+    {
+      "path": "registers/execution/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.21.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.22.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.23.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.24.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.25.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.26.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.27.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.28.0/r.e.execution-ledger.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Ledger histórico e corrente; reconciliação de estado e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/lab-inventory.v0.1.0.json",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git e baseline operacional.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/lab-inventory.v0.2.0.json",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git e baseline operacional.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/normative-matrix.v0.1.0.json",
+      "owner": "EXEC-000086",
+      "activity_ref": "M01-R13",
+      "reason": "Matriz normativa: vigência, aplicabilidade e cobertura.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/normative-matrix.v0.2.0.json",
+      "owner": "EXEC-000086",
+      "activity_ref": "M01-R13",
+      "reason": "Matriz normativa: vigência, aplicabilidade e cobertura.",
+      "consumer_execs": [
+        "EXEC-000065",
+        "EXEC-000084",
+        "EXEC-000085",
+        "EXEC-000087"
+      ]
+    },
+    {
+      "path": "registers/pilot-registry.v0.1.0.json",
+      "owner": "EXEC-000065",
+      "activity_ref": "M01-R10",
+      "reason": "Register de pilotos e relacionamentos documentais.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/pilot-registry.v0.2.0.json",
+      "owner": "EXEC-000065",
+      "activity_ref": "M01-R10",
+      "reason": "Register de pilotos e relacionamentos documentais.",
+      "consumer_execs": [
+        "EXEC-000085",
+        "EXEC-000086",
+        "EXEC-000087",
+        "EXEC-000093"
+      ]
+    },
+    {
+      "path": "registers/r.r.register-reconciliation.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.23.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.24.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.25.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.26.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.27.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.28.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.29.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.30.0/r.w.artifact-work-status.register.json",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R47",
+      "reason": "Register operacional e versões preservadas; atualização e reconciliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_approval_localization.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Regressões de encerramento, aceite e evidência.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_candidate_evidence_regression.py",
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Regressões técnicas dos registers e da execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_checkpoint_resume.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Regressões de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_dependency_fingerprints.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Regressões de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_execution_closure.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Regressões de encerramento, aceite e evidência.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_execution_dependencies.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Regressões de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_execution_reconciliation.py",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Regressão da reconciliação do registro de execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_inventory_checkpoints.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Regressões de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_lab_activity_mapping.py",
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Regressões técnicas dos registers e da execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_register_versions.py",
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Regressões técnicas dos registers e da execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tests/test_registers.py",
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Regressões técnicas dos registers e da execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/__main__.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R30",
+      "reason": "Núcleo do motor, execução e orquestração.",
+      "consumer_execs": [
+        "EXEC-000063",
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000094"
+      ]
+    },
+    {
+      "path": "tools/efx/activity_detector.py",
+      "owner": "EXEC-000076",
+      "activity_ref": "M01-R43",
+      "reason": "Detecção, deduplicação e proposição de novas atividades.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/artifact_ownership.py",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Vínculo exato de cada blob a uma EXEC e teste negativo.",
+      "consumer_execs": [
+        "EXEC-000065",
+        "EXEC-000069",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000076",
+        "EXEC-000090",
+        "EXEC-000091",
+        "EXEC-000093"
+      ]
+    },
+    {
+      "path": "tools/efx/auditor.py",
+      "owner": "EXEC-000096",
+      "activity_ref": "EXEC-000096",
+      "reason": "Contrato funcional executor/auditor e separação da avaliação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/branch_disposition.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Reconciliação e disposição das branches e inventário histórico.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/branch_reconciliation.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Reconciliação e disposição das branches e inventário histórico.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/capability_inventory.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R33",
+      "reason": "Catálogo e cobertura técnica de scripts, funções e suites.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/checkpoints.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Dependências, checkpoints, reprocessamento e invalidação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/counter.py",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Sincronização dos registers e contadores via transação candidata.",
+      "consumer_execs": [
+        "EXEC-000074",
+        "EXEC-000075"
+      ]
+    },
+    {
+      "path": "tools/efx/criterion_proposals.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria dos critérios, completude de execução e regressões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/duplicate_classification.py",
+      "owner": "EXEC-000070",
+      "activity_ref": "EXEC-000070",
+      "reason": "Análise de duplicidades e preservação de versões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/executors.py",
+      "owner": "EXEC-000096",
+      "activity_ref": "EXEC-000096",
+      "reason": "Contrato funcional executor/auditor e separação da avaliação.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000090",
+        "EXEC-000093",
+        "EXEC-000094"
+      ]
+    },
+    {
+      "path": "tools/efx/historical_closure.py",
+      "owner": "EXEC-000048",
+      "activity_ref": "EXEC-000048",
+      "reason": "Revisão de fechamento histórico EXEC 001–015 e 016–046, sem inferir aceite.",
+      "consumer_execs": [
+        "EXEC-000049",
+        "EXEC-000075"
+      ]
+    },
+    {
+      "path": "tools/efx/historical_scope.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Reconciliação e disposição das branches e inventário histórico.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/individualization.py",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Individualização bidirecional de requisitos, atividades e entregáveis.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/inventory_sync.py",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Sincronização dos registers e contadores via transação candidata.",
+      "consumer_execs": [
+        "EXEC-000069",
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000090"
+      ]
+    },
+    {
+      "path": "tools/efx/official_linkage.py",
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R44",
+      "reason": "Individualização bidirecional de requisitos, atividades e entregáveis.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000075",
+        "EXEC-000093"
+      ]
+    },
+    {
+      "path": "tools/efx/p0.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R30",
+      "reason": "Núcleo do motor, execução e orquestração.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/registers.py",
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Sincronização dos registers e contadores via transação candidata.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/runtime_coverage.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R33",
+      "reason": "Catálogo e cobertura técnica de scripts, funções e suites.",
+      "consumer_execs": [
+        "EXEC-000064",
+        "EXEC-000075"
+      ]
+    },
+    {
+      "path": "tools/efx/stages.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R30",
+      "reason": "Núcleo do motor, execução e orquestração.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_activity_naming.py",
+      "owner": "EXEC-000076",
+      "activity_ref": "M01-R43",
+      "reason": "Detecção, deduplicação e proposição de novas atividades.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_artifact_ownership.py",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Vínculo exato de cada blob a uma EXEC e teste negativo.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_capability_inventory.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R33",
+      "reason": "Catálogo e cobertura técnica de scripts, funções e suites.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_criterion_proposals.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria dos critérios, completude de execução e regressões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_engine.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Regressões do motor de execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_p0.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Regressões do motor de execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_pendencies.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria dos critérios, completude de execução e regressões.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_runtime_coverage.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R33",
+      "reason": "Catálogo e cobertura técnica de scripts, funções e suites.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/trace/sitecustomize.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R33",
+      "reason": "Instrumentação da execução observada, sem equivaler a aceitação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/execution/orchestrator.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Orquestrador central e dependências de execução.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/README.md",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Integração e operação do motor de automação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/artifact_audit.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/artifact_classification.py",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Classificação e associação de artefatos e propriedade.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/branch_backup.py",
+      "owner": "EXEC-000089",
+      "activity_ref": "EXEC-000089",
+      "reason": "Backup e restauração das branches e proteção contra perda.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/branch_census.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/closure_gate.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Gate de completude, reconciliação de perdas e testes negativos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/commit_divergence.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/consolidation_ci.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/dependency_extraction.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Extração e grafo de dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/dependency_graph.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Extração e grafo de dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/disposition.py",
+      "owner": "EXEC-000072",
+      "activity_ref": "EXEC-000072",
+      "reason": "Disposição e retenção de artefatos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/format_validation.py",
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Validação de formato e contrato.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/identity.py",
+      "owner": "EXEC-000092",
+      "activity_ref": "M01-R09",
+      "reason": "Identidade e aliases dos artefatos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/loss_reconciliation.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Gate de completude, reconciliação de perdas e testes negativos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/m02_pipeline.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/m02_run.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/ownership.py",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Classificação e associação de artefatos e propriedade.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/secret_scan.py",
+      "owner": "EXEC-000083",
+      "activity_ref": "EXEC-000083",
+      "reason": "Controles de segurança e detecção de segredos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/selective_plan.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_artifact_audit.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_artifact_classification.py",
+      "owner": "EXEC-000071",
+      "activity_ref": "M01-R07",
+      "reason": "Classificação e associação de artefatos e propriedade.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_branch_backup.py",
+      "owner": "EXEC-000089",
+      "activity_ref": "EXEC-000089",
+      "reason": "Backup e restauração das branches e proteção contra perda.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_branch_census.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_closure_gate.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Gate de completude, reconciliação de perdas e testes negativos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_commit_divergence.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr02.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr03.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr04.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr05.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr06.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_corr07.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_dependency_graph.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Extração e grafo de dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_loss_reconciliation.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Gate de completude, reconciliação de perdas e testes negativos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_m02_completion.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Gate de completude, reconciliação de perdas e testes negativos.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_m02_pipeline.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_selective_plan.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Pipeline e integração seletiva sem publicação automática.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/test_tree_inventory.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/m02/tree_inventory.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Inventário Git, auditoria de artefatos, branch census e comparação.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/ci_impact.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Impacto de CI, validação de cobertura e automações.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/hold_review.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/integrity_audit.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/pending_inventory.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/program_run.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Execução de controles do programa e testes de regressão.",
+      "consumer_execs": [
+        "EXEC-000069",
+        "EXEC-000071",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000091",
+        "EXEC-000094"
+      ]
+    },
+    {
+      "path": "tools/program/remaining_automations.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Impacto de CI, validação de cobertura e automações.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_active_plan_integrity.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_ci_impact.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Impacto de CI, validação de cobertura e automações.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_hold_review.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_integrity_audit.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_pending_inventory.py",
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R48",
+      "reason": "Auditoria de integridade, plano ativo, pendências e HOLD.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_program_run.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Execução de controles do programa e testes de regressão.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_remaining_automations.py",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Impacto de CI, validação de cobertura e automações.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/test_zip_candidate_intake.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Reconciliação de ZIPs candidatos sem executar conteúdo arquivado.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/validate_workflows.rb",
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Validador do workflow central e preservação dos auxiliares.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/zip_candidate_inputs.json",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Insumos de inventário de ZIPs e proveniência.",
+      "consumer_execs": []
+    },
+    {
+      "path": "tools/program/zip_candidate_intake.py",
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Reconciliação de ZIPs candidatos sem executar conteúdo arquivado.",
+      "consumer_execs": []
+    },
+    {
+      "path": "validators/checkpoint_resume.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Validação de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "validators/dependency_fingerprints.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Validação de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "validators/inventory_checkpoints.py",
+      "owner": "EXEC-000095",
+      "activity_ref": "M01-R31",
+      "reason": "Validação de checkpoints e dependências.",
+      "consumer_execs": []
+    },
+    {
+      "path": "validators/lab_activity_mapping.py",
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Validação referencial dos registers e atividades de laboratório.",
+      "consumer_execs": []
+    },
+    {
+      "path": "validators/register_versions.py",
+      "owner": "EXEC-000092",
+      "activity_ref": "M01-R39",
+      "reason": "Validação de versões e identidades do registro.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    },
+    {
+      "path": "validators/validate_registers.py",
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Validação referencial dos registers e atividades de laboratório.",
+      "consumer_execs": [
+        "EXEC-000069"
+      ]
+    }
+  ],
+  "historical_disposition_owners": {
+    "ARCHIVED": "EXEC-000072",
+    "PENDING": "EXEC-000069",
+    "REUSED": "EXEC-000069",
+    "REPLACED": "EXEC-000072"
+  },
+  "deliverable_kinds": {
+    "identity": {
+      "owner": "EXEC-000092",
+      "activity_ref": "M01-R09",
+      "reason": "Master front M01-R09; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "objective": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R21",
+      "reason": "Master front M01-R21; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "scope": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R21",
+      "reason": "Master front M01-R21; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "architecture": {
+      "owner": "EXEC-000066",
+      "activity_ref": "M01-R02",
+      "reason": "Master front M01-R02; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "functional-spec": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R21",
+      "reason": "Master front M01-R21; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "technical-spec": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R21",
+      "reason": "Master front M01-R21; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "file-inventory": {
+      "owner": "EXEC-000069",
+      "activity_ref": "M01-R01",
+      "reason": "Master front M01-R01; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "naming": {
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R08",
+      "reason": "Master front M01-R08; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "directory": {
+      "owner": "EXEC-000066",
+      "activity_ref": "M01-R04",
+      "reason": "Master front M01-R04; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "metamodel": {
+      "owner": "EXEC-000047",
+      "activity_ref": "M01-R15",
+      "reason": "Master front M01-R15; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "dictionary": {
+      "owner": "EXEC-000051",
+      "activity_ref": "M01-R16",
+      "reason": "Master front M01-R16; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "template": {
+      "owner": "EXEC-000054",
+      "activity_ref": "M01-R17",
+      "reason": "Master front M01-R17; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "field-rationale": {
+      "owner": "EXEC-000054",
+      "activity_ref": "M01-R19",
+      "reason": "Master front M01-R19; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "schema": {
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Master front M01-R20; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "structural-contract": {
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Master front M01-R20; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "semantic-contract": {
+      "owner": "EXEC-000093",
+      "activity_ref": "M01-R20",
+      "reason": "Master front M01-R20; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "external-references": {
+      "owner": "EXEC-000084",
+      "activity_ref": "M01-R11",
+      "reason": "Master front M01-R11; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "internal-standard": {
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R12",
+      "reason": "Master front M01-R12; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "applicability": {
+      "owner": "EXEC-000086",
+      "activity_ref": "M01-R13",
+      "reason": "Master front M01-R13; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "requirements": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R14",
+      "reason": "Master front M01-R14; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "policies": {
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R25",
+      "reason": "Master front M01-R25; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "rules": {
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R26",
+      "reason": "Master front M01-R26; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "controls": {
+      "owner": "EXEC-000094",
+      "activity_ref": "M01-R27",
+      "reason": "Master front M01-R27; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "generator": {
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R30",
+      "reason": "Master front M01-R30; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "validator": {
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R28",
+      "reason": "Master front M01-R28; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "updater": {
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Master front M01-R29; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "reconciler": {
+      "owner": "EXEC-000091",
+      "activity_ref": "M01-R29",
+      "reason": "Master front M01-R29; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "valid-examples": {
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Master front M01-R34; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "invalid-examples": {
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Master front M01-R34; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "test-spec": {
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Master front M01-R34; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "tests": {
+      "owner": "EXEC-000064",
+      "activity_ref": "M01-R34",
+      "reason": "Master front M01-R34; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "evidence": {
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Master front M01-R36; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "kernel-integration": {
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Master front M01-R35; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "ci-integration": {
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R35",
+      "reason": "Master front M01-R35; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "manual": {
+      "owner": "EXEC-000074",
+      "activity_ref": "M01-R21",
+      "reason": "Master front M01-R21; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "license": {
+      "owner": "EXEC-000085",
+      "activity_ref": "M01-R37",
+      "reason": "Master front M01-R37; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "version-validity": {
+      "owner": "EXEC-000086",
+      "activity_ref": "M01-R40",
+      "reason": "Master front M01-R40; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "migration-rollback": {
+      "owner": "EXEC-000092",
+      "activity_ref": "M01-R38",
+      "reason": "Master front M01-R38; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "audit-report": {
+      "owner": "EXEC-000075",
+      "activity_ref": "M01-R36",
+      "reason": "Master front M01-R36; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    },
+    "approval": {
+      "owner": "EXEC-000080",
+      "activity_ref": "M01-R42",
+      "reason": "Master front M01-R42; pilot integration via successor EXEC-000065.",
+      "consumer_execs": [
+        "EXEC-000065"
+      ]
+    }
+  },
+  "certified": false,
+  "formal_closure": false
+}

@@ -286,7 +286,11 @@ def registered(r):
 
 def exec_071(r):
     missing = sorted(set(r.tree()) - registered(r))
-    return [check('every_tracked_file_registered', not missing, {'unregistered': len(missing), 'sample': missing[:30]})]
+    from tools.efx.artifact_ownership import build
+    report = r.memo('artifact_ownership', lambda: build(r.root))
+    return [check('every_tracked_file_registered', not missing, {'unregistered': len(missing), 'sample': missing[:30]}),
+            check('every_tracked_file_has_one_primary_exec',
+                  report['status'] == 'CANDIDATE_MAPPING_COMPLETE', report['counts'])]
 
 
 def exec_072(r):
@@ -336,7 +340,12 @@ def exec_075(r):
     row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
     consistent = (row['deliverables_assessed'] <= row['deliverable_slots'] and row['pilots_without_contract'] <= row['pilots']
                   and row['progress'] is None and not row['certified'])
-    return [check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())}),
+    from tools.efx.artifact_ownership import build
+    ownership = r.memo('artifact_ownership', lambda: build(r.root))
+    return [check('artifact_execution_coverage_independently_reconciled',
+                  ownership['status'] == 'CANDIDATE_MAPPING_COMPLETE' and ownership['audit']['git_index_matches_tree'],
+                  ownership['counts']),
+            check('independent_git_population_matches', listed == set(r.tree()), {'ls_files': len(listed), 'ls_tree': len(r.tree())}),
             check('completeness_tracks_population', consistent,
                   {'pilots': row['pilots'], 'without_contract': row['pilots_without_contract'],
                    'deliverables': row['deliverable_slots'], 'assessed': row['deliverables_assessed']})]
@@ -510,7 +519,7 @@ def _linkage_checks(r):
     official = [row for row in fresh['bindings'] if row['official']]
     return [check('pendencies_linked_to_existing_executions', same and decided and fresh['counts']['gates_satisfied'] == 0 and not fresh['certified'] and fresh['counts']['executions_certified'] == 0,
                   {**reviews, 'reconciled': fresh['counts']['reconciled'], 'discarded': fresh['counts']['discarded']}),
-            check('activity_artifacts_have_open_gates', bound and len(executions) == 97 and all(row['conclusion'] == 'NOT_CERTIFIED' for row in executions)
+            check('activity_artifacts_have_open_gates', bound and len(executions) == len({item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']}) and all(row['conclusion'] == 'NOT_CERTIFIED' for row in executions)
                   and all(row['owner'] in {item['id'] for item in r.plan['items']} | {item['id'] for item in r.ledger['entries']} for row in official),
                   {'activities': fresh['counts']['activities'], 'executions': len(executions)})]
 
