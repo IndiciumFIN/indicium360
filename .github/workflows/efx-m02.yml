@@ -123,9 +123,11 @@ jobs:
       - id: JOB_006_exec_000069_act_060
         name: JOB_006_exec_000069_act_060 - Reconcile all branches against candidate and preserve raw diffs
         if: ${{ !cancelled() }}
+        env:
+          TARGET_BRANCH: ${{ github.event.pull_request.base.ref || github.ref_name }}
         run: |
           test -f "$RUNNER_TEMP/m02/report.json"
-          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$GITHUB_REF_NAME"
+          /usr/bin/time -f "%e %U %S %M" -o "$RUNNER_TEMP/program-metrics/consolidation.seconds" python3 -B tools/m02/consolidation_ci.py "$RUNNER_TEMP/m02" "$RUNNER_TEMP/consolidation" --target "$TARGET_BRANCH"
       - id: JOB_006_exec_000069_act_070
         name: JOB_006_exec_000069_act_070 - Execute program controls and completion diagnostics
         if: ${{ !cancelled() }}

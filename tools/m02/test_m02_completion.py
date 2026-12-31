@@ -11,6 +11,14 @@ from secret_scan import scan, scan_bytes
 
 
 class PinSelection(unittest.TestCase):
+    def test_consolidation_targets_pull_request_base_branch(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/efx-m02.yml').read_text()
+        self.assertIn(
+            'TARGET_BRANCH: ${{ github.event.pull_request.base.ref || github.ref_name }}',
+            workflow)
+        self.assertIn('--target "$TARGET_BRANCH"', workflow)
+        self.assertNotIn('--target "$GITHUB_REF_NAME"', workflow)
+
     def test_pr_uses_operational_base_not_merge_sha(self):
         with tempfile.TemporaryDirectory() as d:
             event = Path(d) / 'event.json'

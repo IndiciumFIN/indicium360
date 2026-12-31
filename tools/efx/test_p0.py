@@ -74,6 +74,83 @@ class Transaction(unittest.TestCase):
 
 
 class Controls(unittest.TestCase):
+    def test_candidate_execution_scope_accepts_pr_merge_without_accepting_main(self):
+        from tools.efx.__main__ import candidate_execution_allowed
+
+        pr = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+              'GITHUB_REF': 'refs/pull/13/merge', 'GITHUB_BASE_REF': 'ChuchuBeleza',
+              'GITHUB_HEAD_REF': 'candidate'}
+        self.assertTrue(candidate_execution_allowed(pr))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_BASE_REF': 'main'}))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_HEAD_REF': 'main'}))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_ACTIONS': 'false'}))
+        self.assertTrue(candidate_execution_allowed({
+            'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+            'GITHUB_REF': 'refs/heads/ChuchuBeleza'}))
+        self.assertFalse(candidate_execution_allowed({
+            'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+            'GITHUB_REF': 'refs/heads/main'}))
+
+    def test_branch_summary_separates_pr_merge_and_operational_sha(self):
+        from tools.efx.__main__ import branch_summary
+
+        operational, merge, side = 'a' * 40, 'b' * 40, 'c' * 40
+        report = {'branches': {'ChuchuBeleza': operational, 'side': side},
+                  'target': 'ChuchuBeleza', 'target_commit': operational}
+        history = {'target': 'ChuchuBeleza', 'target_commit': operational, 'branch_count': 2,
+                   'comparisons': [{'branch': 'side', 'target': 'ChuchuBeleza',
+                                    'target_commit': operational, 'source_commit': side,
+                                    'source_only': []}]}
+        summary = branch_summary(report, history, merge, operational)
+        self.assertEqual(summary['candidate_commit'], merge)
+        self.assertEqual(summary['operational_commit'], operational)
+        with self.assertRaisesRegex(ValueError, 'BRANCH_CENSUS_MISMATCH'):
+            branch_summary(report, history, merge, merge)
+
+    def test_inventory_kernel_binding_is_fingerprinted_but_unqualified(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        contract = {'status': 'CANDIDATE', 'fingerprint': 'b' * 64}
+        inventory = {'source_commit': 'a' * 40, 'candidate_inventory_digest': 'c' * 64}
+        with patch('tools.program.ci_impact.kernel_contract', return_value=contract):
+            first = inventory_kernel_binding(ROOT, inventory)
+            repeated = inventory_kernel_binding(ROOT, inventory)
+            changed = inventory_kernel_binding(
+                ROOT, {**inventory, 'candidate_inventory_digest': 'd' * 64})
+        with patch('tools.program.ci_impact.kernel_contract',
+                   return_value={**contract, 'fingerprint': 'e' * 64}):
+            changed_contract = inventory_kernel_binding(ROOT, inventory)
+
+        self.assertEqual(first['status'], 'CANDIDATE_BINDING_NOT_QUALIFIED')
+        self.assertEqual(first, repeated)
+        self.assertNotEqual(first['fingerprint'], changed['fingerprint'])
+        self.assertNotEqual(first['fingerprint'], changed_contract['fingerprint'])
+        self.assertEqual(first['required_execution'], 'FULL')
+        self.assertFalse(first['semantic_qualification'])
+        self.assertFalse(first['skip_authorized'])
+        self.assertFalse(first['formal_closure'])
+        self.assertFalse(first['canonical_writeback'])
+
+    def test_inventory_kernel_binding_holds_without_kernel_contract(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        inventory = {'source_commit': 'a' * 40, 'candidate_inventory_digest': 'b' * 64}
+        for contract in ({'status': 'HOLD_MISSING_INTERFACE'},
+                         {'status': 'CANDIDATE', 'fingerprint': 'not-a-digest'}):
+            with self.subTest(contract=contract), patch(
+                    'tools.program.ci_impact.kernel_contract', return_value=contract):
+                result = inventory_kernel_binding(ROOT, inventory)
+                self.assertEqual(result['status'], 'HOLD_KERNEL_CONTRACT')
+                self.assertEqual(result['required_execution'], 'FULL')
+                self.assertFalse(result['skip_authorized'])
+
+    def test_inventory_kernel_binding_rejects_unpinned_inventory(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        with self.assertRaisesRegex(ValueError, 'INVALID_INVENTORY_SOURCE_COMMIT'):
+            inventory_kernel_binding(
+                ROOT, {'source_commit': 'branch-name', 'candidate_inventory_digest': 'b' * 64})
+
     def test_every_open_execution_has_an_executor(self):
         repo = Repo(ROOT)
         missing = [r['id'] for r in repo.plan['items']

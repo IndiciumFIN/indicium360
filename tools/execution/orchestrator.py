@@ -1,6 +1,7 @@
 """Read-only execution batch; no formal closure or publication authority."""
 import json
 import importlib.util
+import re
 import tempfile
 from collections import defaultdict
 from validators.dependency_fingerprints import digest_bytes
@@ -15,6 +16,50 @@ CHECKS = (
     ("EXEC-000066", ("validators.inventory_checkpoints",)),
     ("EXEC-000065", ("validators.lab_activity_mapping",)),
 )
+
+def inventory_kernel_binding(root, inventory):
+    """Bind inventory and Kernel interfaces by identity, without qualifying behavior."""
+    from tools.program.ci_impact import kernel_contract
+
+    source = inventory.get("source_commit")
+    inventory_digest = inventory.get("candidate_inventory_digest")
+    if not isinstance(source, str) or not re.fullmatch(r"[0-9a-f]{40}", source):
+        raise ValueError("INVALID_INVENTORY_SOURCE_COMMIT")
+    if not isinstance(inventory_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", inventory_digest):
+        raise ValueError("INVALID_INVENTORY_DIGEST")
+
+    contract = kernel_contract(root)
+    contract_status = contract.get("status")
+    contract_fingerprint = contract.get("fingerprint")
+    qualified_contract = (
+        contract_status == "CANDIDATE"
+        and isinstance(contract_fingerprint, str)
+        and bool(re.fullmatch(r"[0-9a-f]{64}", contract_fingerprint))
+    )
+    identity = {
+        "current_position": {
+            "source_commit": source,
+            "candidate_inventory_digest": inventory_digest,
+        },
+        "kernel_contract": {
+            "status": contract_status,
+            "fingerprint": contract_fingerprint,
+        },
+    }
+    binding_fingerprint = digest_bytes(
+        json.dumps(identity, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    )
+    return {
+        "status": "CANDIDATE_BINDING_NOT_QUALIFIED" if qualified_contract else "HOLD_KERNEL_CONTRACT",
+        "identity": identity,
+        "fingerprint": binding_fingerprint,
+        "required_execution": "FULL",
+        "semantic_qualification": False,
+        "skip_authorized": False,
+        "formal_closure": False,
+        "canonical_writeback": False,
+    }
+
 
 def branch_inventory(ledger, plan):
     """Enumerate complete pinned Git trees; disposition remains subject to review."""
@@ -82,11 +127,13 @@ def inventory_diagnostics():
     for label, rows in (("source", left), ("candidate", right)):
         for path, sha in rows.items():
             groups[sha].append({"tree": label, "path": path})
-    return {"source_commit": source, "source_count": len(left),
-            "candidate_count": len(right), "overlap": sorted(left.keys() & right.keys()),
-            "duplicate_groups": {k:v for k,v in groups.items() if len(v)>1},
-            "candidate_inventory_digest": digest_bytes(json.dumps(right, sort_keys=True).encode()),
-            "disposition": "DIAGNOSTIC_ONLY"}
+    report = {"source_commit": source, "source_count": len(left),
+              "candidate_count": len(right), "overlap": sorted(left.keys() & right.keys()),
+              "duplicate_groups": {k:v for k,v in groups.items() if len(v)>1},
+              "candidate_inventory_digest": digest_bytes(json.dumps(right, sort_keys=True).encode()),
+              "disposition": "DIAGNOSTIC_ONLY"}
+    report["kernel_binding"] = inventory_kernel_binding(ROOT, report)
+    return report
 
 def reconciliation_diagnostics(ledger, plan):
     """Derive counts and candidate reference coverage without changing canonical records."""

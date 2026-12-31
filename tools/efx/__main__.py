@@ -39,25 +39,38 @@ def index(rows, key='id'):
     return result
 
 
-def branch_summary(report, history, sha):
+def branch_summary(report, history, candidate_sha, operational_sha=None):
+    operational_sha = operational_sha or candidate_sha
     heads = report['branches']
     target = 'ChuchuBeleza'
     comparisons = index(history['comparisons'], 'branch')
-    if (heads.get(target) != sha or 'main' in heads or 'main' in comparisons or not comparisons
+    if (heads.get(target) != operational_sha or 'main' in heads or 'main' in comparisons or not comparisons
             or history['branch_count'] != len(heads)
             or set(comparisons) != set(heads) - {target}
-            or any(r['target'] != target or r['target_commit'] != sha
+            or any(r['target'] != target or r['target_commit'] != operational_sha
                    for r in (report, history))):
         raise ValueError('BRANCH_CENSUS_MISMATCH')
     commits = {}
     for name, row in comparisons.items():
-        if row['source_commit'] != heads[name] or row['target_commit'] != sha:
+        if row['source_commit'] != heads[name] or row['target_commit'] != operational_sha:
             raise ValueError('BRANCH_IDENTITY_MISMATCH')
         for oid in row['source_only']:
             commits.setdefault(oid, []).append(name)
-    return {'heads': heads, 'distinct_source_commits': len(commits),
+    return {'heads': heads, 'candidate_commit': candidate_sha,
+            'operational_commit': operational_sha, 'distinct_source_commits': len(commits),
             'branches_with_exclusive_history': sum(bool(r['source_only']) for r in comparisons.values()),
             'review_by_commit': commits, 'deletion_authorized': False}
+
+
+def candidate_execution_allowed(env):
+    """Allow read-only candidate execution on the operational branch or its PRs."""
+    if env.get('GITHUB_ACTIONS') != 'true':
+        return False
+    event = env.get('GITHUB_EVENT_NAME')
+    if event == 'pull_request':
+        return (env.get('GITHUB_BASE_REF') == 'ChuchuBeleza'
+                and env.get('GITHUB_HEAD_REF') != 'main')
+    return event in ('push', 'workflow_dispatch') and env.get('GITHUB_REF') == 'refs/heads/ChuchuBeleza'
 
 
 def waves(rows):
@@ -338,11 +351,8 @@ def isolation_dependency_paths(graph, roots, findings):
 
 
 def workflow_gate(scope=False):
-    ref = os.environ.get('GITHUB_REF', '')
     event = os.environ.get('GITHUB_EVENT_NAME')
-    pr = event == 'pull_request' and os.getenv('GITHUB_BASE_REF') == 'ChuchuBeleza' and os.getenv('GITHUB_HEAD_REF') != 'main'
-    if os.getenv('GITHUB_ACTIONS') != 'true' or not (pr or (
-            event in ('push', 'workflow_dispatch') and ref == 'refs/heads/ChuchuBeleza')):
+    if not candidate_execution_allowed(os.environ):
         raise SystemExit('WORKFLOW_OUTSIDE_SCOPE')
     sha = os.environ['GITHUB_SHA']
     if subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != sha:
@@ -402,11 +412,15 @@ def main():
     parser.add_argument('--all', required=True, action='store_true')
     parser.add_argument('--resume', action='store_true')
     args = parser.parse_args()
-    if os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('GITHUB_REF') != 'refs/heads/ChuchuBeleza':
+    if not candidate_execution_allowed(os.environ):
         raise SystemExit('CANDIDATE_ACTIONS_ONLY')
     sha = os.environ['GITHUB_SHA']
     if subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != sha:
         raise SystemExit('CHECKOUT_MISMATCH')
+    from tools.m02.m02_run import operational_pin
+    operational_sha = operational_pin(os.environ)
+    if not operational_sha:
+        raise SystemExit('OPERATIONAL_SNAPSHOT_REQUIRED')
     root = Path(os.environ['RUNNER_TEMP']) / 'program'
     source = root.parent / 'consolidation'
     inputs = [LEDGER, root / 'wave-02-functional-execution.json'] + [
@@ -415,7 +429,8 @@ def main():
     identity = {'sha': sha, 'run': os.environ['GITHUB_RUN_ID'],
                 'attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                 'inputs': retry_read(lambda: {p.name: digest(p) for p in inputs})}
-    branches = branch_summary(json.loads(inputs[2].read_bytes()), json.loads(inputs[3].read_bytes()), sha)
+    branches = branch_summary(json.loads(inputs[2].read_bytes()), json.loads(inputs[3].read_bytes()),
+                              sha, operational_sha)
 
     def audit():
         with (root / 'macrolot-diagnostics.json').open('wb') as out:
