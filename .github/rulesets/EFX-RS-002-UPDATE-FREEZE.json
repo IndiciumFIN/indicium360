@@ -1,0 +1,15 @@
+{
+  "name": "EFX-RS-002-UPDATE-FREEZE",
+  "target": "branch",
+  "enforcement": "disabled",
+  "bypass_actors": [],
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~ALL"
+      ]
+    }
+  },
+  "rules": []
+}

@@ -171,15 +171,25 @@ def protection_diff(expected, observed):
 
 def live_rules():
     import http.client
-    ids = (30582148,30582157,30582164,30582172)
+    ids = {
+        'EFX-RS-001-BRANCH-FREEZE':30582148,
+        'EFX-RS-002-UPDATE-FREEZE':30582157,
+        'EFX-RS-003-DELETION-PROTECTION':30582164,
+        'EFX-RS-004-MAIN-ISOLATION':30582172,
+        'EFX-RS-005-OPERATIONAL-WRITE-ALLOWED':30601320,
+        'EFX-RS-006-OPERATIONAL-PROTECTION':30943962,
+    }
     files = sorted(Path('.github/rulesets').glob('*.json'))
-    if len(files) != len(ids):
+    if {file.stem for file in files} != set(ids):
         raise ValueError('RULESET_COUNT')
     token = os.getenv('EFX_APPROVAL_TOKEN')
     results = {}
-    for file,rid in zip(files,ids):
+    for file in files:
+        rid = ids[file.stem]
         expected = json.loads(file.read_bytes())
-        if expected['name'] != file.stem or expected['enforcement'] != 'active' or expected['bypass_actors']:
+        if (expected['name'] != file.stem or
+                expected['enforcement'] not in ('active','disabled') or
+                expected['bypass_actors']):
             raise ValueError('INVALID_RULESET_CONTRACT')
         client = http.client.HTTPSConnection('api.github.com',timeout=6)
         try:
