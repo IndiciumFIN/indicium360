@@ -92,5 +92,49 @@
   ],
   "evidence": null,
   "publication_authorized": false,
-  "formal_closure_authorized": false
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:11+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [],
+    "historical_ci_evidence": [],
+    "predecessor_context_runs": [],
+    "artifact_links": [],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 77,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/77",
+      "state": "OPEN",
+      "head_sha": "26492b63d3f7b61b7e2c9933a520f753f476c07c",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52893927602,
+          "displayTitle": "EFX evidence: EXEC-000064 — Qualidade técnica e funcional",
+          "headSha": "26492b63d3f7b61b7e2c9933a520f753f476c07c",
+          "status": "completed",
+          "conclusion": "action_required",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52893927602",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 0,
+      "pending_criteria": 13,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "Nenhum commit-fonte vinculado foi encontrado; execução e artefatos não comprovados.",
+      "Nenhum artefato afetado foi vinculado ao dossier.",
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
+      "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
+    ]
+  }
 }
