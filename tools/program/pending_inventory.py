@@ -57,7 +57,7 @@ def verified_report_file(folder, report, name):
 
 
 def enumerate_pending(data, direct, planned, branch_report, disposition, proof, controls,
-                      relationships, sources, sha, absorption):
+                      relationships, sources, sha, absorption, operational=None):
     """Build one deterministic matrix from existing source populations and controls."""
     ledger, master, legacy = data[LEDGER], data[MASTER], data[ACTIVITIES]
     work, norms, pilot_register = data[WORK], data[NORMS], data[PILOTS]
@@ -199,7 +199,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
 
     # Reuse M02 independently proved disposition. Never fold branch occurrences into EXEC counts.
     branches = branch_report['branches']
-    if branches.get('ChuchuBeleza') != sha or proof.get('rows') != len(disposition):
+    if branches.get('ChuchuBeleza') != (operational or sha) or proof.get('rows') != len(disposition):
         raise ValueError('M02_CENSUS_IDENTITY_MISMATCH')
     if not proof.get('complete') or proof.get('occurrences') != len(disposition):
         findings.append({'source': 'm02/g08-proof.json', 'proof_complete': False})
@@ -345,7 +345,7 @@ def enumerate_pending(data, direct, planned, branch_report, disposition, proof, 
             'global_completeness_certified': False, 'formal_closure': False, 'canonical_writeback': False}
 
 
-def build(root, m02, sha, direct, planned, controls, absorption):
+def build(root, m02, sha, direct, planned, controls, absorption, operational=None):
     from validators.validate_registers import pilot_relationship_diagnostics
     from validators.register_versions import latest
     paths = {name: name for name in (LEDGER, MASTER, WORK, RECONCILIATION, HANDOFF, PLAN)}
@@ -362,4 +362,4 @@ def build(root, m02, sha, direct, planned, controls, absorption):
                              verified_report_file(m02, report, 'g04-disposition.json'),
                              verified_report_file(m02, report, 'g08-proof.json'),
                              controls, pilot_relationship_diagnostics(data[WORK], data[MASTER]),
-                             sources, sha, absorption)
+                             sources, sha, absorption, operational)

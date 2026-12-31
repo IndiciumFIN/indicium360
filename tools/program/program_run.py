@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / 'tools' / 'm02'))
 from dependency_extraction import extract
 from tree_inventory import inventory
 from format_validation import validate
+from m02_run import operational_pin
 
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 WORK = 'registers/work-status/r.w.artifact-work-status.register.json'
@@ -969,12 +970,20 @@ def isolation_audit(evidence, modules, head):
             'status': status, 'formal_closure': False, 'canonical_writeback': False}
 
 
+def check_operational_snapshot(branches, env, head):
+    """A PR compares against its ChuchuBeleza base, never the temporary merge SHA."""
+    expected = operational_pin(env) or head
+    observed = branches.get('ChuchuBeleza')
+    if 'main' in branches or observed != expected:
+        raise ValueError(f'OPERATIONAL_SNAPSHOT_MISMATCH: expected={expected} observed={observed} head={head}')
+    return expected
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
     branches, mirror = report['branches'], m02 / 'mirror.git'
-    if 'main' in branches or branches.get('ChuchuBeleza') != git(ROOT, 'rev-parse', 'HEAD')[1].strip():
-        raise ValueError('OPERATIONAL_SNAPSHOT_MISMATCH')
+    operational = check_operational_snapshot(branches, os.environ, git(ROOT, 'rev-parse', 'HEAD')[1].strip())
     rows = json.loads((m02 / 'g04-disposition.json').read_text())
     backup = json.loads((m02 / 'g09-backup.json').read_text())
     output.mkdir(parents=True, exist_ok=False)
@@ -1004,7 +1013,8 @@ def execute(m02, output):
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     # Census is evidence only, available even if a subsequent functional suite fails.
     from pending_inventory import build as build_pending_inventory
-    pending_inventory = build_pending_inventory(ROOT, m02, head, direct, planned, controls, ABSORPTION)
+    pending_inventory = build_pending_inventory(ROOT, m02, head, direct, planned, controls, ABSORPTION,
+                                               operational=operational)
     gap_report = {'source_commit': head, 'ledger_version': ledger['version'],
                   'mode': 'DISCOVERY_ONLY', 'gaps': [], 'program_diagnostics_complete': False,
                   'pending_inventory': pending_inventory, 'formal_closure': False, 'canonical_writeback': False}

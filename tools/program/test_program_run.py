@@ -5,6 +5,23 @@ from program_run import (ABSORPTION, exec_id, m01_requirements, m03_absorption, 
 
 
 class Tests(unittest.TestCase):
+    def test_operational_snapshot_uses_pr_base_not_merge_sha(self):
+        import json
+        from program_run import check_operational_snapshot
+        base, merge = 'a' * 40, 'b' * 40
+        with tempfile.TemporaryDirectory() as d:
+            event = Path(d) / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'ChuchuBeleza', 'sha': base}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event), 'GITHUB_SHA': merge}
+            check_operational_snapshot({'ChuchuBeleza': base}, env, merge)
+            for branches in ({'ChuchuBeleza': merge}, {'ChuchuBeleza': base, 'main': base}, {}):
+                with self.assertRaisesRegex(ValueError, 'OPERATIONAL_SNAPSHOT_MISMATCH'):
+                    check_operational_snapshot(branches, env, merge)
+        check_operational_snapshot({'ChuchuBeleza': merge}, {}, merge)
+        with self.assertRaisesRegex(ValueError, 'OPERATIONAL_SNAPSHOT_MISMATCH'):
+            check_operational_snapshot({'ChuchuBeleza': base}, {}, merge)
+
     def test_candidate_rename_identity(self):
         from program_run import reconcile_candidate_renames
         expected = {'old': 'new'}
