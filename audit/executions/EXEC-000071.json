@@ -280,7 +280,8 @@
           "tools/efx/runtime_coverage.py",
           "tools/efx/test_runtime_coverage.py",
           "tools/efx/test_artifact_ownership.py",
-          "governance/g.efx-rulesets-observation.contract.json"
+          "governance/g.efx-rulesets-observation.contract.json",
+          ".github/workflows/efx-m02.yml"
         ],
         "formal_closure": false
       },
@@ -355,7 +356,7 @@
         "action": "CREATE",
         "primary_exec": "EXEC-000071",
         "activity_ref": "M01-R07",
-        "candidate_blob_sha": "186819bd75063b7021468b64330f75725277bbfd",
+        "candidate_blob_sha": "ddbad74b3187d3937455b9216cb8fe5b6010c7bc",
         "sha_note": "Git blob SHA",
         "lots": [
           "L071-01",
@@ -405,7 +406,7 @@
         "action": "UPDATE",
         "primary_exec": "EXEC-000094",
         "activity_ref": "M01-R33",
-        "candidate_blob_sha": "0d7cc51572193fbb41a0d977bf5186c793d4cd3d",
+        "candidate_blob_sha": "d422ed8d01604adcb05702d20de4e2bbd00ddbca",
         "sha_note": "Git blob SHA",
         "lots": [
           "L071-07"
@@ -446,6 +447,17 @@
         "lots": [
           "L071-06"
         ]
+      },
+      {
+        "path": ".github/workflows/efx-m02.yml",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000094",
+        "activity_ref": "M01-R27",
+        "lots": [
+          "L071-07"
+        ],
+        "sha_note": "Git blob SHA; checkout history only, no workflow/job names altered.",
+        "candidate_blob_sha": "35b29afe82b7a1de3194db2592b31799f4e428fd"
       }
     ],
     "criteria_mapping": [
@@ -610,7 +622,13 @@
       "prior_passed_jobs": 3,
       "prior_skipped_jobs": 5,
       "prior_tests": 421,
-      "current_candidate_run": "PENDING"
+      "current_candidate_run": "PENDING",
+      "followup_run": {
+        "run": 52899746853,
+        "commit": "b5990ff2b30c3fdae4fafb79a74b40d3023e5895",
+        "status": "FAIL_RUNTIME_GATE",
+        "details": "JOB001 validated dossier and transaction, JOB003 runtime EFX suite failed on shallow checkout; full history correction and rerun pending."
+      }
     },
     "certificate": {
       "status": "NOT_ISSUED",

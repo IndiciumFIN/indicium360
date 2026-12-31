@@ -178,6 +178,9 @@ def validate_pr_dossier(root, base):
     root = Path(root)
     ledger, contract = population(read(root, LEDGER)), read(root, CONTRACT)
     activity_owners = {r['id']: r['owner'] for r in read(root, MASTER)['activities']}
+    from tools.efx.inventory_sync import git_rows
+    contract = evidence_declarations(root, git_rows(root), contract, read(root, LEDGER))
+    ownership_by_path = {row['path']:row for row in contract['artifacts']}
     raw = subprocess.check_output(['git', '-C', str(root), 'diff', '--name-status', '--no-renames', '-z', base, 'HEAD'])
     fields = list(filter(None, raw.decode('utf-8').split('\0')))
     if len(fields) % 2:
@@ -224,6 +227,9 @@ def validate_pr_dossier(root, base):
             if (artifact not in changed or not expected or expected != set(row['lots'])
                     or row['action'] != ('CREATE' if changed[artifact]=='A' else 'UPDATE')):
                 errors.append('UNRECONCILED_PR_ARTIFACT:'+artifact)
+            declared = ownership_by_path.get(artifact, {})
+            if row['primary_exec'] != declared.get('owner') or row['activity_ref'] != declared.get('activity_ref'):
+                errors.append('ARTIFACT_OWNER_MISMATCH:'+artifact)
             if artifact != path:
                 actual = subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD:'+artifact],text=True).strip()
                 if row['candidate_blob_sha'] != actual:

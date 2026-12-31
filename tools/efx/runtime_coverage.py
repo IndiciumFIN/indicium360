@@ -27,12 +27,14 @@ def measure(root, suites=SUITES, timeout=900):
                 outcome[suite] = None
                 suite_details[suite] = {'status': 'HOLD_MISSING_SUITE', 'tests': 0, 'trace_files': 0}
                 continue
+            failure_tests = []
             try:
                 done = subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', suite, '-p', 'test_*.py'],
                                       cwd=root, env=env, capture_output=True, text=True, timeout=timeout)
                 outcome[suite] = done.returncode
                 match = re.search(r'Ran (\d+) tests?', done.stderr)
                 count = int(match.group(1)) if match else 0
+                failure_tests = re.findall(r'(?m)^(?:FAIL|ERROR): ([^\n]+)$', done.stderr)
                 skipped = re.search(r'skipped=(\d+)', done.stderr)
                 status = 'PASS' if done.returncode == 0 and count else 'FAIL_SUITE'
                 if status == 'PASS' and skipped and int(skipped.group(1)) == count:
@@ -42,7 +44,7 @@ def measure(root, suites=SUITES, timeout=900):
             fresh = set(Path(folder).glob('*.json')) - before
             if status == 'PASS' and not fresh:
                 status = 'HOLD_MISSING_TRACE'
-            suite_details[suite] = {'status': status, 'tests': count, 'trace_files': len(fresh)}
+            suite_details[suite] = {'status': status, 'tests': count, 'trace_files': len(fresh), 'failure_tests': failure_tests}
         dumps = list(Path(folder).glob('*.json'))
         for dump in dumps:
             try:

@@ -50,6 +50,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0 # Runtime evidence and historical closure require pinned Git objects.
       - id: JOB_003_exec_000067_act_020
         name: JOB_003_exec_000067_act_020 - Fetch registered projection inputs
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
