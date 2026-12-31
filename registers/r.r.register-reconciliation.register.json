@@ -533,6 +533,1210 @@
         }
       ],
       "approval": "NOT_INFERRED"
+    },
+    "formal_plan": {
+      "schema_version": 1,
+      "ledger_version": "0.161.2",
+      "items": [
+        {
+          "id": "EXEC-000001",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "IMPLEMENTED_PENDING_EXECUTION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000002",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "IMPLEMENTED_PENDING_EXECUTION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000003",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_CI_VERIFICATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000004",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "NEW_TESTS_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000005",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "IMPLEMENTED_NOT_INTEGRATED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000006",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "TESTS_IMPLEMENTED_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000007",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_CI_AND_INTEGRATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000008",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_FINGERPRINT_GENERATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000009",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "TESTS_IMPLEMENTED_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000010",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_PYTHON_VERIFICATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000011",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_CI_VERIFICATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000012",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "SNAPSHOT_RECORDED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000013",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_MAPPING_RECONCILED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000014",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000015",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_ACYCLIC",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000048"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000016",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_DISCOVERY_ONLY",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000017",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PENDING_RECONCILIATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000018",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000019",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000020",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000021",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PENDING_MIGRATION",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000022",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000023",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000024",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_DISCOVERY",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000025",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000026",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000027",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000028",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000029",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PENDING_CI",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000030",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000031",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000032",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000033",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000034",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000035",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000036",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000037",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000038",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000039",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000040",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000041",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000042",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000043",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000044",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000045",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000049"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000046",
+          "lane": "HISTORICAL_REVIEW",
+          "implementation_status": "CANDIDATE_PARTIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000047"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000047",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000048",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000049",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000050",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000063"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000051",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000063"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000052",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000063"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000053",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000063"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000054",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000064"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000055",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000064"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000056",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000065"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000057",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000065"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000058",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000066"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000059",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000067"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000060",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000067"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000061",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000068"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000062",
+          "lane": "MERGED_REVIEW",
+          "implementation_status": "MERGED",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [
+            "EXEC-000068"
+          ],
+          "review_disposition": "HOLD_SCOPE_CONFIRMATION"
+        },
+        {
+          "id": "EXEC-000063",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000064",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000065",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000066",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000067",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000068",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000069",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000070",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000071",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000072",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000073",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000074",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000075",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000076",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000077",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000078",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000079",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000080",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000081",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000082",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000083",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000084",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000085",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000086",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000087",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000088",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000089",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000090",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000091",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000092",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000093",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000094",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000095",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PARCIAL",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000096",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        },
+        {
+          "id": "EXEC-000097",
+          "lane": "EXECUTION_QUEUE",
+          "implementation_status": "PLANEJADO",
+          "formal_pending": true,
+          "criterion_count": 13,
+          "review_refs": [],
+          "review_disposition": "NO_ROUTE_ASSIGNED"
+        }
+      ],
+      "execution_ids": [
+        "EXEC-000001",
+        "EXEC-000002",
+        "EXEC-000003",
+        "EXEC-000004",
+        "EXEC-000005",
+        "EXEC-000006",
+        "EXEC-000007",
+        "EXEC-000008",
+        "EXEC-000009",
+        "EXEC-000010",
+        "EXEC-000011",
+        "EXEC-000012",
+        "EXEC-000013",
+        "EXEC-000014",
+        "EXEC-000015",
+        "EXEC-000016",
+        "EXEC-000017",
+        "EXEC-000018",
+        "EXEC-000019",
+        "EXEC-000020",
+        "EXEC-000021",
+        "EXEC-000022",
+        "EXEC-000023",
+        "EXEC-000024",
+        "EXEC-000025",
+        "EXEC-000026",
+        "EXEC-000027",
+        "EXEC-000028",
+        "EXEC-000029",
+        "EXEC-000030",
+        "EXEC-000031",
+        "EXEC-000032",
+        "EXEC-000033",
+        "EXEC-000034",
+        "EXEC-000035",
+        "EXEC-000036",
+        "EXEC-000037",
+        "EXEC-000038",
+        "EXEC-000039",
+        "EXEC-000040",
+        "EXEC-000041",
+        "EXEC-000042",
+        "EXEC-000043",
+        "EXEC-000044",
+        "EXEC-000045",
+        "EXEC-000046",
+        "EXEC-000047",
+        "EXEC-000048",
+        "EXEC-000049",
+        "EXEC-000050",
+        "EXEC-000051",
+        "EXEC-000052",
+        "EXEC-000053",
+        "EXEC-000054",
+        "EXEC-000055",
+        "EXEC-000056",
+        "EXEC-000057",
+        "EXEC-000058",
+        "EXEC-000059",
+        "EXEC-000060",
+        "EXEC-000061",
+        "EXEC-000062",
+        "EXEC-000063",
+        "EXEC-000064",
+        "EXEC-000065",
+        "EXEC-000066",
+        "EXEC-000067",
+        "EXEC-000068",
+        "EXEC-000069",
+        "EXEC-000070",
+        "EXEC-000071",
+        "EXEC-000072",
+        "EXEC-000073",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000076",
+        "EXEC-000077",
+        "EXEC-000078",
+        "EXEC-000079",
+        "EXEC-000080",
+        "EXEC-000081",
+        "EXEC-000082",
+        "EXEC-000083",
+        "EXEC-000084",
+        "EXEC-000085",
+        "EXEC-000086",
+        "EXEC-000087",
+        "EXEC-000088",
+        "EXEC-000089",
+        "EXEC-000090",
+        "EXEC-000091",
+        "EXEC-000092",
+        "EXEC-000093",
+        "EXEC-000094",
+        "EXEC-000095",
+        "EXEC-000096",
+        "EXEC-000097"
+      ],
+      "pending_formal_ids": [
+        "EXEC-000001",
+        "EXEC-000002",
+        "EXEC-000003",
+        "EXEC-000004",
+        "EXEC-000005",
+        "EXEC-000006",
+        "EXEC-000007",
+        "EXEC-000008",
+        "EXEC-000009",
+        "EXEC-000010",
+        "EXEC-000011",
+        "EXEC-000012",
+        "EXEC-000013",
+        "EXEC-000014",
+        "EXEC-000015",
+        "EXEC-000016",
+        "EXEC-000017",
+        "EXEC-000018",
+        "EXEC-000019",
+        "EXEC-000020",
+        "EXEC-000021",
+        "EXEC-000022",
+        "EXEC-000023",
+        "EXEC-000024",
+        "EXEC-000025",
+        "EXEC-000026",
+        "EXEC-000027",
+        "EXEC-000028",
+        "EXEC-000029",
+        "EXEC-000030",
+        "EXEC-000031",
+        "EXEC-000032",
+        "EXEC-000033",
+        "EXEC-000034",
+        "EXEC-000035",
+        "EXEC-000036",
+        "EXEC-000037",
+        "EXEC-000038",
+        "EXEC-000039",
+        "EXEC-000040",
+        "EXEC-000041",
+        "EXEC-000042",
+        "EXEC-000043",
+        "EXEC-000044",
+        "EXEC-000045",
+        "EXEC-000046",
+        "EXEC-000047",
+        "EXEC-000048",
+        "EXEC-000049",
+        "EXEC-000050",
+        "EXEC-000051",
+        "EXEC-000052",
+        "EXEC-000053",
+        "EXEC-000054",
+        "EXEC-000055",
+        "EXEC-000056",
+        "EXEC-000057",
+        "EXEC-000058",
+        "EXEC-000059",
+        "EXEC-000060",
+        "EXEC-000061",
+        "EXEC-000062",
+        "EXEC-000063",
+        "EXEC-000064",
+        "EXEC-000065",
+        "EXEC-000066",
+        "EXEC-000067",
+        "EXEC-000068",
+        "EXEC-000069",
+        "EXEC-000070",
+        "EXEC-000071",
+        "EXEC-000072",
+        "EXEC-000073",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000076",
+        "EXEC-000077",
+        "EXEC-000078",
+        "EXEC-000079",
+        "EXEC-000080",
+        "EXEC-000081",
+        "EXEC-000082",
+        "EXEC-000083",
+        "EXEC-000084",
+        "EXEC-000085",
+        "EXEC-000086",
+        "EXEC-000087",
+        "EXEC-000088",
+        "EXEC-000089",
+        "EXEC-000090",
+        "EXEC-000091",
+        "EXEC-000092",
+        "EXEC-000093",
+        "EXEC-000094",
+        "EXEC-000095",
+        "EXEC-000096",
+        "EXEC-000097"
+      ],
+      "counts": {
+        "EXECUTION_QUEUE": 38,
+        "HISTORICAL_REVIEW": 46,
+        "MERGED_REVIEW": 13
+      },
+      "criterion_count": 1261,
+      "publication_authorized": false,
+      "formal_closure_inferred": false,
+      "legacy_identity_scope": "HOLD_SEPARATE_RECONCILIATION"
     }
   }
 }
