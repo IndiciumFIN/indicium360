@@ -1,0 +1,70 @@
+name: EFX candidate implementation bootstrap
+on:
+  push:
+    branches: [efx-exec/exec-000071-evidence]
+    paths: ['.github/workflows/efx-implementation.yml']
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact candidate HEAD
+        required: true
+        type: string
+      dossier_json:
+        description: Candidate delivery v3 JSON object (no secrets)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: efx-implementation-exec071
+  cancel-in-progress: false
+jobs:
+  prepare_candidate:
+    if: github.repository == 'IndiciumFIN/indicium360' && github.ref == 'refs/heads/efx-exec/exec-000071-evidence'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Prepare isolated candidate dossier
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          DOSSIER_JSON: ${{ inputs.dossier_json }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 -B - <<'PY'
+          import json, os, pathlib, subprocess
+          head = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+          assert head == os.environ['GITHUB_SHA'], 'HEAD_MISMATCH'
+          path = pathlib.Path('audit/executions/EXEC-000071.json')
+          dossier = json.loads(path.read_text())
+          assert dossier['exec'] == 'EXEC-000071'
+          assert dossier['publication_authorized'] is False
+          assert dossier['formal_closure_authorized'] is False
+          if os.environ['EVENT_NAME'] == 'workflow_dispatch':
+              assert head == os.environ['EXPECTED_SHA'], 'STALE_INPUT'
+              candidate = json.loads(os.environ['DOSSIER_JSON'])
+              assert candidate['version'] == '3.0.0'
+              assert candidate['status'] in ('PENDING','PENDING_RATIFICATION')
+              assert candidate['certification'] == {'status':'NOT_ISSUED','authorized':False}
+              assert {s['id'] for s in candidate['sections']} == {f'D{i:02}' for i in range(1,33)}
+              assert len(candidate['sections']) == 32
+              dossier['candidate_delivery_v3'] = candidate
+              path.write_text(json.dumps(dossier,indent=2,ensure_ascii=False)+'\n')
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'efx-implementation'
+          out.mkdir(exist_ok=True)
+          (out/'candidate.patch').write_bytes(subprocess.check_output(['git','diff','--',str(path)]))
+          (out/'status.json').write_text(json.dumps({'head':head,'exec':'EXEC-000071','status':'HOLD_REVIEW','v3_present':'candidate_delivery_v3' in dossier,'publication_authorized':False,'formal_closure':False},indent=2))
+          PY
+      - name: Run existing validator regression
+        run: python3 -B -m unittest tools.efx.test_delivery_v3_validator
+      - name: Preserve candidate preparation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: efx-exec071-implementation-candidate
+          path: ${{ runner.temp }}/efx-implementation/
+          if-no-files-found: error
+          retention-days: 30
