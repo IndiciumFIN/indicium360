@@ -18,6 +18,8 @@ from validators.validate_registers import validate_evidence_reference
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 LINKAGE = 'registers/execution/r.e.activity-linkage.register.json'
 REGISTER = 'registers/execution/r.e.delivery-matrix.register.json'
+MASTER = 'planning/p.m.master-plan.plan.json'
+HANDOFF = 'docs/handoff/efx-handoff-integral-v1.0.0.md'
 WORKFLOWS = '.github/workflows'
 CRITERIA = tuple('CHK-%02d' % i for i in range(1, 14))
 REQUIRED = {
@@ -76,14 +78,50 @@ def _closed(criterion, root):
     return criterion.get('status') == 'NAO_APLICAVEL' and bool(str(criterion.get('justification') or '').strip())
 
 
+def _listed(text, heading, prefix):
+    """Items written as "ID text; ID text." under one handoff heading."""
+    section = text.split('## ' + heading + '\n', 1)[1].split('\n## ', 1)[0]
+    found = re.findall(r'\b(%s\d{2})\s+(.*?)(?=;\s*%s\d{2}\b|\.\s|\.?$)' % (prefix, prefix), section, re.MULTILINE)
+    return [(i, t.strip()) for i, t in found]
+
+
+def open_activities(root, owners):
+    """Work outside the EXEC identities that has no recorded closure."""
+    master = _json(root, MASTER)
+    handoff = (Path(root) / HANDOFF).read_text(encoding='utf-8')
+    rows = []
+
+    def add(kind, identifier, text, state, source):
+        rows.append({'kind': kind, 'id': identifier, 'text': text, 'recorded_state': state,
+                     'owner': owners.get(identifier), 'source': source})
+
+    for row in master.get('activities') or []:
+        if row.get('status') not in ('CONCLUIDO', 'MERGED'):
+            add('FRONT', row['id'], row.get('subject'), row.get('status'), MASTER)
+            rows[-1]['owner'] = rows[-1]['owner'] or row.get('owner')
+    for row in (master.get('mapping_review') or {}).get('items', []):
+        add('MAPPING_REVIEW', row['source_ref'], row.get('subject'), row.get('status'), MASTER)
+    for number, text in enumerate(master.get('pending') or [], 1):
+        add('PLAN_PENDING', 'PLAN-%02d' % number, text, 'PENDING', MASTER)
+    for identifier, text in _listed(handoff, 'Pendências técnicas', 'PT'):
+        add('HANDOFF_PENDING', identifier, text, 'NO_RECORDED_CLOSURE', HANDOFF)
+    for identifier, text in _listed(handoff, 'Gates globais', 'G'):
+        add('GLOBAL_GATE', identifier, text, 'NO_RECORDED_CLOSURE', HANDOFF)
+    for row in master.get('pilots') or []:
+        if not row.get('contract_ref'):
+            add('PILOT_WITHOUT_CONTRACT', row['id'], row.get('type'), row.get('status'), MASTER)
+    return rows
+
+
 def build(root):
     root = Path(root)
     ledger = _json(root, LEDGER)
     population = _population(ledger)
     plan = [r['id'] for r in resolve_plan(ledger)['items']]
-    bindings = {}
+    bindings, owners = {}, {}
     for row in _json(root, LINKAGE)['bindings']:
         if row.get('owner'):
+            owners[row['id']] = row['owner']
             bindings.setdefault(row['owner'], {}).setdefault(row['kind'], []).append(row['id'])
     steps, texts = _automation(root, _tracked(root))
     rows = []
@@ -124,8 +162,8 @@ def build(root):
             'certificate': 'HOLD' if 'CRITERIA_OPEN' in gaps else 'ELIGIBLE_FOR_REVIEW',
         })
     return {'version': '0.1.0', 'status': 'DERIVED_HOLD_REVIEW', 'active_plan': plan,
-            'sources': [LEDGER, LINKAGE, WORKFLOWS], 'canonical_write': False,
-            'executions': rows}
+            'sources': [LEDGER, LINKAGE, MASTER, HANDOFF, WORKFLOWS], 'canonical_write': False,
+            'executions': rows, 'other_open_activities': open_activities(root, owners)}
 
 
 def history(root, eid):

@@ -12170,6 +12170,26 @@
     {
      "step": "JOB_001_exec_000094_act_030",
      "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_017_exec_000094_act_010",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_019_exec_000094_act_010",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_019_exec_000094_act_020",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_019_exec_000094_act_030",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_019_exec_000094_act_040",
+     "workflow": ".github/workflows/efx-m02.yml"
     }
    ],
    "code": [
@@ -12612,10 +12632,32 @@
   {
    "activity": "Integrar publicação condicionada e auditoria pós-commit sem autorreferência",
    "certificate": "HOLD",
-   "ci_steps": [],
+   "ci_steps": [
+    {
+     "step": "JOB_018_exec_000097_act_010",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_018_exec_000097_act_020",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_018_exec_000097_act_030",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_018_exec_000097_act_040",
+     "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_018_exec_000097_act_050",
+     "workflow": ".github/workflows/efx-m02.yml"
+    }
+   ],
    "code": [
     "tools/efx/executors.py",
-    "tools/execution/orchestrator.py"
+    "tools/execution/orchestrator.py",
+    "tools/program/validate_workflows.rb"
    ],
    "criteria": [
     {
@@ -12718,7 +12760,6 @@
    ],
    "gaps": [
     "NO_TEST_NAMES_EXEC",
-    "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
    "id": "EXEC-000097",
@@ -12741,9 +12782,2125 @@
    "tests": []
   }
  ],
+ "other_open_activities": [
+  {
+   "id": "M01-R01",
+   "kind": "FRONT",
+   "owner": "EXEC-000069",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "inventory"
+  },
+  {
+   "id": "M01-R02",
+   "kind": "FRONT",
+   "owner": "EXEC-000066",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "architecture"
+  },
+  {
+   "id": "M01-R03",
+   "kind": "FRONT",
+   "owner": "EXEC-000066",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "architecture-layer"
+  },
+  {
+   "id": "M01-R04",
+   "kind": "FRONT",
+   "owner": "EXEC-000066",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "directory"
+  },
+  {
+   "id": "M01-R05",
+   "kind": "FRONT",
+   "owner": "EXEC-000066",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "technology"
+  },
+  {
+   "id": "M01-R06",
+   "kind": "FRONT",
+   "owner": "EXEC-000047",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "object-type"
+  },
+  {
+   "id": "M01-R07",
+   "kind": "FRONT",
+   "owner": "EXEC-000071",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "artifact-type"
+  },
+  {
+   "id": "M01-R08",
+   "kind": "FRONT",
+   "owner": "EXEC-000063",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "naming"
+  },
+  {
+   "id": "M01-R09",
+   "kind": "FRONT",
+   "owner": "EXEC-000092",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "identity"
+  },
+  {
+   "id": "M01-R10",
+   "kind": "FRONT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "pilot"
+  },
+  {
+   "id": "M01-R11",
+   "kind": "FRONT",
+   "owner": "EXEC-000084",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "external-normative"
+  },
+  {
+   "id": "M01-R12",
+   "kind": "FRONT",
+   "owner": "EXEC-000063",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "internal-standard"
+  },
+  {
+   "id": "M01-R13",
+   "kind": "FRONT",
+   "owner": "EXEC-000086",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "applicability"
+  },
+  {
+   "id": "M01-R14",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "requirement"
+  },
+  {
+   "id": "M01-R15",
+   "kind": "FRONT",
+   "owner": "EXEC-000047",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "metamodel"
+  },
+  {
+   "id": "M01-R16",
+   "kind": "FRONT",
+   "owner": "EXEC-000051",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "dictionary"
+  },
+  {
+   "id": "M01-R17",
+   "kind": "FRONT",
+   "owner": "EXEC-000054",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "template"
+  },
+  {
+   "id": "M01-R18",
+   "kind": "FRONT",
+   "owner": "EXEC-000054",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "template-field"
+  },
+  {
+   "id": "M01-R19",
+   "kind": "FRONT",
+   "owner": "EXEC-000054",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "field-rationale"
+  },
+  {
+   "id": "M01-R20",
+   "kind": "FRONT",
+   "owner": "EXEC-000093",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "contract"
+  },
+  {
+   "id": "M01-R21",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "documentation"
+  },
+  {
+   "id": "M01-R22",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "design-system"
+  },
+  {
+   "id": "M01-R23",
+   "kind": "FRONT",
+   "owner": "EXEC-000064",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "component"
+  },
+  {
+   "id": "M01-R24",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "design-token"
+  },
+  {
+   "id": "M01-R25",
+   "kind": "FRONT",
+   "owner": "EXEC-000063",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "policy"
+  },
+  {
+   "id": "M01-R26",
+   "kind": "FRONT",
+   "owner": "EXEC-000063",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "rule"
+  },
+  {
+   "id": "M01-R27",
+   "kind": "FRONT",
+   "owner": "EXEC-000094",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "control"
+  },
+  {
+   "id": "M01-R28",
+   "kind": "FRONT",
+   "owner": "EXEC-000067",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "validator"
+  },
+  {
+   "id": "M01-R29",
+   "kind": "FRONT",
+   "owner": "EXEC-000091",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "updater"
+  },
+  {
+   "id": "M01-R30",
+   "kind": "FRONT",
+   "owner": "EXEC-000067",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "generator"
+  },
+  {
+   "id": "M01-R31",
+   "kind": "FRONT",
+   "owner": "EXEC-000095",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "dependency"
+  },
+  {
+   "id": "M01-R32",
+   "kind": "FRONT",
+   "owner": "EXEC-000066",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "package"
+  },
+  {
+   "id": "M01-R33",
+   "kind": "FRONT",
+   "owner": "EXEC-000094",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "script"
+  },
+  {
+   "id": "M01-R34",
+   "kind": "FRONT",
+   "owner": "EXEC-000064",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "test"
+  },
+  {
+   "id": "M01-R35",
+   "kind": "FRONT",
+   "owner": "EXEC-000067",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "workflow"
+  },
+  {
+   "id": "M01-R36",
+   "kind": "FRONT",
+   "owner": "EXEC-000075",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "evidence"
+  },
+  {
+   "id": "M01-R37",
+   "kind": "FRONT",
+   "owner": "EXEC-000085",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "license"
+  },
+  {
+   "id": "M01-R38",
+   "kind": "FRONT",
+   "owner": "EXEC-000092",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "migration"
+  },
+  {
+   "id": "M01-R39",
+   "kind": "FRONT",
+   "owner": "EXEC-000092",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "version"
+  },
+  {
+   "id": "M01-R40",
+   "kind": "FRONT",
+   "owner": "EXEC-000086",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "validity"
+  },
+  {
+   "id": "M01-R41",
+   "kind": "FRONT",
+   "owner": "EXEC-000063",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "risk-exception"
+  },
+  {
+   "id": "M01-R42",
+   "kind": "FRONT",
+   "owner": "EXEC-000080",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "approval"
+  },
+  {
+   "id": "M01-R43",
+   "kind": "FRONT",
+   "owner": "EXEC-000076",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "service-order"
+  },
+  {
+   "id": "M01-R44",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "activity-deliverable"
+  },
+  {
+   "id": "M01-R45",
+   "kind": "FRONT",
+   "owner": "EXEC-000076",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "change"
+  },
+  {
+   "id": "M01-R46",
+   "kind": "FRONT",
+   "owner": "EXEC-000074",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "roadmap"
+  },
+  {
+   "id": "M01-R47",
+   "kind": "FRONT",
+   "owner": "EXEC-000091",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "artifact-work-status"
+  },
+  {
+   "id": "M01-R48",
+   "kind": "FRONT",
+   "owner": "EXEC-000075",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "planning-integrity"
+  },
+  {
+   "id": "AUT-06.01",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "1FN"
+  },
+  {
+   "id": "AUT-06.02",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "2FN/3FN"
+  },
+  {
+   "id": "AUT-06.03",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "BCNF"
+  },
+  {
+   "id": "AUT-06.04",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "4FN/5FN"
+  },
+  {
+   "id": "AUT-06.05",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "decomposição sem perda e preservação de dependências"
+  },
+  {
+   "id": "AUT-12.01",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Interface provedores"
+  },
+  {
+   "id": "AUT-12.02",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "adaptador"
+  },
+  {
+   "id": "AUT-12.03",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "escopo"
+  },
+  {
+   "id": "AUT-12.04",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "validação de propostas"
+  },
+  {
+   "id": "AUT-12.05",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "orçamento"
+  },
+  {
+   "id": "AUT-13.05",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Windows/Linux"
+  },
+  {
+   "id": "AUT-17.03",
+   "kind": "MAPPING_REVIEW",
+   "owner": "EXEC-000074",
+   "recorded_state": "HOLD_MAPPING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "custos"
+  },
+  {
+   "id": "SYNC-01",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Inventário integral"
+  },
+  {
+   "id": "SYNC-02",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Conciliação de fontes"
+  },
+  {
+   "id": "SYNC-03",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Requisitos omitidos"
+  },
+  {
+   "id": "SYNC-04",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Impacto entre camadas"
+  },
+  {
+   "id": "SYNC-05",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Renomeações"
+  },
+  {
+   "id": "SYNC-06",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Atividades e EXECs"
+  },
+  {
+   "id": "SYNC-07",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Duplicidades"
+  },
+  {
+   "id": "SYNC-08",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Busca de implementações"
+  },
+  {
+   "id": "SYNC-09",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Branches e ZIPs"
+  },
+  {
+   "id": "SYNC-10",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Metamodelos e dicionários"
+  },
+  {
+   "id": "SYNC-11",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Contratos e dependências"
+  },
+  {
+   "id": "SYNC-12",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Cobertura real no CI"
+  },
+  {
+   "id": "SYNC-13",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Atualização dos registros"
+  },
+  {
+   "id": "SYNC-14",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Documentação derivada"
+  },
+  {
+   "id": "SYNC-15",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Publicação e reversão"
+  },
+  {
+   "id": "SYNC-16",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Completude independente"
+  },
+  {
+   "id": "SYNC-17",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Regressão de inventário"
+  },
+  {
+   "id": "SYNC-18",
+   "kind": "MAPPING_REVIEW",
+   "owner": null,
+   "recorded_state": "REVIEW_SCOPE",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Implementação e certificação"
+  },
+  {
+   "id": "PLAN-01",
+   "kind": "PLAN_PENDING",
+   "owner": null,
+   "recorded_state": "PENDING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Reconcile complete supplied normative catalogue and CORE modules"
+  },
+  {
+   "id": "PLAN-02",
+   "kind": "PLAN_PENDING",
+   "owner": null,
+   "recorded_state": "PENDING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Individualize remaining physical and logical types"
+  },
+  {
+   "id": "PLAN-03",
+   "kind": "PLAN_PENDING",
+   "owner": null,
+   "recorded_state": "PENDING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Assign candidate paths, names, dependencies and acceptance criteria per deliverable"
+  },
+  {
+   "id": "PLAN-04",
+   "kind": "PLAN_PENDING",
+   "owner": null,
+   "recorded_state": "PENDING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Define audit criteria with owner"
+  },
+  {
+   "id": "PLAN-05",
+   "kind": "PLAN_PENDING",
+   "owner": null,
+   "recorded_state": "PENDING",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "Validate planning register and CI"
+  },
+  {
+   "id": "PT01",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "delta4 contador"
+  },
+  {
+   "id": "PT02",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "escopo artefatos×árvore"
+  },
+  {
+   "id": "PT03",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "diagnósticos sem fechamento"
+  },
+  {
+   "id": "PT04",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "checkpoint corrente"
+  },
+  {
+   "id": "PT05",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "retomada persistente"
+  },
+  {
+   "id": "PT06",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "propagação da árvore candidata"
+  },
+  {
+   "id": "PT07",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "evidências específicas"
+  },
+  {
+   "id": "PT08",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "autenticação pareceres"
+  },
+  {
+   "id": "PT09",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "testes nativos Excel (346 previstos)"
+  },
+  {
+   "id": "PT10",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "dependências dinâmicas"
+  },
+  {
+   "id": "PT11",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "classificação"
+  },
+  {
+   "id": "PT12",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "aliases semânticos"
+  },
+  {
+   "id": "PT13",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "licenças e fontes"
+  },
+  {
+   "id": "PT14",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "backup externo/restauração"
+  },
+  {
+   "id": "PT15",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "redundância"
+  },
+  {
+   "id": "PT16",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "entrada única no efx-m02.yml"
+  },
+  {
+   "id": "PT17",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "divisão operacional"
+  },
+  {
+   "id": "PT18",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "desativação branches"
+  },
+  {
+   "id": "PT19",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "segurança publicação"
+  },
+  {
+   "id": "PT20",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "fechamento macrolotes"
+  },
+  {
+   "id": "PT21",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "reuso evidências entre commits"
+  },
+  {
+   "id": "PT22",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "impacto incremental"
+  },
+  {
+   "id": "PT23",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "120 requisitos"
+  },
+  {
+   "id": "PT24",
+   "kind": "HANDOFF_PENDING",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "ZIPs candidatos"
+  },
+  {
+   "id": "G01",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "14/14 branches inventariadas"
+  },
+  {
+   "id": "G02",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "100% commits destinados"
+  },
+  {
+   "id": "G03",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "equivalência/integração comprovada"
+  },
+  {
+   "id": "G04",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "18/18 automações"
+  },
+  {
+   "id": "G05",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "120/120 requisitos reconciliados"
+  },
+  {
+   "id": "G06",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "38/38 EXECs resolvidas ou HOLD justificado (HOLD não é conclusão)"
+  },
+  {
+   "id": "G07",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "delta zero"
+  },
+  {
+   "id": "G08",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "registers consistentes"
+  },
+  {
+   "id": "G09",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "artefatos reconciliados"
+  },
+  {
+   "id": "G10",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "zero duplicidades injustificadas"
+  },
+  {
+   "id": "G11",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "testes obrigatórios PASS"
+  },
+  {
+   "id": "G12",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "nativos aplicáveis PASS"
+  },
+  {
+   "id": "G13",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "segurança PASS"
+  },
+  {
+   "id": "G14",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "rollback PASS"
+  },
+  {
+   "id": "G15",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "ausência perdas"
+  },
+  {
+   "id": "G16",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "pós-integração PASS"
+  },
+  {
+   "id": "G17",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "evidências rastreáveis"
+  },
+  {
+   "id": "G18",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "zero bloqueios técnicos automatizáveis"
+  },
+  {
+   "id": "G19",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "homologação separada"
+  },
+  {
+   "id": "G20",
+   "kind": "GLOBAL_GATE",
+   "owner": "EXEC-000075",
+   "recorded_state": "NO_RECORDED_CLOSURE",
+   "source": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+   "text": "desativação certificada e autorizada"
+  },
+  {
+   "id": "PIL-ACTIVITY_REGISTER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ACTIVITY_REGISTER"
+  },
+  {
+   "id": "PIL-CHECKSUM_MANIFEST",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "CHECKSUM_MANIFEST"
+  },
+  {
+   "id": "PIL-CODEOWNERS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "CODEOWNERS"
+  },
+  {
+   "id": "PIL-CSS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "CSS"
+  },
+  {
+   "id": "PIL-DELIVERY_REGISTER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DELIVERY_REGISTER"
+  },
+  {
+   "id": "PIL-FONT_TTF",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "FONT_TTF"
+  },
+  {
+   "id": "PIL-FONT_WOFF2",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "FONT_WOFF2"
+  },
+  {
+   "id": "PIL-GITHUB_WORKFLOW",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "GITHUB_WORKFLOW"
+  },
+  {
+   "id": "PIL-GIT_ATTRIBUTES",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "GIT_ATTRIBUTES"
+  },
+  {
+   "id": "PIL-GIT_IGNORE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "GIT_IGNORE"
+  },
+  {
+   "id": "PIL-HISTORICAL_RECORD",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "HISTORICAL_RECORD"
+  },
+  {
+   "id": "PIL-HTML",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "HTML"
+  },
+  {
+   "id": "PIL-IMAGE_JPEG",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "IMAGE_JPEG"
+  },
+  {
+   "id": "PIL-IMAGE_PNG",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "IMAGE_PNG"
+  },
+  {
+   "id": "PIL-IMAGE_WEBP",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "IMAGE_WEBP"
+  },
+  {
+   "id": "PIL-ISSUE_TEMPLATE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ISSUE_TEMPLATE"
+  },
+  {
+   "id": "PIL-JAVASCRIPT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JAVASCRIPT"
+  },
+  {
+   "id": "PIL-JAVASCRIPT_COMMONJS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JAVASCRIPT_COMMONJS"
+  },
+  {
+   "id": "PIL-JSON_OTHER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JSON_OTHER"
+  },
+  {
+   "id": "PIL-JSON_SCHEMA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JSON_SCHEMA"
+  },
+  {
+   "id": "PIL-JSX",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JSX"
+  },
+  {
+   "id": "PIL-MARKDOWN",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "MARKDOWN"
+  },
+  {
+   "id": "PIL-MATERIAL_MTL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "MATERIAL_MTL"
+  },
+  {
+   "id": "PIL-MESH_OBJ",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "MESH_OBJ"
+  },
+  {
+   "id": "PIL-PRODUCT_DATA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PRODUCT_DATA"
+  },
+  {
+   "id": "PIL-PYTHON",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PYTHON"
+  },
+  {
+   "id": "PIL-PYTHON_TEST",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PYTHON_TEST"
+  },
+  {
+   "id": "PIL-PYTHON_TOOL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PYTHON_TOOL"
+  },
+  {
+   "id": "PIL-REACT_SOURCE_EXTENSIONLESS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REACT_SOURCE_EXTENSIONLESS"
+  },
+  {
+   "id": "PIL-REGISTER_ARCHITECTURE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_ARCHITECTURE"
+  },
+  {
+   "id": "PIL-REGISTER_AUDIT_REMEDIATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_AUDIT_REMEDIATION"
+  },
+  {
+   "id": "PIL-REGISTER_AUTHORIZATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_AUTHORIZATION"
+  },
+  {
+   "id": "PIL-REGISTER_BASELINE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_BASELINE"
+  },
+  {
+   "id": "PIL-REGISTER_COMMITS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_COMMITS"
+  },
+  {
+   "id": "PIL-REGISTER_ENSAIOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_ENSAIOS"
+  },
+  {
+   "id": "PIL-REGISTER_EXECUCAO_TECNICA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_EXECUCAO_TECNICA"
+  },
+  {
+   "id": "PIL-REGISTER_FONTES",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_FONTES"
+  },
+  {
+   "id": "PIL-REGISTER_G2_CASOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_G2_CASOS"
+  },
+  {
+   "id": "PIL-REGISTER_G2_FONTES",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_G2_FONTES"
+  },
+  {
+   "id": "PIL-REGISTER_G3_CASOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_G3_CASOS"
+  },
+  {
+   "id": "PIL-REGISTER_G4_CASOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_G4_CASOS"
+  },
+  {
+   "id": "PIL-REGISTER_GATES",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_GATES"
+  },
+  {
+   "id": "PIL-REGISTER_GIT_GOVERNANCE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_GIT_GOVERNANCE"
+  },
+  {
+   "id": "PIL-REGISTER_INCIDENTS_AUDITS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_INCIDENTS_AUDITS"
+  },
+  {
+   "id": "PIL-REGISTER_MASTER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_MASTER"
+  },
+  {
+   "id": "PIL-REGISTER_MATRIZ_G1",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_MATRIZ_G1"
+  },
+  {
+   "id": "PIL-REGISTER_METAMODEL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_METAMODEL"
+  },
+  {
+   "id": "PIL-REGISTER_OBJECT_CONTRACTS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_OBJECT_CONTRACTS"
+  },
+  {
+   "id": "PIL-REGISTER_PLANNING",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_PLANNING"
+  },
+  {
+   "id": "PIL-REGISTER_POSITION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_POSITION"
+  },
+  {
+   "id": "PIL-REGISTER_RASTREABILIDADE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_RASTREABILIDADE"
+  },
+  {
+   "id": "PIL-REGISTER_REPOSITORY_INVENTORY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_REPOSITORY_INVENTORY"
+  },
+  {
+   "id": "PIL-REGISTER_RISCOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_RISCOS"
+  },
+  {
+   "id": "PIL-REGISTER_WORK_STATUS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REGISTER_WORK_STATUS"
+  },
+  {
+   "id": "PIL-TEST_FIXTURE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "TEST_FIXTURE"
+  },
+  {
+   "id": "PIL-TEXT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "TEXT"
+  },
+  {
+   "id": "PIL-XML",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "XML"
+  },
+  {
+   "id": "PIL-ZIP",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ZIP"
+  },
+  {
+   "id": "PIL-NPM_PACKAGE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "NPM_PACKAGE"
+  },
+  {
+   "id": "PIL-NPM_LOCK",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "NPM_LOCK"
+  },
+  {
+   "id": "PIL-PYTHON_PACKAGE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PYTHON_PACKAGE"
+  },
+  {
+   "id": "PIL-PYTHON_REQUIREMENTS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PYTHON_REQUIREMENTS"
+  },
+  {
+   "id": "PIL-SERVICE_ORDER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SERVICE_ORDER"
+  },
+  {
+   "id": "PIL-NORMATIVE_ATOMIC_REQUIREMENT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "NORMATIVE_ATOMIC_REQUIREMENT"
+  },
+  {
+   "id": "PIL-INTERNAL_REPORT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "INTERNAL_REPORT"
+  },
+  {
+   "id": "PIL-CONTROLLED_DOCUMENT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "CONTROLLED_DOCUMENT"
+  },
+  {
+   "id": "PIL-POLICY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "POLICY"
+  },
+  {
+   "id": "PIL-RULE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "RULE"
+  },
+  {
+   "id": "PIL-CONTROL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "CONTROL"
+  },
+  {
+   "id": "PIL-DICTIONARY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DICTIONARY"
+  },
+  {
+   "id": "PIL-META_METAMODEL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "META_METAMODEL"
+  },
+  {
+   "id": "PIL-APPROVAL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "APPROVAL"
+  },
+  {
+   "id": "PIL-ROOT_OF_TRUST",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ROOT_OF_TRUST"
+  },
+  {
+   "id": "PIL-KERNEL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "KERNEL"
+  },
+  {
+   "id": "PIL-WORK_STATUS_REGISTER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "DRAFT",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "WORK_STATUS_REGISTER"
+  },
+  {
+   "id": "PIL-DIRECTORY_CONTRACT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DIRECTORY_CONTRACT"
+  },
+  {
+   "id": "PIL-ARCHITECTURE_PREFIX",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ARCHITECTURE_PREFIX"
+  },
+  {
+   "id": "PIL-DIRECTORY_PREFIX",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DIRECTORY_PREFIX"
+  },
+  {
+   "id": "PIL-FILENAME_VALIDATOR",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "FILENAME_VALIDATOR"
+  },
+  {
+   "id": "PIL-PATH_CONSISTENCY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PATH_CONSISTENCY"
+  },
+  {
+   "id": "PIL-VERSION_TRANSITION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "VERSION_TRANSITION"
+  },
+  {
+   "id": "PIL-VERSION_SNAPSHOT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "VERSION_SNAPSHOT"
+  },
+  {
+   "id": "PIL-VERSION_RETENTION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "VERSION_RETENTION"
+  },
+  {
+   "id": "PIL-ARCHIVE_LIFECYCLE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ARCHIVE_LIFECYCLE"
+  },
+  {
+   "id": "PIL-AUTOMATED_DISPOSAL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "AUTOMATED_DISPOSAL"
+  },
+  {
+   "id": "PIL-LEGAL_HOLD",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "LEGAL_HOLD"
+  },
+  {
+   "id": "PIL-POST_COMMIT_RECONCILIATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "POST_COMMIT_RECONCILIATION"
+  },
+  {
+   "id": "PIL-RETENTION_SCHEDULER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "RETENTION_SCHEDULER"
+  },
+  {
+   "id": "PIL-HISTORICAL_METADATA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "HISTORICAL_METADATA"
+  },
+  {
+   "id": "PIL-ARTIFACT_RESTORATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ARTIFACT_RESTORATION"
+  },
+  {
+   "id": "PIL-PERIODIC_ARTIFACT_REVIEW",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "PERIODIC_ARTIFACT_REVIEW"
+  },
+  {
+   "id": "PIL-REVIEW_SCHEDULER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_SCHEDULER"
+  },
+  {
+   "id": "PIL-REVIEW_COVERAGE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_COVERAGE"
+  },
+  {
+   "id": "PIL-REVIEW_EVIDENCE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_EVIDENCE"
+  },
+  {
+   "id": "PIL-REVIEW_REGISTER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_REGISTER"
+  },
+  {
+   "id": "PIL-REVIEW_RECONCILIATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_RECONCILIATION"
+  },
+  {
+   "id": "PIL-REVIEW_REPORT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_REPORT"
+  },
+  {
+   "id": "PIL-REVIEW_POLICY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "REVIEW_POLICY"
+  },
+  {
+   "id": "PIL-DESIGN_SYSTEM",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DESIGN_SYSTEM"
+  },
+  {
+   "id": "PIL-DESIGN_TOKEN",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DESIGN_TOKEN"
+  },
+  {
+   "id": "PIL-COLOR_TOKEN",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "COLOR_TOKEN"
+  },
+  {
+   "id": "PIL-TYPOGRAPHY_TOKEN",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "TYPOGRAPHY_TOKEN"
+  },
+  {
+   "id": "PIL-SPACING_TOKEN",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SPACING_TOKEN"
+  },
+  {
+   "id": "PIL-COMPONENT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "COMPONENT"
+  },
+  {
+   "id": "PIL-RESPONSIVE_LAYOUT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "RESPONSIVE_LAYOUT"
+  },
+  {
+   "id": "PIL-ACCESSIBILITY",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ACCESSIBILITY"
+  },
+  {
+   "id": "PIL-I18N",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "I18N"
+  },
+  {
+   "id": "PIL-THEME",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "THEME"
+  },
+  {
+   "id": "PIL-OG_IMAGE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "OG_IMAGE"
+  },
+  {
+   "id": "PIL-SEO_METADATA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SEO_METADATA"
+  },
+  {
+   "id": "PIL-JSON_LD",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "JSON_LD"
+  },
+  {
+   "id": "PIL-SCHEMA_ORG",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SCHEMA_ORG"
+  },
+  {
+   "id": "PIL-RDF",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "RDF"
+  },
+  {
+   "id": "PIL-OWL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "OWL"
+  },
+  {
+   "id": "PIL-SHACL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SHACL"
+  },
+  {
+   "id": "PIL-SKOS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SKOS"
+  },
+  {
+   "id": "PIL-OPENAPI",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "OPENAPI"
+  },
+  {
+   "id": "PIL-ASYNCAPI",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "ASYNCAPI"
+  },
+  {
+   "id": "PIL-SQL_TABLE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_TABLE"
+  },
+  {
+   "id": "PIL-SQL_VIEW",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_VIEW"
+  },
+  {
+   "id": "PIL-SQL_INDEX",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_INDEX"
+  },
+  {
+   "id": "PIL-SQL_FUNCTION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_FUNCTION"
+  },
+  {
+   "id": "PIL-SQL_TRIGGER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_TRIGGER"
+  },
+  {
+   "id": "PIL-SQL_RLS",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_RLS"
+  },
+  {
+   "id": "PIL-SQL_MIGRATION",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SQL_MIGRATION"
+  },
+  {
+   "id": "PIL-TYPESCRIPT",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "TYPESCRIPT"
+  },
+  {
+   "id": "PIL-SHELL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SHELL"
+  },
+  {
+   "id": "PIL-POWERSHELL",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "POWERSHELL"
+  },
+  {
+   "id": "PIL-VBA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "VBA"
+  },
+  {
+   "id": "PIL-DOCKERFILE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "DOCKERFILE"
+  },
+  {
+   "id": "PIL-SBOM",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "SBOM"
+  },
+  {
+   "id": "PIL-LICENSE_MANIFEST",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "LICENSE_MANIFEST"
+  },
+  {
+   "id": "PIL-NORMATIVE_METADATA",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "NORMATIVE_METADATA"
+  },
+  {
+   "id": "PIL-FIELD_RATIONALE",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "FIELD_RATIONALE"
+  },
+  {
+   "id": "PIL-GENERATOR",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "GENERATOR"
+  },
+  {
+   "id": "PIL-UPDATER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "UPDATER"
+  },
+  {
+   "id": "PIL-RECONCILER",
+   "kind": "PILOT_WITHOUT_CONTRACT",
+   "owner": "EXEC-000065",
+   "recorded_state": "PLANNED",
+   "source": "planning/p.m.master-plan.plan.json",
+   "text": "RECONCILER"
+  }
+ ],
  "sources": [
   "registers/execution/r.e.execution-ledger.register.json",
   "registers/execution/r.e.activity-linkage.register.json",
+  "planning/p.m.master-plan.plan.json",
+  "docs/handoff/efx-handoff-integral-v1.0.0.md",
   ".github/workflows"
  ],
  "status": "DERIVED_HOLD_REVIEW",

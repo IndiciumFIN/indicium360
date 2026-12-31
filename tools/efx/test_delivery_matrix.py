@@ -32,6 +32,15 @@ class DeliveryMatrixTests(unittest.TestCase):
             self.assertFalse(dm._closed({'status': 'APROVADO', 'evidence': evidence}, ROOT))
         self.assertFalse(dm._closed({'status': 'NAO_APLICAVEL', 'justification': ' '}, ROOT))
 
+    def test_open_work_outside_the_executions_is_listed(self):
+        rows = self.matrix['other_open_activities']
+        count = {}
+        for row in rows:
+            count[row['kind']] = count.get(row['kind'], 0) + 1
+        self.assertEqual(len({(r['kind'], r['id']) for r in rows}), len(rows))
+        self.assertEqual((count['HANDOFF_PENDING'], count['GLOBAL_GATE']), (24, 20))
+        self.assertTrue(all(r['text'] for r in rows), [r['id'] for r in rows if not r['text']][:5])
+
     def test_register_matches_the_sources(self):
         self.assertEqual((ROOT / dm.REGISTER).read_text(encoding='utf-8'), dm.render(ROOT),
                          'run: python3 -B -m tools.efx.delivery_matrix --write')

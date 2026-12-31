@@ -67,10 +67,11 @@ class Pendencies(unittest.TestCase):
         self.assertTrue(all(not item['creates_execution'] and not item['certified'] for item in row['package_rows']))
         self.assertTrue(all(item['mapped_execution'] for item in row['member_rows'] if item['group'] == 'LEGACY-001-046'))
 
-    def test_superseded_publication_keeps_its_classification(self):
+    def test_publication_goes_through_a_reviewed_pull_request(self):
         text = (ROOT / '.github/workflows/efx-m02.yml').read_text()
-        self.assertIn("not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE')", text)
-        self.assertNotIn("get('publication') != 'PUBLISHED'", text)
+        self.assertNotIn("remote('push'", text)
+        self.assertIn("publication='CANDIDATE_READY'", text)
+        self.assertIn("proof.get('source_commit') != os.environ['GITHUB_SHA']", text)
 
     def test_historical_population_is_not_operational(self):
         from tools.efx.historical_scope import LABELS, census
