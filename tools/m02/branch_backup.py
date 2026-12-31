@@ -5,7 +5,12 @@ from branch_census import census
 from tree_inventory import inventory
 
 def run(*args):
-    return subprocess.check_output(['git', *map(str,args)], stderr=subprocess.PIPE, timeout=180, env={**os.environ, 'GIT_NO_REPLACE_OBJECTS':'1','GIT_NO_LAZY_FETCH':'1','GIT_OPTIONAL_LOCKS':'0'})
+    return subprocess.check_output(
+        ['git', '-c', 'safe.bareRepository=all', *map(str,args)],
+        stderr=subprocess.PIPE,
+        timeout=180,
+        env={**os.environ, 'GIT_NO_REPLACE_OBJECTS':'1','GIT_NO_LAZY_FETCH':'1','GIT_OPTIONAL_LOCKS':'0'}
+    )
 
 def sha(path):
     digest = hashlib.sha256()

@@ -34,7 +34,10 @@ def execute(remote, output, pinned=None):
         if not re.fullmatch(r'[0-9a-f]{40}', pinned):
             raise ValueError('INVALID_OPERATIONAL_SHA')
         observed = remote_snapshot['branches'][operational_ref]
-        if git(mirror, 'cat-file', '-t', pinned)[1].strip() != b'commit':
+        git(mirror, 'fetch', '--no-tags', '--no-recurse-submodules', '--', remote, pinned,
+            allowed=(0, 128))
+        rc, kind = git(mirror, 'cat-file', '-t', pinned, allowed=(0, 128))
+        if rc != 0 or kind.strip() != b'commit':
             raise ValueError('MISSING_OPERATIONAL_COMMIT')
         if git(mirror, 'merge-base', '--is-ancestor', pinned, observed, allowed=(0, 1))[0] != 0:
             raise ValueError('OPERATIONAL_HISTORY_DIVERGED')
