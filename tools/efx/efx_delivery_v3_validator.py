@@ -123,9 +123,22 @@ def canonical_criteria(ledger: dict[str, Any], exec_id: str) -> dict[str, str]:
 
 
 def known_exec_ids(ledger: dict[str, Any]) -> set[str]:
-    """Collect canonical EXEC identifiers from the Ledger without inventing IDs."""
-    encoded = json.dumps(ledger, ensure_ascii=False)
-    return {match.group(0) for match in re.finditer(r"EXEC-\d{6}", encoded)}
+    """Collect EXEC identities only from canonical record ``id`` fields."""
+    result: set[str] = set()
+
+    def visit(value: Any) -> None:
+        if isinstance(value, dict):
+            identifier = value.get("id")
+            if isinstance(identifier, str) and re.fullmatch(r"EXEC-\d{6}", identifier):
+                result.add(identifier)
+            for child in value.values():
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(ledger)
+    return result
 
 
 def _changed_files(root: Path, base_sha: str) -> dict[str, dict[str, str | None]]:

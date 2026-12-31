@@ -3,7 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.efx.efx_delivery_v3_validator import SECTION_IDS, SECTION_TITLES, validate_document
+from tools.efx.efx_delivery_v3_validator import (
+    SECTION_IDS, SECTION_TITLES, known_exec_ids, validate_document,
+)
 
 EXEC = "EXEC-000071"
 CRITERIA = [f"CHK-{i:02d}" for i in range(1, 14)]
@@ -70,6 +72,14 @@ class DeliveryV3ValidatorTests(unittest.TestCase):
 
     def codes(self, result, collection="holds"):
         return {item["code"] for item in result[collection]}
+
+    def test_known_exec_ids_ignore_textual_mentions(self):
+        ledger = {
+            "entries": [{"id": EXEC, "description": "Canonical EXEC record"}],
+            "notes": ["EXEC-000222 appears only as prose"],
+            "reference": {"text": "EXEC-000333"},
+        }
+        self.assertEqual(known_exec_ids(ledger), {EXEC})
 
     def test_complete_candidate_is_pass_candidate_not_certified(self):
         result = self.validate()
