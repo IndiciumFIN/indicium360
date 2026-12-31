@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000048",
+  "activity": "Reconciliação histórica de CI direta das execuções 001–015",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "d8a285b29cb2a31176eb06a79fe04d28e9bf329a"
+  ],
+  "commit_subjects": [
+    "register: EXEC-000048 reconciliar evidências históricas sem inferir conclusão"
+  ],
+  "affected_artifacts": [
+    "registers/work-status/r.w.artifact-work-status.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Reconciliação histórica de CI direta das execuções 001–015"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Conferir reconciliação das evidências 001–015 sem inferir fechamento funcional",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EXEC-000001",
+      "run_id": null,
+      "ci_status": "SEM_CI_DIRETA",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Verificar cobertura posterior dos testes e validador M01."
+    },
+    {
+      "id": "EXEC-000002",
+      "run_id": null,
+      "ci_status": "SEM_CI_DIRETA",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Verificar cobertura posterior dos testes e validador M01."
+    },
+    {
+      "id": "EXEC-000003",
+      "run_id": 51692904573,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000004",
+      "run_id": 51693117509,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000005",
+      "run_id": 51693254151,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000006",
+      "run_id": 51693421191,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000007",
+      "run_id": 51693512440,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000008",
+      "run_id": 51693597042,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000009",
+      "run_id": 51693699946,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000010",
+      "run_id": 51693813064,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000011",
+      "run_id": 51693915054,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000012",
+      "run_id": 51694023220,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000013",
+      "run_id": 51694107864,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000014",
+      "run_id": 51694230890,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000015",
+      "run_id": 51694422420,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    }
+  ],
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}
