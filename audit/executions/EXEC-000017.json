@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000017",
+  "activity": "M01 reopened expanded master plan and dossier baseline",
+  "ledger_status": "CANDIDATE_PENDING_RECONCILIATION",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "ab2431707d2bb0a101ea51a676ce63ae29de46c6"
+  ],
+  "commit_subjects": [
+    "M01 reopen master planning and expand pilot dossier baseline"
+  ],
+  "affected_artifacts": [
+    "planning/p.m.master-plan.plan.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "M01 reopened expanded master plan and dossier baseline"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Reconciliar reabertura M01, plano e dossiê",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000017",
+    "run_id": 51697593260,
+    "ci_status": "APROVADO",
+    "source": "Consulta direta do commit nesta execução",
+    "closure": "NAO_INFERIDA"
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}
