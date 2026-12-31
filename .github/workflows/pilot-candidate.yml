@@ -142,6 +142,7 @@ jobs:
         run: python -m validators.lab_activity_mapping
   WF_01_JOB_015_execution_batch:
     name: JOB_015-EXEC_000067_execution_batch
+    needs: WF_01_JOB_014_register_integrity
     runs-on: ubuntu-latest
     steps:
       - id: JOB_015_exec_000067_act_010
@@ -170,7 +171,7 @@ jobs:
   WF_01_JOB_016_register_preparation:
     name: JOB_016-EXEC_000091_register_preparation
     needs: [WF_01_JOB_014_register_integrity, WF_01_JOB_015_execution_batch]
-    if: github.ref == 'refs/heads/ChuchuBeleza'
+    if: github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza')
     runs-on: ubuntu-latest
     permissions:
       contents: read

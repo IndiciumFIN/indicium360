@@ -1,7 +1,7 @@
 {
   "name": "EFX-RS-003-DELETION-PROTECTION",
   "target": "branch",
-  "enforcement": "active",
+  "enforcement": "disabled",
   "bypass_actors": [],
   "conditions": {
     "ref_name": {

@@ -16,6 +16,9 @@ jobs:
     if: github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza' && github.head_ref != 'main')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+      administration: read
     steps:
       - id: JOB_001_exec_000094_act_010
         name: JOB_001_exec_000094_act_010 - actions/checkout
@@ -74,16 +77,16 @@ jobs:
   WF_01_JOB_004_execution_orchestration:
     name: JOB_004-EXEC_000067_execution_orchestration
     needs: WF_01_JOB_003_operational_scope
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    if: (github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza')) && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/efx-p0.yml
   WF_01_JOB_005_pilot_validation:
     name: JOB_005-EXEC_000047_pilot_validation
     needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_004_execution_orchestration]
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    if: (github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza')) && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     uses: ./.github/workflows/pilot-candidate.yml
   WF_01_JOB_006_repository_reconciliation:
     needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_005_pilot_validation]
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    if: (github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza')) && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
     name: JOB_006-EXEC_000069_repository_reconciliation
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -102,7 +105,7 @@ jobs:
       - id: JOB_006_exec_000069_act_030
         name: JOB_006_exec_000069_act_030 - Plan incremental impact in shadow mode
         env:
-          BASE_SHA: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
         run: |
           mkdir -p "$RUNNER_TEMP/program-metrics"
@@ -305,7 +308,9 @@ jobs:
   WF_01_JOB_008_register_transaction:
     name: JOB_008-EXEC_000091_register_transaction
     needs: [WF_01_JOB_003_operational_scope, WF_01_JOB_004_execution_orchestration, WF_01_JOB_005_pilot_validation, WF_01_JOB_006_repository_reconciliation, WF_01_JOB_007_evidence_certification]
-    if: github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    if: (github.ref == 'refs/heads/ChuchuBeleza' || (github.event_name == 'pull_request' && github.base_ref == 'ChuchuBeleza')) && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true'
+    outputs:
+      has_changes: ${{ steps.JOB_008_exec_000091_act_030.outputs.has_changes }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -363,95 +368,29 @@ jobs:
           replay = materialize_candidate_batch(root, register_candidates(root, ledger, plan, reconciliation_diagnostics(ledger, plan)))
           if replay['files']:
               raise SystemExit('PRE_PUBLICATION_REPLAY_NOT_EMPTY')
-          status = {'workflow': 'WF-01-Central', 'run_id': os.environ['GITHUB_RUN_ID'],
-                    'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'], 'source_commit': os.environ['GITHUB_SHA'],
-                    'controls': 'PASS', 'formal_closure': False}
-          for path, keys in REGISTER_POINTERS:
-              file = root / path
-              document = json.loads(file.read_text())
-              pointer = document
-              for key in keys[:-1]:
-                  pointer = pointer[key]
-              current = pointer[keys[-1]].get('last_ci')
-              if current != status:
-                  pointer[keys[-1]]['last_ci'] = status
-                  file.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n')
-                  paths.append(path)
-          paths = sorted(set(paths))
-          if paths:
-              git('add', '--', *paths)
-              if set(git('diff', '--cached', '--name-only').splitlines()) != set(paths):
-                  raise SystemExit('UNEXPECTED_TRANSACTION_SCOPE')
+          candidate_root = Path(os.environ['RUNNER_TEMP']) / 'register-candidate'
+          for relative in paths:
+              destination = candidate_root / relative
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes((root / relative).read_bytes())
           tree = git('write-tree')
           proof = {'source_commit': os.environ['GITHUB_SHA'], 'tree': tree,
                    'run_id': os.environ['GITHUB_RUN_ID'], 'run_attempt': os.environ['GITHUB_RUN_ATTEMPT'],
                    'files': [{'path': path, 'sha256': hashlib.sha256(subprocess.check_output(['git', 'show', ':' + path])).hexdigest()} for path in paths],
-                   'publication': 'READY' if paths else 'NO_CHANGES', 'formal_approval': False,
+                   'publication': 'READY' if paths else 'NO_CHANGES', 'controls': 'PASS', 'formal_approval': False,
                    'pre_publication_replay_changes': 0}
           (Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('has_changes=' + str(bool(paths)).lower() + '\n')
           print('Candidate Git tree:', tree, 'files:', len(paths))
-          print('CI status recorded; formal closure remains false')
+          print('Candidate prepared; no register or branch was published')
           PY
       - id: JOB_008_exec_000091_act_040
-        name: JOB_008_exec_000091_act_040 - Publish deterministic register transaction
+        name: JOB_008_exec_000091_act_040 - Keep direct publication disabled
         if: ${{ false }} # EXEC-081 requires authenticated authorization
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 -B - <<'PY'
-          import json, os, subprocess, hashlib, base64
-          from pathlib import Path
-          from tools.execution.orchestrator import REGISTER_POINTERS
-          proof_path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
-          proof = json.loads(proof_path.read_text())
-          def git(*args):
-              return subprocess.check_output(['git', *args], text=True).strip()
-          ref = 'refs/heads/ChuchuBeleza'
-          if os.environ['GITHUB_REF'] != ref or proof['source_commit'] != git('rev-parse','HEAD') or proof['source_commit'] != os.environ['GITHUB_SHA']:
-              raise SystemExit('INVALID_PUBLICATION_IDENTITY')
-          paths = {i['path'] for i in proof['files']}
-          if not paths <= set(dict(REGISTER_POINTERS)) or paths != set(git('diff','--cached','--name-only').splitlines()) or git('write-tree') != proof['tree']:
-              raise SystemExit('INVALID_PUBLICATION_SCOPE')
-          for item in proof['files']:
-              if hashlib.sha256(subprocess.check_output(['git','show',':'+item['path']])).hexdigest() != item['sha256']:
-                  raise SystemExit('INVALID_STAGED_HASH')
-          if paths:
-              auth = base64.b64encode(('x-access-token:'+os.environ['GH_TOKEN']).encode()).decode()
-              env = dict(os.environ, GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.https://github.com/.extraheader', GIT_CONFIG_VALUE_0='AUTHORIZATION: basic '+auth)
-              def remote(*args):
-                  return subprocess.check_output(['git',*args], env=env, text=True).strip()
-              if remote('ls-remote','origin',ref).split()[0] != proof['source_commit']:
-                  proof.update(publication='HOLD_STALE_SOURCE', transaction_status='SUPERSEDED',
-                               remote_state='HEAD_CHANGED', formal_approval=False)
-                  proof_path.write_text(json.dumps(proof, indent=2)+chr(10))
-                  print('SUPERSEDED: newer push requires fresh evidence; no publication')
-                  raise SystemExit(0)
-              commit = git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit-tree',proof['tree'],'-p',proof['source_commit'],'-m','chore(efx): record CI status on derived registers [skip ci]')
-              remote('push','origin',commit+':'+ref)
-              if remote('ls-remote','origin',ref).split()[0] != commit:
-                  raise SystemExit('POST_PUBLICATION_HEAD_MISMATCH')
-              remote('fetch','--no-tags','origin',ref)
-              if git('rev-parse','FETCH_HEAD') != commit or git('rev-parse',commit+'^{tree}') != proof['tree']:
-                  raise SystemExit('POST_PUBLICATION_TREE_MISMATCH')
-              for item in proof['files']:
-                  raw = subprocess.check_output(['git','show',commit+':'+item['path']])
-                  if hashlib.sha256(raw).hexdigest() != item['sha256']:
-                      raise SystemExit('POST_PUBLICATION_FILE_MISMATCH')
-              from tools.execution.orchestrator import reconciliation_diagnostics, register_candidates, materialize_candidate_batch
-              ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
-              plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
-              replay = materialize_candidate_batch(Path.cwd(), register_candidates(Path.cwd(), ledger, plan, reconciliation_diagnostics(ledger, plan)))
-              if replay['files']:
-                  raise SystemExit('POST_PUBLICATION_REPLAY_NOT_EMPTY')
-              proof.update(publication='PUBLISHED', published_commit=commit,
-                           remote_tree_verified=True, remote_files_verified=len(paths),
-                           replay_changes=0)
-          else:
-              proof.update(publication='NO_CHANGES')
-          proof_path.write_text(json.dumps(proof, indent=2)+'\n')
-          PY
+        run: echo 'Direct publication is disabled; register changes require a reviewed pull request.'
       - id: JOB_008_exec_000091_act_050
-        name: JOB_008_exec_000091_act_050 - Record disabled publication explicitly
+        name: JOB_008_exec_000091_act_050 - Record candidate handoff explicitly
         if: success()
         run: |
           python3 -B - <<'PY'
@@ -459,9 +398,13 @@ jobs:
           from pathlib import Path
           path = Path(os.environ['RUNNER_TEMP']) / 'writeback-proof.json'
           proof = json.loads(path.read_text())
-          if proof.get('publication') not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE'):
-              proof.update(transaction_status='PREPARED', publication='HOLD_CONFIGURATION',
-                           formal_approval=False)
+          if proof.get('publication') == 'READY':
+              proof.update(transaction_status='PR_REVIEW_REQUIRED', publication='CANDIDATE_READY',
+                           formal_approval=False, canonical_writeback=False)
+          elif proof.get('publication') == 'NO_CHANGES':
+              proof.update(transaction_status='NO_CHANGES', canonical_writeback=False)
+          else:
+              raise SystemExit('INVALID_CANDIDATE_HANDOFF')
           path.write_text(json.dumps(proof, indent=2) + '\n')
           PY
       - id: JOB_008_exec_000091_act_060
@@ -484,6 +427,193 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: WF_01_JOB_008_exec_000091_art_002_transaction_${{ github.run_id }}_${{ github.run_attempt }}
-          path: ${{ runner.temp }}/writeback-proof.json
+          path: |
+            ${{ runner.temp }}/writeback-proof.json
+            ${{ runner.temp }}/register-candidate/**
           if-no-files-found: error
           retention-days: 90
+  WF_01_JOB_017_required_check:
+    name: JOB_017-EXEC_000094_required_check
+    needs:
+      - WF_01_JOB_001_governance_validation
+      - WF_01_JOB_002_workflow_integrity
+      - WF_01_JOB_003_operational_scope
+      - WF_01_JOB_004_execution_orchestration
+      - WF_01_JOB_005_pilot_validation
+      - WF_01_JOB_006_repository_reconciliation
+      - WF_01_JOB_007_evidence_certification
+      - WF_01_JOB_008_register_transaction
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - id: JOB_017_exec_000094_act_010
+        name: JOB_017_exec_000094_act_010 - Require all preceding jobs in order
+        env:
+          JOB_001: ${{ needs.WF_01_JOB_001_governance_validation.result }}
+          JOB_002: ${{ needs.WF_01_JOB_002_workflow_integrity.result }}
+          JOB_003: ${{ needs.WF_01_JOB_003_operational_scope.result }}
+          JOB_003_ELIGIBLE: ${{ needs.WF_01_JOB_003_operational_scope.outputs.eligible }}
+          JOB_004: ${{ needs.WF_01_JOB_004_execution_orchestration.result }}
+          JOB_005: ${{ needs.WF_01_JOB_005_pilot_validation.result }}
+          JOB_006: ${{ needs.WF_01_JOB_006_repository_reconciliation.result }}
+          JOB_007: ${{ needs.WF_01_JOB_007_evidence_certification.result }}
+          JOB_008: ${{ needs.WF_01_JOB_008_register_transaction.result }}
+        run: |
+          python3 - <<'PY'
+          import os
+          names = [f'JOB_{number:03d}' for number in range(1, 9)]
+          results = {name: os.environ.get(name, '') for name in names}
+          failures = {name: result for name, result in results.items() if result != 'success'}
+          if os.environ.get('JOB_003_ELIGIBLE') != 'true':
+              failures['JOB_003_ELIGIBLE'] = os.environ.get('JOB_003_ELIGIBLE', '')
+          if failures:
+              raise SystemExit('REQUIRED_JOB_SEQUENCE_FAILED:' + repr(failures))
+          print('PASS: WF-01 jobs 001 through 008 completed in order')
+          PY
+  WF_01_JOB_018_register_pr:
+    name: JOB_018-EXEC_000097_register_pr
+    needs:
+      - WF_01_JOB_003_operational_scope
+      - WF_01_JOB_006_repository_reconciliation
+      - WF_01_JOB_008_register_transaction
+      - WF_01_JOB_017_required_check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/ChuchuBeleza' && needs.WF_01_JOB_003_operational_scope.outputs.eligible == 'true' && needs.WF_01_JOB_008_register_transaction.outputs.has_changes == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - id: JOB_018_exec_000097_act_010
+        name: JOB_018_exec_000097_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - id: JOB_018_exec_000097_act_020
+        name: JOB_018_exec_000097_act_020 - actions/download-artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: WF_01_JOB_008_exec_000091_art_002_transaction_${{ github.run_id }}_${{ github.run_attempt }}
+          path: ${{ runner.temp }}/register-artifact
+      - id: JOB_018_exec_000097_act_030
+        name: JOB_018_exec_000097_act_030 - Verify and stage exact candidate files
+        run: |
+          python3 -B - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          artifact = (Path(os.environ['RUNNER_TEMP']) / 'register-artifact').resolve()
+          proof = json.loads((artifact / 'writeback-proof.json').read_text())
+          if (proof.get('source_commit') != os.environ['GITHUB_SHA'] or
+              proof.get('run_id') != os.environ['GITHUB_RUN_ID'] or
+              proof.get('run_attempt') != os.environ['GITHUB_RUN_ATTEMPT'] or
+              proof.get('publication') != 'CANDIDATE_READY'):
+              raise SystemExit('INVALID_CANDIDATE_IDENTITY')
+          allowed = {
+              'planning/p.m.master-plan.plan.json',
+              'registers/work-status/r.w.artifact-work-status.register.json',
+              'registers/r.r.register-reconciliation.register.json',
+              'audit/au.r.control-reuse-assessment.report.json',
+          }
+          files = proof.get('files')
+          if not isinstance(files, list) or not files:
+              raise SystemExit('EMPTY_CANDIDATE')
+          seen = set()
+          for item in files:
+              relative = Path(item['path'])
+              path = relative.as_posix()
+              if path not in allowed or relative.is_absolute() or '..' in relative.parts or path in seen:
+                  raise SystemExit('INVALID_CANDIDATE_PATH')
+              seen.add(path)
+              source = artifact / 'register-candidate' / relative
+              destination = root / relative
+              if source.resolve() != source or destination.resolve() != destination or not source.is_file():
+                  raise SystemExit('INVALID_CANDIDATE_FILE')
+              digest = hashlib.sha256(source.read_bytes()).hexdigest()
+              if digest != item.get('sha256'):
+                  raise SystemExit('CANDIDATE_HASH_MISMATCH:' + path)
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, destination)
+          print('Verified exact register candidate files:', len(seen))
+          PY
+      - id: JOB_018_exec_000097_act_040
+        name: JOB_018_exec_000097_act_040 - Mint least-privilege GitHub App token
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.EFX_REGISTER_APP_ID }}
+          private-key: ${{ secrets.EFX_REGISTER_APP_PRIVATE_KEY }}
+          owner: IndiciumFIN
+          repositories: indicium360
+          permission-contents: write
+          permission-pull-requests: write
+      - id: JOB_018_exec_000097_act_050
+        name: JOB_018_exec_000097_act_050 - Open or update human-review register PR
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
+        with:
+          token: ${{ steps.JOB_018_exec_000097_act_040.outputs.token }}
+          add-paths: |
+            planning/p.m.master-plan.plan.json
+            registers/work-status/r.w.artifact-work-status.register.json
+            registers/r.r.register-reconciliation.register.json
+            audit/au.r.control-reuse-assessment.report.json
+          branch: automation/efx-register-reconciliation
+          base: ChuchuBeleza
+          commit-message: "chore(efx): propose reconciled registers"
+          title: "EFX: reconcile derived registers"
+          body: |
+            This PR contains only the register candidate validated by WF-01.
+
+            - Source commit: `${{ github.sha }}`
+            - Run: `${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}`
+            - Formal closure: not authorized
+
+            Review the candidate and merge manually after required checks pass.
+          reviewers: IndiciumFIN
+  WF_01_JOB_019_ruleset_archive_pr:
+    name: JOB_019-EXEC_000094_ruleset_archive_pr
+    needs: WF_01_JOB_018_register_pr
+    if: ${{ always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/ChuchuBeleza' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - id: JOB_019_exec_000094_act_010
+        name: JOB_019_exec_000094_act_010 - actions/checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: JOB_019_exec_000094_act_020
+        name: JOB_019_exec_000094_act_020 - Prepare verified historical ruleset archive
+        run: python3 -B -m tools.program.archive_rulesets
+      - id: JOB_019_exec_000094_act_030
+        name: JOB_019_exec_000094_act_030 - Mint least-privilege GitHub App token
+        if: steps.JOB_019_exec_000094_act_020.outputs.has_changes == 'true'
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ secrets.EFX_REGISTER_APP_ID }}
+          private-key: ${{ secrets.EFX_REGISTER_APP_PRIVATE_KEY }}
+          owner: IndiciumFIN
+          repositories: indicium360
+          permission-contents: write
+          permission-pull-requests: write
+      - id: JOB_019_exec_000094_act_040
+        name: JOB_019_exec_000094_act_040 - Open or update archive review PR
+        if: steps.JOB_019_exec_000094_act_020.outputs.has_changes == 'true'
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676
+        with:
+          token: ${{ steps.JOB_019_exec_000094_act_030.outputs.token }}
+          add-paths: .github/rulesets/archive/**
+          branch: automation/efx-ruleset-archive
+          base: ChuchuBeleza
+          commit-message: "chore(governance): archive historical rulesets"
+          title: "Governance: archive superseded EFX rulesets"
+          body: |
+            This PR contains exact historical ruleset files recovered by CI from their pinned source commits.
+
+            The archived JSON snapshots are stored below `.github/rulesets/archive/`; they are not active ruleset manifests.
+            Every source commit, Git blob SHA-1 and archived content SHA-256 is recorded in `index.json`.
+            No live ruleset or operational branch is modified directly.
+
+            Review and merge the archive candidate manually.
+          reviewers: IndiciumFIN

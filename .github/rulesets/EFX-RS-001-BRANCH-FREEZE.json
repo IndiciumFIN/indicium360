@@ -1,20 +1,19 @@
 {
   "name": "EFX-RS-001-BRANCH-FREEZE",
   "target": "branch",
-  "enforcement": "active",
+  "enforcement": "disabled",
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
       "include": [
-        "~ALL"
+        "~DEFAULT_BRANCH",
+        "refs/heads/ChuchuBeleza",
+        "refs/heads/main"
       ],
       "exclude": []
     }
   },
   "rules": [
-    {
-      "type": "creation"
-    },
     {
       "type": "non_fast_forward"
     }

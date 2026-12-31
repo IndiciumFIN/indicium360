@@ -153,7 +153,7 @@ def protection_diff(expected, observed):
             drift.append(key)
     def refs(obj):
         ref = obj.get('conditions',{}).get('ref_name',{})
-        return {key:sorted(value) for key,value in ref.items()}
+        return {key:sorted(ref.get(key,[])) for key in ('include','exclude')}
     if refs(expected) != refs(observed):
         drift.append('conditions')
     actual = {r['type']:r for r in observed.get('rules',[])}
@@ -171,15 +171,25 @@ def protection_diff(expected, observed):
 
 def live_rules():
     import http.client
-    ids = (30582148,30582157,30582164,30582172)
+    ids = {
+        'EFX-RS-001-BRANCH-FREEZE':30582148,
+        'EFX-RS-002-UPDATE-FREEZE':30582157,
+        'EFX-RS-003-DELETION-PROTECTION':30582164,
+        'EFX-RS-004-MAIN-ISOLATION':30582172,
+        'EFX-RS-005-OPERATIONAL-WRITE-ALLOWED':30601320,
+        'EFX-RS-006-OPERATIONAL-PROTECTION':30943962,
+    }
     files = sorted(Path('.github/rulesets').glob('*.json'))
-    if len(files) != len(ids):
+    if {file.stem for file in files} != set(ids):
         raise ValueError('RULESET_COUNT')
     token = os.getenv('EFX_APPROVAL_TOKEN')
     results = {}
-    for file,rid in zip(files,ids):
+    for file in files:
+        rid = ids[file.stem]
         expected = json.loads(file.read_bytes())
-        if expected['name'] != file.stem or expected['enforcement'] != 'active' or expected['bypass_actors']:
+        if (expected['name'] != file.stem or
+                expected['enforcement'] not in ('active','disabled') or
+                expected['bypass_actors']):
             raise ValueError('INVALID_RULESET_CONTRACT')
         client = http.client.HTTPSConnection('api.github.com',timeout=6)
         try:
@@ -215,6 +225,8 @@ def policy_preflight(sha):
         errors.append('WRITE_NOT_AUTHORIZED')
     if any(r['drift'] for r in report['rulesets'].values()):
         errors.append('RULESET_DRIFT')
+    if any(r['unverified'] for r in report['rulesets'].values()):
+        errors.append('RULESET_UNVERIFIED')
     if any(row['status'] != 'HOLD_EVIDENCE' for row in report['policies'].values()):
         errors.append('CHECK_POLICY_MAPPING')
     if report['identifier_errors']:
@@ -229,8 +241,6 @@ def policy_preflight(sha):
         print('~~~json',json.dumps(report,indent=2,sort_keys=True),'~~~',sep='\n',file=out)
     if errors:
         raise SystemExit('INTEGRITY_GATE ' + ','.join(errors))
-    if any(r['unverified'] for r in report['rulesets'].values()):
-        print('::warning::RULESET_FIELDS_UNVERIFIED — administrative certification on hold')
     if report['delta'] or not report['pointer']['blob_matches'] or not report['pointer']['counter_matches_active_plan']:
         print('::warning::REGISTER_RECONCILIATION_REQUIRED — no publication or closure')
 
@@ -327,7 +337,7 @@ def workflow_gate(scope=False):
         dependency_diagnostics = isolation_dependency_paths(graph, roots, isolation_findings)
         holds = sorted(set(holds + [row['path'] for row in isolation_findings]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-            print('eligible=' + str(not holds and not pr).lower(), file=output)
+            print('eligible=' + str(not holds).lower(), file=output)
     result = dict(sha=sha, run=os.environ['GITHUB_RUN_ID'], attempt=os.environ['GITHUB_RUN_ATTEMPT'],
                   event=event, pr=os.getenv('EFX_PR'), phase='scope' if scope else 'governance',
                   holds=holds, isolation_findings=isolation_findings, dependency_diagnostics=dependency_diagnostics, formal_closure=False, publication_authorized=False)

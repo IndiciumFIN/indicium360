@@ -1,15 +1,17 @@
 {
-  "name": "EFX-Operational-Protection",
+  "name": "EFX-RS-005-OPERATIONAL-WRITE-ALLOWED",
   "target": "branch",
   "enforcement": "active",
   "bypass_actors": [],
   "conditions": {
     "ref_name": {
       "include": [
+        "~ALL"
+      ],
+      "exclude": [
         "refs/heads/main",
         "refs/heads/ChuchuBeleza"
-      ],
-      "exclude": []
+      ]
     }
   },
   "rules": [
@@ -24,10 +26,11 @@
       "parameters": {
         "required_approving_review_count": 1,
         "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
         "require_code_owner_review": false,
         "require_last_push_approval": false,
         "required_review_thread_resolution": true,
-        "automatic_copilot_code_review_enabled": false,
+        "require_extra_approval_for_unattributed_changes": true,
         "allowed_merge_methods": [
           "merge",
           "squash",
