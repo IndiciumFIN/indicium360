@@ -15,6 +15,16 @@ STATUS = 'registers/work-status/r.w.artifact-work-status.register.json'
 PILOTS = 'registers/pilot-registry.v0.2.0.json'
 
 
+def reset_changed_evidence(previous, stages, *, changed_blob=False, changed_identity=False):
+    """Reset candidate stage evidence after an artifact or identity changes."""
+    if changed_blob or changed_identity or not (previous or {}).get('stages'):
+        return (
+            {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in stages},
+            {},
+        )
+    return previous['stages'], previous.get('stage_fingerprints') or {}
+
+
 def git_rows(root):
     raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', 'HEAD'], cwd=root)
     rows = []
@@ -59,11 +69,18 @@ def reconcile(root):
             current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
                        'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
         changed = previous and previous.get('blob_sha') not in (None, oid)
-        if changed or not (previous or {}).get('stages'):
-            stages = {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in status['stages']}
-        else:
-            stages = previous['stages']
+        identity_changed = previous and (
+            previous.get('pilot_ref') != current.get('pilot_ref')
+            or previous.get('semantic_candidate') != current.get('semantic_candidate')
+        )
+        stages, fingerprints = reset_changed_evidence(
+            previous,
+            status['stages'],
+            changed_blob=bool(changed),
+            changed_identity=bool(identity_changed),
+        )
         current['stages'] = stages
+        current['stage_fingerprints'] = fingerprints
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
