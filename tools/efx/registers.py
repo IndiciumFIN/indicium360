@@ -86,6 +86,7 @@ def dry_run(root, export=None):
             idempotent = not proposals(work)
             ok = idempotent and not any(c['returncode'] for c in checks.values())
             if ok and export:
+                Path(export).mkdir(parents=True, exist_ok=True)
                 for path in changed:
                     target = Path(export) / path
                     target.parent.mkdir(parents=True, exist_ok=True)

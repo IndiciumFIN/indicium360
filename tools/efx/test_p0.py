@@ -1,6 +1,7 @@
 import copy
 import json
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -40,6 +41,21 @@ class Checkpoints(unittest.TestCase):
 
 
 class Transaction(unittest.TestCase):
+    def test_empty_validated_transaction_exports_empty_patch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'repo'
+            root.mkdir()
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                            'commit', '-q', '--allow-empty', '-m', 'fixture'], cwd=root, check=True)
+            export = Path(temp) / 'new' / 'candidate-registers'
+            with patch.object(registers, 'proposals', return_value={}), patch.object(registers, 'VALIDATORS', ()):
+                result = registers.dry_run(root, export=export)
+            self.assertEqual(result['status'], 'VALIDATED_CANDIDATE')
+            self.assertFalse(result['canonical_mutation'])
+            self.assertEqual(result['operations'], 0)
+            self.assertEqual((export / 'candidate.patch').read_bytes(), b'')
+
     def test_failed_test_operation_changes_nothing(self):
         document = {'remaining': 42}
         with self.assertRaises(ValueError):
