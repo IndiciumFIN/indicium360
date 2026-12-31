@@ -1,0 +1,292 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000063",
+  "activity": "Fundação e governança",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [],
+  "commit_subjects": [],
+  "affected_artifacts": [],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:07+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [],
+    "historical_ci_evidence": [],
+    "predecessor_context_runs": [],
+    "artifact_links": [],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 76,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/76",
+      "state": "OPEN",
+      "head_sha": "d9ad8a995abace2d014a16670fcb061575662612",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52893921169,
+          "displayTitle": "EFX evidence: EXEC-000063 — Fundação e governança",
+          "headSha": "d9ad8a995abace2d014a16670fcb061575662612",
+          "status": "completed",
+          "conclusion": "action_required",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52893921169",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 0,
+      "pending_criteria": 13,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "Nenhum commit-fonte vinculado foi encontrado; execução e artefatos não comprovados.",
+      "Nenhum artefato afetado foi vinculado ao dossier.",
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
+      "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
+    ],
+    "candidate_cross_references": [
+      {
+        "sha": "7619f626925050e068cc48960fa715b7d15bfb10",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/7619f626925050e068cc48960fa715b7d15bfb10",
+        "subject": "feat(efx): link fronts, layers, modules and verticals to existing EXECs",
+        "files": [
+          {
+            "path": "planning/p.m.master-plan.plan.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/planning/p.m.master-plan.plan.json"
+          },
+          {
+            "path": "tools/efx/__main__.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/efx/__main__.py"
+          },
+          {
+            "path": "tools/efx/test_p0.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/efx/test_p0.py"
+          },
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/7619f626925050e068cc48960fa715b7d15bfb10/tools/program/program_run.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52097288598,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52097288598",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "cancelled"
+          }
+        ],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Plano/handoff confirmam duas subatividades herdadas como PARCIAL. Os commits candidatos implementam reconciliação de critérios/mapeamento, mas não demonstram sozinhos a validação completa dos critérios herdados 050–053."
+      },
+      {
+        "sha": "0eda80924952ea99a90eba1d1148f8935e4f1826",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/0eda80924952ea99a90eba1d1148f8935e4f1826",
+        "subject": "feat(efx): reconcile candidate ZIPs and generate all-scope execution evidence in existing CI",
+        "files": [
+          {
+            "path": "tests/test_candidate_evidence_regression.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tests/test_candidate_evidence_regression.py"
+          },
+          {
+            "path": "tests/test_lab_activity_mapping.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tests/test_lab_activity_mapping.py"
+          },
+          {
+            "path": "tools/efx/criterion_proposals.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/criterion_proposals.py"
+          },
+          {
+            "path": "tools/efx/p0.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/p0.py"
+          },
+          {
+            "path": "tools/efx/test_criterion_proposals.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/test_criterion_proposals.py"
+          },
+          {
+            "path": "tools/execution/orchestrator.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/execution/orchestrator.py"
+          },
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/program_run.py"
+          },
+          {
+            "path": "tools/program/test_zip_candidate_intake.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/test_zip_candidate_intake.py"
+          },
+          {
+            "path": "tools/program/zip_candidate_inputs.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/zip_candidate_inputs.json"
+          },
+          {
+            "path": "tools/program/zip_candidate_intake.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/zip_candidate_intake.py"
+          },
+          {
+            "path": "validators/lab_activity_mapping.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/validators/lab_activity_mapping.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52073019934,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52073019934",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Plano/handoff confirmam duas subatividades herdadas como PARCIAL. Os commits candidatos implementam reconciliação de critérios/mapeamento, mas não demonstram sozinhos a validação completa dos critérios herdados 050–053."
+      },
+      {
+        "sha": "f4cd5d93a469cde11c380633945242c1c5b49c31",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/f4cd5d93a469cde11c380633945242c1c5b49c31",
+        "subject": "fix(efx): keep mapping review out of the executable counter",
+        "files": [
+          {
+            "path": "planning/p.m.master-plan.plan.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/planning/p.m.master-plan.plan.json"
+          },
+          {
+            "path": "registers/execution/r.e.activity-linkage.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/registers/execution/r.e.activity-linkage.register.json"
+          },
+          {
+            "path": "tools/efx/counter.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/counter.py"
+          },
+          {
+            "path": "tools/efx/executors.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/executors.py"
+          },
+          {
+            "path": "tools/efx/official_linkage.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/official_linkage.py"
+          },
+          {
+            "path": "tools/efx/test_pendencies.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/test_pendencies.py"
+          }
+        ],
+        "workflow_runs": [],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Plano/handoff confirmam duas subatividades herdadas como PARCIAL. Os commits candidatos implementam reconciliação de critérios/mapeamento, mas não demonstram sozinhos a validação completa dos critérios herdados 050–053."
+      }
+    ],
+    "plan_and_register_links": [
+      {
+        "path": "planning/p.m.master-plan.plan.json",
+        "line_refs": [
+          115,
+          364,
+          378
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/planning/p.m.master-plan.plan.json"
+      },
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "line_refs": [
+          502,
+          503
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/docs/handoff/efx-handoff-integral-v1.0.0.md"
+      }
+    ],
+    "activity_assessment": "Plano/handoff confirmam duas subatividades herdadas como PARCIAL. Os commits candidatos implementam reconciliação de critérios/mapeamento, mas não demonstram sozinhos a validação completa dos critérios herdados 050–053."
+  }
+}

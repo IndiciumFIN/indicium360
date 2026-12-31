@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000002",
+  "activity": "M01 register reconciliation tests",
+  "ledger_status": "IMPLEMENTED_PENDING_EXECUTION",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "0f8a025a70cd2cdc633a2da087fd038d00526b87"
+  ],
+  "commit_subjects": [
+    "M01: add eleven candidate register reconciliation tests"
+  ],
+  "affected_artifacts": [
+    "tests/test_registers.py"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "M01 register reconciliation tests"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Reconciliar 11 testes com casos e resultados do M01",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000002",
+    "run_id": null,
+    "ci_status": "APROVADO_EM_CI_POSTERIOR",
+    "closure": "NAO_INFERIDA",
+    "next_action": "Verificar cobertura posterior dos testes e validador M01.",
+    "subsequent_ci": {
+      "run_id": 51692904573,
+      "job_id": 159795449231,
+      "tests": 11,
+      "validator": "PASS_CANDIDATE_RECONCILIATION",
+      "covers": [
+        "EXEC-000001",
+        "EXEC-000002"
+      ]
+    }
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}

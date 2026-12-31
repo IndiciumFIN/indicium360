@@ -1,0 +1,490 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000048",
+  "activity": "Reconciliação histórica de CI direta das execuções 001–015",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "d8a285b29cb2a31176eb06a79fe04d28e9bf329a"
+  ],
+  "commit_subjects": [
+    "register: EXEC-000048 reconciliar evidências históricas sem inferir conclusão"
+  ],
+  "affected_artifacts": [
+    "registers/work-status/r.w.artifact-work-status.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Reconciliação histórica de CI direta das execuções 001–015"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Conferir reconciliação das evidências 001–015 sem inferir fechamento funcional",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EXEC-000001",
+      "run_id": null,
+      "ci_status": "SEM_CI_DIRETA",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Verificar cobertura posterior dos testes e validador M01."
+    },
+    {
+      "id": "EXEC-000002",
+      "run_id": null,
+      "ci_status": "SEM_CI_DIRETA",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Verificar cobertura posterior dos testes e validador M01."
+    },
+    {
+      "id": "EXEC-000003",
+      "run_id": 51692904573,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000004",
+      "run_id": 51693117509,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000005",
+      "run_id": 51693254151,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000006",
+      "run_id": 51693421191,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000007",
+      "run_id": 51693512440,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000008",
+      "run_id": 51693597042,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000009",
+      "run_id": 51693699946,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000010",
+      "run_id": 51693813064,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000011",
+      "run_id": 51693915054,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000012",
+      "run_id": 51694023220,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000013",
+      "run_id": 51694107864,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000014",
+      "run_id": 51694230890,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    },
+    {
+      "id": "EXEC-000015",
+      "run_id": 51694422420,
+      "ci_status": "APROVADO",
+      "closure": "NAO_INFERIDA",
+      "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+    }
+  ],
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:32:31+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "d8a285b29cb2a31176eb06a79fe04d28e9bf329a",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/d8a285b29cb2a31176eb06a79fe04d28e9bf329a",
+        "subject": "register: EXEC-000048 reconciliar evidências históricas sem inferir conclusão",
+        "files": [
+          {
+            "path": "registers/work-status/r.w.artifact-work-status.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/d8a285b29cb2a31176eb06a79fe04d28e9bf329a/registers/work-status/r.w.artifact-work-status.register.json"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 51703899392,
+            "displayTitle": "register: EXEC-000048 reconciliar evidências históricas sem inferir c…",
+            "headSha": "d8a285b29cb2a31176eb06a79fe04d28e9bf329a",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703899392",
+            "jobs": [
+              {
+                "id": 159831597798,
+                "name": "Integridade dos Artefatos (candidata)",
+                "conclusion": "success"
+              },
+              {
+                "id": 159831679183,
+                "name": "Integridade dos Registros (candidata)",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [
+      {
+        "databaseId": 51692904573,
+        "displayTitle": "M01: isolated candidate CI; no governed approval",
+        "headSha": "de87b7365099e1df3454604975a248a9104942d4",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51692904573",
+        "jobs": [
+          {
+            "id": 159795449231,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693117509,
+        "displayTitle": "M01: test candidate register version resolution",
+        "headSha": "00c0c98b1fee8a47dce30a833798169f7f028f01",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693117509",
+        "jobs": [
+          {
+            "id": 159796146445,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693254151,
+        "displayTitle": "M01: candidate conservative checkpoint reuse and invalidation",
+        "headSha": "722d86d7e1e1b5fcc7f4c685a598bc1f80266b1b",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693254151",
+        "jobs": [
+          {
+            "id": 159796604502,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693421191,
+        "displayTitle": "M01: add seven conservative checkpoint reuse tests",
+        "headSha": "f287de00b2781a6ae4f72efbea7ec61f6a72b02f",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693421191",
+        "jobs": [
+          {
+            "id": 159797156299,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693512440,
+        "displayTitle": "M01: test deterministic dependency fingerprints",
+        "headSha": "aaf98efa643cf2f353b12e6c2b24d63be3456473",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693512440",
+        "jobs": [
+          {
+            "id": 159797460049,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693597042,
+        "displayTitle": "M01: implement inventory-stage checkpoint fingerprints",
+        "headSha": "fb8bdcd8667cd9dd8ebba6f76b7329aa3a8af869",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693597042",
+        "jobs": [
+          {
+            "id": 159797746923,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693699946,
+        "displayTitle": "M01: test inventory checkpoint reconciliation and dependency changes",
+        "headSha": "d8c68716044f3af739a20d1e0034d64286ec6701",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693699946",
+        "jobs": [
+          {
+            "id": 159798090160,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693813064,
+        "displayTitle": "M01: persist 507 inventory dependency fingerprints",
+        "headSha": "920b658477426388602f5006bb69b4263db6b5e9",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693813064",
+        "jobs": [
+          {
+            "id": 159798472265,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51693915054,
+        "displayTitle": "M01: checkpoint CI fingerprint verification and activity registry",
+        "headSha": "cc4cefe6f96a457438b2a63c606021cc967cc07f",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51693915054",
+        "jobs": [
+          {
+            "id": 159798824370,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51694023220,
+        "displayTitle": "M01: inventory pinned laboratory tree without self-reference",
+        "headSha": "bf7161943e5119be14b1c9e2b4dcf05e6f771ee0",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51694023220",
+        "jobs": [
+          {
+            "id": 159799187193,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51694107864,
+        "displayTitle": "M01: reconcile 40 lab artifacts to candidate activities",
+        "headSha": "1ba7c80119c8b5a9880d744fc5818054f06bdb0d",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51694107864",
+        "jobs": [
+          {
+            "id": 159799479061,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51694230890,
+        "displayTitle": "M01: add five lab mapping tests",
+        "headSha": "2587932de40ca8829620f545292649af50fca597",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51694230890",
+        "jobs": [
+          {
+            "id": 159799887237,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51694422420,
+        "displayTitle": "M01: define candidate closure dependencies and acceptance criteria",
+        "headSha": "b8c581e01911754513875b89074c1de695c6c161",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51694422420",
+        "jobs": [
+          {
+            "id": 159800486316,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "predecessor_context_runs": [],
+    "artifact_links": [
+      {
+        "path": "registers/work-status/r.w.artifact-work-status.register.json",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "d8a285b29cb2a31176eb06a79fe04d28e9bf329a"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 61,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/61",
+      "state": "CLOSED",
+      "head_sha": "793f9055e76a8f30b370285c3262fcf1e6c03205",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52892644842,
+          "displayTitle": "EFX evidence: EXEC-000048 — Reconciliação histórica de CI direta das execuções 001–015",
+          "headSha": "793f9055e76a8f30b370285c3262fcf1e6c03205",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52892644842",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 1,
+      "pending_criteria": 12,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão."
+    ]
+  }
+}
