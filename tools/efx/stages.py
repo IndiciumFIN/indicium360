@@ -249,7 +249,10 @@ def baseline():
     from pathlib import Path
     def git(*args):
         return subprocess.check_output(['git', *args])
-    base = git('rev-parse','refs/remotes/origin/test/efx-pilots').decode().strip()
+    # test/efx-pilots foi excluida; o topo preservado esta no tag de backup.
+    base = git('rev-parse','refs/tags/backup/2026-12-31/test/efx-pilots^{commit}').decode().strip()
+    if base != '613aaf8d3b69b84ee5250842bc5b506d6f361604':
+        raise SystemExit('PILOT_BASELINE_MISMATCH: ' + base)
     head = os.environ['GITHUB_SHA']
     commits = git('rev-list',base+'..'+head).decode().splitlines()
     paths = git('diff','--no-renames','--name-only','-z',base,head).decode().split(chr(0))
