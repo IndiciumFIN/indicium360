@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000018",
+  "activity": "Reconcile pilot and normative registers; classify register freshness",
+  "ledger_status": "CANDIDATE_PARTIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "9b2585e2804b2b7ab860c89b0c7b8e15556e2c5b"
+  ],
+  "commit_subjects": [
+    "M01 register freshness and reconciliation candidate"
+  ],
+  "affected_artifacts": [
+    "registers/r.r.register-reconciliation.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Reconcile pilot and normative registers; classify register freshness"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Reconciliar registros normativos, pilotos e atualidade",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000018",
+    "run_id": 51697839869,
+    "ci_status": "APROVADO",
+    "source": "Consulta direta do commit nesta execução",
+    "closure": "NAO_INFERIDA"
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}
