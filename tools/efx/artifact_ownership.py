@@ -173,11 +173,13 @@ def reconcile(tree, contract, ledger, master, activities, historical, previous_l
             'certified': False, 'formal_closure': False, 'canonical_writeback': False}
 
 
-def validate_pr_dossier(root, base):
-    """Opt-in v2 candidate PR structure check; does not approve or create criteria."""
+def validate_pr_dossier(root, base, pr_body=''):
+    """Validate candidate PR evidence through the canonical EFX ownership path."""
     root = Path(root)
     ledger, contract = population(read(root, LEDGER)), read(root, CONTRACT)
     activity_owners = {r['id']: r['owner'] for r in read(root, MASTER)['activities']}
+    activity_owners.update({r['id']: r.get('owner') for r in read(root, LINKAGE)['activities']
+                            if r.get('owner') in ledger})
     from tools.efx.inventory_sync import git_rows
     contract = evidence_declarations(root, git_rows(root), contract, read(root, LEDGER))
     ownership_by_path = {row['path']:row for row in contract['artifacts']}
@@ -186,16 +188,59 @@ def validate_pr_dossier(root, base):
     if len(fields) % 2:
         raise ValueError('INVALID_PR_DIFF')
     changed = {fields[i+1]: fields[i] for i in range(0, len(fields), 2)}
-    dossiers = []
+    dossiers, v3_dossiers, changed_dossiers = [], [], []
     for path, disposition in changed.items():
         if disposition == 'D' or not path.startswith('audit/executions/') or not path.endswith('.json'):
             continue
         doc = read(root, path)
         standard = doc.get('candidate_pr_standard')
+        delivery = doc.get('candidate_delivery_v3')
+        changed_dossiers.append((path, doc))
         if standard:
             dossiers.append((path, doc, standard))
+        if delivery:
+            v3_dossiers.append((path, doc, delivery))
+
+    if not changed_dossiers:
+        return {'status':'NOT_APPLICABLE', 'dossiers':0, 'errors':[], 'holds':[]}
+    from tools.efx.efx_delivery_v3_validator import (
+        PILOT_EXEC_IDS, _changed_files, _ci_lookup, canonical_criteria,
+        known_exec_ids, validate_document,
+    )
+    pilot_missing = [path for path, doc in changed_dossiers
+                     if doc.get('exec') in PILOT_EXEC_IDS and not doc.get('candidate_delivery_v3')]
+    if pilot_missing:
+        return {'status':'HOLD', 'dossiers':len(changed_dossiers), 'errors':[],
+                'holds':[{'code':'PILOT_V3_REQUIRED', 'detail':path} for path in pilot_missing],
+                'formal_closure':False, 'certified':False}
+    if v3_dossiers:
+        unsupported = [path for path, doc, _ in v3_dossiers if doc.get('exec') not in PILOT_EXEC_IDS]
+        if unsupported:
+            return {'status':'HOLD', 'dossiers':len(v3_dossiers), 'errors':[],
+                    'holds':[{'code':'V3_PILOT_SCOPE_ONLY', 'detail':path} for path in unsupported],
+                    'formal_closure':False, 'certified':False}
+        if len({doc.get('exec') for _, doc, _ in v3_dossiers}) != len(v3_dossiers):
+            return {'status':'FAIL', 'dossiers':len(v3_dossiers),
+                    'errors':[{'code':'DUPLICATE_V3_DOSSIER', 'detail':'More than one v3 dossier for an EXEC.'}],
+                    'holds':[], 'formal_closure':False, 'certified':False}
+        changed_v3 = _changed_files(root, base)
+        repo = 'IndiciumFIN/indicium360'
+        results = []
+        for path, doc, _ in v3_dossiers:
+            owner = doc.get('exec')
+            results.append(validate_document(
+                doc, pr_body or '', root, owner, changed_v3,
+                canonical_criteria(ledger, owner), known_exec_ids(ledger),
+                _ci_lookup(repo), ownership_by_path, activity_owners, path,
+            ))
+        errors = [item for result in results for item in result['errors']]
+        holds = [item for result in results for item in result['holds']]
+        status = 'FAIL' if errors else ('HOLD' if holds else 'PASS_CANDIDATE_V3')
+        return {'status':status, 'dossiers':len(results), 'errors':errors, 'holds':holds,
+                'results':results, 'formal_closure':False, 'certified':False,
+                'canonical_writeback':False, 'publication_authorized':False}
     if not dossiers:
-        return {'status':'HOLD_STANDARD_NOT_RATIFIED', 'dossiers':0, 'errors':[]}
+        return {'status':'NOT_APPLICABLE', 'dossiers':len(changed_dossiers), 'errors':[], 'holds':[]}
     errors, covered = [], set()
     for path, doc, standard in dossiers:
         owner = doc.get('exec')

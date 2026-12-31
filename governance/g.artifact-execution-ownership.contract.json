@@ -149,6 +149,29 @@
       ]
     },
     {
+      "path": "governance/g.efx-delivery-standard-v3.contract.json",
+      "owner": "EXEC-000063",
+      "activity_ref": "M01-R12",
+      "reason": "Padrão interno transversal de entrega EFX v3, mantido fora do piloto EXEC-000071.",
+      "consumer_execs": [
+        "EXEC-000047",
+        "EXEC-000054",
+        "EXEC-000067",
+        "EXEC-000071",
+        "EXEC-000094"
+      ]
+    },
+    {
+      "path": "governance/g.efx-delivery-standard-v3.schema.json",
+      "owner": "EXEC-000047",
+      "activity_ref": "M01-R15",
+      "reason": "Metamodelo e schema estrutural do padrão de entrega EFX v3.",
+      "consumer_execs": [
+        "EXEC-000067",
+        "EXEC-000071"
+      ]
+    },
+    {
       "path": "governance/g.efx-rulesets-observation.contract.json",
       "owner": "EXEC-000063",
       "activity_ref": "M01-R25",
@@ -952,6 +975,16 @@
       "consumer_execs": []
     },
     {
+      "path": "tools/efx/efx_delivery_v3_validator.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R28",
+      "reason": "Validação consolidada do contrato v3 integrada ao motor central EFX.",
+      "consumer_execs": [
+        "EXEC-000071",
+        "EXEC-000094"
+      ]
+    },
+    {
       "path": "tools/efx/executors.py",
       "owner": "EXEC-000096",
       "activity_ref": "EXEC-000096",
@@ -1063,6 +1096,15 @@
       "activity_ref": "M01-R33",
       "reason": "Catálogo e cobertura técnica de scripts, funções e suites.",
       "consumer_execs": []
+    },
+    {
+      "path": "tools/efx/test_delivery_v3_validator.py",
+      "owner": "EXEC-000067",
+      "activity_ref": "M01-R28",
+      "reason": "Testes do contrato, rastreabilidade e fail-closed do validador EFX v3.",
+      "consumer_execs": [
+        "EXEC-000071"
+      ]
     },
     {
       "path": "tools/efx/test_criterion_proposals.py",
