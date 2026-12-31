@@ -135,6 +135,130 @@
       "Nenhum artefato afetado foi vinculado ao dossier.",
       "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
       "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
-    ]
+    ],
+    "candidate_cross_references": [
+      {
+        "sha": "0eda80924952ea99a90eba1d1148f8935e4f1826",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/0eda80924952ea99a90eba1d1148f8935e4f1826",
+        "subject": "feat(efx): reconcile candidate ZIPs and generate all-scope execution evidence in existing CI",
+        "files": [
+          {
+            "path": "tests/test_candidate_evidence_regression.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tests/test_candidate_evidence_regression.py"
+          },
+          {
+            "path": "tests/test_lab_activity_mapping.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tests/test_lab_activity_mapping.py"
+          },
+          {
+            "path": "tools/efx/criterion_proposals.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/criterion_proposals.py"
+          },
+          {
+            "path": "tools/efx/p0.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/p0.py"
+          },
+          {
+            "path": "tools/efx/test_criterion_proposals.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/efx/test_criterion_proposals.py"
+          },
+          {
+            "path": "tools/execution/orchestrator.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/execution/orchestrator.py"
+          },
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/program_run.py"
+          },
+          {
+            "path": "tools/program/test_zip_candidate_intake.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/test_zip_candidate_intake.py"
+          },
+          {
+            "path": "tools/program/zip_candidate_inputs.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/zip_candidate_inputs.json"
+          },
+          {
+            "path": "tools/program/zip_candidate_intake.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/tools/program/zip_candidate_intake.py"
+          },
+          {
+            "path": "validators/lab_activity_mapping.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/0eda80924952ea99a90eba1d1148f8935e4f1826/validators/lab_activity_mapping.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52073019934,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52073019934",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Handoff registra T01 e T03 como CONCLUIDO e T02 como PENDENTE. O commit 0eda809 adiciona diagnóstico de activity mapping e testes com CI PASS, mas a atribuição é de escopo compartilhado e não fecha T02 nem os 13 gates."
+      },
+      {
+        "sha": "f4cd5d93a469cde11c380633945242c1c5b49c31",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/f4cd5d93a469cde11c380633945242c1c5b49c31",
+        "subject": "fix(efx): keep mapping review out of the executable counter",
+        "files": [
+          {
+            "path": "planning/p.m.master-plan.plan.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/planning/p.m.master-plan.plan.json"
+          },
+          {
+            "path": "registers/execution/r.e.activity-linkage.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/registers/execution/r.e.activity-linkage.register.json"
+          },
+          {
+            "path": "tools/efx/counter.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/counter.py"
+          },
+          {
+            "path": "tools/efx/executors.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/executors.py"
+          },
+          {
+            "path": "tools/efx/official_linkage.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/official_linkage.py"
+          },
+          {
+            "path": "tools/efx/test_pendencies.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/f4cd5d93a469cde11c380633945242c1c5b49c31/tools/efx/test_pendencies.py"
+          }
+        ],
+        "workflow_runs": [],
+        "classification": "CANDIDATE_CROSS_REFERENCE",
+        "limitation": "Handoff registra T01 e T03 como CONCLUIDO e T02 como PENDENTE. O commit 0eda809 adiciona diagnóstico de activity mapping e testes com CI PASS, mas a atribuição é de escopo compartilhado e não fecha T02 nem os 13 gates."
+      }
+    ],
+    "plan_and_register_links": [
+      {
+        "path": "planning/p.m.master-plan.plan.json",
+        "line_refs": [
+          144
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/planning/p.m.master-plan.plan.json"
+      },
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "line_refs": [
+          504,
+          505,
+          506
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/docs/handoff/efx-handoff-integral-v1.0.0.md"
+      },
+      {
+        "path": "registers/execution/r.e.activity-linkage.register.json",
+        "line_refs": [
+          4524
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/registers/execution/r.e.activity-linkage.register.json"
+      }
+    ],
+    "activity_assessment": "Handoff registra T01 e T03 como CONCLUIDO e T02 como PENDENTE. O commit 0eda809 adiciona diagnóstico de activity mapping e testes com CI PASS, mas a atribuição é de escopo compartilhado e não fecha T02 nem os 13 gates."
   }
 }
