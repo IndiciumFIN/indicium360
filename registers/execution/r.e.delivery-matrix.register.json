@@ -10526,6 +10526,7 @@
     "tools/efx/executors.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
+    "tools/program/test_program_run.py",
     "tools/program/validate_workflows.rb"
    ],
    "criteria": [
@@ -10625,7 +10626,6 @@
     "EXEC-000081"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "CRITERIA_OPEN"
    ],
    "id": "EXEC-000082",
@@ -10641,7 +10641,9 @@
    "priority": null,
    "reuse": [],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/program/test_program_run.py"
+   ]
   },
   {
    "activity": "Testes de segurança e homologação",
