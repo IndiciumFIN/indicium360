@@ -923,6 +923,21 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
             'canonical_writeback': False, 'formal_closure': False}
 
 
+def isolation_inputs(evidence, root, m02):
+    """Bind only local, allowlisted files. Never persist runner-specific paths."""
+    root, m02 = Path(root), Path(m02)
+    expected = (LEDGER, WORK, PLAN, 'registers/r.r.register-reconciliation.register.json')
+    if set(evidence['register_sha256']) != set(expected):
+        raise ValueError('ISOLATION_REGISTER_SCOPE')
+    def regular(base, name):
+        target = base / name
+        if target.resolve() != base.resolve() / name or not target.is_file():
+            raise ValueError('ISOLATION_INPUT_MISSING_OR_LINK:' + name)
+        return str(target)
+    return dict(evidence, backup_path=regular(m02, 'branches.bundle'),
+                register_paths={name: regular(root, name) for name in expected})
+
+
 def isolation_audit(evidence, modules, head):
     """Consolidate existing controls; a 64-hex string is not a verified digest."""
     dependencies = evidence['dependency_diagnostics']
@@ -933,8 +948,9 @@ def isolation_audit(evidence, modules, head):
         if not isinstance(digest, str) or re.fullmatch(r'[0-9a-f]{64}', digest) is None:
             return False
         try:
-            return hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
-        except OSError:
+            from validators.dependency_fingerprints import fingerprint_file
+            return fingerprint_file(path) == digest
+        except (OSError, ValueError):
             return False
 
     backup_state = verified_digest(evidence.get('backup_sha256'), evidence.get('backup_path'))
@@ -1067,7 +1083,18 @@ def execute(m02, output):
     isolation = isolation_register_evidence(ROOT, head, ledger,
          modules['M10']['evidence']['historical_object_evidence'], backup, branches)
     save('isolation-register-evidence.json', isolation)
-    audit = isolation_audit(isolation, modules, head)
+    audit = isolation_audit(isolation_inputs(isolation, ROOT, m02), modules, head)
+    deps = isolation['dependency_diagnostics']
+    audit['scope_review'] = {
+        'dependency_coverage': deps['coverage'],
+        'reachable_count': deps['reachable_count'],
+        'unresolved': deps['unresolved'], 'skipped': deps['skipped'],
+        'module_status': modules['M10']['status'],
+        'module_remaining': modules['M10']['remaining'],
+        'untested_modules': modules['M10']['evidence']['modules_without_importing_test'],
+        'dynamic_dependencies_certified': False,
+    }
+    print('EXEC-000082 isolation:', json.dumps(audit['checks'], sort_keys=True))
     save('isolation-audit.json', audit)
     if audit['status'] == 'FAIL':
         modules['M10']['status'] = 'FAIL'
