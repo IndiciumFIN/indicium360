@@ -109,6 +109,7 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
         run: |
           mkdir -p "$RUNNER_TEMP/program-metrics"
+          python3 -B -m tools.program.pr_trace "$RUNNER_TEMP/program-metrics/pr-trace.json"
           python3 -B tools/program/ci_impact.py "$BASE_SHA" "$HEAD_SHA" "$RUNNER_TEMP/program-metrics/ci-impact-plan.json"
           cat "$RUNNER_TEMP/program-metrics/ci-impact-plan.json" >> "$GITHUB_STEP_SUMMARY"
       - id: JOB_006_exec_000069_act_040
