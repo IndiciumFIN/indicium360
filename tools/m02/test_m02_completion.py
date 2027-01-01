@@ -321,6 +321,12 @@ class EndToEnd(Repo):
         with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_SHA'):
             execute(str(self.repo), self.tmp / 'invalid', pinned='HEAD')
 
+    def test_missing_pinned_commit_refused(self):
+        self.commit({'a.json': '{}'})
+        missing = 'f' * 40
+        with self.assertRaisesRegex(ValueError, 'MISSING_OPERATIONAL_COMMIT'):
+            execute(str(self.repo), self.tmp / 'missing', pinned=missing)
+
     def test_existing_output_refused(self):
         self.commit({'a.json': '{}'})
         (self.tmp / 'out').mkdir()
