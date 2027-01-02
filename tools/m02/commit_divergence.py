@@ -22,7 +22,7 @@ def reserve_blob(size):
 
 def git(repo,*args, allowed=(0,)):
     env=dict(os.environ,GIT_NO_REPLACE_OBJECTS='1',GIT_NO_LAZY_FETCH='1',GIT_OPTIONAL_LOCKS='0')
-    p=subprocess.run(['git','-C',str(repo),*args],capture_output=True,env=env,timeout=120)
+    p=subprocess.run(['git','-c','safe.bareRepository=all','-C',str(repo),*args],capture_output=True,env=env,timeout=120)
     if p.returncode not in allowed: raise RuntimeError(p.stderr.decode(errors='replace'))
     return p.returncode,p.stdout
 

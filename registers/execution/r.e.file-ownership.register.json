@@ -253,6 +253,14 @@
       "reason": "Inventário Git e baseline operacional."
     },
     {
+      "activity_ref": "EXEC-000069",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000069",
+      "path": "audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md",
+      "reason": "Trilha da decisão de absorção em patch-1. Não aprova critério, não fecha EXEC e não autoriza publicação."
+    },
+    {
       "activity_ref": "EXEC-000090",
       "batch": "HERDADO",
       "consumer_execs": [],
@@ -1165,6 +1173,22 @@
       "reason": "Vinculações propostas do lote 2 (material de entrada da vinculação de arquivos)",
       "consumer_execs": [],
       "batch": "A"
+    },
+    {
+      "activity_ref": "EXEC-000071",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "governance/g.efx-delivery-standard-v3.contract.json",
+      "reason": "Contrato candidato v3 copiado da evidência EXEC-000071, sem ratificação e sem writeback canônico."
+    },
+    {
+      "activity_ref": "EXEC-000071",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "governance/g.efx-delivery-standard-v3.schema.json",
+      "reason": "Schema candidato do padrão de entrega v3. Não certifica e não altera o WF-01."
     },
     {
       "activity_ref": "EXEC-000087",
@@ -2123,6 +2147,14 @@
       "reason": "Análise de duplicidades e preservação de versões."
     },
     {
+      "activity_ref": "EXEC-000071",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "tools/efx/efx_delivery_v3_validator.py",
+      "reason": "Validador candidato v3, fora do workflow_gate. Não emite certificado."
+    },
+    {
       "activity_ref": "EXEC-000096",
       "batch": "F",
       "consumer_execs": [
@@ -2298,6 +2330,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_delivery_matrix.py",
       "reason": "Responsabilidade funcional do componente ou teste"
+    },
+    {
+      "activity_ref": "EXEC-000071",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "tools/efx/test_delivery_v3_validator.py",
+      "reason": "Teste de fixture do validador candidato v3. Não aprova critério do ledger."
     },
     {
       "activity_ref": "M01-R35",
