@@ -134,6 +134,46 @@ def merged_macrolot(repo, eid):
             check('subactivities_concluded', not subs, sorted(subs))]
 
 
+OWNER_DECISIONS = 'registers/work-status/r.w.owner-decisions.register.json'
+
+
+def owner_decision(data, decision_type, target=None):
+    """Return the first valid owner decision of a type, or None. Fail-closed: any invalid record rejects the register."""
+    if not isinstance(data, dict) or data.get('version') != '0.1.0':
+        return None
+    decisions = data.get('decisions')
+    if not isinstance(decisions, list):
+        return None
+    seen = set()
+    selected = None
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            return None
+        did = decision.get('id')
+        evidence = decision.get('evidence')
+        valid = (isinstance(did, str) and bool(did.strip()) and did not in seen
+                 and decision.get('type') == decision_type
+                 and decision.get('approved') is True
+                 and isinstance(decision.get('authorized_by'), str) and bool(decision['authorized_by'].strip())
+                 and isinstance(decision.get('authorization_source'), str) and bool(decision['authorization_source'].strip())
+                 and isinstance(decision.get('reason'), str) and bool(decision['reason'].strip())
+                 and isinstance(evidence, dict)
+                 and isinstance(evidence.get('commit'), str) and re.fullmatch(r'[0-9a-f]{40}', evidence['commit'])
+                 and isinstance(evidence.get('scope'), str) and bool(evidence['scope'].strip()))
+        if not valid:
+            return None
+        seen.add(did)
+        if selected is None and (target is None or evidence.get('target') == target):
+            selected = decision
+    return selected
+
+
+def repo_owner_decision(r, decision_type, target=None):
+    if OWNER_DECISIONS not in r.tree():
+        return None
+    return owner_decision(r.json(OWNER_DECISIONS), decision_type, target)
+
+
 def exec_047(r):
     pinned = 'f370583a225b0a305b173b7268484c767cb8e85d'
     present = subprocess.run(['git', 'cat-file', '-e', pinned + '^{commit}'], cwd=r.root,
@@ -250,7 +290,9 @@ def exec_069(r):
                   and all(not row['deletion_authorized'] and not row['copied'] for row in branches['rows'])
                   and (branches['fetch'] == 'PARTIAL_FETCH' or set(branches['segregated']) == {
                       'indicium360', 'plano/indicium360-recuperacao'}))
-    return [check('historical_reconciliation_authorized', False, 'HOLD_EXCLUDED_SCOPE'),
+    decision = repo_owner_decision(r, 'HISTORICAL_RECONCILIATION')
+    return [check('historical_reconciliation_authorized', bool(decision),
+                  decision['id'] if decision else 'no authorized historical reconciliation'),
             check('branch_dispositions_prepared', bool(prepared) and not any(row['deletion_authorized'] for row in prepared),
                   {'branches': len(prepared)}),
             check('branch_trees_compared_without_copy', comparable,
@@ -454,8 +496,10 @@ def exec_083(r):
              for n in re.findall(r'def (test_\w+)', (r.root / p).read_text())]
     wanted = ('tamper', 'concurr', 'replay', 'loop', 'bypass', 'missing')
     absent = [w for w in wanted if not any(w in n for n in names)]
+    decision = repo_owner_decision(r, 'HOMOLOGATION')
     return [check('negative_scenarios_named_in_tests', not absent, {'tests': len(names), 'without_coverage': absent}),
-            check('human_homologation_recorded', False, 'requires a person')]
+            check('human_homologation_recorded', bool(decision),
+                  decision['id'] if decision else 'no recorded homologation')]
 
 
 def exec_084(r):
@@ -480,8 +524,10 @@ def exec_086(r):
     path, data = normative(r)
     pilots = data.get('pilots', data.get('entries', []))
     unsourced = sum(not p.get('candidate_source_refs') for p in pilots)
+    decision = repo_owner_decision(r, 'APPLICABILITY_ASSESSMENT')
     return [check('every_pilot_has_candidate_source', pilots and not unsourced, {'matrix': path, 'pilots': len(pilots), 'without': unsourced}),
-            check('applicability_and_validity_assessed', False, 'requires a qualified reviewer')]
+            check('applicability_and_validity_assessed', bool(decision),
+                  decision['id'] if decision else 'no qualified reviewer assessment')]
 
 
 def exec_087(r):
@@ -492,8 +538,11 @@ def exec_087(r):
             json.loads((r.root / p).read_bytes())
         except ValueError:
             broken.append(p)
+    decision = repo_owner_decision(r, 'METAMODEL_HOMOLOGATION',
+                                   target='governance/metamodel/g.m.metamodel.v0.1.0.json')
     return [check('metamodel_documents_parse', models and not broken, {'documents': len(models), 'broken': broken}),
-            check('metamodel_homologated', False, 'requires a person')]
+            check('metamodel_homologated', bool(decision),
+                  decision['id'] if decision else 'not homologated')]
 
 
 def exec_088(r):

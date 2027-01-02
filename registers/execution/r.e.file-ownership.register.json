@@ -2,7 +2,7 @@
   "approval_scope": {
     "accepted_in_chat": 318,
     "batches": {
-      "A": 40,
+      "A": 41,
       "B": 1,
       "C": 143,
       "D": 17,
@@ -1860,6 +1860,18 @@
       "owner": "EXEC-000091",
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "reason": "Decisão prévia preservada"
+    },
+    {
+      "path": "registers/work-status/r.w.owner-decisions.register.json",
+      "owner": "EXEC-000083",
+      "activity_ref": "EXEC-000083",
+      "reason": "Registro de decisões do mantenedor com proveniência (homologação, reconciliação histórica, aplicabilidade, metamodelo)",
+      "consumer_execs": [
+        "EXEC-000069",
+        "EXEC-000086",
+        "EXEC-000087"
+      ],
+      "batch": "A"
     },
     {
       "activity_ref": "M01-R47",

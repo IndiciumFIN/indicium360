@@ -13140,6 +13140,7 @@
    },
    "owned_artifacts": [
     "audit/executions/EXEC-000083.json",
+    "registers/work-status/r.w.owner-decisions.register.json",
     "tools/m02/secret_scan.py"
    ],
    "priority": null,
