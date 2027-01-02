@@ -94,6 +94,58 @@ def declared_owners(document, paths, known):
     return owners
 
 
+def reconcile_ownership(document, tree, matrix, activities, refs):
+    """Separate explicit decisions, downstream consumers and unapproved suggestions."""
+    known = set(matrix)
+    accepted = declared_owners(document, tree, known)
+    by_path = {row['path']: row for row in document['files']}
+    result = {}
+    for path in sorted(tree):
+        row = by_path.get(path, {})
+        owner = accepted.get(path)
+        activity = row.get('activity_ref')
+        consumers = row.get('consumer_execs', [])
+        if owner and (not row.get('reason') or not activity or
+                      (activity != owner and activities.get(activity) != owner)):
+            raise ValueError('INVALID_ACTIVITY:' + path)
+        if (not isinstance(consumers, list) or set(consumers) - known or
+                len(consumers) != len(set(consumers)) or owner in consumers):
+            raise ValueError('INVALID_CONSUMER:' + path)
+        candidates = set(refs.get(path, ())) & known
+        if not owner:
+            # Exact sibling for a new test, or the associated dossier.
+            from pathlib import PurePosixPath
+            f = PurePosixPath(path)
+            if f.name.startswith('test_'):
+                sibling = str(f.with_name(f.name[5:]))
+                if sibling in accepted:
+                    candidates.add(accepted[sibling])
+            if f.parent.as_posix() == 'audit/executions' and f.stem in known:
+                candidates.add(f.stem)
+        result[path] = dict(primary=owner, activity=activity, consumers=sorted(consumers),
+                            reason=row.get('reason'), classification=kind(path),
+                            state='DECLARED' if owner else 'HOLD_REVIEW',
+                            suggestions=[] if owner else sorted(candidates))
+    return result
+
+
+def ownership_for(repo, matrix):
+    def collect():
+        document = repo.json(OWNERSHIP) if OWNERSHIP in repo.tree() else {'files': []}
+        activities = {a['id']: a.get('owner') for a in repo.json(POINTERS[0])['activities']}
+        allocation = reconcile_ownership(document, repo.tree(), matrix, activities, links(matrix))
+        from tools.efx.delivery_matrix import LINKAGE
+        for entry in repo.json(LINKAGE)['activities']:
+            if not entry.get('official'):
+                continue
+            for path in entry['artifacts']:
+                record = allocation.get(path)
+                if record and record['primary'] and entry['owner'] not in [record['primary'], *record['consumers']]:
+                    raise ValueError('OFFICIAL_OWNER_CONFLICT:' + path)
+        return allocation
+    return repo.memo('ownership_by_path', collect)
+
+
 def one_write_behind(repo, head, records):
     """Mutual registers whose recorded blob is exactly the one their last write replaced."""
     recorded = {r['path']: r.get('blob_sha') for r in records}
@@ -170,10 +222,10 @@ def observed(repo, head):
             for path, (_, prior) in delta.items():
                 for key in (path, prior):
                     refs[path].update(old.get(key, set()).intersection(matrix))
-        if OWNERSHIP in repo.tree():
-            owners = declared_owners(repo.json(OWNERSHIP), repo.tree(), set(matrix))
-            for path, owner in owners.items():
-                refs[path].add(owner)
+        for path, row in ownership_for(repo, matrix).items():
+            if row['primary']:
+                refs[path].add(row['primary'])
+                refs[path].update(row['consumers'])
         records = repo.json(WORK)['artifacts']
         rows = inventory(repo.tree(), records, delta, refs, set(matrix),
                          one_write_behind(repo, head, records))
@@ -184,9 +236,12 @@ def observed(repo, head):
 def supplement(repo, head, eid):
     from tools.efx.executors import check
     n = int(eid.split('-')[-1])
-    if n not in (90, 92, 93, 94, 95):
+    if n not in (71, 90, 92, 93, 94, 95):
         return []
     matrix, base, delta, files, direct, unknown, collisions = observed(repo, head)
+    if n == 71:
+        missing = [p for p, item in ownership_for(repo, matrix).items() if not item['primary']]
+        return [check('every_file_has_declared_owner', not missing, missing)]
     if n == 90:
         tracked = {f['path']: (f['mode'], f['blob']) for f in files if f['blob']}
         return [check('observed_tree_matches', tracked == repo.tree(), len(tracked))]
@@ -195,6 +250,8 @@ def supplement(repo, head, eid):
         return [check('identity_no_collision', not collisions, collisions),
                 check('changed_aliases_resolve', not missing, missing)]
     if n == 93:
+        unknown = sorted(set(unknown) | {p for p, item in ownership_for(repo, matrix).items()
+                                         if p in delta and not item['primary']})
         return [check('changed_references_complete', not unknown, unknown)]
     if n == 94:
         counts = Counter(f['kind'] for f in files if f['blob'])
@@ -208,6 +265,11 @@ def supplement(repo, head, eid):
 
 def build(repo, head, results, qualification, transaction):
     matrix, base, delta, files, direct, unknown, collisions = observed(repo, head)
+    allocation = ownership_for(repo, matrix)
+    for f in files:
+        f['ownership'] = allocation.get(f['path'])
+    unknown = sorted(set(unknown) | {p for p, item in allocation.items()
+                                     if p in delta and not item['primary']})
     plan = repo.plan['items']
     held = review(results, [r['id'] for r in plan if r['status'] in OPEN])
     graph = {eid: r['dependencies'] for eid, r in matrix.items()}
@@ -244,7 +306,8 @@ def build(repo, head, results, qualification, transaction):
             failed=[c['name'] for c in checks if not c['ok']],
             qualified=qualification['qualified'].get(eid, []), criteria=criteria[eid],
             gaps=r['gaps'], closed=sum(c['closed'] for c in r['criteria']))
-    summary = dict(tracked=len(repo.tree()), changes=len(delta), direct=len(direct),
+    summary = dict(declared_owners=sum(bool(r['primary']) for r in allocation.values()),
+        pending_owners=sum(not r['primary'] for r in allocation.values()), tracked=len(repo.tree()), changes=len(delta), direct=len(direct),
         transitive=len(set(affected)-set(direct)), unresolved_changes=len(unknown),
         identity_conflicts=len(collisions), registers_aligned=aligned,
         transaction=transaction['status'], checked=len(results), held=len(held),

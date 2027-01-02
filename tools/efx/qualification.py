@@ -19,12 +19,16 @@ P = 'tools.efx.test_p0.'
 M = 'tools.efx.test_delivery_matrix.DeliveryMatrixTests.test_'
 A = 'tools.program.test_program_run.Tests.test_'
 I = 'tools.efx.test_intelligence.Intelligence.test_'
+O = 'tools.efx.test_file_ownership.FileOwnershipTests.test_'
 RULES = {
+    71: ('Propriedade primária, consumidores e rejeição de vínculos inconsistentes',
+         'tools/efx/intelligence.py', ['every_tracked_file_registered','every_file_has_declared_owner'],
+         O+'ownership_with_consumers', O+'ownership_conflict'),
     92: ('Identidade e colisões de aliases em renomeações',
          'tools/efx/intelligence.py', ['artifact_identity_unique', 'identity_no_collision'],
          I+'alias', I+'conflict'),
     93: ('Resolução de referências e detecção de órfãos',
-         'tools/efx/intelligence.py', ['references_resolve', 'individualized_refs_resolve'],
+         'tools/efx/intelligence.py', ['references_resolve', 'individualized_refs_resolve', 'changed_references_complete'],
          I+'reference', I+'orphan'),
     94: ('Classificação de scripts, testes e workflows sem presumir cobertura',
          'tools/efx/intelligence.py', ['functional_inventory_runs', 'discovered_scripts_tests_workflows'],
@@ -160,6 +164,8 @@ def qualify(repo, head, results, projection):
                'tools/efx/p0.py', 'tools/efx/criterion_proposals.py'}
     sources.update(rule[1] for rule in rules.values())
     sources.update(name.rsplit('.', 2)[0].replace('.', '/')+'.py' for name in names)
+    from tools.efx.intelligence import OWNERSHIP
+    sources.add(OWNERSHIP)
     sources.update(POINTERS)
     sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py'))
     pointers = [repo.json(POINTERS[0])['active_execution_plan'],

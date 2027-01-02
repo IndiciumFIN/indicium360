@@ -304,7 +304,27 @@ def historical_baseline():
                  for path in ('MAIN-INVENTORY.json', WORK))
 
 
-def m10_bidirectional(mirror, branches, direct, planned, head):
+def module_trace(review, head, source, drift, population, files):
+    """Check independently signed per-EXEC trace rows against the current tree."""
+    proof = review.get('m10', {})
+    rows = proof.get('traces', [])
+    if (not population or review.get('source_commit') != head or proof.get('candidate') != source
+            or proof.get('accepted_drift') != drift or not isinstance(rows, list)
+            or len(rows) != len(population) or {r['execution'] for r in rows} != set(population)):
+        return False
+    for r in rows:
+        implementation, test = r.get('implementation'), r.get('test')
+        if (not str(r.get('requirement') or '').strip() or implementation not in files
+                or test not in files or not Path(test).name.startswith('test_')
+                or implementation == test or r.get('outcome') != 'PASS'
+                or r.get('implementation_blob') != files[implementation]
+                or r.get('test_blob') != files[test]
+                or not re.fullmatch('[0-9a-f]{64}', r.get('evidence_sha256', ''))):
+            return False
+    return True
+
+
+def m10_bidirectional(mirror, branches, direct, planned, head, review=None):
     source = 'f370583a225b0a305b173b7268484c767cb8e85d'
     historical, work = historical_baseline()
     if historical['truncated'] or historical['commit'] != work['source_commit']:
@@ -341,11 +361,27 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
 }
     if {p: tree.get(p) for p in drift} != expected_drift:
         broken = True
-    return result('FAIL' if broken else 'HOLD',
-                  {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
+    population = sorted(set(direct) | set(planned))
+    files = {}
+    for entry in filter(None, git(ROOT, 'ls-tree', '-r', '-z', head)[1].split(chr(0))):
+        meta, path = entry.split(chr(9), 1)
+        mode, kind, oid = meta.split()
+        if kind == 'blob' and mode in ('100644', '100755'):
+            files[path] = oid
+    trace_ok = module_trace(review or {}, head, source, expected_drift, population, files)
+    remaining = []
+    if not trace_ok:
+        remaining.append('rastrear requisito -> implementação -> teste -> evidência por EXEC')
+    if not review:
+        remaining.append('revisor independente')
+    if untested:
+        remaining.append('módulos sem teste importador')
+    return result('FAIL' if broken else 'HOLD' if remaining else 'PASS_CANDIDATE',
+                  {'trace_verified': trace_ok, 'required_executions': population,
+                   'drift_to_review': expected_drift, 'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
                    'historical_object_evidence': historical_evidence, 'candidate_tree': candidate_evidence['tree'], 'candidate_commit': source, 'candidate_drift': drift, 'candidate_renames': renames, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
                    'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
-                  ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
+                  remaining)
 
 
 def m12_retirement(mirror, branches, rows, backup):
@@ -888,7 +924,7 @@ def policy_inventory(root, ledger):
         'formal_closure':False,'canonical_writeback':False}
 
 
-def isolation_register_evidence(root, head, ledger, historical, backup, branches):
+def isolation_register_evidence(root, head, ledger, historical, backup, branches, review=None):
     """Bind isolation evidence to existing register snapshots, without authorizing writeback."""
     from validators.dependency_fingerprints import fingerprint_file
     from tools.efx.__main__ import dynamic_main_references, isolation_dependency_paths
@@ -908,7 +944,7 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
             findings.extend(dynamic_main_references(path, (root / path).read_text(encoding='utf-8')))
     graph = extract(root, head)
     roots = [p for p in tracked if p.startswith('.github/workflows/') and p.endswith(('.yml', '.yaml'))]
-    diagnostics = isolation_dependency_paths(graph, roots, findings)
+    diagnostics = isolation_dependency_paths(graph, roots, findings, review)
     _, planned = rows_by_id(ledger)
     bindings = ['EXEC-000067', 'EXEC-000069', 'EXEC-000082', 'EXEC-000091']
     if not set(bindings).issubset(planned):
@@ -1079,9 +1115,11 @@ def execute(m02, output):
     modules['M08'] = m08_dossiers(output, direct, planned, ledger['version'], head)
     consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
     save('m09-consolidation-plan.json', consolidation)
-    modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head)
+    from tools.efx.__main__ import reviewed_evidence
+    review = reviewed_evidence(head)
+    modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head, review)
     isolation = isolation_register_evidence(ROOT, head, ledger,
-         modules['M10']['evidence']['historical_object_evidence'], backup, branches)
+         modules['M10']['evidence']['historical_object_evidence'], backup, branches, review)
     save('isolation-register-evidence.json', isolation)
     audit = isolation_audit(isolation_inputs(isolation, ROOT, m02), modules, head)
     deps = isolation['dependency_diagnostics']
@@ -1092,7 +1130,7 @@ def execute(m02, output):
         'module_status': modules['M10']['status'],
         'module_remaining': modules['M10']['remaining'],
         'untested_modules': modules['M10']['evidence']['modules_without_importing_test'],
-        'dynamic_dependencies_certified': False,
+        'dynamic_dependencies_certified': deps['transitive_certification'],
     }
     print('EXEC-000082 isolation:', json.dumps(audit['checks'], sort_keys=True))
     save('isolation-audit.json', audit)

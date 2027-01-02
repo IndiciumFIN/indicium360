@@ -321,11 +321,46 @@ def dynamic_main_references(path, source):
     return findings
 
 
-def isolation_dependency_paths(graph, roots, findings):
+def reviewed_evidence(head):
+    """Optional, externally provisioned detached review. Never trust keys in the PR."""
+    folder = os.getenv('EFX_REVIEW_DIR')
+    reviewer = os.getenv('EFX_REVIEWER')
+    actor = os.getenv('GITHUB_ACTOR')
+    if not folder or not actor or not reviewer or reviewer.casefold() == actor.casefold():
+        return {}
+    root = Path(__file__).resolve().parents[2]
+    base = Path(folder).resolve()
+    if not Path(folder).is_absolute() or base == root or root in base.parents:
+        return {}
+    message, signature, signers = [base / f for f in ('review.json', 'review.sig', 'allowed_signers')]
+    if any(p.resolve() != p or not p.is_file() for p in (message, signature, signers)):
+        return {}
+    raw = message.read_bytes()
+    verified = subprocess.run(['ssh-keygen', '-Y', 'verify', '-f', str(signers), '-I', reviewer,
+                               '-n', 'efx-review-v1', '-s', str(signature)],
+                              input=raw, capture_output=True, timeout=20)
+    if verified.returncode:
+        return {}
+    proof = json.loads(raw)
+    if (proof.get('source_commit') != head or proof.get('reviewer') != reviewer
+            or proof.get('repository') != 'IndiciumFIN/indicium360'
+            or proof.get('decision') != 'PASS' or proof.get('author', '').casefold() in ('', reviewer.casefold())):
+        return {}
+    return proof
+
+
+def isolation_dependency_paths(graph, roots, findings, review=None):
     """Reuse pinned extraction edges; report shortest reachable paths, including cycles safely."""
     from collections import deque
+    roots = sorted(set(roots))
+    review = review or {}
+    dynamic = review.get('runtime', {})
+    observed = dynamic.get('edges', [])
+    if not isinstance(observed, list) or any(not isinstance(e, list) or len(e) != 2
+            or not all(isinstance(p, str) and p for p in e) for e in observed):
+        raise ValueError('INVALID_RUNTIME_EDGES')
     adjacency = {}
-    for source, target in graph['edges']:
+    for source, target in list(graph['edges']) + observed:
         adjacency.setdefault(source, set()).add(target)
     targets = {row['path'] for row in findings}
     paths = []
@@ -343,10 +378,20 @@ def isolation_dependency_paths(graph, roots, findings):
                 if target not in seen:
                     seen.add(target)
                     queue.append(chain + (target,))
-    return {'paths': paths, 'reachable_count': len(reached),
+    unresolved = [row for row in graph['unresolved'] if row[0] in reached]
+    skipped = [row for row in graph['skipped'] if row[0] in reached]
+    graph_id = hashlib.sha256(json.dumps(graph, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    certified = bool(roots and graph.get('commit') and review.get('source_commit') == graph['commit']
+                     and dynamic.get('graph_sha256') == graph_id and dynamic.get('roots') == roots
+                     and dynamic.get('covered') == sorted(reached)
+                     and dynamic.get('complete') is True and dynamic.get('unresolved') == []
+                     and dynamic.get('violations') == [] and not findings and not skipped and not unresolved
+                     and all(a in reached and b in reached for a, b in observed))
+    return {'paths': paths, 'reachable_count': len(reached), 'reachable': sorted(reached),
+            'graph_sha256': graph_id, 'roots': roots, 'runtime_edges': len(observed),
             'unresolved': [row for row in graph['unresolved'] if row[0] in reached],
             'skipped': [row for row in graph['skipped'] if row[0] in reached],
-            'coverage': graph['coverage'], 'transitive_certification': False}
+            'coverage': graph['coverage'], 'transitive_certification': certified}
 
 
 def workflow_gate(scope=False):
@@ -388,7 +433,7 @@ def workflow_gate(scope=False):
         from dependency_extraction import extract
         graph = extract(Path.cwd(), sha)
         roots = [name for name in paths if name.startswith('.github/workflows/') and name.endswith(('.yml', '.yaml'))]
-        dependency_diagnostics = isolation_dependency_paths(graph, roots, isolation_findings)
+        dependency_diagnostics = isolation_dependency_paths(graph, roots, isolation_findings, reviewed_evidence(sha))
         holds = sorted(set(holds + [row['path'] for row in isolation_findings]))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
             print('eligible=' + str(not holds).lower(), file=output)

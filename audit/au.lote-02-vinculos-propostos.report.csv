@@ -1,40 +1,40 @@
-﻿arquivo;alterado_na_pr;nivel;exec_em_commits;exec_em_dossies;total_dossies;decisao
+arquivo;alterado_na_pr;nivel;exec_em_commits;exec_em_dossies;total_dossies;decisao
 registers/work-status/r.w.artifact-work-status.register.json;sim;DUAS_FONTES;EXEC-000050 EXEC-000090 EXEC-000047 EXEC-000038 EXEC-000048 EXEC-000092;EXEC-000030 EXEC-000031 EXEC-000032 EXEC-000033 EXEC-000034 EXEC-000035;24;EXEC-000091
 tools/efx/inventory_sync.py;sim;DUAS_FONTES;EXEC-000091 EXEC-000092 EXEC-000067 EXEC-000082 EXEC-000069 EXEC-000066;EXEC-000066 EXEC-000071 EXEC-000075 EXEC-000081;4;EXEC-000090
 tools/m02/consolidation_ci.py;sim;DUAS_FONTES;EXEC-000069;EXEC-000069 EXEC-000089;2;EXEC-000069
 tools/m02/m02_run.py;sim;DUAS_FONTES;EXEC-000067 EXEC-000069 EXEC-000082 EXEC-000091 EXEC-000047 EXEC-000094;EXEC-000067 EXEC-000069 EXEC-000094;3;EXEC-000069
 tools/m02/test_m02_completion.py;sim;DUAS_FONTES;EXEC-000067 EXEC-000069 EXEC-000082 EXEC-000091 EXEC-000047 EXEC-000094;EXEC-000067 EXEC-000069 EXEC-000094;3;EXEC-000069
 tools/program/pending_inventory.py;sim;DUAS_FONTES;EXEC-000069 EXEC-000074 EXEC-000094;EXEC-000074 EXEC-000094;2;EXEC-000074
-.github/rulesets/EFX-RS-001-BRANCH-FREEZE.json;sim;SEM_INDICIO;;;0;
-.github/rulesets/EFX-RS-002-UPDATE-FREEZE.json;sim;SEM_INDICIO;;;0;
-.github/rulesets/EFX-RS-003-DELETION-PROTECTION.json;sim;SEM_INDICIO;;;0;
-.github/rulesets/EFX-RS-004-MAIN-ISOLATION.json;sim;SEM_INDICIO;;;0;
-.github/rulesets/EFX-RS-006-OPERATIONAL-PROTECTION.json;sim;SEM_INDICIO;;;0;
-audit/au.pendencias-globais.report.md;sim;SEM_INDICIO;;;0;
-planning/p.lote-01-microlotes.plan.md;sim;SEM_INDICIO;;;0;
-tools/program/archive_rulesets.py;sim;SEM_INDICIO;;;0;
-tools/program/test_archive_rulesets.py;sim;SEM_INDICIO;;;0;
-.github/pull_request_template.md;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/README.md;sim;UMA_FONTE;EXEC-000094 EXEC-000069 EXEC-000074;;0;
-.github/rulesets/history/2026-12-31/EFX-Operational-Protection.removido-da-ChuchuBeleza.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-001-BRANCH-FREEZE.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-002-UPDATE-FREEZE.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-003-DELETION-PROTECTION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-004-MAIN-ISOLATION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.retirada.json;sim;UMA_FONTE;EXEC-000069 EXEC-000094;;0;
-.github/rulesets/history/2026-12-31/EFX-RS-006-OPERATIONAL-PROTECTION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-.github/rulesets/proposed/EFX-RS-006-MANTENEDOR-UNICO.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;
-MAIN-INVENTORY.json;sim;UMA_FONTE;EXEC-000090;EXEC-000071;1;
-audit/au.r.control-reuse-assessment.report.json;sim;UMA_FONTE;EXEC-000050 EXEC-000091 EXEC-000038 EXEC-000048 EXEC-000074 EXEC-000090;EXEC-000024 EXEC-000025 EXEC-000026 EXEC-000027 EXEC-000028 EXEC-000029;7;
-planning/p.m.master-plan.plan.json;sim;UMA_FONTE;EXEC-000091 EXEC-000074 EXEC-000038 EXEC-000090;EXEC-000017 EXEC-000063 EXEC-000064 EXEC-000065 EXEC-000076 EXEC-000089;6;
-registers/execution/r.e.delivery-matrix.register.json;sim;UMA_FONTE;EXEC-000091 EXEC-000094 EXEC-000074 EXEC-000082 EXEC-000093 EXEC-000096;;0;
-registers/pilot-registry.v0.2.0.json;sim;UMA_FONTE;EXEC-000090;EXEC-000071;1;
-registers/r.r.register-reconciliation.register.json;sim;UMA_FONTE;EXEC-000091 EXEC-000074 EXEC-000038 EXEC-000090;EXEC-000018 EXEC-000020;2;
-tools/efx/test_execution_id_pointers.py;sim;UMA_FONTE;EXEC-000091 EXEC-000092;;0;
-tools/efx/test_pendencies.py;sim;UMA_FONTE;EXEC-000074 EXEC-000094;EXEC-000063 EXEC-000065 EXEC-000076;3;
-tools/efx/test_readiness_target.py;sim;UMA_FONTE;EXEC-000069 EXEC-000094;;0;
-tools/efx/test_runtime_coverage.py;sim;UMA_FONTE;EXEC-000067 EXEC-000082 EXEC-000069 EXEC-000091;EXEC-000071;1;
+.github/rulesets/EFX-RS-001-BRANCH-FREEZE.json;sim;SEM_INDICIO;;;0;EXEC-000063
+.github/rulesets/EFX-RS-002-UPDATE-FREEZE.json;sim;SEM_INDICIO;;;0;EXEC-000063
+.github/rulesets/EFX-RS-003-DELETION-PROTECTION.json;sim;SEM_INDICIO;;;0;EXEC-000063
+.github/rulesets/EFX-RS-004-MAIN-ISOLATION.json;sim;SEM_INDICIO;;;0;EXEC-000063
+.github/rulesets/EFX-RS-006-OPERATIONAL-PROTECTION.json;sim;SEM_INDICIO;;;0;EXEC-000063
+audit/au.pendencias-globais.report.md;sim;SEM_INDICIO;;;0;EXEC-000074
+planning/p.lote-01-microlotes.plan.md;sim;SEM_INDICIO;;;0;EXEC-000074
+tools/program/archive_rulesets.py;sim;SEM_INDICIO;;;0;EXEC-000094
+tools/program/test_archive_rulesets.py;sim;SEM_INDICIO;;;0;EXEC-000094
+.github/pull_request_template.md;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000074
+.github/rulesets/README.md;sim;UMA_FONTE;EXEC-000094 EXEC-000069 EXEC-000074;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-Operational-Protection.removido-da-ChuchuBeleza.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-001-BRANCH-FREEZE.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-002-UPDATE-FREEZE.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-003-DELETION-PROTECTION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-004-MAIN-ISOLATION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-005-OPERATIONAL-WRITE-ALLOWED.retirada.json;sim;UMA_FONTE;EXEC-000069 EXEC-000094;;0;EXEC-000063
+.github/rulesets/history/2026-12-31/EFX-RS-006-OPERATIONAL-PROTECTION.live.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+.github/rulesets/proposed/EFX-RS-006-MANTENEDOR-UNICO.json;sim;UMA_FONTE;EXEC-000074 EXEC-000094;;0;EXEC-000063
+MAIN-INVENTORY.json;sim;UMA_FONTE;EXEC-000090;EXEC-000071;1;EXEC-000069
+audit/au.r.control-reuse-assessment.report.json;sim;UMA_FONTE;EXEC-000050 EXEC-000091 EXEC-000038 EXEC-000048 EXEC-000074 EXEC-000090;EXEC-000024 EXEC-000025 EXEC-000026 EXEC-000027 EXEC-000028 EXEC-000029;7;EXEC-000075
+planning/p.m.master-plan.plan.json;sim;UMA_FONTE;EXEC-000091 EXEC-000074 EXEC-000038 EXEC-000090;EXEC-000017 EXEC-000063 EXEC-000064 EXEC-000065 EXEC-000076 EXEC-000089;6;EXEC-000074
+registers/execution/r.e.delivery-matrix.register.json;sim;UMA_FONTE;EXEC-000091 EXEC-000094 EXEC-000074 EXEC-000082 EXEC-000093 EXEC-000096;;0;EXEC-000075
+registers/pilot-registry.v0.2.0.json;sim;UMA_FONTE;EXEC-000090;EXEC-000071;1;EXEC-000065
+registers/r.r.register-reconciliation.register.json;sim;UMA_FONTE;EXEC-000091 EXEC-000074 EXEC-000038 EXEC-000090;EXEC-000018 EXEC-000020;2;EXEC-000091
+tools/efx/test_execution_id_pointers.py;sim;UMA_FONTE;EXEC-000091 EXEC-000092;;0;EXEC-000091
+tools/efx/test_pendencies.py;sim;UMA_FONTE;EXEC-000074 EXEC-000094;EXEC-000063 EXEC-000065 EXEC-000076;3;EXEC-000075
+tools/efx/test_readiness_target.py;sim;UMA_FONTE;EXEC-000069 EXEC-000094;;0;EXEC-000067
+tools/efx/test_runtime_coverage.py;sim;UMA_FONTE;EXEC-000067 EXEC-000082 EXEC-000069 EXEC-000091;EXEC-000071;1;EXEC-000094
 docs/handoff/efx-handoff-integral-v1.0.0.md;nao;DUAS_FONTES;EXEC-000094 EXEC-000069 EXEC-000074 EXEC-000067;EXEC-000063 EXEC-000064 EXEC-000065 EXEC-000067 EXEC-000069 EXEC-000074;8;EXEC-000074
 docs/handoff/efx-motor-auditoria-20261226.md;nao;DUAS_FONTES;EXEC-000090 EXEC-000095 EXEC-000069 EXEC-000091 EXEC-000094;EXEC-000069 EXEC-000090 EXEC-000091 EXEC-000094 EXEC-000095;5;EXEC-000069
 registers/execution/r.e.execution-ledger.register.json;nao;DUAS_FONTES;EXEC-000050 EXEC-000036 EXEC-000024 EXEC-000069 EXEC-000091 EXEC-000094;EXEC-000069 EXEC-000076 EXEC-000077 EXEC-000078;4;EXEC-000091
@@ -46,147 +46,285 @@ tools/m02/disposition.py;nao;DUAS_FONTES;EXEC-000067 EXEC-000047 EXEC-000069 EXE
 tools/m02/selective_plan.py;nao;DUAS_FONTES;EXEC-000069;EXEC-000069 EXEC-000089;2;EXEC-000069
 tools/m02/test_selective_plan.py;nao;DUAS_FONTES;EXEC-000069;EXEC-000069 EXEC-000089;2;EXEC-000069
 tools/program/test_pending_inventory.py;nao;DUAS_FONTES;EXEC-000074 EXEC-000094;EXEC-000074 EXEC-000094;2;EXEC-000074
-audit/version/control-reuse-assessment/0.1.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;
-audit/version/control-reuse-assessment/0.2.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;
-audit/version/control-reuse-assessment/0.3.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;
-audit/version/control-reuse-assessment/0.4.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;
-audit/version/control-reuse-assessment/0.5.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;
-docs/strategy/indicium360-efx-potencial-estrategico-v1.0.0.md;nao;SEM_INDICIO;;;0;
-governance/naming/g.n.directory-location.contract.json;nao;SEM_INDICIO;;;0;
-registers/activity-registry.v0.1.0.json;nao;SEM_INDICIO;;;0;
-registers/activity-registry.v0.4.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-classification.v0.1.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.1.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.10.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.11.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.14.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.15.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.16.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.17.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.18.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.19.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.2.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.20.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.21.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.22.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.3.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.4.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.5.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.6.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.7.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.8.0.json;nao;SEM_INDICIO;;;0;
-registers/artifact-work-status.v0.9.0.json;nao;SEM_INDICIO;;;0;
-registers/automation-references.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.1.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.10.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.11.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.12.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.13.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.14.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.15.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.16.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.17.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.18.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.19.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.2.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.20.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.3.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.4.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.5.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.6.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.7.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.8.0.json;nao;SEM_INDICIO;;;0;
-registers/execution-ledger.v0.9.0.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.21.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.22.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.23.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.24.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.25.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.26.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.27.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/execution/version/execution-ledger/0.28.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;
-registers/lab-inventory.v0.2.0.json;nao;SEM_INDICIO;;;0;
-registers/normative-matrix.v0.2.0.json;nao;SEM_INDICIO;;;0;
-registers/pilot-registry.v0.1.0.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.23.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.24.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.25.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.26.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.27.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.28.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.29.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-registers/work-status/version/artifact-work-status/0.30.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;
-tests/test_approval_localization.py;nao;SEM_INDICIO;;;0;
-tools/efx/activity_detector.py;nao;SEM_INDICIO;;;0;
-tools/efx/auditor.py;nao;SEM_INDICIO;;;0;
-tools/efx/branch_disposition.py;nao;SEM_INDICIO;;;0;
-tools/efx/branch_reconciliation.py;nao;SEM_INDICIO;;;0;
-tools/efx/duplicate_classification.py;nao;SEM_INDICIO;;;0;
-tools/efx/historical_closure.py;nao;SEM_INDICIO;;;0;
-tools/efx/individualization.py;nao;SEM_INDICIO;;;0;
-tools/efx/trace/sitecustomize.py;nao;SEM_INDICIO;;;0;
-tools/m02/README.md;nao;SEM_INDICIO;;;0;
-tools/m02/artifact_audit.py;nao;SEM_INDICIO;;;0;
-tools/m02/artifact_classification.py;nao;SEM_INDICIO;;;0;
-tools/m02/closure_gate.py;nao;SEM_INDICIO;;;0;
-tools/m02/commit_divergence.py;nao;SEM_INDICIO;;;0;
-tools/m02/dependency_extraction.py;nao;SEM_INDICIO;;;0;
-tools/m02/dependency_graph.py;nao;SEM_INDICIO;;;0;
-tools/m02/format_validation.py;nao;SEM_INDICIO;;;0;
-tools/m02/identity.py;nao;SEM_INDICIO;;;0;
-tools/m02/loss_reconciliation.py;nao;SEM_INDICIO;;;0;
-tools/m02/m02_pipeline.py;nao;SEM_INDICIO;;;0;
-tools/m02/secret_scan.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_artifact_audit.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_artifact_classification.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_branch_backup.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_branch_census.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_closure_gate.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_commit_divergence.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr02.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr03.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr04.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr05.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr06.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_corr07.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_dependency_graph.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_loss_reconciliation.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_m02_pipeline.py;nao;SEM_INDICIO;;;0;
-tools/m02/test_tree_inventory.py;nao;SEM_INDICIO;;;0;
-tools/m02/tree_inventory.py;nao;SEM_INDICIO;;;0;
-tools/program/ci_impact.py;nao;SEM_INDICIO;;;0;
-tools/program/integrity_audit.py;nao;SEM_INDICIO;;;0;
-tools/program/remaining_automations.py;nao;SEM_INDICIO;;;0;
-tools/program/test_ci_impact.py;nao;SEM_INDICIO;;;0;
-tools/program/test_hold_review.py;nao;SEM_INDICIO;;;0;
-tools/program/test_integrity_audit.py;nao;SEM_INDICIO;;;0;
-validators/dependency_fingerprints.py;nao;SEM_INDICIO;;;0;
-audit/au.r.reconciliation-audit.report.json;nao;UMA_FONTE;;EXEC-000019;1;
-docs/planning/efx-global-completion-candidate-v0.1.0.md;nao;UMA_FONTE;;EXEC-000076;1;
-governance/naming/g.n.naming-migration.register.json;nao;UMA_FONTE;;EXEC-000021;1;
-governance/naming/g.n.pilot-pending.report.json;nao;UMA_FONTE;;EXEC-000023;1;
-registers/activity-registry.v0.2.0.json;nao;UMA_FONTE;;EXEC-000013;1;
-registers/activity-registry.v0.3.0.json;nao;UMA_FONTE;;EXEC-000015;1;
-registers/artifact-classification.v0.2.0.json;nao;UMA_FONTE;;EXEC-000071;1;
-registers/artifact-work-status.v0.12.0.json;nao;UMA_FONTE;;EXEC-000010;1;
-registers/artifact-work-status.v0.13.0.json;nao;UMA_FONTE;;EXEC-000011;1;
-registers/execution/r.e.activity-linkage.register.json;nao;UMA_FONTE;;EXEC-000063 EXEC-000065 EXEC-000071 EXEC-000076 EXEC-000089;5;
-registers/lab-inventory.v0.1.0.json;nao;UMA_FONTE;;EXEC-000012;1;
-registers/normative-matrix.v0.1.0.json;nao;UMA_FONTE;;EXEC-000016;1;
-tests/test_checkpoint_resume.py;nao;UMA_FONTE;;EXEC-000006;1;
-tests/test_dependency_fingerprints.py;nao;UMA_FONTE;;EXEC-000007;1;
-tests/test_execution_dependencies.py;nao;UMA_FONTE;EXEC-000095;;0;
-tests/test_inventory_checkpoints.py;nao;UMA_FONTE;;EXEC-000009;1;
-tests/test_lab_activity_mapping.py;nao;UMA_FONTE;;EXEC-000014 EXEC-000063 EXEC-000065;3;
-tests/test_register_versions.py;nao;UMA_FONTE;;EXEC-000004;1;
-tools/efx/criterion_proposals.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;
-tools/efx/historical_scope.py;nao;UMA_FONTE;;EXEC-000071;1;
-tools/efx/runtime_coverage.py;nao;UMA_FONTE;;EXEC-000071;1;
-tools/m02/ownership.py;nao;UMA_FONTE;;EXEC-000071;1;
-tools/program/zip_candidate_inputs.json;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;
-tools/program/zip_candidate_intake.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;
-validators/checkpoint_resume.py;nao;UMA_FONTE;;EXEC-000005;1;
-validators/inventory_checkpoints.py;nao;UMA_FONTE;;EXEC-000008;1;
-validators/lab_activity_mapping.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;
-validators/register_versions.py;nao;UMA_FONTE;;EXEC-000022;1;
-validators/validate_registers.py;nao;UMA_FONTE;;EXEC-000001;1;
+audit/version/control-reuse-assessment/0.1.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;EXEC-000075
+audit/version/control-reuse-assessment/0.2.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;EXEC-000075
+audit/version/control-reuse-assessment/0.3.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;EXEC-000075
+audit/version/control-reuse-assessment/0.4.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;EXEC-000075
+audit/version/control-reuse-assessment/0.5.0/au.r.control-reuse-assessment.report.json;nao;SEM_INDICIO;;;0;EXEC-000075
+docs/strategy/indicium360-efx-potencial-estrategico-v1.0.0.md;nao;SEM_INDICIO;;;0;EXEC-000063
+governance/naming/g.n.directory-location.contract.json;nao;SEM_INDICIO;;;0;EXEC-000063
+registers/activity-registry.v0.1.0.json;nao;SEM_INDICIO;;;0;EXEC-000074
+registers/activity-registry.v0.4.0.json;nao;SEM_INDICIO;;;0;EXEC-000074
+registers/artifact-classification.v0.1.0.json;nao;SEM_INDICIO;;;0;EXEC-000071
+registers/artifact-work-status.v0.1.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.10.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.11.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.14.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.15.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.16.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.17.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.18.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.19.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.2.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.20.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.21.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.22.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.3.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.4.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.5.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.6.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.7.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.8.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/artifact-work-status.v0.9.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/automation-references.json;nao;SEM_INDICIO;;;0;EXEC-000067
+registers/execution-ledger.v0.1.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.10.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.11.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.12.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.13.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.14.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.15.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.16.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.17.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.18.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.19.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.2.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.20.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.3.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.4.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.5.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.6.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.7.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.8.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution-ledger.v0.9.0.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.21.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.22.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.23.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.24.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.25.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.26.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.27.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/execution/version/execution-ledger/0.28.0/r.e.execution-ledger.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/lab-inventory.v0.2.0.json;nao;SEM_INDICIO;;;0;EXEC-000069
+registers/normative-matrix.v0.2.0.json;nao;SEM_INDICIO;;;0;EXEC-000086
+registers/pilot-registry.v0.1.0.json;nao;SEM_INDICIO;;;0;EXEC-000065
+registers/work-status/version/artifact-work-status/0.23.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.24.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.25.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.26.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.27.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.28.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.29.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+registers/work-status/version/artifact-work-status/0.30.0/r.w.artifact-work-status.register.json;nao;SEM_INDICIO;;;0;EXEC-000091
+tests/test_approval_localization.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/efx/activity_detector.py;nao;SEM_INDICIO;;;0;EXEC-000076
+tools/efx/auditor.py;nao;SEM_INDICIO;;;0;EXEC-000096
+tools/efx/branch_disposition.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/efx/branch_reconciliation.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/efx/duplicate_classification.py;nao;SEM_INDICIO;;;0;EXEC-000070
+tools/efx/historical_closure.py;nao;SEM_INDICIO;;;0;EXEC-000048
+tools/efx/individualization.py;nao;SEM_INDICIO;;;0;EXEC-000074
+tools/efx/trace/sitecustomize.py;nao;SEM_INDICIO;;;0;EXEC-000094
+tools/m02/README.md;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/artifact_audit.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/artifact_classification.py;nao;SEM_INDICIO;;;0;EXEC-000071
+tools/m02/closure_gate.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/m02/commit_divergence.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/dependency_extraction.py;nao;SEM_INDICIO;;;0;EXEC-000095
+tools/m02/dependency_graph.py;nao;SEM_INDICIO;;;0;EXEC-000095
+tools/m02/format_validation.py;nao;SEM_INDICIO;;;0;EXEC-000093
+tools/m02/identity.py;nao;SEM_INDICIO;;;0;EXEC-000092
+tools/m02/loss_reconciliation.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/m02/m02_pipeline.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/secret_scan.py;nao;SEM_INDICIO;;;0;EXEC-000083
+tools/m02/test_artifact_audit.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/test_artifact_classification.py;nao;SEM_INDICIO;;;0;EXEC-000071
+tools/m02/test_branch_backup.py;nao;SEM_INDICIO;;;0;EXEC-000089
+tools/m02/test_branch_census.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/test_closure_gate.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/m02/test_commit_divergence.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/test_corr02.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_corr03.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_corr04.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_corr05.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_corr06.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_corr07.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_dependency_graph.py;nao;SEM_INDICIO;;;0;EXEC-000095
+tools/m02/test_loss_reconciliation.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/m02/test_m02_pipeline.py;nao;SEM_INDICIO;;;0;EXEC-000067
+tools/m02/test_tree_inventory.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/m02/tree_inventory.py;nao;SEM_INDICIO;;;0;EXEC-000069
+tools/program/ci_impact.py;nao;SEM_INDICIO;;;0;EXEC-000094
+tools/program/integrity_audit.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/program/remaining_automations.py;nao;SEM_INDICIO;;;0;EXEC-000094
+tools/program/test_ci_impact.py;nao;SEM_INDICIO;;;0;EXEC-000094
+tools/program/test_hold_review.py;nao;SEM_INDICIO;;;0;EXEC-000075
+tools/program/test_integrity_audit.py;nao;SEM_INDICIO;;;0;EXEC-000075
+validators/dependency_fingerprints.py;nao;SEM_INDICIO;;;0;EXEC-000095
+audit/au.r.reconciliation-audit.report.json;nao;UMA_FONTE;;EXEC-000019;1;EXEC-000075
+docs/planning/efx-global-completion-candidate-v0.1.0.md;nao;UMA_FONTE;;EXEC-000076;1;EXEC-000074
+governance/naming/g.n.naming-migration.register.json;nao;UMA_FONTE;;EXEC-000021;1;EXEC-000063
+governance/naming/g.n.pilot-pending.report.json;nao;UMA_FONTE;;EXEC-000023;1;EXEC-000063
+registers/activity-registry.v0.2.0.json;nao;UMA_FONTE;;EXEC-000013;1;EXEC-000074
+registers/activity-registry.v0.3.0.json;nao;UMA_FONTE;;EXEC-000015;1;EXEC-000074
+registers/artifact-classification.v0.2.0.json;nao;UMA_FONTE;;EXEC-000071;1;EXEC-000071
+registers/artifact-work-status.v0.12.0.json;nao;UMA_FONTE;;EXEC-000010;1;EXEC-000091
+registers/artifact-work-status.v0.13.0.json;nao;UMA_FONTE;;EXEC-000011;1;EXEC-000091
+registers/execution/r.e.activity-linkage.register.json;nao;UMA_FONTE;;EXEC-000063 EXEC-000065 EXEC-000071 EXEC-000076 EXEC-000089;5;EXEC-000074
+registers/lab-inventory.v0.1.0.json;nao;UMA_FONTE;;EXEC-000012;1;EXEC-000069
+registers/normative-matrix.v0.1.0.json;nao;UMA_FONTE;;EXEC-000016;1;EXEC-000086
+tests/test_checkpoint_resume.py;nao;UMA_FONTE;;EXEC-000006;1;EXEC-000095
+tests/test_dependency_fingerprints.py;nao;UMA_FONTE;;EXEC-000007;1;EXEC-000095
+tests/test_execution_dependencies.py;nao;UMA_FONTE;EXEC-000095;;0;EXEC-000095
+tests/test_inventory_checkpoints.py;nao;UMA_FONTE;;EXEC-000009;1;EXEC-000095
+tests/test_lab_activity_mapping.py;nao;UMA_FONTE;;EXEC-000014 EXEC-000063 EXEC-000065;3;EXEC-000064
+tests/test_register_versions.py;nao;UMA_FONTE;;EXEC-000004;1;EXEC-000064
+tools/efx/criterion_proposals.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;EXEC-000075
+tools/efx/historical_scope.py;nao;UMA_FONTE;;EXEC-000071;1;EXEC-000069
+tools/efx/runtime_coverage.py;nao;UMA_FONTE;;EXEC-000071;1;EXEC-000094
+tools/m02/ownership.py;nao;UMA_FONTE;;EXEC-000071;1;EXEC-000071
+tools/program/zip_candidate_inputs.json;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;EXEC-000069
+tools/program/zip_candidate_intake.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;EXEC-000069
+validators/checkpoint_resume.py;nao;UMA_FONTE;;EXEC-000005;1;EXEC-000095
+validators/inventory_checkpoints.py;nao;UMA_FONTE;;EXEC-000008;1;EXEC-000095
+validators/lab_activity_mapping.py;nao;UMA_FONTE;;EXEC-000063 EXEC-000065;2;EXEC-000093
+validators/register_versions.py;nao;UMA_FONTE;;EXEC-000022;1;EXEC-000092
+validators/validate_registers.py;nao;UMA_FONTE;;EXEC-000001;1;EXEC-000093
+.github/workflows/ci-workflow-integrity.yml;não;APROVADO_LOTE_F;;;0;EXEC-000094
+.github/workflows/efx-m02.yml;sim;APROVADO_LOTE_F;;;0;EXEC-000094
+.github/workflows/efx-p0.yml;não;APROVADO_LOTE_F;;;0;EXEC-000094
+.github/workflows/pilot-candidate.yml;sim;APROVADO_LOTE_F;;;0;EXEC-000094
+audit/au.lote-02-vinculos-propostos.report.csv;sim;APROVADO_LOTE_A;;;0;EXEC-000071
+audit/executions/EXEC-000001.json;sim;APROVADO_LOTE_E;;;0;EXEC-000001
+audit/executions/EXEC-000002.json;sim;APROVADO_LOTE_E;;;0;EXEC-000002
+audit/executions/EXEC-000003.json;sim;APROVADO_LOTE_E;;;0;EXEC-000003
+audit/executions/EXEC-000004.json;sim;APROVADO_LOTE_E;;;0;EXEC-000004
+audit/executions/EXEC-000005.json;sim;APROVADO_LOTE_E;;;0;EXEC-000005
+audit/executions/EXEC-000006.json;sim;APROVADO_LOTE_E;;;0;EXEC-000006
+audit/executions/EXEC-000007.json;sim;APROVADO_LOTE_E;;;0;EXEC-000007
+audit/executions/EXEC-000008.json;sim;APROVADO_LOTE_E;;;0;EXEC-000008
+audit/executions/EXEC-000009.json;sim;APROVADO_LOTE_E;;;0;EXEC-000009
+audit/executions/EXEC-000010.json;sim;APROVADO_LOTE_E;;;0;EXEC-000010
+audit/executions/EXEC-000011.json;sim;APROVADO_LOTE_E;;;0;EXEC-000011
+audit/executions/EXEC-000012.json;sim;APROVADO_LOTE_E;;;0;EXEC-000012
+audit/executions/EXEC-000013.json;sim;APROVADO_LOTE_E;;;0;EXEC-000013
+audit/executions/EXEC-000014.json;sim;APROVADO_LOTE_E;;;0;EXEC-000014
+audit/executions/EXEC-000015.json;sim;APROVADO_LOTE_E;;;0;EXEC-000015
+audit/executions/EXEC-000016.json;sim;APROVADO_LOTE_E;;;0;EXEC-000016
+audit/executions/EXEC-000017.json;sim;APROVADO_LOTE_E;;;0;EXEC-000017
+audit/executions/EXEC-000018.json;sim;APROVADO_LOTE_E;;;0;EXEC-000018
+audit/executions/EXEC-000019.json;sim;APROVADO_LOTE_E;;;0;EXEC-000019
+audit/executions/EXEC-000020.json;sim;APROVADO_LOTE_E;;;0;EXEC-000020
+audit/executions/EXEC-000021.json;sim;APROVADO_LOTE_E;;;0;EXEC-000021
+audit/executions/EXEC-000022.json;sim;APROVADO_LOTE_E;;;0;EXEC-000022
+audit/executions/EXEC-000023.json;sim;APROVADO_LOTE_E;;;0;EXEC-000023
+audit/executions/EXEC-000024.json;sim;APROVADO_LOTE_E;;;0;EXEC-000024
+audit/executions/EXEC-000025.json;sim;APROVADO_LOTE_E;;;0;EXEC-000025
+audit/executions/EXEC-000026.json;sim;APROVADO_LOTE_E;;;0;EXEC-000026
+audit/executions/EXEC-000027.json;sim;APROVADO_LOTE_E;;;0;EXEC-000027
+audit/executions/EXEC-000028.json;sim;APROVADO_LOTE_E;;;0;EXEC-000028
+audit/executions/EXEC-000029.json;sim;APROVADO_LOTE_E;;;0;EXEC-000029
+audit/executions/EXEC-000030.json;sim;APROVADO_LOTE_E;;;0;EXEC-000030
+audit/executions/EXEC-000031.json;sim;APROVADO_LOTE_E;;;0;EXEC-000031
+audit/executions/EXEC-000032.json;sim;APROVADO_LOTE_E;;;0;EXEC-000032
+audit/executions/EXEC-000033.json;sim;APROVADO_LOTE_E;;;0;EXEC-000033
+audit/executions/EXEC-000034.json;sim;APROVADO_LOTE_E;;;0;EXEC-000034
+audit/executions/EXEC-000035.json;sim;APROVADO_LOTE_E;;;0;EXEC-000035
+audit/executions/EXEC-000036.json;sim;APROVADO_LOTE_E;;;0;EXEC-000036
+audit/executions/EXEC-000037.json;sim;APROVADO_LOTE_E;;;0;EXEC-000037
+audit/executions/EXEC-000038.json;sim;APROVADO_LOTE_E;;;0;EXEC-000038
+audit/executions/EXEC-000039.json;sim;APROVADO_LOTE_E;;;0;EXEC-000039
+audit/executions/EXEC-000040.json;sim;APROVADO_LOTE_E;;;0;EXEC-000040
+audit/executions/EXEC-000041.json;sim;APROVADO_LOTE_E;;;0;EXEC-000041
+audit/executions/EXEC-000042.json;sim;APROVADO_LOTE_E;;;0;EXEC-000042
+audit/executions/EXEC-000043.json;sim;APROVADO_LOTE_E;;;0;EXEC-000043
+audit/executions/EXEC-000044.json;sim;APROVADO_LOTE_E;;;0;EXEC-000044
+audit/executions/EXEC-000045.json;sim;APROVADO_LOTE_E;;;0;EXEC-000045
+audit/executions/EXEC-000046.json;sim;APROVADO_LOTE_E;;;0;EXEC-000046
+audit/executions/EXEC-000047.json;sim;APROVADO_LOTE_E;;;0;EXEC-000047
+audit/executions/EXEC-000048.json;sim;APROVADO_LOTE_E;;;0;EXEC-000048
+audit/executions/EXEC-000049.json;sim;APROVADO_LOTE_E;;;0;EXEC-000049
+audit/executions/EXEC-000050.json;sim;APROVADO_LOTE_E;;;0;EXEC-000050
+audit/executions/EXEC-000051.json;sim;APROVADO_LOTE_E;;;0;EXEC-000051
+audit/executions/EXEC-000052.json;sim;APROVADO_LOTE_E;;;0;EXEC-000052
+audit/executions/EXEC-000053.json;sim;APROVADO_LOTE_E;;;0;EXEC-000053
+audit/executions/EXEC-000054.json;sim;APROVADO_LOTE_E;;;0;EXEC-000054
+audit/executions/EXEC-000055.json;sim;APROVADO_LOTE_E;;;0;EXEC-000055
+audit/executions/EXEC-000056.json;sim;APROVADO_LOTE_E;;;0;EXEC-000056
+audit/executions/EXEC-000057.json;sim;APROVADO_LOTE_E;;;0;EXEC-000057
+audit/executions/EXEC-000058.json;sim;APROVADO_LOTE_E;;;0;EXEC-000058
+audit/executions/EXEC-000059.json;sim;APROVADO_LOTE_E;;;0;EXEC-000059
+audit/executions/EXEC-000060.json;sim;APROVADO_LOTE_E;;;0;EXEC-000060
+audit/executions/EXEC-000061.json;sim;APROVADO_LOTE_E;;;0;EXEC-000061
+audit/executions/EXEC-000062.json;sim;APROVADO_LOTE_E;;;0;EXEC-000062
+audit/executions/EXEC-000063.json;sim;APROVADO_LOTE_E;;;0;EXEC-000063
+audit/executions/EXEC-000064.json;sim;APROVADO_LOTE_E;;;0;EXEC-000064
+audit/executions/EXEC-000065.json;sim;APROVADO_LOTE_E;;;0;EXEC-000065
+audit/executions/EXEC-000066.json;sim;APROVADO_LOTE_E;;;0;EXEC-000066
+audit/executions/EXEC-000067.json;sim;APROVADO_LOTE_E;;;0;EXEC-000067
+audit/executions/EXEC-000068.json;sim;APROVADO_LOTE_E;;;0;EXEC-000068
+audit/executions/EXEC-000069.json;sim;APROVADO_LOTE_E;;;0;EXEC-000069
+audit/executions/EXEC-000070.json;sim;APROVADO_LOTE_E;;;0;EXEC-000070
+audit/executions/EXEC-000071.json;sim;APROVADO_LOTE_E;;;0;EXEC-000071
+audit/executions/EXEC-000072.json;sim;APROVADO_LOTE_E;;;0;EXEC-000072
+audit/executions/EXEC-000073.json;sim;APROVADO_LOTE_E;;;0;EXEC-000073
+audit/executions/EXEC-000074.json;sim;APROVADO_LOTE_E;;;0;EXEC-000074
+audit/executions/EXEC-000075.json;sim;APROVADO_LOTE_E;;;0;EXEC-000075
+audit/executions/EXEC-000076.json;sim;APROVADO_LOTE_E;;;0;EXEC-000076
+audit/executions/EXEC-000077.json;sim;APROVADO_LOTE_E;;;0;EXEC-000077
+audit/executions/EXEC-000078.json;sim;APROVADO_LOTE_E;;;0;EXEC-000078
+audit/executions/EXEC-000079.json;sim;APROVADO_LOTE_E;;;0;EXEC-000079
+audit/executions/EXEC-000080.json;sim;APROVADO_LOTE_E;;;0;EXEC-000080
+audit/executions/EXEC-000081.json;sim;APROVADO_LOTE_E;;;0;EXEC-000081
+audit/executions/EXEC-000082.json;sim;APROVADO_LOTE_E;;;0;EXEC-000082
+audit/executions/EXEC-000083.json;sim;APROVADO_LOTE_E;;;0;EXEC-000083
+audit/executions/EXEC-000084.json;sim;APROVADO_LOTE_E;;;0;EXEC-000084
+audit/executions/EXEC-000085.json;sim;APROVADO_LOTE_E;;;0;EXEC-000085
+audit/executions/EXEC-000086.json;sim;APROVADO_LOTE_E;;;0;EXEC-000086
+audit/executions/EXEC-000087.json;sim;APROVADO_LOTE_E;;;0;EXEC-000087
+audit/executions/EXEC-000088.json;sim;APROVADO_LOTE_E;;;0;EXEC-000088
+audit/executions/EXEC-000089.json;sim;APROVADO_LOTE_E;;;0;EXEC-000089
+audit/executions/EXEC-000090.json;sim;APROVADO_LOTE_E;;;0;EXEC-000090
+audit/executions/EXEC-000091.json;sim;APROVADO_LOTE_E;;;0;EXEC-000091
+audit/executions/EXEC-000092.json;sim;APROVADO_LOTE_E;;;0;EXEC-000092
+audit/executions/EXEC-000093.json;sim;APROVADO_LOTE_E;;;0;EXEC-000093
+audit/executions/EXEC-000094.json;sim;APROVADO_LOTE_E;;;0;EXEC-000094
+audit/executions/EXEC-000095.json;sim;APROVADO_LOTE_E;;;0;EXEC-000095
+audit/executions/EXEC-000096.json;sim;APROVADO_LOTE_E;;;0;EXEC-000096
+audit/executions/EXEC-000097.json;sim;APROVADO_LOTE_E;;;0;EXEC-000097
+registers/execution/r.e.file-ownership.register.json;sim;APROVADO_LOTE_A;;;0;EXEC-000071
+tests/test_candidate_evidence_regression.py;não;APROVADO_LOTE_F;;;0;EXEC-000064
+tests/test_execution_closure.py;não;APROVADO_LOTE_F;;;0;EXEC-000075
+tests/test_execution_reconciliation.py;não;APROVADO_LOTE_F;;;0;EXEC-000091
+tests/test_registers.py;não;APROVADO_LOTE_F;;;0;EXEC-000064
+tools/efx/__main__.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/efx/checkpoints.py;não;APROVADO_LOTE_F;;;0;EXEC-000095
+tools/efx/counter.py;não;APROVADO_LOTE_F;;;0;EXEC-000091
+tools/efx/delivery_matrix.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/efx/executors.py;não;APROVADO_LOTE_F;;;0;EXEC-000096
+tools/efx/intelligence.py;sim;APROVADO_LOTE_F;;;0;EXEC-000090
+tools/efx/official_linkage.py;não;APROVADO_LOTE_F;;;0;EXEC-000074
+tools/efx/p0.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/efx/qualification.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/efx/registers.py;sim;APROVADO_LOTE_F;;;0;EXEC-000091
+tools/efx/stages.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/efx/test_activity_naming.py;não;APROVADO_LOTE_F;;;0;EXEC-000076
+tools/efx/test_criterion_proposals.py;não;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/efx/test_delivery_matrix.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/efx/test_engine.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/efx/test_file_ownership.py;sim;APROVADO_LOTE_F;;;0;EXEC-000071
+tools/efx/test_intelligence.py;sim;APROVADO_LOTE_F;;;0;EXEC-000090
+tools/efx/test_mutual_registers.py;sim;APROVADO_LOTE_A;;;0;EXEC-000091
+tools/efx/test_p0.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/efx/test_pilot_baseline.py;sim;APROVADO_LOTE_F;;;0;EXEC-000069
+tools/efx/test_qualification.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/execution/orchestrator.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/program/hold_review.py;não;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/program/pr_trace.py;sim;APROVADO_LOTE_F;;;0;EXEC-000074
+tools/program/program_run.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/program/test_active_plan_integrity.py;não;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/program/test_pr_trace.py;sim;APROVADO_LOTE_F;;;0;EXEC-000074
+tools/program/test_program_run.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
+tools/program/test_remaining_automations.py;não;APROVADO_LOTE_F;;;0;EXEC-000094
+tools/program/test_zip_candidate_intake.py;não;APROVADO_LOTE_F;;;0;EXEC-000069
+tools/program/validate_workflows.rb;sim;APROVADO_LOTE_F;;;0;EXEC-000094
