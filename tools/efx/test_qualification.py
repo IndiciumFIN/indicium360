@@ -5,6 +5,19 @@ from tools.efx.qualification import decision, index, counters_match, qualify, fo
 
 
 class QualificationTests(unittest.TestCase):
+    def test_historical_review_candidates_never_approve(self):
+        from tools.efx.qualification import historical_review_candidate, criterion_route, reconciliation_status
+        for n in range(1, 11):
+            cid = 'CHK-%02d' % n
+            candidate = historical_review_candidate('EXEC-000001', cid)
+            review = candidate['historical_review']
+            self.assertEqual(review['review_owner'], 'EXEC-000048')
+            self.assertFalse(review['formal_closure'])
+            route = criterion_route('EXEC-000001', cid, None, 'MISSING_EVIDENCE')
+            self.assertEqual(reconciliation_status(route, candidate), 'HOLD_CANDIDATE_REVIEW')
+        self.assertEqual(historical_review_candidate('EXEC-000001', 'CHK-11'), {})
+        self.assertEqual(historical_review_candidate('EXEC-000002', 'CHK-01'), {})
+
     def test_scope_rules(self):
         cases = ('positive', 'negative')
         outcomes = dict.fromkeys(cases, 'PASS')
