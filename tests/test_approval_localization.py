@@ -66,6 +66,79 @@ class ApprovalLocalizationTests(unittest.TestCase):
             self.assertIn("COMPLETION_REGRESSION:a:inventory",validate_transitions(snapshot("DONE"),snapshot(value)))
         self.assertEqual(validate_transitions(snapshot("DONE"),snapshot("PENDENTE","new")),[])
 
+    def test_authorized_human_approval_reopening_is_traceable_and_narrow(self):
+        from copy import deepcopy
+        from validators.validate_registers import validate_transitions
+
+        previous = {"artifacts":[{"path":"a","blob_sha":"a"*40,"stages":{"human_approval":"DONE"}}]}
+        current = {"artifacts":[{"path":"a","blob_sha":"a"*40,"stages":{"human_approval":"PENDING"}}]}
+        decision = {
+            "id":"DEC-EFX-CI-417-APPROVAL-REOPEN-001",
+            "type":"CORRECTIVE_REOPENING",
+            "approved":True,
+            "authorized_by":"human requester",
+            "authorization_source":"Explicit user authorization in this task.",
+            "reason":"Reopen an unsupported human approval for validation; do not infer approval.",
+            "evidence":{
+                "kind":"GITHUB_ACTIONS_RUN",
+                "run_id":"53303090838",
+                "url":"https://github.com/IndiciumFIN/indicium360/actions/runs/53303090838",
+                "base_commit":"b"*40,
+                "head_commit":"c"*40,
+                "error_code":"COMPLETION_REGRESSION",
+            },
+            "transitions":[{
+                "path":"a","blob_sha":"a"*40,"stage":"human_approval",
+                "previous_state":"DONE","current_state":"PENDING",
+            }],
+        }
+        record = {"version":"0.1.0","decisions":[decision]}
+
+        self.assertIn("COMPLETION_REGRESSION:a:human_approval",
+                      validate_transitions(previous,current))
+        self.assertEqual(validate_transitions(previous,current,record),[])
+
+        extra_regression = {
+            "artifacts":[{
+                "path":"a","blob_sha":"a"*40,
+                "stages":{"human_approval":"PENDING","technical_completion":"PENDING"},
+            }]
+        }
+        prior_with_technical_completion = {
+            "artifacts":[{
+                "path":"a","blob_sha":"a"*40,
+                "stages":{"human_approval":"DONE","technical_completion":"DONE"},
+            }]
+        }
+        self.assertIn("COMPLETION_REGRESSION:a:technical_completion",
+                      validate_transitions(prior_with_technical_completion,extra_regression,record))
+
+        missing_evidence = deepcopy(record)
+        del missing_evidence["decisions"][0]["evidence"]
+        self.assertIn("INVALID_TRANSITION_CORRECTION_METADATA:DEC-EFX-CI-417-APPROVAL-REOPEN-001",
+                      validate_transitions(previous,current,missing_evidence))
+
+        wrong_stage = deepcopy(record)
+        wrong_stage["decisions"][0]["transitions"][0]["stage"] = "inventory"
+        errors = validate_transitions(previous,current,wrong_stage)
+        self.assertIn("INVALID_TRANSITION_CORRECTION_ROW:DEC-EFX-CI-417-APPROVAL-REOPEN-001",errors)
+        self.assertIn("COMPLETION_REGRESSION:a:human_approval",errors)
+
+        wrong_target = deepcopy(record)
+        wrong_target["decisions"][0]["transitions"][0]["current_state"] = "PARCIAL"
+        self.assertIn("COMPLETION_REGRESSION:a:human_approval",
+                      validate_transitions(previous,current,wrong_target))
+
+        missing_previous = deepcopy(record)
+        del missing_previous["decisions"][0]["transitions"][0]["previous_state"]
+        self.assertIn("INVALID_TRANSITION_CORRECTION_ROW:DEC-EFX-CI-417-APPROVAL-REOPEN-001",
+                      validate_transitions(previous,current,missing_previous))
+
+        wrong_identity = deepcopy(record)
+        wrong_identity["decisions"][0]["transitions"][0]["blob_sha"] = "d"*40
+        self.assertIn("COMPLETION_REGRESSION:a:human_approval",
+                      validate_transitions(previous,current,wrong_identity))
+
     def test_unknown_historical_state(self):
         from validators.validate_registers import validate_transitions
         def snapshot(value):

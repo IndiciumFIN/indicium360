@@ -59,6 +59,70 @@ class DeliveryMatrixTests(unittest.TestCase):
         self.assertEqual((count['HANDOFF_PENDING'], count['GLOBAL_GATE']), (24, 20))
         self.assertTrue(all(r['text'] for r in rows), [r['id'] for r in rows if not r['text']][:5])
 
+    def test_activity_and_subactivity_chk_links_are_proposed_with_status(self):
+        executions = {row['id']: row for row in self.matrix['executions']}
+        items = list(self.matrix['other_open_activities'])
+        items.extend(sub for row in executions.values() for sub in row['subactivities'])
+        linkage = self.matrix['activity_criterion_linkage']
+        self.assertEqual(len(items), 293)
+        self.assertEqual(linkage['activities'], len(items))
+        self.assertEqual(linkage['with_candidate_criteria'], len(items))
+        self.assertEqual(linkage['proposed_review'], 270)
+        self.assertEqual(linkage['hold_no_owner'], 23)
+        self.assertEqual(linkage['official_links'], 0)
+        for item in items:
+            proposal = item['chk_linkage']
+            self.assertTrue(proposal['criteria'], item['id'])
+            self.assertEqual(proposal['activity_status'], item.get('recorded_state', item.get('status')))
+            self.assertFalse(proposal['official'], item['id'])
+            self.assertFalse(proposal['certified'], item['id'])
+            self.assertFalse(proposal['formal_closure'], item['id'])
+            if proposal['status'] == 'HOLD_NO_OWNER':
+                self.assertIsNone(proposal['owner_execution'], item['id'])
+                continue
+            source = executions[proposal['owner_execution']]
+            source_statuses = {criterion['id']: criterion['status'] for criterion in source['criteria']}
+            for candidate in proposal['criteria']:
+                self.assertEqual(candidate['owner_criterion_status'],
+                                 source_statuses[candidate['id']], item['id'])
+                self.assertFalse(candidate['official'], item['id'])
+                self.assertFalse(candidate['formal_closure'], item['id'])
+
+    def test_missing_pilot_contract_proposes_the_contract_chk_without_approval(self):
+        pilots = [row for row in self.matrix['other_open_activities']
+                  if row['kind'] == 'PILOT_WITHOUT_CONTRACT']
+        self.assertEqual(len(pilots), 137)
+        for row in pilots:
+            candidates = {item['id']: item for item in row['chk_linkage']['criteria']}
+            self.assertIn('CHK-06', candidates, row['id'])
+            self.assertEqual(candidates['CHK-06']['classification'], 'STANDARD')
+            self.assertFalse(candidates['CHK-06']['official'])
+
+    def test_exception_chk_is_only_proposed_for_matching_exception_text(self):
+        exception = 'Reconcile inherited obligations and evidence before approval'
+        matches, _basis = dm._activity_criterion_matches('SUBACTIVITY', exception, exception)
+        self.assertIn('CHK-13', matches)
+        unrelated, _basis = dm._activity_criterion_matches(
+            'SUBACTIVITY', 'Run dependency tests and update the registry', exception)
+        self.assertNotIn('CHK-13', unrelated)
+
+    def test_unlinked_exception_criteria_remain_visible_as_holds(self):
+        summary = self.matrix['exception_criteria']
+        linked = {
+            item['chk_linkage']['owner_execution']
+            for item in self.matrix['other_open_activities']
+            + [sub for row in self.matrix['executions'] for sub in row['subactivities']]
+            if any(candidate['id'] == 'CHK-13'
+                   for candidate in item['chk_linkage']['criteria'])
+        }
+        total = sum(any(criterion['id'] == 'CHK-13' for criterion in row['criteria'])
+                    for row in self.matrix['executions'])
+        self.assertEqual(summary['instances'], total)
+        self.assertEqual(summary['linked_to_activity'], len(linked))
+        self.assertEqual(summary['unlinked'], total - len(linked))
+        if summary['unlinked']:
+            self.assertEqual(summary['status'], 'HOLD_MAPPING')
+
     def test_register_matches_the_sources(self):
         self.assertEqual((ROOT / dm.REGISTER).read_text(encoding='utf-8'), dm.render(ROOT),
                          'run: python3 -B -m tools.efx.delivery_matrix --write')

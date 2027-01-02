@@ -553,7 +553,8 @@ def _linkage_checks(r):
     fresh = build(r.root)
     reviews = mapping_census(r.ledger, r.json(MASTER), fresh, (r.root / HANDOFF).read_text(encoding='utf-8'))
     stored = r.json(REGISTER)
-    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'historical_closure', 'counts')
+    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions',
+                  'criterion_reuse', 'exception_templates', 'historical_closure', 'counts')
     same = all(stored.get(key) == fresh.get(key) for key in comparable)
     bound = all(row['owner'] and row['gate'] and row['gate']['linked'] and not row['gate']['satisfied'] for row in fresh['activities'])
     decided = all(row.get('disposition') for row in fresh['bindings'] + fresh['activities'])

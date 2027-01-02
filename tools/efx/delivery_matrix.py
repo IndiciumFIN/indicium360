@@ -10,6 +10,7 @@ import csv
 import json
 import re
 import subprocess
+import unicodedata
 from pathlib import Path
 
 from tools.efx.counter import resolve_plan
@@ -38,6 +39,54 @@ REQUIRED = {
     'CHK-12': 'parecer de revisão e homologação por pessoa autorizada',
     'CHK-13': 'critério específico da EXEC com teste de aceite próprio',
 }
+ACTIVITY_CRITERION_TERMS = {
+    'CHK-01': ('scope', 'escopo', 'architecture', 'arquitetura', 'applicability',
+               'aplicabilidade', 'impact', 'impacto', 'roadmap'),
+    'CHK-02': ('activity', 'activities', 'atividade', 'atividades', 'subactivity',
+               'subatividade', 'requirement', 'requisito', 'mapping', 'mapeamento',
+               'execution', 'execs', 'planejamento', 'planning'),
+    'CHK-03': ('artifact', 'artefato', 'deliverable', 'entregavel', 'inventory',
+               'inventario', 'path', 'caminho', 'version', 'versao', 'identity',
+               'identidade', 'directory', 'diretorio', 'type', 'tipo', 'metamodel',
+               'metamodelo', 'dictionary', 'dicionario', 'source', 'fonte', 'branch',
+               'branches', 'zip', 'package', 'pacote', 'evidence', 'evidencia'),
+    'CHK-04': ('dependency', 'dependencies', 'dependencia', 'dependencias',
+               'propagation', 'propagacao', 'upstream', 'downstream'),
+    'CHK-05': ('reuse', 'reuso', 'duplicate', 'duplicidade', 'duplicidades',
+               'redundancy', 'redundancia', 'existing', 'existentes'),
+    'CHK-06': ('contract', 'contrato', 'validator', 'validador', 'normative',
+               'normativo', 'norma', 'pilot', 'piloto', 'license', 'licenca',
+               'schema', 'compliance', 'conformidade', 'provider', 'provedor',
+               'metamodelo'),
+    'CHK-07': ('implement', 'implementation', 'implementacao', 'code', 'codigo',
+               'generator', 'gerador', 'updater', 'atualizador', 'adapter',
+               'adaptador', 'build', 'construir'),
+    'CHK-08': ('test', 'teste', 'tests', 'testes', 'regression', 'regressao',
+               'verify', 'verificar', 'verification', 'verificacao', 'audit',
+               'auditoria'),
+    'CHK-09': ('ci', 'job', 'workflow', 'automacao', 'automation', 'run', 'check',
+               'checks', 'gate', 'pipeline', 'deploy', 'publicacao'),
+    'CHK-10': ('exception', 'excecao', 'limitation', 'limitacao', 'hold', 'rollback',
+               'reversao', 'restore', 'restauracao', 'security', 'seguranca', 'loss',
+               'perda', 'finding', 'achado', 'pending', 'pendencia', 'bloqueio'),
+    'CHK-11': ('register', 'registro', 'reconcile', 'reconciliacao', 'delta', 'update',
+               'atualizacao', 'sync', 'canonical', 'canonic', 'counter', 'contador',
+               'rename', 'renomeacao'),
+    'CHK-12': ('review', 'revisao', 'homologation', 'homologacao', 'approval',
+               'aprovacao', 'owner', 'responsavel', 'certification', 'certificacao'),
+}
+ACTIVITY_CRITERION_FALLBACK = {
+    'FRONT': 'CHK-02',
+    'MAPPING_REVIEW': 'CHK-02',
+    'HANDOFF_PENDING': 'CHK-10',
+    'GLOBAL_GATE': 'CHK-09',
+    'PLAN_PENDING': 'CHK-02',
+    'SUBACTIVITY': 'CHK-02',
+}
+ACTIVITY_CRITERION_STOPWORDS = frozenset(
+    'a as o os de da do das dos e em no na nos nas um uma para por com sem ao aos '
+    'the and or of to from by with for in on an is are'.split()
+)
 OWNERSHIP = 'registers/execution/r.e.file-ownership.register.json'
 DEPENDENCIES = 'registers/execution/r.e.requirement-dependencies.register.json'
 PROPOSALS = 'audit/au.subatividades-detalhamento-proposto.report.csv'
@@ -127,13 +176,80 @@ def _proposals(root):
         } for row in csv.DictReader(handle, delimiter=';')}
 
 
-def _subactivities(record, proposals):
+def _normalize_activity_text(text):
+    normalized = unicodedata.normalize('NFKD', str(text or '').casefold())
+    normalized = ''.join(char for char in normalized if not unicodedata.combining(char))
+    return ' '.join(re.findall(r'[a-z0-9]+', normalized))
+
+
+def _activity_criterion_matches(kind, text, exception_description=None):
+    normalized = _normalize_activity_text(text)
+    words = set(normalized.split())
+    matches = {}
+    for criterion, terms in ACTIVITY_CRITERION_TERMS.items():
+        hits = sorted(term for term in terms
+                      if ' ' + _normalize_activity_text(term) + ' ' in ' ' + normalized + ' ')
+        if hits:
+            matches[criterion] = hits
+    if kind == 'PILOT_WITHOUT_CONTRACT':
+        matches.setdefault('CHK-06', ['contract relationship missing'])
+    if exception_description:
+        exception_words = set(_normalize_activity_text(exception_description).split())
+        exception_words -= ACTIVITY_CRITERION_STOPWORDS
+        activity_words = words - ACTIVITY_CRITERION_STOPWORDS
+        if len(activity_words) >= 4 and activity_words.issubset(exception_words):
+            matches['CHK-13'] = sorted(activity_words)
+    if matches:
+        return matches, 'TEXT_RULE'
+    return {ACTIVITY_CRITERION_FALLBACK.get(kind, 'CHK-02'): []}, 'CATEGORY_FALLBACK'
+
+
+def _activity_chk_linkage(kind, text, activity_status, owner, criteria_by_execution):
+    owner_criteria = criteria_by_execution.get(owner) or {}
+    exception = owner_criteria.get('CHK-13') or {}
+    matches, basis = _activity_criterion_matches(
+        kind, text, exception.get('description'))
+    status = 'PROPOSED_REVIEW' if owner_criteria else 'HOLD_NO_OWNER'
+    links = []
+    for criterion in sorted(matches):
+        source = owner_criteria.get(criterion) or {}
+        hits = matches[criterion]
+        reason = ('Correspondência lexical com: ' + ', '.join(hits) + '.'
+                  if hits else 'Regra de contingência pela categoria; requer confirmação humana.')
+        links.append({
+            'id': criterion,
+            'classification': 'EXCEPTION' if criterion == 'CHK-13' else 'STANDARD',
+            'mapping_status': status,
+            'owner_criterion_status': source.get('status'),
+            'reason': reason,
+            'official': False,
+            'certified': False,
+            'formal_closure': False,
+        })
+    return {
+        'status': status,
+        'basis': basis,
+        'activity_status': activity_status,
+        'owner_execution': owner if owner_criteria else None,
+        'criteria': links,
+        'official': False,
+        'certified': False,
+        'formal_closure': False,
+    }
+
+
+def _subactivities(record, proposals, owner, criteria_by_execution):
     """Subactivities and the tasks still open under them, in Ledger order."""
     rows = []
     for item in record.get('subactivities') or []:
         for parent, node in [(None, item)] + [(item['id'], t) for t in item.get('remaining_activities') or []]:
-            rows.append({'id': node['id'], 'parent': parent, 'status': node.get('status'),
-                         'activity': node.get('activity'), 'proposal': proposals.get(node['id'])})
+            text = node.get('activity')
+            rows.append({
+                'id': node['id'], 'parent': parent, 'status': node.get('status'),
+                'activity': text, 'proposal': proposals.get(node['id']),
+                'chk_linkage': _activity_chk_linkage(
+                    'SUBACTIVITY', text, node.get('status'), owner, criteria_by_execution),
+            })
     return rows
 
 
@@ -155,6 +271,7 @@ def build(root):
             owned.setdefault(item['owner'], []).append(item['path'])
     declared = {r['id']: r['depends_on'] for r in _json(root, DEPENDENCIES)['requirements']}
     rows = []
+    criteria_by_execution = {}
     for eid in sorted(i for i in population if re.fullmatch(r'EXEC-\d{6}', i)):
         record = population[eid]
         pattern = _mentions(int(eid[-6:]))
@@ -165,6 +282,7 @@ def build(root):
                      'status': recorded.get(c, {}).get('status', 'ABSENT'),
                      'evidence': recorded.get(c, {}).get('evidence') or [],
                      'closed': c in recorded and _closed(recorded[c], root)} for c in CRITERIA]
+        criteria_by_execution[eid] = {criterion['id']: criterion for criterion in criteria}
         dependencies = record.get('dependencies') or []
         gaps = []
         if not named:
@@ -185,7 +303,7 @@ def build(root):
             'id': eid, 'in_active_plan': eid in plan,
             'activity': record.get('activity') or record.get('title') or record.get('scope'),
             'status': record.get('status'), 'priority': record.get('priority'),
-            'subactivities': _subactivities(record, proposals),
+            'subactivities': _subactivities(record, proposals, eid, criteria_by_execution),
             'owned_artifacts': sorted(owned.get(eid, [])),
             'requirements': [{'id': i, 'depends_on': declared[i]}
                              for i in sorted(declared) if owners.get(i) == eid],
@@ -195,11 +313,47 @@ def build(root):
             'criteria': criteria, 'gaps': gaps,
             'certificate': 'HOLD' if 'CRITERIA_OPEN' in gaps else 'ELIGIBLE_FOR_REVIEW',
         })
-    return {'version': '0.1.0', 'status': 'DERIVED_HOLD_REVIEW', 'active_plan': plan,
+    other_open = open_activities(root, owners)
+    for item in other_open:
+        item['chk_linkage'] = _activity_chk_linkage(
+            item['kind'], item['text'], item['recorded_state'], item['owner'],
+            criteria_by_execution)
+    linked_rows = other_open + [
+        subactivity for execution in rows for subactivity in execution['subactivities']
+    ]
+    exception_executions = {
+        execution['id'] for execution in rows
+        if any(criterion['id'] == 'CHK-13' for criterion in execution['criteria'])
+    }
+    linked_exceptions = {
+        item['chk_linkage']['owner_execution']
+        for item in linked_rows
+        if any(criterion['id'] == 'CHK-13' for criterion in item['chk_linkage']['criteria'])
+    }
+    return {'version': '0.2.0', 'status': 'DERIVED_HOLD_REVIEW', 'active_plan': plan,
             'sources': [LEDGER, LINKAGE, MASTER, HANDOFF, WORKFLOWS, OWNERSHIP, DEPENDENCIES, PROPOSALS],
             'canonical_write': False,
             'unassigned_requirements': sorted(i for i in declared if not owners.get(i)),
-            'executions': rows, 'other_open_activities': open_activities(root, owners)}
+            'activity_criterion_linkage': {
+                'activities': len(linked_rows),
+                'with_candidate_criteria': sum(bool(item['chk_linkage']['criteria'])
+                                               for item in linked_rows),
+                'proposed_review': sum(item['chk_linkage']['status'] == 'PROPOSED_REVIEW'
+                                       for item in linked_rows),
+                'hold_no_owner': sum(item['chk_linkage']['status'] == 'HOLD_NO_OWNER'
+                                     for item in linked_rows),
+                'official_links': 0,
+                'certified': False,
+                'formal_closure': False,
+            },
+            'exception_criteria': {
+                'instances': len(exception_executions),
+                'linked_to_activity': len(exception_executions & linked_exceptions),
+                'unlinked': len(exception_executions - linked_exceptions),
+                'unlinked_executions': sorted(exception_executions - linked_exceptions),
+                'status': 'HOLD_MAPPING' if exception_executions - linked_exceptions else 'PROPOSED_REVIEW',
+            },
+            'executions': rows, 'other_open_activities': other_open}
 
 
 def history(root, eid):

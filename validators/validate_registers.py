@@ -37,7 +37,84 @@ def validate_preliminary_manifest(manifest, raw, commit, run_id, attempt):
     except (ValueError, TypeError):
         return False
 
-def validate_transitions(previous, current):
+def _transition_corrections(corrections):
+    import re
+
+    if (not isinstance(corrections, dict) or corrections.get("version") != "0.1.0"
+            or not isinstance(corrections.get("decisions"), list) or not corrections["decisions"]):
+        return {}, ["INVALID_TRANSITION_CORRECTION_REGISTER"]
+
+    authorized = {}
+    errors = []
+    decisions = set()
+    for decision in corrections["decisions"]:
+        if not isinstance(decision, dict):
+            errors.append("INVALID_TRANSITION_CORRECTION_DECISION")
+            continue
+        decision_id = decision.get("id")
+        evidence = decision.get("evidence")
+        metadata_valid = (
+            isinstance(decision_id, str) and bool(decision_id.strip()) and decision_id not in decisions
+            and decision.get("type") == "CORRECTIVE_REOPENING"
+            and decision.get("approved") is True
+            and isinstance(decision.get("authorized_by"), str) and bool(decision["authorized_by"].strip())
+            and isinstance(decision.get("authorization_source"), str) and bool(decision["authorization_source"].strip())
+            and isinstance(decision.get("reason"), str) and bool(decision["reason"].strip())
+            and isinstance(evidence, dict)
+        )
+        if metadata_valid:
+            run_id = evidence.get("run_id")
+            base_commit = evidence.get("base_commit")
+            head_commit = evidence.get("head_commit")
+            metadata_valid = (
+                evidence.get("kind") == "GITHUB_ACTIONS_RUN"
+                and isinstance(run_id, str) and run_id.isdigit()
+                and evidence.get("url") == f"https://github.com/IndiciumFIN/indicium360/actions/runs/{run_id}"
+                and isinstance(base_commit, str) and re.fullmatch(r"[0-9a-f]{40}", base_commit)
+                and isinstance(head_commit, str) and re.fullmatch(r"[0-9a-f]{40}", head_commit)
+                and evidence.get("error_code") == "COMPLETION_REGRESSION"
+            )
+        transitions = decision.get("transitions")
+        if not metadata_valid or not isinstance(transitions, list) or not transitions:
+            errors.append("INVALID_TRANSITION_CORRECTION_METADATA:" + str(decision_id))
+            continue
+        decisions.add(decision_id)
+        rows = []
+        rows_valid = True
+        for row in transitions:
+            if not isinstance(row, dict):
+                errors.append("INVALID_TRANSITION_CORRECTION_ROW:" + decision_id)
+                rows_valid = False
+                continue
+            path, blob_sha, stage = row.get("path"), row.get("blob_sha"), row.get("stage")
+            before, after = row.get("previous_state"), row.get("current_state")
+            valid_path = (
+                isinstance(path, str) and bool(path) and not path.startswith("/")
+                and "\x00" not in path and "\\" not in path
+                and all(part not in ("", ".", "..") for part in path.split("/"))
+            )
+            valid = (
+                valid_path and isinstance(blob_sha, str) and re.fullmatch(r"[0-9a-f]{40}", blob_sha)
+                and stage == "human_approval" and isinstance(before, str) and isinstance(after, str)
+                and STATE_ALIASES.get(before, before) == "CONCLUIDO"
+                and STATE_ALIASES.get(after, after) == "PENDENTE"
+            )
+            if not valid:
+                errors.append("INVALID_TRANSITION_CORRECTION_ROW:" + decision_id)
+                rows_valid = False
+                continue
+            rows.append((path, blob_sha, stage, "CONCLUIDO", "PENDENTE"))
+        if not rows_valid:
+            continue
+        for key in rows:
+            if key in authorized:
+                errors.append("DUPLICATE_TRANSITION_CORRECTION:" + key[0] + ":" + key[2])
+            else:
+                authorized[key] = decision_id
+    return authorized, sorted(set(errors))
+
+
+def validate_transitions(previous, current, corrections=None):
     errors = []
     for label, register in (("PREVIOUS", previous), ("CURRENT", current)):
         if not isinstance(register, dict) or not isinstance(register.get("artifacts"), list):
@@ -50,6 +127,10 @@ def validate_transitions(previous, current):
             if identity in identities:
                 return ["DUPLICATE_TRANSITION_IDENTITY:" + label]
             identities.add(identity)
+    authorized_corrections = {}
+    if corrections is not None:
+        authorized_corrections, correction_errors = _transition_corrections(corrections)
+        errors.extend(correction_errors)
     old = {(x["path"], x["blob_sha"]): x for x in previous["artifacts"]}
     for row in current["artifacts"]:
         prior = old.get((row["path"], row["blob_sha"]))
@@ -66,7 +147,9 @@ def validate_transitions(previous, current):
                 errors.append("INVALID_TRANSITION_STATE:"+row["path"]+":"+stage)
                 continue
             if before == "CONCLUIDO" and after != before:
-                errors.append("COMPLETION_REGRESSION:"+row["path"]+":"+stage)
+                correction = (row["path"], row["blob_sha"], stage, before, after)
+                if correction not in authorized_corrections:
+                    errors.append("COMPLETION_REGRESSION:"+row["path"]+":"+stage)
     return sorted(errors)
 
 def path_identity_collisions(paths):
