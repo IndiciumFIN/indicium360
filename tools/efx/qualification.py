@@ -102,6 +102,13 @@ def criterion_route(eid, cid, rule, qualification):
     return {
         'family': family, 'mode': mode,
         'mechanism': mechanism,
+        'validator_ref': ('tools.efx.qualification:' + mechanism) if mechanism else None,
+        'implementation_ref': rule[1] if scoped else None,
+        'test_refs': list(rule[3:]) if scoped else [],
+        'required_checks': list(rule[2]) if (scoped and cid == 'CHK-07') or counters else [],
+        'register_refs': list(POINTERS) if counters else [],
+        'acceptance_requirement': REQUIRED[cid],
+        'approval_policy': 'AUTHORIZED_REVIEW_REQUIRED',
         'binding_status': 'SCOPED_BINDING' if mechanism else 'HOLD_SPECIFIC_BINDING',
         'execution_status': ('SCOPED_VERIFIED' if qualification == 'SCOPED_VERIFIED'
                              else 'HOLD_NOT_VERIFIED'),
@@ -262,7 +269,11 @@ def qualify(repo, head, results, projection):
             observations.append(detail)
         if qualified:
             by_exec[eid] = qualified
-    return {'source_commit':head, 'run':os.getenv('GITHUB_RUN_ID'), 'attempt':os.getenv('GITHUB_RUN_ATTEMPT'),
+    route_counts = Counter(row['validation_route']['binding_status'] for row in observations)
+    family_counts = Counter(row['validation_route']['family'] for row in observations)
+    return {'validation_coverage': {'population': len(observations),
+                                    'bindings': dict(route_counts), 'families': dict(family_counts)},
+            'source_commit':head, 'run':os.getenv('GITHUB_RUN_ID'), 'attempt':os.getenv('GITHUB_RUN_ATTEMPT'),
             'source_sha256':hashes, 'results_sha256':digest(canonical(results)),
             'projection_sha256':digest(canonical(projection)), 'cases':passed, 'qualified':by_exec,
             'counts':dict(outcomes), 'criteria':observations, 'formal_closure':False,
