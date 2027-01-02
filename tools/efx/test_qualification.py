@@ -188,6 +188,9 @@ class QualificationTests(unittest.TestCase):
         result = run()
         self.assertEqual(result, run())
         self.assertEqual(sum(map(len, result.values())), 1261)
+        # All owned artifacts must identify their actual Git blob, including
+        # the three mutually referential registers via verified snapshots.
+        self.assertFalse({eid: gaps['CHK-03'] for eid, gaps in result.items() if gaps['CHK-03']})
         for gaps in result.values():
             self.assertEqual(set(gaps), set(CRITERIA))
             for cid in ('CHK-01', 'CHK-09', 'CHK-10', 'CHK-12'):
@@ -346,3 +349,28 @@ class ClosureBatchTests(unittest.TestCase):
         args[3]['remediation_plan']['tickets'] = []
         with self.assertRaisesRegex(ValueError, 'CLOSURE_BATCH_CRITERION_MISMATCH'):
             closure_batch(*args)
+
+
+class MutualArtifactIdentityTests(unittest.TestCase):
+    def test_snapshots_require_current_and_recorded_git_identity(self):
+        from tools.efx.qualification import artifact_identity_proof
+        path = 'MAIN-INVENTORY.json'
+        proof = {'method': 'VERIFIED_MUTUAL_SNAPSHOT', 'head': 'head',
+                 'snapshot_commit': 'source', 'snapshot_tree': 'tree',
+                 'registered_blob': 'old', 'current_blob': 'new',
+                 'tree_audit': 'PASS', 'inventory_fingerprints': 'PASS'}
+        record = {'blob_sha': 'old', '_mutual_snapshot_proof': proof}
+        result = artifact_identity_proof(path, record, 'new', 'head')
+        self.assertTrue(result['identity_matches'])
+        self.assertEqual(result['registered_blob'], 'old')
+        self.assertEqual(result['method'], 'VERIFIED_MUTUAL_SNAPSHOT')
+        for actual_path, actual_blob, actual_head in (
+                ('unrelated.json', 'new', 'head'), (path, 'different', 'head'),
+                (path, 'new', 'different'), (path, None, 'head')):
+            self.assertFalse(artifact_identity_proof(actual_path, record, actual_blob, actual_head)['identity_matches'])
+        for key in ('tree_audit', 'inventory_fingerprints'):
+            invalid = dict(record, _mutual_snapshot_proof=dict(proof, **{key: 'FAIL'}))
+            self.assertFalse(artifact_identity_proof(path, invalid, 'new', 'head')['identity_matches'])
+        self.assertFalse(artifact_identity_proof(path, {'blob_sha': 'old'}, 'new', 'head')['identity_matches'])
+        self.assertEqual(artifact_identity_proof('ordinary', {'blob_sha': 'new'}, 'new', 'head')['method'],
+                         'DIRECT_GIT_BLOB')

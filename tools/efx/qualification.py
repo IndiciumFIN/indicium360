@@ -316,6 +316,63 @@ def dependency_gaps(eid, population, closed):
     return sorted(gaps)
 
 
+def mutual_snapshot_proofs(repo, work, tree):
+    """Resolve cyclic register identities using the existing full tree audit.
+
+    The three registers record the preceding tree by design; a current blob
+    cannot be written into its own content. Never exempt a path by name alone.
+    Keep the recorded blob intact and prove both sides of the snapshot.
+    """
+    from tools.efx.intelligence import MUTUAL, OWNERSHIP
+    from tools.efx.inventory_sync import INVENTORY, STATUS
+    from tools.efx.tree_reconciliation import audit
+    from validators.inventory_checkpoints import inventory_fingerprints
+    head = repo.git('rev-parse', 'HEAD').decode().strip()
+    for path in (*MUTUAL, OWNERSHIP):
+        check_source(repo, path)
+    report = audit(repo.root, head)
+    if not report['ok'] or report['head'] != head:
+        return {}
+    inventory = repo.json(INVENTORY)
+    status = repo.json(STATUS)
+    expected = inventory_fingerprints(inventory, status, (repo.root / INVENTORY).read_bytes())
+    if any(r.get('stage_fingerprints', {}).get('inventory') != expected[r['path']]
+           for r in status['artifacts']):
+        return {}
+    source = report['inventory_commit']
+    source_tree = repo.tree(source)
+    proofs = {}
+    for path in MUTUAL:
+        current = tree.get(path)
+        previous = source_tree.get(path)
+        recorded = work.get(path, {}).get('blob_sha')
+        if current and previous and current[0] == previous[0] and previous[1] == recorded:
+            proofs[path] = {'method': 'VERIFIED_MUTUAL_SNAPSHOT', 'head': head,
+                            'snapshot_commit': source, 'snapshot_tree': report['inventory_tree_sha'],
+                            'registered_blob': recorded, 'current_blob': current[1],
+                            'tree_audit': 'PASS', 'inventory_fingerprints': 'PASS'}
+    return proofs
+
+
+def artifact_identity_proof(path, artifact, blob, head):
+    """Check direct identities or a content-bound mutual snapshot proof."""
+    from tools.efx.intelligence import MUTUAL
+    recorded = artifact.get('blob_sha')
+    result = {'path': path, 'commit': head, 'blob': blob, 'registered_blob': recorded,
+              'identity_matches': bool(blob and recorded == blob),
+              'method': 'DIRECT_GIT_BLOB' if blob and recorded == blob else 'HOLD'}
+    proof = artifact.get('_mutual_snapshot_proof') or {}
+    if (not result['identity_matches'] and blob and recorded and path in MUTUAL
+            and proof.get('method') == 'VERIFIED_MUTUAL_SNAPSHOT'
+            and proof.get('head') == head and proof.get('current_blob') == blob
+            and proof.get('registered_blob') == recorded
+            and proof.get('tree_audit') == 'PASS' and proof.get('inventory_fingerprints') == 'PASS'
+            and proof.get('snapshot_commit') and proof.get('snapshot_tree')):
+        result.update(identity_matches=True, method='VERIFIED_MUTUAL_SNAPSHOT',
+                      snapshot_proof=proof)
+    return result
+
+
 def diagnostic_inputs(repo, matrix):
     from tools.efx.official_linkage import _population
     from tools.efx.delivery_matrix import LINKAGE, _closed
@@ -341,8 +398,15 @@ def diagnostic_inputs(repo, matrix):
         links.setdefault(binding.get('owner'), []).append(binding)
     for path, row in index(repo.json(OWNERSHIP)['files'], 'path').items():
         files.setdefault(row['owner'], []).append(path)
-    return DiagnosticInputs(population, closed, links, files, index(repo.json(WORK)['artifacts'], 'path'),
-                   repo.json(REUSE_REPORT)['candidates'], repo.tree())
+    tree = repo.tree()
+    # Copy records: snapshot proof is ephemeral, not a canonical register mutation.
+    work = {path: {k: v for k, v in row.items() if k != '_mutual_snapshot_proof'}
+            for path, row in index(repo.json(WORK)['artifacts'], 'path').items()}
+    for path, proof in mutual_snapshot_proofs(repo, work, tree).items():
+        if path in work:
+            work[path]['_mutual_snapshot_proof'] = proof
+    return DiagnosticInputs(population, closed, links, files, work,
+                   repo.json(REUSE_REPORT)['candidates'], tree)
 
 
 def inspect_execution(inputs, eid, item, head, root, reconciled, verified=()):
@@ -373,7 +437,7 @@ def inspect_execution(inputs, eid, item, head, root, reconciled, verified=()):
     for path in paths:
         artifact = work.get(path, {})
         blob = tree.get(path, (None, None))[1]
-        if not blob or artifact.get('blob_sha') != blob:
+        if not artifact_identity_proof(path, artifact, blob, head)['identity_matches']:
             gaps['CHK-03'].append('MISSING_OR_STALE:' + path)
         decisions = [r for r in reuse if r.get('path') == path and blob
                      and r.get('reviewed_blob_sha') == blob and r.get('rationale')
@@ -545,7 +609,8 @@ def automation_cycle(inputs, matrix, results, observations, pilots, master,
                  and r.get('decision') in ('REUSE', 'EXTEND', 'CREATE')]
         peers = sorted(p for p in blob_groups.get(blob, []) if p != path)
         artifacts.append({'path': path, 'owner': owner, 'blob': blob,
-                          'identity_matches': bool(blob and blob == record.get('blob_sha')),
+                          'identity_matches': artifact_identity_proof(path, record, blob, head)['identity_matches'],
+                          'identity_proof': artifact_identity_proof(path, record, blob, head),
                           'reuse_decision': valid[0]['decision'] if len(valid) == 1 else None,
                           'reuse_status': 'RECORDED_CANDIDATE' if len(valid) == 1 else 'HOLD_REUSE_REVIEW',
                           'identical_blob_candidates': peers,
@@ -767,7 +832,9 @@ def qualify(repo, head, results, projection):
     sources.update(POINTERS)
     pilot_register = 'registers/pilot-registry.v0.2.0.json'
     sources.add(pilot_register)
-    sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py'))
+    sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py',
+                    'tools/efx/tree_reconciliation.py', 'tools/efx/inventory_sync.py',
+                    'validators/inventory_checkpoints.py', 'MAIN-INVENTORY.json'))
     pointers = [repo.json(POINTERS[0])['active_execution_plan'],
                 repo.json(POINTERS[1])['checkpoint']['active_execution_plan'],
                 repo.json(POINTERS[2])['active_plan_reconciliation']]
@@ -824,8 +891,8 @@ def qualify(repo, head, results, projection):
                               residual=['Verificar os demais campos e a publicação dos registros.'])
             if cid == 'CHK-03':
                 detail['artifact_identity'] = [
-                    dict(path=p, commit=head, blob=inputs.tree.get(p, (None, None))[1],
-                         registered_blob=inputs.work.get(p, {}).get('blob_sha')) for p in paths]
+                    artifact_identity_proof(p, inputs.work.get(p, {}),
+                                            inputs.tree.get(p, (None, None))[1], head) for p in paths]
                 if not original['closed'] and paths and not gaps[cid] and record is not None:
                     status = 'SCOPED_VERIFIED'
                     qualified.append(cid)
