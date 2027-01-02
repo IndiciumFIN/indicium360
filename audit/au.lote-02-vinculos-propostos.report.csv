@@ -367,3 +367,6 @@ tools/efx/test_criterion_batch.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/test_review_evidence.py;sim;HERDADO;;;0;EXEC-000068
 tools/efx/chk_gates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/test_chk_gates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+tools/efx/exec38_diagnostics.py;sim;HERDADO;;;0;EXEC-000073
+tools/efx/test_exec38_diagnostics.py;sim;HERDADO;;;0;EXEC-000073
+audit/au.exec38-situacao.report.csv;sim;HERDADO;;;0;EXEC-000090

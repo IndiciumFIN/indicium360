@@ -3157,6 +3157,30 @@
       "owner": "EXEC-000093",
       "path": "validators/validate_registers.py",
       "reason": "Validação referencial dos registers e atividades de laboratório."
+    },
+    {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/exec38_diagnostics.py",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
+    },
+    {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/test_exec38_diagnostics.py",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
+    },
+    {
+      "activity_ref": "EXEC-000090",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000090",
+      "path": "audit/au.exec38-situacao.report.csv",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
     }
   ],
   "groups": [
