@@ -77,8 +77,21 @@ def links(matrix):
     return refs
 
 
+OWNERSHIP = 'registers/execution/r.e.file-ownership.register.json'
+
 # These registers record each other's blob, so a write can only cite the version it replaced.
 MUTUAL = ('MAIN-INVENTORY.json', 'registers/pilot-registry.v0.2.0.json', WORK)
+
+
+def declared_owners(document, paths, known):
+    """Primary owners decided by a person. Fails closed on any row that cannot be checked."""
+    owners = {}
+    for row in document['files']:
+        path, owner = row['path'], row['owner']
+        if path in owners or path not in paths or owner not in known:
+            raise ValueError('INVALID_OWNERSHIP:' + path)
+        owners[path] = owner
+    return owners
 
 
 def one_write_behind(repo, head, records):
@@ -157,6 +170,10 @@ def observed(repo, head):
             for path, (_, prior) in delta.items():
                 for key in (path, prior):
                     refs[path].update(old.get(key, set()).intersection(matrix))
+        if OWNERSHIP in repo.tree():
+            owners = declared_owners(repo.json(OWNERSHIP), repo.tree(), set(matrix))
+            for path, owner in owners.items():
+                refs[path].add(owner)
         records = repo.json(WORK)['artifacts']
         rows = inventory(repo.tree(), records, delta, refs, set(matrix),
                          one_write_behind(repo, head, records))

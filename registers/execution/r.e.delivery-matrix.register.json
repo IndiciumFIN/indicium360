@@ -11572,6 +11572,7 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_file_ownership.py",
     "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py"
    ],
@@ -11696,6 +11697,7 @@
    ],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_file_ownership.py",
     "tools/efx/test_intelligence.py"
    ]
   },
