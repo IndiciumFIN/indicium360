@@ -1,0 +1,119 @@
+"""Semantic verdict for one CHK. A matching meaning is still not a closed gate."""
+import subprocess
+from pathlib import Path
+
+from tools.efx.delivery_matrix import CRITERIA, build
+from validators.validate_registers import validate_evidence_reference
+
+HUMAN = ('CHK-01', 'CHK-10', 'CHK-12', 'CHK-13')
+CONTENT = ('CHK-02', 'CHK-03', 'CHK-04', 'CHK-05')
+RECORDED = ('CHK-06', 'CHK-07', 'CHK-08', 'CHK-09', 'CHK-11')
+
+
+def evidence_kind(items, root):
+    if not items:
+        return 'EMPTY'
+    if all(isinstance(item, str) and validate_evidence_reference(item, root) for item in items):
+        return 'INTEGRITY'
+    return 'PROSE'
+
+
+def _artifacts(root, paths):
+    mismatches = []
+    for path in paths:
+        file = Path(root) / path
+        if file.is_symlink() or not file.is_file():
+            mismatches.append(path)
+            continue
+        try:
+            head = subprocess.check_output(
+                ['git', '-C', str(root), 'rev-parse', 'HEAD:' + path],
+                text=True, stderr=subprocess.DEVNULL).strip()
+            blob = subprocess.check_output(
+                ['git', '-C', str(root), 'hash-object', '--', path],
+                text=True, stderr=subprocess.DEVNULL).strip()
+        except subprocess.CalledProcessError:
+            mismatches.append(path)
+            continue
+        if head != blob:
+            mismatches.append(path)
+    return mismatches
+
+
+def _content(criterion, execution, certificates, root):
+    if criterion == 'CHK-02':
+        rows = execution.get('subactivities') or []
+        malformed = [row.get('id') for row in rows
+                     if not row.get('id') or not str(row.get('activity') or '').strip() or not row.get('status')]
+        gaps = (['NO_ACTIVITY'] if not rows else []) + (['MALFORMED_ACTIVITY'] if malformed else [])
+        return not gaps, gaps
+    if criterion == 'CHK-03':
+        paths = execution.get('owned_artifacts') or []
+        mismatches = _artifacts(root, paths)
+        gaps = (['NO_ARTIFACT'] if not paths else []) + (['ARTIFACT_MISMATCH'] if mismatches else [])
+        return not gaps, gaps
+    if criterion == 'CHK-04':
+        dependencies = execution.get('dependencies') or []
+        unknown = [item for item in dependencies if item not in certificates]
+        open_dependencies = [item for item in dependencies
+                             if item not in unknown and certificates[item] != 'ELIGIBLE_FOR_REVIEW']
+        gaps = ((['NO_DEPENDENCY'] if not dependencies else [])
+                + (['UNKNOWN_DEPENDENCY'] if unknown else [])
+                + (['OPEN_DEPENDENCY'] if open_dependencies else []))
+        return not gaps, gaps
+    if criterion == 'CHK-05':
+        return False, ['DECISION_PER_ARTIFACT_ABSENT']
+    return False, ['NOT_CONTENT']
+
+
+def _recorded(criterion, kind):
+    if kind == 'PROSE':
+        return False, ['PROSE_NOT_EVIDENCE']
+    if kind != 'INTEGRITY':
+        return False, ['EVIDENCE_ABSENT']
+    if criterion == 'CHK-09':
+        return False, ['CI_RUN_NOT_AUTHENTICATED']
+    if criterion == 'CHK-08':
+        return False, ['RESULT_ABSENT']
+    if criterion == 'CHK-11':
+        return False, ['RECONCILIATION_RECORD_ABSENT']
+    return False, ['SCOPE_RESULT_ABSENT']
+
+
+def evaluate(execution, certificates, root):
+    """One verdict per CHK. semantic_ok does not accept, certify, or write."""
+    root = Path(root)
+    recorded = {row['id']: row for row in execution.get('criteria') or []}
+    rows = []
+    for criterion in CRITERIA:
+        kind = evidence_kind((recorded.get(criterion) or {}).get('evidence') or [], root)
+        if criterion in HUMAN:
+            gaps = ['AUTHENTICATION_ABSENT'] if kind == 'INTEGRITY' else ['HUMAN_DECISION_ABSENT']
+            ok = False
+            verdict = 'AWAITING_PERSON'
+        elif criterion in CONTENT:
+            ok, gaps = _content(criterion, execution, certificates, root)
+            if kind == 'PROSE':
+                gaps = gaps + ['PROSE_NOT_EVIDENCE']
+            verdict = 'SEMANTIC_HOLD'
+        else:
+            ok, gaps = _recorded(criterion, kind)
+            verdict = 'SEMANTIC_HOLD'
+        rows.append({'execution_id': execution['id'], 'criterion': criterion, 'verdict': verdict,
+                     'semantic_ok': ok, 'evidence_kind': kind, 'gaps': gaps,
+                     'accepted': False, 'formal_closure': False, 'writes_ledger': False})
+    return rows
+
+
+def evaluate_all(root):
+    root = Path(root)
+    executions = build(root)['executions']
+    certificates = {row['id']: row['certificate'] for row in executions}
+    rows = [item for execution in executions for item in evaluate(execution, certificates, root)]
+    if any(row['accepted'] or row['formal_closure'] or row['writes_ledger'] for row in rows):
+        raise ValueError('SEMANTIC_OVERREACH')
+    return {'executions': len(executions), 'instances': len(rows),
+            'semantic_ok': sum(row['semantic_ok'] for row in rows),
+            'awaiting_person': sum(row['verdict'] == 'AWAITING_PERSON' for row in rows),
+            'prose_refused': sum(row['evidence_kind'] == 'PROSE' and not row['semantic_ok'] for row in rows),
+            'rows': rows, 'accepted': 0, 'formal_closure': False, 'writes_ledger': False}

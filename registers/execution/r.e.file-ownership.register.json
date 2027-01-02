@@ -2148,6 +2148,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "tools/efx/chk_semantics.py",
+      "reason": "Veredito semântico por CHK, sem fechar gate nem escrever o Ledger."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "tools/efx/criterion_batch.py",
       "reason": "Executa os doze templates por EXEC e recusa aprovação."
     },
@@ -2384,6 +2392,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_chk_gates.py",
       "reason": "Prova a escrita de um gate e a certificação só aos treze."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/test_chk_semantics.py",
+      "reason": "Prova que prosa não é semântica e que o conteúdo não fecha o gate."
     },
     {
       "activity_ref": "EXEC-000075",
