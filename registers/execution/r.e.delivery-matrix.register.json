@@ -66,6 +66,7 @@
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_p0.py",
     "tools/program/test_active_plan_integrity.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py",
     "tools/program/test_remaining_automations.py",
     "tools/program/test_zip_candidate_intake.py"
@@ -185,6 +186,7 @@
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_p0.py",
     "tools/program/test_active_plan_integrity.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py",
     "tools/program/test_remaining_automations.py",
     "tools/program/test_zip_candidate_intake.py"
@@ -199,6 +201,7 @@
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_p0.py",
     "tools/program/test_active_plan_integrity.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_remaining_automations.py"
    ],
    "criteria": [
@@ -313,6 +316,7 @@
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_p0.py",
     "tools/program/test_active_plan_integrity.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_remaining_automations.py"
    ]
   },
