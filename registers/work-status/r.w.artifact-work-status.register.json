@@ -502,11 +502,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "71ad626cb31fa0bdab823260914475dab5069ab6a93453b5384de9b8aed44b61"
-      }
+        "inventory": "71ad626cb31fa0bdab823260914475dab5069ab6a93453b5384de9b8aed44b61",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     },
     {
       "path": "audit/au.dependencias-requisitos-propostas.report.csv",
@@ -4592,11 +4602,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "5684cd3ffb3560fdc8c9150b2ee0ca661a5d8a6dc4e0fb7f18c0a0925e932719"
-      }
+        "inventory": "5684cd3ffb3560fdc8c9150b2ee0ca661a5d8a6dc4e0fb7f18c0a0925e932719",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     },
     {
       "path": "registers/r.r.register-reconciliation.register.json",
@@ -4634,11 +4654,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "672a59e61d8d47feda979deb479d04764acc10141859f6000ffe4eb761a36664"
-      }
+        "inventory": "672a59e61d8d47feda979deb479d04764acc10141859f6000ffe4eb761a36664",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     },
     {
       "path": "registers/work-status/version/artifact-work-status/0.23.0/r.w.artifact-work-status.register.json",
@@ -4830,11 +4860,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "e0e15e8e48e0b0de6a87842824db5e6e124bf5b7f4bee2ed18978fffe1aa3ec5"
-      }
+        "inventory": "e0e15e8e48e0b0de6a87842824db5e6e124bf5b7f4bee2ed18978fffe1aa3ec5",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     },
     {
       "path": "tests/test_candidate_evidence_regression.py",
@@ -5048,11 +5088,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "fe1df57686f73d65b77a98dec91b24946d4b90f2d3e398283b6640bb10f48cf6"
-      }
+        "inventory": "fe1df57686f73d65b77a98dec91b24946d4b90f2d3e398283b6640bb10f48cf6",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     },
     {
       "path": "tools/efx/__main__.py",
@@ -7532,11 +7582,21 @@
         "normative_mapping": "PENDING",
         "contract_validation": "PENDING",
         "technical_completion": "PENDING",
-        "human_approval": "PENDING"
+        "human_approval": "DONE"
       },
       "stage_fingerprints": {
-        "inventory": "e33afecb667b46956745d43c15bea943eb4ac2baab7a57e8fcabfd0ed1797290"
-      }
+        "inventory": "e33afecb667b46956745d43c15bea943eb4ac2baab7a57e8fcabfd0ed1797290",
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+      },
+      "evidence": [
+        {
+          "stage": "human_approval",
+          "ref": "chat-approved",
+          "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+          "approved_at": "2027-01-02T12:40:18.159+00:00",
+          "status": "APPROVED"
+        }
+      ]
     }
   ],
   "previous_version": "0.118.0",
