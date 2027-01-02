@@ -12617,8 +12617,7 @@
                   "status": "APROVADO",
                   "evidence": [
                     "file:audit/executions/EXEC-000065.json#sha256:c8d4167ea55ca340f515790c78095809f14c927ce193220f17ed541d1b8d734f",
-                    "file:registers/pilot-registry.v0.1.0.json#sha256:82233e09f89dfbb11246d2348e2556eacfa322ce536109451f80e0870f7c9f7e",
-                    "file:registers/pilot-registry.v0.2.0.json#sha256:5d83e95f7fe5695edd3396525f7266d22f4e10e08a722a3effc19d497cd146a5"
+                    "file:registers/pilot-registry.v0.1.0.json#sha256:82233e09f89dfbb11246d2348e2556eacfa322ce536109451f80e0870f7c9f7e"
                   ],
                   "gate": {
                     "id": "CHK-03",
@@ -13433,7 +13432,6 @@
                   "description": "Entregáveis identificados e versionados",
                   "status": "APROVADO",
                   "evidence": [
-                    "file:MAIN-INVENTORY.json#sha256:06fe9beb8ec09c9785a79ed4138eee6ac99fef5778cad136439bb82fe8d913a3",
                     "file:audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md#sha256:640e3ae0287685e431e00cccf9feb0993bc2470bf30811e9e364cb2d38903594",
                     "file:audit/executions/EXEC-000069.json#sha256:aa9d307c4a7ee636ada273e8e0fd329b6453d79e2f486c4cf4178bf3fb36e056",
                     "file:docs/handoff/efx-motor-auditoria-20261226.md#sha256:a66761abc198cc59d33e204bf75ee8fc1ab9a7872666aac0a6bfc6ba4b66fad1",
@@ -13729,7 +13727,6 @@
                   "status": "APROVADO",
                   "evidence": [
                     "file:audit/au.dependencias-requisitos-propostas.report.csv#sha256:1061a1f12388a3dc290674ee6417af3e31b555db7389e1d8e6abb7266593ad05",
-                    "file:audit/au.lote-02-vinculos-propostos.report.csv#sha256:19ab83728004154bba1733a059ef3606bc4edfee9fe2fdbcd668bf6e4cbac896",
                     "file:audit/au.subatividades-detalhamento-proposto.report.csv#sha256:246ae1a91a82f5cc3d26ef2dffe5c42ccdfbde75b07557af9e716666fe0f8254",
                     "file:audit/executions/EXEC-000071.json#sha256:a14ac83ddc0e00be8dc3b441331e6470e837e2ed379fab13121f25b37368b104",
                     "file:efx-lote2-vinculos-propostos.csv#sha256:9fcfdac034e2ffc5e2fa8ecdf024d27459c698eb975e416b940315acc6d40417",
@@ -13737,7 +13734,6 @@
                     "file:governance/g.efx-delivery-standard-v3.schema.json#sha256:2ac4e04db880d5f720ddd3ae1499b774c09441483186c1c59ce7dc11e8c457f9",
                     "file:registers/artifact-classification.v0.1.0.json#sha256:d27df424635a540fa1a4ec2d2573ae5044c18c38151d5b54ea2cad610a7100b4",
                     "file:registers/artifact-classification.v0.2.0.json#sha256:58c8c4fa986773dc346f31a945fcb0658d237851d6461a7d7a0ae9c263a3563f",
-                    "file:registers/execution/r.e.file-ownership.register.json#sha256:ca28552da57d0380c88d251d835c0a4a5fc466338c1cbd5aae165917d7925087",
                     "file:tools/efx/efx_delivery_v3_validator.py#sha256:2357d993d777728d2db374860adb6fa013efb2682f33a2494e3726689e11e738",
                     "file:tools/efx/test_delivery_v3_validator.py#sha256:3aa8951c7b5220f75d47513f717408fbca7b0a69ff9328c1ab36765d320c915d",
                     "file:tools/efx/test_file_ownership.py#sha256:51d4349b87f91336e9689fed050d8b3b909e703f5347cafc06b55b624652165c",
@@ -14185,12 +14181,10 @@
                     "file:docs/handoff/efx-handoff-integral-v1.0.0.md#sha256:adf45dfbe4d0b2e21050ef6f5b2a05792fba375558f9426ee1a8f795d5baf950",
                     "file:docs/planning/efx-global-completion-candidate-v0.1.0.md#sha256:78771eeb524cc0fcd1d50c02d9215d1b458613f8b9d42754ff7cda0bc78c8920",
                     "file:planning/p.lote-01-microlotes.plan.md#sha256:663dbcfece5a35346e5a6dd6594bb91fb0e4234b0e9f32f338887f283bf8fc71",
-                    "file:planning/p.m.master-plan.plan.json#sha256:41966aeaf2d22123087dbfc8680cf84b234bce70fc2d496c97aa0b579d230951",
                     "file:registers/activity-registry.v0.1.0.json#sha256:4e217ac18323808775a36b2a65c64b073cea8e9aeca41c199ee0baa8a137b272",
                     "file:registers/activity-registry.v0.2.0.json#sha256:dfdc3cc647f908dd457c9902a9e447a26cd5108a70d1988eb3b9a0d97a083d56",
                     "file:registers/activity-registry.v0.3.0.json#sha256:4e147688859cd8ae6148049887b2c386200c36d356cdd309766fc5501443eef2",
                     "file:registers/activity-registry.v0.4.0.json#sha256:aa6732e58cd9bdaead9ecb2852653c3987b6f72b138e266d67e681016f8c1c80",
-                    "file:registers/execution/r.e.activity-linkage.register.json#sha256:920e5361f3b9206a78319fdc2e216e3a762049a260fbd2b47d41b4f3ac3fbc56",
                     "file:registers/execution/r.e.requirement-dependencies.register.json#sha256:beb6219e4dfa40bd81fc711e385f6ad77a9c3f534b164be6b49ea84cf65edae3",
                     "file:tools/efx/individualization.py#sha256:6d40e7840baea01a74d008ee91ee2261f026e4a2ae3cc08e1664ef4131abef90",
                     "file:tools/efx/official_linkage.py#sha256:645ab2687c46147e51b2b78a17a7f847781118e9c66f9706942ceeacbda05046",

@@ -8,6 +8,19 @@ from validators.validate_registers import validate_evidence_reference
 HUMAN = ('CHK-01', 'CHK-10', 'CHK-12', 'CHK-13')
 CONTENT = ('CHK-02', 'CHK-03', 'CHK-04', 'CHK-05')
 RECORDED = ('CHK-06', 'CHK-07', 'CHK-08', 'CHK-09', 'CHK-11')
+# These files are rewritten by inventory, matrix or linkage commits. A hash of
+# them inside the ledger is stale as soon as the next snapshot is written.
+VOLATILE = {
+    'MAIN-INVENTORY.json',
+    'registers/pilot-registry.v0.2.0.json',
+    'registers/work-status/r.w.artifact-work-status.register.json',
+    'registers/execution/r.e.execution-ledger.register.json',
+    'registers/execution/r.e.activity-linkage.register.json',
+    'registers/execution/r.e.delivery-matrix.register.json',
+    'registers/execution/r.e.file-ownership.register.json',
+    'audit/au.lote-02-vinculos-propostos.report.csv',
+    'planning/p.m.master-plan.plan.json',
+}
 
 
 def evidence_kind(items, root):
@@ -48,7 +61,7 @@ def _content(criterion, execution, certificates, root):
         gaps = (['NO_ACTIVITY'] if not rows else []) + (['MALFORMED_ACTIVITY'] if malformed else [])
         return not gaps, gaps
     if criterion == 'CHK-03':
-        paths = execution.get('owned_artifacts') or []
+        paths = [path for path in (execution.get('owned_artifacts') or []) if path not in VOLATILE]
         mismatches = _artifacts(root, paths)
         gaps = (['NO_ARTIFACT'] if not paths else []) + (['ARTIFACT_MISMATCH'] if mismatches else [])
         return not gaps, gaps

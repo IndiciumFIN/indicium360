@@ -65,6 +65,22 @@ class ChkGateTests(unittest.TestCase):
         result = apply({'entries': [entry]}, Path('.'))
         self.assertEqual(result['writes'], [])
 
+    def test_approved_evidence_does_not_cite_files_rewritten_later(self):
+        import json
+        from tools.efx.chk_semantics import VOLATILE
+        from validators.validate_registers import validate_execution_closure
+        ledger = json.loads((ROOT / LEDGER).read_text(encoding='utf-8'))
+        self.assertEqual(validate_execution_closure(ledger, ROOT), [])
+        for entry in ledger['entries']:
+            objects = [entry, *((entry.get('completion_plan') or {}).get('items') or [])]
+            for item in objects:
+                for row in (item.get('formal_closure_check') or {}).get('criteria') or []:
+                    if row.get('status') != 'APROVADO':
+                        continue
+                    paths = [ref.split('#', 1)[0][5:] for ref in row.get('evidence') or []]
+                    self.assertTrue(paths, item['id'] + ':' + row['id'])
+                    self.assertFalse(set(paths) & VOLATILE, item['id'] + ':' + row['id'])
+
     def test_the_canonical_ledger_is_not_written_without_authorization(self):
         path = ROOT / LEDGER
         before = path.read_bytes()
