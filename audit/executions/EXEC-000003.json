@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000003",
+  "activity": "Candidate CI and version resolution",
+  "ledger_status": "PENDING_CI_VERIFICATION",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "de87b7365099e1df3454604975a248a9104942d4"
+  ],
+  "commit_subjects": [
+    "M01: isolated candidate CI; no governed approval"
+  ],
+  "affected_artifacts": [
+    ".github/workflows/pilot-candidate.yml"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Candidate CI and version resolution"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Comprovar resolução de versões e execução CI correspondente",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000003",
+    "run_id": 51692904573,
+    "ci_status": "APROVADO",
+    "closure": "NAO_INFERIDA",
+    "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}

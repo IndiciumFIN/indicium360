@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000078",
+  "activity": "Segregação de identidades e permissões",
+  "ledger_status": "PLANEJADO",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "7f5758c385c5149a16e87569093243d169ae28fb"
+  ],
+  "commit_subjects": [
+    "plan: register audited automation authorization and EXEC-000078–000083"
+  ],
+  "affected_artifacts": [
+    "registers/execution/r.e.execution-ledger.register.json"
+  ],
+  "dependencies": [
+    "EXEC-000063",
+    "EXEC-000067",
+    "EXEC-000077"
+  ],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}

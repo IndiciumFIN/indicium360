@@ -1,11 +1,12 @@
 import copy
 import json
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from tools.efx import checkpoints, counter, executors, p0, registers
+from tools.efx import checkpoints, counter, executors, p0, registers, stages
 from tools.efx.executors import OPEN, Repo
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,6 +41,21 @@ class Checkpoints(unittest.TestCase):
 
 
 class Transaction(unittest.TestCase):
+    def test_empty_validated_transaction_exports_empty_patch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'repo'
+            root.mkdir()
+            subprocess.run(['git', 'init', '-q'], cwd=root, check=True)
+            subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
+                            'commit', '-q', '--allow-empty', '-m', 'fixture'], cwd=root, check=True)
+            export = Path(temp) / 'new' / 'candidate-registers'
+            with patch.object(registers, 'proposals', return_value={}), patch.object(registers, 'VALIDATORS', ()):
+                result = registers.dry_run(root, export=export)
+            self.assertEqual(result['status'], 'VALIDATED_CANDIDATE')
+            self.assertFalse(result['canonical_mutation'])
+            self.assertEqual(result['operations'], 0)
+            self.assertEqual((export / 'candidate.patch').read_bytes(), b'')
+
     def test_failed_test_operation_changes_nothing(self):
         document = {'remaining': 42}
         with self.assertRaises(ValueError):
@@ -58,6 +74,216 @@ class Transaction(unittest.TestCase):
 
 
 class Controls(unittest.TestCase):
+    def test_historical_closure_preserves_unapproved_records(self):
+        from tools.efx.historical_closure import apply_official
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            ledger_path = root / executors.LEDGER
+            ledger_path.parent.mkdir(parents=True)
+            entries = []
+            for number in range(1, 47):
+                entries.append({
+                    'id': f'EXEC-{number:06d}',
+                    'status': 'CANDIDATE_PARTIAL',
+                    'formal_closure_check': {'criteria': [
+                        {'id': f'CHK-{criterion:02d}',
+                         'status': 'PARCIAL' if criterion == 1 else 'PENDENTE',
+                         'evidence': []}
+                        for criterion in range(1, 14)]},
+                })
+            original = json.dumps({'entries': entries})
+            ledger_path.write_text(original)
+            result = apply_official(root)
+
+            self.assertEqual(result['executions'], 46)
+            self.assertEqual(result['criteria'], 598)
+            self.assertEqual(result['closed_criteria'], 0)
+            self.assertFalse(result['formal_closure'])
+            self.assertTrue(result['preserved_historical_status'])
+            self.assertEqual(ledger_path.read_text(), original)
+            self.assertTrue(all(row['decision'] == 'NAO_FECHADO'
+                                for row in result['specific_criteria']))
+
+    def test_stage_coverage_accounts_for_active_execs_without_closing(self):
+        import os
+
+        repo = Repo(ROOT)
+        sha = repo.git('rev-parse', 'HEAD').decode().strip()
+        with tempfile.TemporaryDirectory() as temp:
+            program = Path(temp) / 'program'
+            program.mkdir()
+            report = {'commit': sha, 'ledger_version': repo.ledger['version'], 'results': []}
+            (program / 'macrolot-diagnostics.json').write_text(json.dumps(report))
+            with patch.dict(os.environ, {'RUNNER_TEMP': temp, 'GITHUB_SHA': sha,
+                                         'ORCHESTRATOR_RC': '0'}):
+                stages.coverage()
+            coverage = json.loads((program / 'macrolot-coverage.json').read_text())
+            active = [row for row in repo.plan['items'] if row['status'] in OPEN]
+
+            self.assertEqual(coverage['counts'], {'HOLD_NO_HANDLER': len(active)})
+            self.assertEqual(coverage['computed_open'], len(active))
+            self.assertFalse(coverage['formal_closure'])
+            self.assertFalse(coverage['publication_authorized'])
+
+    def test_trace_sitecustomize_records_python_calls_under_repository(self):
+        import os
+        import subprocess
+        import sys
+
+        with patch.dict(os.environ, {'EFX_TRACE_DIR': '', 'EFX_TRACE_ROOT': ''}):
+            from tools.efx.trace import sitecustomize
+
+        with tempfile.TemporaryDirectory() as temp:
+            trace = Path(temp) / 'trace'
+            trace.mkdir()
+            trace_path = Path(sitecustomize.__file__).parent
+            environment = os.environ.copy()
+            environment.update({
+                'PYTHONPATH': os.pathsep.join((str(trace_path), str(ROOT))),
+                'EFX_TRACE_DIR': str(trace),
+                'EFX_TRACE_ROOT': str(ROOT),
+            })
+            subprocess.run([sys.executable, '-B', '-c',
+                            'from tools.efx.checkpoints import keys; keys("sha", {"A": []})'],
+                           cwd=ROOT, env=environment, check=True, timeout=60,
+                           capture_output=True, text=True)
+            rows = [row for path in trace.glob('*.json') for row in json.loads(path.read_text())]
+
+            self.assertTrue(any(row[0] == 'tools/efx/checkpoints.py' for row in rows))
+
+    def test_candidate_execution_scope_accepts_pr_merge_without_accepting_main(self):
+        from tools.efx.__main__ import candidate_execution_allowed
+
+        pr = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+              'GITHUB_REF': 'refs/pull/13/merge', 'GITHUB_BASE_REF': 'ChuchuBeleza',
+              'GITHUB_HEAD_REF': 'candidate'}
+        self.assertTrue(candidate_execution_allowed(pr))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_BASE_REF': 'main'}))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_HEAD_REF': 'main'}))
+        self.assertFalse(candidate_execution_allowed({**pr, 'GITHUB_ACTIONS': 'false'}))
+        self.assertTrue(candidate_execution_allowed({
+            'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+            'GITHUB_REF': 'refs/heads/ChuchuBeleza'}))
+        self.assertFalse(candidate_execution_allowed({
+            'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+            'GITHUB_REF': 'refs/heads/main'}))
+
+    def test_branch_summary_separates_pr_merge_and_operational_sha(self):
+        from tools.efx.__main__ import branch_summary
+
+        operational, merge, side = 'a' * 40, 'b' * 40, 'c' * 40
+        report = {'branches': {'ChuchuBeleza': operational, 'side': side},
+                  'target': 'ChuchuBeleza', 'target_commit': operational}
+        history = {'target': 'ChuchuBeleza', 'target_commit': operational, 'branch_count': 2,
+                   'comparisons': [{'branch': 'side', 'target': 'ChuchuBeleza',
+                                    'target_commit': operational, 'source_commit': side,
+                                    'source_only': []}]}
+        summary = branch_summary(report, history, merge, operational)
+        self.assertEqual(summary['candidate_commit'], merge)
+        self.assertEqual(summary['operational_commit'], operational)
+        with self.assertRaisesRegex(ValueError, 'BRANCH_CENSUS_MISMATCH'):
+            branch_summary(report, history, merge, merge)
+
+    def test_pr_main_dispatches_with_pinned_operational_snapshot(self):
+        import os
+        import sys
+        from tools.efx import __main__ as engine
+
+        operational, side = 'a' * 40, 'b' * 40
+        report = {'branches': {'ChuchuBeleza': operational, 'side': side},
+                  'target': 'ChuchuBeleza', 'target_commit': operational}
+        history = {'target': 'ChuchuBeleza', 'target_commit': operational, 'branch_count': 2,
+                   'comparisons': [{'branch': 'side', 'target': 'ChuchuBeleza',
+                                    'target_commit': operational, 'source_commit': side,
+                                    'source_only': []}]}
+        with tempfile.TemporaryDirectory() as temp:
+            runner = Path(temp) / 'runner'
+            program = runner / 'program'
+            consolidation = runner / 'consolidation'
+            consolidation.mkdir(parents=True)
+            program.mkdir(parents=True)
+            (program / 'wave-02-functional-execution.json').write_text('{}')
+            for name, document in (
+                    ('report.json', report),
+                    ('branch-history-reconciliation.json', history),
+                    ('wave-01-batch-execution.json', {}),
+                    ('artifact-register-reconciliation.json', {})):
+                (consolidation / name).write_text(json.dumps(document))
+            event = Path(temp) / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {
+                'ref': 'ChuchuBeleza', 'sha': operational}}}))
+            environment = {
+                'GITHUB_ACTIONS': 'true',
+                'GITHUB_EVENT_NAME': 'pull_request',
+                'GITHUB_EVENT_PATH': str(event),
+                'GITHUB_BASE_REF': 'ChuchuBeleza',
+                'GITHUB_HEAD_REF': 'candidate',
+                'GITHUB_REF': 'refs/pull/13/merge',
+                'GITHUB_SHA': subprocess.check_output(
+                    ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
+                'GITHUB_RUN_ID': '13',
+                'GITHUB_RUN_ATTEMPT': '1',
+                'RUNNER_TEMP': str(runner),
+            }
+
+            def run_pipeline(root, identity, actions, stop, resume):
+                self.assertEqual(identity['sha'], environment['GITHUB_SHA'])
+                self.assertEqual(stop, 'finalize')
+                self.assertFalse(resume)
+                (root / 'central-result.json').write_text(
+                    json.dumps({'status': 'HOLD', 'open': 38, 'counter_delta': 0}))
+
+            with patch.dict(os.environ, environment), patch.object(
+                    sys, 'argv', ['tools.efx', '--all']), patch.object(
+                        engine, 'pipeline', side_effect=run_pipeline) as pipeline:
+                engine.main()
+            self.assertEqual(pipeline.call_count, 1)
+
+    def test_inventory_kernel_binding_is_fingerprinted_but_unqualified(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        contract = {'status': 'CANDIDATE', 'fingerprint': 'b' * 64}
+        inventory = {'source_commit': 'a' * 40, 'candidate_inventory_digest': 'c' * 64}
+        with patch('tools.program.ci_impact.kernel_contract', return_value=contract):
+            first = inventory_kernel_binding(ROOT, inventory)
+            repeated = inventory_kernel_binding(ROOT, inventory)
+            changed = inventory_kernel_binding(
+                ROOT, {**inventory, 'candidate_inventory_digest': 'd' * 64})
+        with patch('tools.program.ci_impact.kernel_contract',
+                   return_value={**contract, 'fingerprint': 'e' * 64}):
+            changed_contract = inventory_kernel_binding(ROOT, inventory)
+
+        self.assertEqual(first['status'], 'CANDIDATE_BINDING_NOT_QUALIFIED')
+        self.assertEqual(first, repeated)
+        self.assertNotEqual(first['fingerprint'], changed['fingerprint'])
+        self.assertNotEqual(first['fingerprint'], changed_contract['fingerprint'])
+        self.assertEqual(first['required_execution'], 'FULL')
+        self.assertFalse(first['semantic_qualification'])
+        self.assertFalse(first['skip_authorized'])
+        self.assertFalse(first['formal_closure'])
+        self.assertFalse(first['canonical_writeback'])
+
+    def test_inventory_kernel_binding_holds_without_kernel_contract(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        inventory = {'source_commit': 'a' * 40, 'candidate_inventory_digest': 'b' * 64}
+        for contract in ({'status': 'HOLD_MISSING_INTERFACE'},
+                         {'status': 'CANDIDATE', 'fingerprint': 'not-a-digest'}):
+            with self.subTest(contract=contract), patch(
+                    'tools.program.ci_impact.kernel_contract', return_value=contract):
+                result = inventory_kernel_binding(ROOT, inventory)
+                self.assertEqual(result['status'], 'HOLD_KERNEL_CONTRACT')
+                self.assertEqual(result['required_execution'], 'FULL')
+                self.assertFalse(result['skip_authorized'])
+
+    def test_inventory_kernel_binding_rejects_unpinned_inventory(self):
+        from tools.execution.orchestrator import inventory_kernel_binding
+
+        with self.assertRaisesRegex(ValueError, 'INVALID_INVENTORY_SOURCE_COMMIT'):
+            inventory_kernel_binding(
+                ROOT, {'source_commit': 'branch-name', 'candidate_inventory_digest': 'b' * 64})
+
     def test_every_open_execution_has_an_executor(self):
         repo = Repo(ROOT)
         missing = [r['id'] for r in repo.plan['items']

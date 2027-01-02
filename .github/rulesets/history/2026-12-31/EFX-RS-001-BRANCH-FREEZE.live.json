@@ -1,0 +1,26 @@
+{
+  "id": 30582148,
+  "name": "EFX-RS-001-BRANCH-FREEZE",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "IndiciumFIN/indicium360",
+  "enforcement": "disabled",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH",
+        "refs/heads/ChuchuBeleza",
+        "refs/heads/main"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "non_fast_forward"
+    }
+  ],
+  "created_at": "2026-12-26T17:30:48.352-03:00",
+  "updated_at": "2026-12-30T22:48:59.689-03:00",
+  "bypass_actors": []
+}

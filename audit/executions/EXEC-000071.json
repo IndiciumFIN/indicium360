@@ -1,0 +1,640 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000071",
+  "activity": "Artefatos sem vínculos obrigatórios",
+  "ledger_status": "PLANEJADO",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [],
+  "commit_subjects": [],
+  "affected_artifacts": [
+    "governance/g.artifact-execution-ownership.contract.json",
+    "tools/efx/artifact_ownership.py",
+    "tools/efx/test_artifact_ownership.py",
+    "tools/efx/executors.py",
+    "tools/efx/inventory_sync.py",
+    "tools/efx/official_linkage.py",
+    "tools/program/program_run.py",
+    "tools/efx/__main__.py"
+  ],
+  "dependencies": [
+    "EXEC-000070"
+  ],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "candidate_activities": [
+    {
+      "activity": "M01-R07",
+      "action": "One primary owner for every tracked path; preserve consumer links."
+    },
+    {
+      "activity": "M01-R44",
+      "action": "Reconcile activity and pilot deliverables bidirectionally."
+    },
+    {
+      "activity": "M01-R48",
+      "action": "Independent census and negative tests; no certificate without authenticated evidence."
+    }
+  ],
+  "candidate_related_execs": [
+    "EXEC-000065",
+    "EXEC-000069",
+    "EXEC-000072",
+    "EXEC-000074",
+    "EXEC-000075",
+    "EXEC-000076",
+    "EXEC-000090",
+    "EXEC-000091",
+    "EXEC-000093",
+    "EXEC-000094"
+  ],
+  "candidate_criteria_status": "PENDING_GITHUB_ACTIONS_AND_ACCEPTANCE",
+  "candidate_pr_standard": {
+    "version": "2.0-candidate",
+    "status": "PENDING_RATIFICATION",
+    "source_model": "PR #13 + ledger 0.161.2",
+    "lot_id_policy": "L071-* são decomposição proposta para PR, não novos IDs canônicos ou EXECs.",
+    "lots": [
+      {
+        "lot": "L071-01",
+        "related_exec": "EXEC-000069",
+        "canonical_activity_ref": "M01-R01",
+        "source_identifier": "H04.03",
+        "work": "Inventariar a população e conferir árvore e blob por SHA",
+        "acceptance": "100% da árvore íntegra; zero arquivos omitidos; fonte identificada",
+        "criteria": [
+          "CHK-01",
+          "CHK-03",
+          "CHK-07",
+          "CHK-08"
+        ],
+        "artifacts": [
+          "MAIN-INVENTORY.json",
+          "tools/efx/inventory_sync.py",
+          "tools/efx/artifact_ownership.py"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-02",
+        "related_exec": "EXEC-000071",
+        "canonical_activity_ref": "M01-R07",
+        "source_identifier": "AUT-05.02",
+        "work": "Reutilizar classificação, pilotos e dependências; separar duplicidade de vínculo",
+        "acceptance": "EXEC-070 identificada e evidenciada; EXEC-065 reutilizada sem repetir contrato; classificação de propriedade esclarecida",
+        "criteria": [
+          "CHK-04",
+          "CHK-05",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "tools/m02/ownership.py",
+          "registers/artifact-classification.v0.2.0.json",
+          "registers/pilot-registry.v0.2.0.json"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-03",
+        "related_exec": "EXEC-000071",
+        "canonical_activity_ref": "M01-R07",
+        "source_identifier": "AUT-05.02 / H04.03",
+        "work": "Associar exatamente um dono primário válido por caminho e consumidores explícitos",
+        "acceptance": "202/202 arquivos candidatos; zero donos ausentes, múltiplos, inválidos ou conflitantes; revisão de arquivos novos",
+        "criteria": [
+          "CHK-02",
+          "CHK-03",
+          "CHK-06",
+          "CHK-07",
+          "CHK-08",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "governance/g.artifact-execution-ownership.contract.json",
+          "tools/efx/artifact_ownership.py",
+          "tools/efx/executors.py",
+          "tools/efx/test_artifact_ownership.py"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-04",
+        "related_exec": "EXEC-000072",
+        "canonical_activity_ref": "EXEC-000072",
+        "source_identifier": "H04.03",
+        "work": "Preservar identidades históricas e remoções operacionais",
+        "acceptance": "507 históricos e 4 removidos com dono de retenção; sem inferir autoria, apagar ou recuperar sem autorização",
+        "criteria": [
+          "CHK-03",
+          "CHK-06",
+          "CHK-10",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "tools/efx/historical_scope.py",
+          "tools/efx/artifact_ownership.py",
+          "tools/efx/inventory_sync.py"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-05",
+        "related_exec": "EXEC-000074",
+        "canonical_activity_ref": "M01-R44",
+        "source_identifier": "H04.03",
+        "work": "Confrontar atividade, EXEC, artefato e 5.480 entregáveis piloto",
+        "acceptance": "Matriz reversível; cada lacuna de atividade/entregável indicada; nenhum documento declarado materializado sem evidência",
+        "criteria": [
+          "CHK-02",
+          "CHK-06",
+          "CHK-10",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "tools/efx/official_linkage.py",
+          "tools/efx/artifact_ownership.py",
+          "registers/execution/r.e.activity-linkage.register.json"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-06",
+        "related_exec": "EXEC-000091",
+        "canonical_activity_ref": "M01-R29",
+        "source_identifier": "H04.03",
+        "work": "Reconciliar estado, pilotos, Activity Linkage, Master, Counter e inventário",
+        "acceptance": "Seis arquivos candidatos validados, idempotentes, rollback testado e SHA fixado; atualização canônica apenas por CI autorizado",
+        "criteria": [
+          "CHK-03",
+          "CHK-07",
+          "CHK-08",
+          "CHK-11"
+        ],
+        "artifacts": [
+          "tools/efx/inventory_sync.py",
+          "tools/program/program_run.py",
+          "tools/efx/test_runtime_coverage.py",
+          "tools/efx/test_artifact_ownership.py"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-07",
+        "related_exec": "EXEC-000075",
+        "canonical_activity_ref": "M01-R48",
+        "source_identifier": "H04.03",
+        "work": "Gate independente e regressões; validar referência e cobertura de testes",
+        "acceptance": "ls-files=ls-tree; testes negativos de ausente/duplicado/unknown/stale, suíte ausente/vazia/falha/timeout; CI aplicável PASS",
+        "criteria": [
+          "CHK-06",
+          "CHK-07",
+          "CHK-08",
+          "CHK-09",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "tools/efx/__main__.py",
+          "tools/efx/executors.py",
+          "tools/efx/runtime_coverage.py",
+          "tools/efx/test_runtime_coverage.py",
+          "tools/efx/test_artifact_ownership.py",
+          "governance/g.efx-rulesets-observation.contract.json",
+          ".github/workflows/efx-m02.yml"
+        ],
+        "formal_closure": false
+      },
+      {
+        "lot": "L071-08",
+        "related_exec": "EXEC-000071",
+        "canonical_activity_ref": "M01-R07",
+        "source_identifier": "AUT-05.02 / H04.03",
+        "work": "Auditoria final e emissão condicionada de certificado",
+        "acceptance": "13 critérios canônicos com evidência e parecer autenticado; dependências concluídas; publicação e homologação separadas",
+        "criteria": [
+          "CHK-04",
+          "CHK-09",
+          "CHK-10",
+          "CHK-11",
+          "CHK-12",
+          "CHK-13"
+        ],
+        "artifacts": [
+          "audit/executions/EXEC-000071.json"
+        ],
+        "formal_closure": false
+      }
+    ],
+    "changed_artifacts": [
+      {
+        "path": "audit/executions/EXEC-000071.json",
+        "action": "CREATE",
+        "primary_exec": "EXEC-000071",
+        "activity_ref": "M01-R07",
+        "candidate_blob_sha": null,
+        "sha_note": "Self-reference prohibited; obtain exact blob from PR files",
+        "lots": [
+          "L071-08"
+        ]
+      },
+      {
+        "path": "governance/g.artifact-execution-ownership.contract.json",
+        "action": "CREATE",
+        "primary_exec": "EXEC-000071",
+        "activity_ref": "M01-R07",
+        "candidate_blob_sha": "edd2e44552d769bbd15a0c375722074d37b53cbc",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-03"
+        ]
+      },
+      {
+        "path": "governance/g.efx-rulesets-observation.contract.json",
+        "action": "CREATE",
+        "primary_exec": "EXEC-000063",
+        "activity_ref": "M01-R25",
+        "candidate_blob_sha": "ad66254749b6ef792261a3923ef32465ebd34fc8",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/efx/__main__.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000067",
+        "activity_ref": "M01-R30",
+        "candidate_blob_sha": "f4aec2a8daf1e624f8f87def3e604a331b3118be",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/efx/artifact_ownership.py",
+        "action": "CREATE",
+        "primary_exec": "EXEC-000071",
+        "activity_ref": "M01-R07",
+        "candidate_blob_sha": "ddbad74b3187d3937455b9216cb8fe5b6010c7bc",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-01",
+          "L071-03",
+          "L071-04",
+          "L071-05"
+        ]
+      },
+      {
+        "path": "tools/efx/executors.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000096",
+        "activity_ref": "EXEC-000096",
+        "candidate_blob_sha": "2cdee89182bf6699273d01f261a1dd6d2367c762",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-03",
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/efx/inventory_sync.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000091",
+        "activity_ref": "M01-R29",
+        "candidate_blob_sha": "0cdbaa9a4a1d5ac3e9b23a12488c2708d5c40d79",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-01",
+          "L071-04",
+          "L071-06"
+        ]
+      },
+      {
+        "path": "tools/efx/official_linkage.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000074",
+        "activity_ref": "M01-R44",
+        "candidate_blob_sha": "a1675847ecd301f9650b49c4d70b5d9367d14344",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-05"
+        ]
+      },
+      {
+        "path": "tools/efx/runtime_coverage.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000094",
+        "activity_ref": "M01-R33",
+        "candidate_blob_sha": "d422ed8d01604adcb05702d20de4e2bbd00ddbca",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/efx/test_artifact_ownership.py",
+        "action": "CREATE",
+        "primary_exec": "EXEC-000071",
+        "activity_ref": "M01-R07",
+        "candidate_blob_sha": "0b046e5fb305c4049c775a3f824860f55a0e42b5",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-03",
+          "L071-06",
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/efx/test_runtime_coverage.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000094",
+        "activity_ref": "M01-R33",
+        "candidate_blob_sha": "1ac9c2551360c1297caa1c36646cfad589cba2b6",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-06",
+          "L071-07"
+        ]
+      },
+      {
+        "path": "tools/program/program_run.py",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000067",
+        "activity_ref": "M01-R35",
+        "candidate_blob_sha": "c5bf63c78627bcefcabf7304f746ad7bcaee6565",
+        "sha_note": "Git blob SHA",
+        "lots": [
+          "L071-06"
+        ]
+      },
+      {
+        "path": ".github/workflows/efx-m02.yml",
+        "action": "UPDATE",
+        "primary_exec": "EXEC-000094",
+        "activity_ref": "M01-R27",
+        "lots": [
+          "L071-07"
+        ],
+        "sha_note": "Git blob SHA; checkout history only, no workflow/job names altered.",
+        "candidate_blob_sha": "35b29afe82b7a1de3194db2592b31799f4e428fd"
+      }
+    ],
+    "criteria_mapping": [
+      {
+        "id": "CHK-01",
+        "description": "Escopo identificado",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-01"
+        ],
+        "acceptance_evidence": "População e escopo fixados com árvore Git e aprovação do escopo."
+      },
+      {
+        "id": "CHK-02",
+        "description": "Atividades e subatividades reconciliadas",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-03",
+          "L071-05"
+        ],
+        "acceptance_evidence": "Matriz por lote, canonical refs, atividades, donos primários e consumidores nos dois sentidos."
+      },
+      {
+        "id": "CHK-03",
+        "description": "Entregáveis identificados e versionados",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-01",
+          "L071-03",
+          "L071-04",
+          "L071-06"
+        ],
+        "acceptance_evidence": "Diff completo por caminho e blob, distinguir existente/novo/retido e seis registros candidatos."
+      },
+      {
+        "id": "CHK-04",
+        "description": "Dependências verificadas",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-02",
+          "L071-08"
+        ],
+        "acceptance_evidence": "EXEC-070 predecessor, EXEC-065 reuso, suas PRs e evidências do gate; ausência de encerramento mantém HOLD."
+      },
+      {
+        "id": "CHK-05",
+        "description": "Reutilização de controles avaliada",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-02"
+        ],
+        "acceptance_evidence": "Comparar ownership.py (EFX_SHARED/EXCLUSIVE) com dono EXEC; reusar inventário, linkage, validadores e pipeline."
+      },
+      {
+        "id": "CHK-06",
+        "description": "Contratos aplicáveis validados",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-03",
+          "L071-04",
+          "L071-05",
+          "L071-07"
+        ],
+        "acceptance_evidence": "Resolver owner e activity_ref em Ledger/Master; validar consumidores e contratos aplicáveis, sem inferir licença/piloto."
+      },
+      {
+        "id": "CHK-07",
+        "description": "Implementação técnica comprovada",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-01",
+          "L071-03",
+          "L071-06",
+          "L071-07"
+        ],
+        "acceptance_evidence": "Executar build e transação candidata com SHA fixo, não apenas localizar código."
+      },
+      {
+        "id": "CHK-08",
+        "description": "Testes aplicáveis comprovados",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-01",
+          "L071-03",
+          "L071-06",
+          "L071-07"
+        ],
+        "acceptance_evidence": "Testes regressivos e negativos, traceback/timeout/ausência de evidência; sem perda funcional."
+      },
+      {
+        "id": "CHK-09",
+        "description": "CI vinculada ao escopo",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-07",
+          "L071-08"
+        ],
+        "acceptance_evidence": "Associar run, jobs, SHA do candidato e resultado; PR read-only não equivale a execução operacional."
+      },
+      {
+        "id": "CHK-10",
+        "description": "Ressalvas formalizadas",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-04",
+          "L071-05",
+          "L071-08"
+        ],
+        "acceptance_evidence": "Preservar 507 históricos/4 removidos; 32 atividades e 5.480 documentos sem materialização; governança não verificada administrativamente."
+      },
+      {
+        "id": "CHK-11",
+        "description": "Registros reconciliados",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-06",
+          "L071-08"
+        ],
+        "acceptance_evidence": "Conciliar seis documentos, contador e SHA; writeback apenas autorizado e verificado pós-commit."
+      },
+      {
+        "id": "CHK-12",
+        "description": "Revisão e homologação aplicável",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-08"
+        ],
+        "acceptance_evidence": "Parecer de auditor distinto e homologação/decisão autenticada do titular; sem certificação automática."
+      },
+      {
+        "id": "CHK-13",
+        "description": "Reconciliar e validar critérios e pendências herdados, quando aplicáveis",
+        "canonical_status": "PENDENTE",
+        "lots": [
+          "L071-02",
+          "L071-03",
+          "L071-04",
+          "L071-05",
+          "L071-07",
+          "L071-08"
+        ],
+        "acceptance_evidence": "Gate próprio de cobertura: cada blob tem exatamente um dono; zero ausência/múltiplo/conflito; reutilizar 065, dependência 070, rever lacunas e evidência."
+      }
+    ],
+    "dependencies": [
+      {
+        "exec": "EXEC-000070",
+        "pr": 83,
+        "relationship": "PREDECESSOR",
+        "status": "PENDING_FORMAL_ACCEPTANCE"
+      },
+      {
+        "exec": "EXEC-000065",
+        "pr": 78,
+        "relationship": "REUSE",
+        "status": "PENDING_FORMAL_ACCEPTANCE"
+      }
+    ],
+    "ci": {
+      "prior_candidate_commit": "4991b07083488e2c0fbae71c1a74d46c97be48e0",
+      "prior_run": 52898787991,
+      "prior_passed_jobs": 3,
+      "prior_skipped_jobs": 5,
+      "prior_tests": 421,
+      "current_candidate_run": "PENDING",
+      "followup_run": {
+        "run": 52899746853,
+        "commit": "b5990ff2b30c3fdae4fafb79a74b40d3023e5895",
+        "status": "FAIL_RUNTIME_GATE",
+        "details": "JOB001 validated dossier and transaction, JOB003 runtime EFX suite failed on shallow checkout; full history correction and rerun pending."
+      }
+    },
+    "certificate": {
+      "status": "NOT_ISSUED",
+      "reason": "Canonical criteria pending, dependency and independent audit required.",
+      "formal_closure": false,
+      "publication_authorized": false
+    }
+  }
+}

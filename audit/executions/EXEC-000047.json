@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000047",
+  "activity": "Confirmação da CI do metamodelo e dos dois jobs",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826"
+  ],
+  "commit_subjects": [
+    "register: EXEC-000047 confirmar CI e atualizar saldo do plano"
+  ],
+  "affected_artifacts": [
+    "registers/work-status/r.w.artifact-work-status.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Confirmação da CI do metamodelo e dos dois jobs"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Confirmar evidências da CI do metamodelo e dois jobs",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:32:13+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
+        "subject": "register: EXEC-000047 confirmar CI e atualizar saldo do plano",
+        "files": [
+          {
+            "path": "registers/work-status/r.w.artifact-work-status.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/fc3ff6a62e6db925c4d6fbb58838c191fb2bb826/registers/work-status/r.w.artifact-work-status.register.json"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 51703645376,
+            "displayTitle": "register: EXEC-000047 confirmar CI e atualizar saldo do plano",
+            "headSha": "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703645376",
+            "jobs": [
+              {
+                "id": 159830756181,
+                "name": "Integridade dos Artefatos (candidata)",
+                "conclusion": "success"
+              },
+              {
+                "id": 159830837072,
+                "name": "Integridade dos Registros (candidata)",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [
+      {
+        "databaseId": 51703508968,
+        "displayTitle": "register: EXEC-000046 metamodelo e plano de conclusão",
+        "headSha": "64725cfc1ae39b95801595d395018800955ff1c8",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703508968",
+        "jobs": [
+          {
+            "id": 159830303326,
+            "name": "Integridade dos Artefatos (candidata)",
+            "conclusion": "success"
+          },
+          {
+            "id": 159830386179,
+            "name": "Integridade dos Registros (candidata)",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "predecessor_context_runs": [
+      51703508968
+    ],
+    "artifact_links": [
+      {
+        "path": "registers/work-status/r.w.artifact-work-status.register.json",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "fc3ff6a62e6db925c4d6fbb58838c191fb2bb826"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 60,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/60",
+      "state": "CLOSED",
+      "head_sha": "cd498eb6b1207e1d5ce7a9b067af6b280881bdae",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52892635956,
+          "displayTitle": "EFX evidence: EXEC-000047 — Confirmação da CI do metamodelo e dos dois jobs",
+          "headSha": "cd498eb6b1207e1d5ce7a9b067af6b280881bdae",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52892635956",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 1,
+      "pending_criteria": 12,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão."
+    ]
+  }
+}

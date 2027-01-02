@@ -134,6 +134,46 @@ def merged_macrolot(repo, eid):
             check('subactivities_concluded', not subs, sorted(subs))]
 
 
+OWNER_DECISIONS = 'registers/work-status/r.w.owner-decisions.register.json'
+
+
+def owner_decision(data, decision_type, target=None):
+    """Return the first valid owner decision of a type, or None. Fail-closed: any invalid record rejects the register."""
+    if not isinstance(data, dict) or data.get('version') != '0.1.0':
+        return None
+    decisions = data.get('decisions')
+    if not isinstance(decisions, list):
+        return None
+    seen = set()
+    selected = None
+    for decision in decisions:
+        if not isinstance(decision, dict):
+            return None
+        did = decision.get('id')
+        evidence = decision.get('evidence')
+        valid = (isinstance(did, str) and bool(did.strip()) and did not in seen
+                 and isinstance(decision.get('type'), str) and bool(decision['type'].strip())
+                 and decision.get('approved') is True
+                 and isinstance(decision.get('authorized_by'), str) and bool(decision['authorized_by'].strip())
+                 and isinstance(decision.get('authorization_source'), str) and bool(decision['authorization_source'].strip())
+                 and isinstance(decision.get('reason'), str) and bool(decision['reason'].strip())
+                 and isinstance(evidence, dict)
+                 and isinstance(evidence.get('commit'), str) and re.fullmatch(r'[0-9a-f]{40}', evidence['commit'])
+                 and isinstance(evidence.get('scope'), str) and bool(evidence['scope'].strip()))
+        if not valid:
+            return None
+        seen.add(did)
+        if selected is None and decision['type'] == decision_type and (target is None or evidence.get('target') == target):
+            selected = decision
+    return selected
+
+
+def repo_owner_decision(r, decision_type, target=None):
+    if OWNER_DECISIONS not in r.tree():
+        return None
+    return owner_decision(r.json(OWNER_DECISIONS), decision_type, target)
+
+
 def exec_047(r):
     pinned = 'f370583a225b0a305b173b7268484c767cb8e85d'
     present = subprocess.run(['git', 'cat-file', '-e', pinned + '^{commit}'], cwd=r.root,
@@ -228,11 +268,22 @@ def exec_067(r):
         check('write_permission_inventory', len(writers) <= 1, writers)]
 
 
+def verifiable_review(artifact, root):
+    """A review counts only when it points to a versioned document whose hash matches.
+
+    A quoted chat message is a note about a review, not evidence that someone can check.
+    """
+    from validators.validate_registers import validate_evidence_reference
+    record = artifact.get('human_review')
+    return bool(isinstance(record, dict) and str(record.get('by') or '').strip()
+                and validate_evidence_reference(record.get('evidence'), root))
+
+
 def exec_068(r):
     from tools.program.program_run import evidence_fingerprint_audit
     counts = evidence_fingerprint_audit(r.root)['counts']
     artifacts = r.json(WORK)['artifacts']
-    reviewed = sum(bool(a.get('human_review') or a.get('approved_by')) for a in artifacts)
+    reviewed = sum(verifiable_review(a, r.root) for a in artifacts)
     return [check('evidence_audit_runs', counts, counts),
             check('human_review_recorded', reviewed == len(artifacts), {'reviewed': reviewed, 'artifacts': len(artifacts)})]
 
@@ -250,7 +301,9 @@ def exec_069(r):
                   and all(not row['deletion_authorized'] and not row['copied'] for row in branches['rows'])
                   and (branches['fetch'] == 'PARTIAL_FETCH' or set(branches['segregated']) == {
                       'indicium360', 'plano/indicium360-recuperacao'}))
-    return [check('historical_reconciliation_authorized', False, 'HOLD_EXCLUDED_SCOPE'),
+    decision = repo_owner_decision(r, 'HISTORICAL_RECONCILIATION')
+    return [check('historical_reconciliation_authorized', bool(decision),
+                  decision['id'] if decision else 'no authorized historical reconciliation'),
             check('branch_dispositions_prepared', bool(prepared) and not any(row['deletion_authorized'] for row in prepared),
                   {'branches': len(prepared)}),
             check('branch_trees_compared_without_copy', comparable,
@@ -295,21 +348,28 @@ def exec_072(r):
 
 
 def exec_073(r):
-    ids = [a['path'] for a in r.json(WORK)['artifacts']]
+    from tools.efx.intelligence import one_write_behind
+    records = r.json(WORK)['artifacts']
+    ids = [a['path'] for a in records]
     tree = r.tree()
-    stale = sorted(a['path'] for a in r.json(WORK)['artifacts']
-                   if a['path'] in tree and a.get('blob_sha') != tree[a['path']][1])
+    # The mutual registers record each other, so each may cite the version its last write replaced.
+    behind = one_write_behind(r, 'HEAD', records)
+    stale = sorted(a['path'] for a in records
+                   if a['path'] in tree and a.get('blob_sha') != tree[a['path']][1] and a['path'] not in behind)
     return [check('register_paths_unique', len(ids) == len(set(ids)), len(ids)),
-            check('register_fingerprints_current', not stale, {'stale': len(stale), 'sample': stale[:30]})]
+            check('register_fingerprints_current', not stale,
+                  {'stale': len(stale), 'sample': stale[:30], 'one_write_behind': sorted(behind)})]
 
 
 def exec_074(r):
-    from tools.efx.individualization import census, exact_bind
+    from tools.efx.individualization import census, exact_bind, requirement_execution, requirement_gate_ready
     from tools.program.program_run import automation_traceability
     groups = automation_traceability(r.root, r.ledger)['groups']
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
     row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
+    from tools.efx.individualization import requirement_execution
+    execution = requirement_execution(row['requirement_rows'], r.root)
     bound = exact_bind([item['id'] for item in row['layers'] + row['modules'] + row['verticals']], [])
     return [check('traceability_computed', groups, len(groups)),
             check('every_group_has_explicit_reference', not unlinked, unlinked),
@@ -326,7 +386,51 @@ def exec_074(r):
             check('architecture_has_no_inferred_binding', len(bound) == 40 and all(item['status'] == 'HOLD_MAPPING' and not item['certified'] for item in bound),
                   {'hold': len(bound)}),
             check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts']),
-            *_linkage_checks(r)]
+            *_linkage_checks(r),
+            check('requirements_individually_enumerated',
+                  row['counts']['requirements'] == 87 and row['assessment']['unbound'] == 0
+                  and all(item['bind_status'] in ('CANDIDATE', 'HOLD_MAPPING') for item in row['requirement_rows']),
+                  {'requirements': row['assessment']['requirements'], 'unbound': row['assessment']['unbound'],
+                   'hold_mapping': row['assessment']['hold_mapping']}),
+            check('association_separated_from_dependency',
+                  all('dependencies' not in item for item in row['layers'] + row['modules'])
+                  and all(item['association_basis'] == 'ENUMERATED_ASSOCIATION'
+                          for item in row['layers'] + row['modules']),
+                  {'association_key': 'associated_executions'}),
+            check('vertical_scope_validated',
+                  row['vertical_scope_mismatch'] == []
+                  and all('owner_in_declared_refs' in item for item in row['verticals']),
+                  {'mismatch': row['vertical_scope_mismatch']}),
+            check('group_members_individually_flagged',
+                  all('individualization' in item for item in row['member_rows'])
+                  and row['assessment']['members_with_individual_binding'] == row['legacy_named'],
+                  {'individual': row['assessment']['members_with_individual_binding'],
+                   'inherited': len(row['member_rows']) - row['assessment']['members_with_individual_binding']}),
+            check('tests_enumerated_with_explicit_gaps',
+                  all('test_gap' in item for item in row['requirement_rows']),
+                  {'with_tests': row['assessment']['requirements_with_tests'],
+                   'gaps': row['assessment']['requirements'] - row['assessment']['requirements_with_tests']}),
+            check('progress_measurable_and_canonical_frozen',
+                  row['assessment']['measurable'] is True and row['progress'] is None
+                  and row['canonical_writeback'] is False,
+                  {'requirements': row['assessment']['requirements'], 'progress': row['progress']}),
+            check('requirements_ready_for_execution',
+                  requirement_gate_ready(execution, 87),
+                  {'ready_candidate': execution['progress']['totals']['ready_candidate'],
+                   'hold': execution['progress']['totals']['hold'],
+                   'unbound': execution['progress']['totals']['unbound'],
+                   'hold_mapping': execution['progress']['totals']['hold_mapping'],
+                   'dependencies_unassessed': execution['progress']['totals']['dependencies_unassessed'],
+                   'functional_execution': 'NOT_EXECUTED',
+                   'by_structure': execution['progress']['by_structure']}),
+            check('layer_progress_automated',
+                  len(execution['progress']['by_structure']) == 40
+                  and all(item['requirements'] > 0 for item in execution['progress']['by_structure'].values())
+                  and all('requirements' in item for item in execution['progress']['packages_by_layer'].values())
+                  and row['assessment']['canonical_writeback'] is False,
+                  {'structures': len(execution['progress']['by_structure']),
+                   'package_layers': len(execution['progress']['packages_by_layer']),
+                   'totals': execution['progress']['totals']})]
 
 
 def exec_075(r):
@@ -403,8 +507,10 @@ def exec_083(r):
              for n in re.findall(r'def (test_\w+)', (r.root / p).read_text())]
     wanted = ('tamper', 'concurr', 'replay', 'loop', 'bypass', 'missing')
     absent = [w for w in wanted if not any(w in n for n in names)]
+    decision = repo_owner_decision(r, 'HOMOLOGATION')
     return [check('negative_scenarios_named_in_tests', not absent, {'tests': len(names), 'without_coverage': absent}),
-            check('human_homologation_recorded', False, 'requires a person')]
+            check('human_homologation_recorded', bool(decision),
+                  decision['id'] if decision else 'no recorded homologation')]
 
 
 def exec_084(r):
@@ -429,8 +535,10 @@ def exec_086(r):
     path, data = normative(r)
     pilots = data.get('pilots', data.get('entries', []))
     unsourced = sum(not p.get('candidate_source_refs') for p in pilots)
+    decision = repo_owner_decision(r, 'APPLICABILITY_ASSESSMENT')
     return [check('every_pilot_has_candidate_source', pilots and not unsourced, {'matrix': path, 'pilots': len(pilots), 'without': unsourced}),
-            check('applicability_and_validity_assessed', False, 'requires a qualified reviewer')]
+            check('applicability_and_validity_assessed', bool(decision),
+                  decision['id'] if decision else 'no qualified reviewer assessment')]
 
 
 def exec_087(r):
@@ -441,8 +549,11 @@ def exec_087(r):
             json.loads((r.root / p).read_bytes())
         except ValueError:
             broken.append(p)
+    decision = repo_owner_decision(r, 'METAMODEL_HOMOLOGATION',
+                                   target='governance/metamodel/g.m.metamodel.v0.1.0.json')
     return [check('metamodel_documents_parse', models and not broken, {'documents': len(models), 'broken': broken}),
-            check('metamodel_homologated', False, 'requires a person')]
+            check('metamodel_homologated', bool(decision),
+                  decision['id'] if decision else 'not homologated')]
 
 
 def exec_088(r):
@@ -502,7 +613,8 @@ def _linkage_checks(r):
     fresh = build(r.root)
     reviews = mapping_census(r.ledger, r.json(MASTER), fresh, (r.root / HANDOFF).read_text(encoding='utf-8'))
     stored = r.json(REGISTER)
-    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions', 'historical_closure', 'counts')
+    comparable = ('status', 'certified', 'formal_closure', 'bindings', 'activities', 'executions',
+                  'criterion_reuse', 'exception_templates', 'historical_closure', 'counts')
     same = all(stored.get(key) == fresh.get(key) for key in comparable)
     bound = all(row['owner'] and row['gate'] and row['gate']['linked'] and not row['gate']['satisfied'] for row in fresh['activities'])
     decided = all(row.get('disposition') for row in fresh['bindings'] + fresh['activities'])

@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000011",
+  "activity": "CI fingerprint verification and activity registry",
+  "ledger_status": "PENDING_CI_VERIFICATION",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "cc4cefe6f96a457438b2a63c606021cc967cc07f"
+  ],
+  "commit_subjects": [
+    "M01: checkpoint CI fingerprint verification and activity registry"
+  ],
+  "affected_artifacts": [
+    "registers/artifact-work-status.v0.13.0.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "CI fingerprint verification and activity registry"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Reconciliar CI, fingerprints e registro de atividades",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000011",
+    "run_id": 51693915054,
+    "ci_status": "APROVADO",
+    "closure": "NAO_INFERIDA",
+    "next_action": "Preservar estado histórico; verificar escopo e integração no macrolote aplicável."
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}

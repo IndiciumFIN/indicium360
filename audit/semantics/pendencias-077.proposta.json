@@ -1,0 +1,782 @@
+{
+  "version": "0.1.0",
+  "status": "ENVIADO_COMPLETO",
+  "approved": false,
+  "formal_closure": false,
+  "writes_ledger": false,
+  "publication_authorized": false,
+  "rows": [
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-DIRECTORY_CONTRACT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "MANTER_PENDENTE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-ARCHITECTURE_PREFIX",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "MANTER_PENDENTE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-DIRECTORY_PREFIX",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "MANTER_PENDENTE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-FILENAME_VALIDATOR",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "MANTER_PENDENTE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-PATH_CONSISTENCY",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "MANTER_PENDENTE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-VERSION_TRANSITION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-VERSION_SNAPSHOT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-VERSION_RETENTION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-ARCHIVE_LIFECYCLE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-AUTOMATED_DISPOSAL",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-LEGAL_HOLD",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-POST_COMMIT_RECONCILIATION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-RETENTION_SCHEDULER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-HISTORICAL_METADATA",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-ARTIFACT_RESTORATION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-PERIODIC_ARTIFACT_REVIEW",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_SCHEDULER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_COVERAGE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_EVIDENCE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_REGISTER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_RECONCILIATION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_REPORT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-REVIEW_POLICY",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-LICENSE_MANIFEST",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-NORMATIVE_METADATA",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-FIELD_RATIONALE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-GENERATOR",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-UPDATER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-RECONCILER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_FONTE_DEDICADA",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-DESIGN_SYSTEM",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-DESIGN_TOKEN",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-COLOR_TOKEN",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-TYPOGRAPHY_TOKEN",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SPACING_TOKEN",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-COMPONENT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-RESPONSIVE_LAYOUT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-ACCESSIBILITY",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-I18N",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-THEME",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-OG_IMAGE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SEO_METADATA",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-JSON_LD",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SCHEMA_ORG",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-RDF",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-OWL",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SHACL",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SKOS",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-OPENAPI",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-ASYNCAPI",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_TABLE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_VIEW",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_INDEX",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_FUNCTION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_TRIGGER",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_RLS",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SQL_MIGRATION",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-TYPESCRIPT",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SHELL",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-POWERSHELL",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-VBA",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-DOCKERFILE",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000086",
+      "tipo": "piloto sem fonte",
+      "item": "PIL-SBOM",
+      "o_que_falta": "indicar fonte candidata ou declarar não aplicável",
+      "decisao_proposta": "SEM_ARTEFATO_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "source_count 0, contract_ref nulo, approval PENDING",
+      "observacao": "A pendência global registra estes pilotos em EXEC-000065, não em EXEC-000086. O dono não foi alterado."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "governance/criteria/chk-reusable.templates.json",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "governance/g.efx-delivery-standard-v3.contract.json",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "governance/g.efx-delivery-standard-v3.schema.json",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/criterion_templates.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/efx_delivery_v3_validator.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/pending_gates.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/review_conditions.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/test_criterion_templates.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/test_delivery_v3_validator.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/test_pending_gates.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000068",
+      "tipo": "arquivo sem revisão",
+      "item": "tools/efx/test_review_conditions.py",
+      "o_que_falta": "documento de revisão versionado com hash",
+      "decisao_proposta": "REVISAO_AUSENTE",
+      "decisao_oficial": null,
+      "fato": "o arquivo existe; não há parecer file:#sha256",
+      "observacao": "O hash do próprio arquivo não é revisão."
+    },
+    {
+      "execution": "EXEC-000084",
+      "tipo": "fontes ausentes",
+      "item": "documentos Markdown colado",
+      "o_que_falta": "anexar os originais para versionar",
+      "decisao_proposta": "ANEXAR_ORIGINAIS",
+      "decisao_oficial": null,
+      "fato": "não há original anexado",
+      "observacao": "Não há o que versionar."
+    },
+    {
+      "execution": "EXEC-000085",
+      "tipo": "licenças",
+      "item": "artefatos de licença",
+      "o_que_falta": "versionar licenças e verificar fonte oficial",
+      "decisao_proposta": "AUSENTE_NO_TREE",
+      "decisao_oficial": null,
+      "fato": "nenhum arquivo de licença na árvore",
+      "observacao": "Não inventar fonte local."
+    },
+    {
+      "execution": "EXEC-000088",
+      "tipo": "proveniência",
+      "item": "hashes externos esperados",
+      "o_que_falta": "obter da origem, não calcular do próprio repositório",
+      "decisao_proposta": "NAO_USAR_HASH_LOCAL",
+      "decisao_oficial": null,
+      "fato": "hash local não prova a origem",
+      "observacao": "Só vale hash obtido da origem."
+    }
+  ],
+  "coverage": "77/77",
+  "sent_for_approval": true
+}

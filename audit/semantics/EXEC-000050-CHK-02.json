@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EXEC-000050-A01",
+    "status": "PLANEJADO",
+    "activity": "Inventariar e reconciliar todas as ressalvas, achados e limitações de cada execução histórica, sem duplicar controles."
+  },
+  {
+    "id": "EXEC-000050-A02",
+    "status": "PARCIAL",
+    "activity": "Implantar protocolo de execução detalhada e auditoria entre CI-01 e CI-02, com adoção prospectiva e revisão retrospectiva antes da homologação do mantenedor."
+  },
+  {
+    "id": "EXEC-000050-A02-T01",
+    "status": "CONCLUIDO",
+    "activity": "Confirm CI for ledger order and identity gate"
+  },
+  {
+    "id": "EXEC-000050-A02-T02",
+    "status": "PARCIAL",
+    "activity": "Validate evidence authenticity and subactivity closure"
+  },
+  {
+    "id": "EXEC-000050-A02-T03",
+    "status": "PARCIAL",
+    "activity": "Implement auditor and CI-02 verification"
+  },
+  {
+    "id": "EXEC-000050-A02-T04",
+    "status": "PARCIAL",
+    "activity": "Verify required checks and historical exceptions"
+  }
+]

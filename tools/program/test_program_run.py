@@ -5,6 +5,61 @@ from program_run import (ABSORPTION, exec_id, m01_requirements, m03_absorption, 
 
 
 class Tests(unittest.TestCase):
+    def test_exec082_bind_actual_inputs(self):
+        from program_run import isolation_inputs, isolation_audit, LEDGER, WORK, PLAN
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            m02 = root / 'm02'
+            m02.mkdir()
+            names = [LEDGER, WORK, PLAN, 'registers/r.r.register-reconciliation.register.json']
+            def write(path):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(path.name.encode())
+                return hashlib.sha256(path.read_bytes()).hexdigest()
+            bundle = m02 / 'branches.bundle'
+            evidence = dict(source_commit='head', execution_refs=['EXEC-000082'],
+                            historical_objects=['pinned'], explicit_findings=[],
+                            backup_sha256=write(bundle),
+                            register_sha256={key: write(root / key) for key in names},
+                            dependency_diagnostics=dict(paths=[], unresolved=[], skipped=[],
+                                                        transitive_certification=False))
+            bound = isolation_inputs(evidence, root, m02)
+            self.assertNotIn('backup_path', evidence)
+            def run():
+                return isolation_audit(bound, {'M10': {'status': 'HOLD'}}, 'head')
+            self.assertEqual(run()['remaining'], ['module_reconciliation', 'transitive_certification'])
+            (root / PLAN).write_bytes(b'changed')
+            self.assertEqual(run()['status'], 'FAIL')
+            write(root / PLAN)
+            bundle.write_bytes(b'changed')
+            self.assertEqual(run()['status'], 'FAIL')
+            bundle.unlink()
+            with self.assertRaises(ValueError):
+                isolation_inputs(evidence, root, m02)
+            bundle.symlink_to(root / PLAN)
+            with self.assertRaises(ValueError):
+                isolation_inputs(evidence, root, m02)
+            with self.assertRaisesRegex(ValueError, 'ISOLATION_REGISTER_SCOPE'):
+                isolation_inputs(dict(evidence, register_sha256={'foreign':'x'}), root, m02)
+
+    def test_operational_snapshot_uses_pr_base_not_merge_sha(self):
+        import json
+        from program_run import check_operational_snapshot
+        base, merge = 'a' * 40, 'b' * 40
+        with tempfile.TemporaryDirectory() as d:
+            event = Path(d) / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'ChuchuBeleza', 'sha': base}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event), 'GITHUB_SHA': merge}
+            check_operational_snapshot({'ChuchuBeleza': base}, env, merge)
+            for branches in ({'ChuchuBeleza': merge}, {'ChuchuBeleza': base, 'main': base}, {}):
+                with self.assertRaisesRegex(ValueError, 'OPERATIONAL_SNAPSHOT_MISMATCH'):
+                    check_operational_snapshot(branches, env, merge)
+        check_operational_snapshot({'ChuchuBeleza': merge}, {}, merge)
+        with self.assertRaisesRegex(ValueError, 'OPERATIONAL_SNAPSHOT_MISMATCH'):
+            check_operational_snapshot({'ChuchuBeleza': base}, {}, merge)
+
     def test_candidate_rename_identity(self):
         from program_run import reconcile_candidate_renames
         expected = {'old': 'new'}

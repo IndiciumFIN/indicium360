@@ -115,13 +115,16 @@ def dependencies():
 def readiness():
     import json, os
     from pathlib import Path
+    from tools.m02.m02_run import operational_pin
     root = Path(os.environ['RUNNER_TEMP'])
     coverage = json.loads((root / 'program/macrolot-coverage.json').read_text())
     wave = json.loads((root / 'consolidation/wave-01-batch-execution.json').read_text())
     reconciliation = json.loads((root / 'consolidation/artifact-register-reconciliation.json').read_text())
     ledger = json.loads(Path('registers/execution/r.e.execution-ledger.register.json').read_text())
     plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
-    if coverage['source_commit'] != os.environ['GITHUB_SHA'] or wave['target_commit'] != os.environ['GITHUB_SHA']:
+    # Coverage describes the candidate; in a PR the wave is measured against the pinned operational base.
+    target = operational_pin(os.environ) or os.environ['GITHUB_SHA']
+    if coverage['source_commit'] != os.environ['GITHUB_SHA'] or wave['target_commit'] != target:
         raise SystemExit('WAVE_SOURCE_IDENTITY_MISMATCH')
     rows = [r for group in coverage['macrolots'].values() for r in group]
     status = {r['id']:r['status'] for r in rows}
@@ -244,12 +247,28 @@ def queue():
     print(json.dumps({'open':len(rows),'batches':len(output['batches']),'counter_delta':diag['remaining_delta'],'patch_status':patch['status']}))
 
 
+PILOT_TAG = 'refs/tags/backup/2026-12-31/test/efx-pilots'
+PILOT_SHA = '613aaf8d3b69b84ee5250842bc5b506d6f361604'
+
+
+def pilot_baseline(git):
+    """Resolve the preserved historical pilot baseline."""
+    import subprocess
+    try:
+        base = git('rev-parse', '--verify', PILOT_TAG + '^{commit}').decode().strip()
+    except subprocess.CalledProcessError:
+        raise SystemExit('PILOT_BASELINE_TAG_MISSING: ' + PILOT_TAG)
+    if base != PILOT_SHA:
+        raise SystemExit('PILOT_BASELINE_MISMATCH: ' + base)
+    return base
+
+
 def baseline():
     import json, os, subprocess, hashlib, re
     from pathlib import Path
     def git(*args):
         return subprocess.check_output(['git', *args])
-    base = git('rev-parse','refs/remotes/origin/test/efx-pilots').decode().strip()
+    base = pilot_baseline(git)
     head = os.environ['GITHUB_SHA']
     commits = git('rev-list',base+'..'+head).decode().splitlines()
     paths = git('diff','--no-renames','--name-only','-z',base,head).decode().split(chr(0))

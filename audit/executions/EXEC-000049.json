@@ -1,0 +1,860 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000049",
+  "activity": "Reconciliação de evidências históricas 016–045",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a"
+  ],
+  "commit_subjects": [
+    "register: EXEC-000049 reconciliar evidências históricas"
+  ],
+  "affected_artifacts": [
+    "registers/work-status/r.w.artifact-work-status.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Reconciliação de evidências históricas 016–045"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Conferir reconciliação das evidências 016–045 sem inferir fechamento funcional",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EXEC-000016",
+      "run_id": 51694565391,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000017",
+      "run_id": 51697593260,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000018",
+      "run_id": 51697839869,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000019",
+      "run_id": 51698114981,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000020",
+      "run_id": 51698265345,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000021",
+      "run_id": 51698463469,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000022",
+      "run_id": 51698596570,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000023",
+      "run_id": 51698763918,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000024",
+      "run_id": 51699103152,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000025",
+      "run_id": 51699341460,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000026",
+      "run_id": 51699533112,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000027",
+      "run_id": 51699725232,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000028",
+      "run_id": 51699967834,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000029",
+      "run_id": 51700291212,
+      "ci_status": "APROVADO",
+      "source": "Consulta direta do commit nesta execução",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000030",
+      "run_id": 51701139802,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000031",
+      "run_id": 51701243607,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000032",
+      "run_id": 51701323593,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000033",
+      "run_id": 51701459398,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000034",
+      "run_id": 51701615111,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000035",
+      "run_id": 51701743307,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000036",
+      "run_id": 51701877735,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000037",
+      "run_id": 51701998345,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000038",
+      "run_id": 51702146454,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000039",
+      "run_id": 51702380409,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000040",
+      "run_id": 51702699771,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000041",
+      "run_id": 51702863917,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000042",
+      "run_id": 51702963365,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000043",
+      "run_id": 51703069285,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000044",
+      "run_id": 51703173790,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    },
+    {
+      "id": "EXEC-000045",
+      "run_id": 51703306206,
+      "ci_status": "APROVADO",
+      "source": "Evidência de CI anterior registrada no ledger",
+      "closure": "NAO_INFERIDA"
+    }
+  ],
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:04+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+        "subject": "register: EXEC-000049 reconciliar evidências históricas",
+        "files": [
+          {
+            "path": "registers/work-status/r.w.artifact-work-status.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/dbfe506c4b186a8805b05a0e1d9102b7fa9d577a/registers/work-status/r.w.artifact-work-status.register.json"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 51704191350,
+            "displayTitle": "register: EXEC-000049 reconciliar evidências históricas",
+            "headSha": "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51704191350",
+            "jobs": [
+              {
+                "id": 159832549804,
+                "name": "Integridade dos Artefatos (candidata)",
+                "conclusion": "success"
+              },
+              {
+                "id": 159832699299,
+                "name": "Integridade dos Registros (candidata)",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [
+      {
+        "databaseId": 51694565391,
+        "displayTitle": "M02: initialize normative discovery matrix for 75 pilots",
+        "headSha": "20a2a81aa79f7c3c4ef7f808e43e75edb1e1fc3e",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51694565391",
+        "jobs": [
+          {
+            "id": 159800966257,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51697593260,
+        "displayTitle": "M01 reopen master planning and expand pilot dossier baseline",
+        "headSha": "ab2431707d2bb0a101ea51a676ce63ae29de46c6",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51697593260",
+        "jobs": [
+          {
+            "id": 159810963314,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51697839869,
+        "displayTitle": "M01 register freshness and reconciliation candidate",
+        "headSha": "9b2585e2804b2b7ab860c89b0c7b8e15556e2c5b",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51697839869",
+        "jobs": [
+          {
+            "id": 159811776184,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51698114981,
+        "displayTitle": "M01 execute bidirectional register checks and document remaining audi…",
+        "headSha": "e9d69faf7e77dd4bb7acb29b8ecfd997addb3f12",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51698114981",
+        "jobs": [
+          {
+            "id": 159812703470,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51698265345,
+        "displayTitle": "M01 census all register files and classify freshness",
+        "headSha": "14ed5cff11fe13c0fe68a2be137f97675b95e157",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51698265345",
+        "jobs": [
+          {
+            "id": 159813165553,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51698463469,
+        "displayTitle": "M01 inventory naming deviations and candidate prefix map",
+        "headSha": "4ff4add104063598e617cebdd538e60665af0f80",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51698463469",
+        "jobs": [
+          {
+            "id": 159813810661,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51698596570,
+        "displayTitle": "M01 candidate resolver support canonical register paths",
+        "headSha": "9795b2fb4ab0ef9fc825696d12fa25e61d71f7e2",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51698596570",
+        "jobs": [
+          {
+            "id": 159814247383,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51698763918,
+        "displayTitle": "M01 enumerate pilot registry gaps individually",
+        "headSha": "9b3e3412c8b16e23b70c1b067c8bbfe64893b7e9",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51698763918",
+        "jobs": [
+          {
+            "id": 159814802437,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51699103152,
+        "displayTitle": "M01 inventory existing control candidates before new controls",
+        "headSha": "62ad68d3ded02017ef0822cb53bd497660f96623",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51699103152",
+        "jobs": [
+          {
+            "id": 159815910720,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51699341460,
+        "displayTitle": "Record six existing validator content reviews",
+        "headSha": "30a63a38522fe8e0104411eb3a8ee53e047af87a",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51699341460",
+        "jobs": [
+          {
+            "id": 159816701347,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51699533112,
+        "displayTitle": "Review six pinned main control artifacts and identify overlaps",
+        "headSha": "ccbfe27564265b1d31c948ba527e166b48b644ca",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51699533112",
+        "jobs": [
+          {
+            "id": 159817328182,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51699725232,
+        "displayTitle": "Review six existing governance and register artifacts",
+        "headSha": "2f09eebeec333db0aae7efa13616f70c63451e1c",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51699725232",
+        "jobs": [
+          {
+            "id": 159817961379,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51699967834,
+        "displayTitle": "Review editorial batch master and regression test controls",
+        "headSha": "9a1dfe499a5281709912894e5adfea932b734b83",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51699967834",
+        "jobs": [
+          {
+            "id": 159818745681,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51700291212,
+        "displayTitle": "Record existing control template and CI automation gaps",
+        "headSha": "1068293c91af147e3d8d0714350e56f4f4143d9f",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51700291212",
+        "jobs": [
+          {
+            "id": 159819792953,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701139802,
+        "displayTitle": "register: registrar execução EXEC-000030",
+        "headSha": "2aeec30d203e9d5d562a7c0a753133ff13d785d8",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701139802",
+        "jobs": [
+          {
+            "id": 159822571724,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701243607,
+        "displayTitle": "register: registrar EXEC-000031 e evidência CI anterior",
+        "headSha": "5e5dfa2f38d3a59f724de90a04a69a5703e5c5c0",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701243607",
+        "jobs": [
+          {
+            "id": 159822910991,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701323593,
+        "displayTitle": "register: EXEC-000032 reconciliar estados históricos e CI",
+        "headSha": "b3982796cd49fdec1972cfdc18f3e99daa50f63a",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701323593",
+        "jobs": [
+          {
+            "id": 159823167117,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701459398,
+        "displayTitle": "register: EXEC-000033 registrar extensão do validador",
+        "headSha": "4f63ad408193367f9d0f2a999e8176d6b2f16602",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701459398",
+        "jobs": [
+          {
+            "id": 159823610156,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701615111,
+        "displayTitle": "register: EXEC-000034 registrar testes de regressão",
+        "headSha": "e1bb41c3fc8a47916e9cf384ee09d12962939ee4",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701615111",
+        "jobs": [
+          {
+            "id": 159824117141,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701743307,
+        "displayTitle": "register: EXEC-000035 reconciliar CI e endurecimento",
+        "headSha": "1d3a8187bc164c36260a909c89ba7b45b178877a",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701743307",
+        "jobs": [
+          {
+            "id": 159824545557,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701877735,
+        "displayTitle": "register: EXEC-000036 reconciliar vocabulário e CI",
+        "headSha": "f796da207e45f77399b955fa81d8b78cd8f36ca2",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701877735",
+        "jobs": [
+          {
+            "id": 159824994147,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51701998345,
+        "displayTitle": "register: EXEC-000037 reconciliar testes de vocabulário",
+        "headSha": "1a82f96fb1a14916ad3f6047eb43d0ff4d968176",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51701998345",
+        "jobs": [
+          {
+            "id": 159825407038,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51702146454,
+        "displayTitle": "register: EXEC-000038 reconciliar domínio contextual",
+        "headSha": "1d34bfb78af30970ea6b217fc514730de9b12e4c",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51702146454",
+        "jobs": [
+          {
+            "id": 159825879764,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51702380409,
+        "displayTitle": "register: EXEC-000039 reconciliar restrições contextuais",
+        "headSha": "b71a9ca24b81e1db627988e5339612ec408e4ecb",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51702380409",
+        "jobs": [
+          {
+            "id": 159826634327,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51702699771,
+        "displayTitle": "register: EXEC-000040 reconciliar domínios candidatos",
+        "headSha": "5381e4da9c60631a952c76db0a43b4929ec02668",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51702699771",
+        "jobs": [
+          {
+            "id": 159827676410,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51702863917,
+        "displayTitle": "register: EXEC-000041 reconciliar validação de transições",
+        "headSha": "af8fab835888fc9ecf6f916e691574b92eb98b2d",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51702863917",
+        "jobs": [
+          {
+            "id": 159828204730,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51702963365,
+        "displayTitle": "register: EXEC-000042 reconciliar integração histórica",
+        "headSha": "1c16117da51d83c2890b884c9711cbff18b24fb4",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51702963365",
+        "jobs": [
+          {
+            "id": 159828535427,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51703069285,
+        "displayTitle": "register: EXEC-000043 reconciliar validação histórica",
+        "headSha": "a9e998ead2c73c86dd7fd01f69a995986413abaa",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703069285",
+        "jobs": [
+          {
+            "id": 159828877473,
+            "name": "candidate",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51703173790,
+        "displayTitle": "register: EXEC-000044 reconciliar separação dos jobs",
+        "headSha": "7d8fc557766dfaac553448688279bca0812980c5",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703173790",
+        "jobs": [
+          {
+            "id": 159829223396,
+            "name": "Integridade dos Artefatos (candidata)",
+            "conclusion": "success"
+          },
+          {
+            "id": 159829307623,
+            "name": "Integridade dos Registros (candidata)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "databaseId": 51703306206,
+        "displayTitle": "register: EXEC-000045 reconciliar reutilização de contratos",
+        "headSha": "8c5ea084a7c572b409822206e67c9fd4360cda02",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/51703306206",
+        "jobs": [
+          {
+            "id": 159829657590,
+            "name": "Integridade dos Artefatos (candidata)",
+            "conclusion": "success"
+          },
+          {
+            "id": 159829738210,
+            "name": "Integridade dos Registros (candidata)",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "predecessor_context_runs": [],
+    "artifact_links": [
+      {
+        "path": "registers/work-status/r.w.artifact-work-status.register.json",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "dbfe506c4b186a8805b05a0e1d9102b7fa9d577a"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 62,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/62",
+      "state": "CLOSED",
+      "head_sha": "ea2b884588243d1420d5a6f8f14dcc05e50e4d5c",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52892654209,
+          "displayTitle": "EFX evidence: EXEC-000049 — Reconciliação de evidências históricas 016–045",
+          "headSha": "ea2b884588243d1420d5a6f8f14dcc05e50e4d5c",
+          "status": "completed",
+          "conclusion": "failure",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52892654209",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 1,
+      "pending_criteria": 12,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão."
+    ]
+  }
+}

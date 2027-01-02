@@ -1,0 +1,334 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000089",
+  "activity": "Validar restauração Git e namespace dos diretórios sem duplicar controles",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "3c0d277f55d676a4cb8b5bdb7c817290dd152daa"
+  ],
+  "commit_subjects": [
+    "EFX: constrain selective branch reconciliation and prove retirement candidates (EXEC-000069/72/89)"
+  ],
+  "affected_artifacts": [
+    "docs/handoff/efx-handoff-integral-v1.0.0.md",
+    "tools/m02/consolidation_ci.py",
+    "tools/m02/selective_plan.py",
+    "tools/m02/test_selective_plan.py"
+  ],
+  "dependencies": [
+    "EXEC-000069"
+  ],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:39+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "3c0d277f55d676a4cb8b5bdb7c817290dd152daa",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/3c0d277f55d676a4cb8b5bdb7c817290dd152daa",
+        "subject": "EFX: constrain selective branch reconciliation and prove retirement candidates (EXEC-000069/72/89)",
+        "files": [
+          {
+            "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/docs/handoff/efx-handoff-integral-v1.0.0.md"
+          },
+          {
+            "path": "tools/m02/consolidation_ci.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/consolidation_ci.py"
+          },
+          {
+            "path": "tools/m02/selective_plan.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/selective_plan.py"
+          },
+          {
+            "path": "tools/m02/test_selective_plan.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/test_selective_plan.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52041164895,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52041164895",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "name": "JOB_001-EXEC_000094_governance_validation",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_002-EXEC_000094_workflow_integrity / JOB_009-EXEC_000094_workflow_structure",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_003-EXEC_000067_operational_scope",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_010-EXEC_000067_execution_checkpoints",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_011-EXEC_000067_execution_reproducibility",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_012-EXEC_000047_artifact_validation",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_015-EXEC_000067_execution_batch",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_013-EXEC_000047_preliminary_audit",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_014-EXEC_000047_register_integrity",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_016-EXEC_000091_register_preparation",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_006-EXEC_000069_repository_reconciliation",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_007-EXEC_000082_evidence_certification",
+                "conclusion": "success"
+              },
+              {
+                "name": "JOB_008-EXEC_000091_register_transaction",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [],
+    "predecessor_context_runs": [],
+    "artifact_links": [
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "relation": "touched_by_explicit_EXEC-000089_source_commit",
+        "commits": [
+          "3c0d277f55d676a4cb8b5bdb7c817290dd152daa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/consolidation_ci.py",
+        "relation": "touched_by_explicit_EXEC-000089_source_commit",
+        "commits": [
+          "3c0d277f55d676a4cb8b5bdb7c817290dd152daa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/selective_plan.py",
+        "relation": "touched_by_explicit_EXEC-000089_source_commit",
+        "commits": [
+          "3c0d277f55d676a4cb8b5bdb7c817290dd152daa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/test_selective_plan.py",
+        "relation": "touched_by_explicit_EXEC-000089_source_commit",
+        "commits": [
+          "3c0d277f55d676a4cb8b5bdb7c817290dd152daa"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 102,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/102",
+      "state": "OPEN",
+      "head_sha": "72bf47b9a70dd6c6eeb327f92faece0fb3153129",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52894148716,
+          "displayTitle": "EFX evidence: EXEC-000089 — Validar restauração Git e namespace dos diretórios sem duplicar controles",
+          "headSha": "72bf47b9a70dd6c6eeb327f92faece0fb3153129",
+          "status": "completed",
+          "conclusion": "action_required",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52894148716",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 0,
+      "pending_criteria": 13,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
+      "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run.",
+      "Execução funcional demonstrada apenas parcialmente: directory namespace e fechamento da dependência EXEC-000069 continuam pendentes."
+    ],
+    "candidate_cross_references": [
+      {
+        "sha": "3c0d277f55d676a4cb8b5bdb7c817290dd152daa",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/3c0d277f55d676a4cb8b5bdb7c817290dd152daa",
+        "subject": "EFX: constrain selective branch reconciliation and prove retirement candidates (EXEC-000069/72/89)",
+        "files": [
+          {
+            "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/docs/handoff/efx-handoff-integral-v1.0.0.md"
+          },
+          {
+            "path": "tools/m02/consolidation_ci.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/consolidation_ci.py"
+          },
+          {
+            "path": "tools/m02/selective_plan.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/selective_plan.py"
+          },
+          {
+            "path": "tools/m02/test_selective_plan.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/3c0d277f55d676a4cb8b5bdb7c817290dd152daa/tools/m02/test_selective_plan.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "id": 52041164895,
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52041164895",
+            "workflow": "EFX M02 candidate run",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "classification": "DIRECT_SOURCE_COMMIT",
+        "limitation": "O commit 3c0d277 cita explicitamente EXEC-069/072/089, altera selective_plan/consolidation_ci e adiciona testes de retenção, restauração e separação de namespaces de branches; CI PASS no SHA. Não cobre integralmente namespace de diretórios nem fecha dependência EXEC-069/13 critérios."
+      }
+    ],
+    "plan_and_register_links": [
+      {
+        "path": "planning/p.m.master-plan.plan.json",
+        "line_refs": [
+          58
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/planning/p.m.master-plan.plan.json"
+      },
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "line_refs": [
+          218,
+          219,
+          629
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/docs/handoff/efx-handoff-integral-v1.0.0.md"
+      },
+      {
+        "path": "registers/execution/r.e.activity-linkage.register.json",
+        "line_refs": [
+          3017,
+          3051,
+          4015
+        ],
+        "url": "https://github.com/IndiciumFIN/indicium360/blob/695343b9eee712e5c8c3c1841023c0bd09f6af90/registers/execution/r.e.activity-linkage.register.json"
+      }
+    ],
+    "activity_assessment": "O commit 3c0d277 cita explicitamente EXEC-069/072/089, altera selective_plan/consolidation_ci e adiciona testes de retenção, restauração e separação de namespaces de branches; CI PASS no SHA. Não cobre integralmente namespace de diretórios nem fecha dependência EXEC-069/13 critérios."
+  }
+}

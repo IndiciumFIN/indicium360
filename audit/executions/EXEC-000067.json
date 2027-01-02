@@ -1,0 +1,687 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000067",
+  "activity": "Automação e integridade contínua",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "5435caac9a98dd4929a135e68133ad554b1fc319",
+    "01197c69b2d671cd517a900b873679c070762d64",
+    "1ea59d1b0861860159464e705a03fe442cd6d294",
+    "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+  ],
+  "commit_subjects": [
+    "fix(efx): isolate operational census and pin candidate evidence with drift checks (EXEC-000047, EXEC-000067, EXEC-000069, EXEC-000094)",
+    "fix(efx): enforce sequential central checks before reconciliation (EXEC-000067, EXEC-000094)",
+    "fix(efx): verify both projection blobs from pinned candidate in isolated CI checkout (EXEC-000067)",
+    "feat(efx): centralize Actions in existing M02 and validate EXEC, PR and kernel scope (EXEC-000067, EXEC-000094)"
+  ],
+  "affected_artifacts": [
+    ".github/workflows/ci-workflow-integrity.yml",
+    ".github/workflows/efx-m02.yml",
+    ".github/workflows/efx-p0.yml",
+    ".github/workflows/pilot-candidate.yml",
+    "docs/handoff/efx-handoff-integral-v1.0.0.md",
+    "tests/test_candidate_evidence_regression.py",
+    "tools/efx/__main__.py",
+    "tools/efx/executors.py",
+    "tools/efx/test_engine.py",
+    "tools/execution/orchestrator.py",
+    "tools/m02/branch_backup.py",
+    "tools/m02/branch_census.py",
+    "tools/m02/disposition.py",
+    "tools/m02/m02_run.py",
+    "tools/m02/test_m02_completion.py",
+    "tools/program/hold_review.py",
+    "tools/program/program_run.py",
+    "tools/program/validate_workflows.rb"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:33+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "5435caac9a98dd4929a135e68133ad554b1fc319",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/5435caac9a98dd4929a135e68133ad554b1fc319",
+        "subject": "fix(efx): isolate operational census and pin candidate evidence with drift checks (EXEC-000047, EXEC-000067, EXEC-000069, EXEC-000094)",
+        "files": [
+          {
+            "path": ".github/workflows/pilot-candidate.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/.github/workflows/pilot-candidate.yml"
+          },
+          {
+            "path": "tests/test_candidate_evidence_regression.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tests/test_candidate_evidence_regression.py"
+          },
+          {
+            "path": "tools/efx/__main__.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/efx/__main__.py"
+          },
+          {
+            "path": "tools/efx/executors.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/efx/executors.py"
+          },
+          {
+            "path": "tools/efx/test_engine.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/efx/test_engine.py"
+          },
+          {
+            "path": "tools/execution/orchestrator.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/execution/orchestrator.py"
+          },
+          {
+            "path": "tools/m02/branch_backup.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/m02/branch_backup.py"
+          },
+          {
+            "path": "tools/m02/branch_census.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/m02/branch_census.py"
+          },
+          {
+            "path": "tools/m02/disposition.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/m02/disposition.py"
+          },
+          {
+            "path": "tools/m02/m02_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/m02/m02_run.py"
+          },
+          {
+            "path": "tools/m02/test_m02_completion.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/m02/test_m02_completion.py"
+          },
+          {
+            "path": "tools/program/hold_review.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/program/hold_review.py"
+          },
+          {
+            "path": "tools/program/program_run.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/program/program_run.py"
+          },
+          {
+            "path": "tools/program/validate_workflows.rb",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/5435caac9a98dd4929a135e68133ad554b1fc319/tools/program/validate_workflows.rb"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 52011784057,
+            "displayTitle": "fix(efx): isolate operational census and pin candidate evidence with …",
+            "headSha": "5435caac9a98dd4929a135e68133ad554b1fc319",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52011784057",
+            "jobs": [
+              {
+                "id": 160815619120,
+                "name": "JOB_001-EXEC_000094_governance_validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815694925,
+                "name": "JOB_002-EXEC_000094_workflow_integrity / JOB_009-EXEC_000094_workflow_structure",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815748763,
+                "name": "JOB_003-EXEC_000067_operational_scope",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815868148,
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_010-EXEC_000067_execution_checkpoints",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816182592,
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_011-EXEC_000067_execution_reproducibility",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816305882,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_015-EXEC_000067_execution_batch",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816306048,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_012-EXEC_000047_artifact_validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816403332,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_013-EXEC_000047_preliminary_audit",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816485642,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_014-EXEC_000047_register_integrity",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816566176,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_016-EXEC_000091_register_preparation",
+                "conclusion": "success"
+              },
+              {
+                "id": 160816645474,
+                "name": "JOB_006-EXEC_000069_repository_reconciliation",
+                "conclusion": "failure"
+              },
+              {
+                "id": 160817277869,
+                "name": "JOB_007-EXEC_000082_evidence_certification",
+                "conclusion": "success"
+              },
+              {
+                "id": 160817332253,
+                "name": "JOB_008-EXEC_000091_register_transaction",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sha": "01197c69b2d671cd517a900b873679c070762d64",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/01197c69b2d671cd517a900b873679c070762d64",
+        "subject": "fix(efx): enforce sequential central checks before reconciliation (EXEC-000067, EXEC-000094)",
+        "files": [
+          {
+            "path": ".github/workflows/efx-m02.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/01197c69b2d671cd517a900b873679c070762d64/.github/workflows/efx-m02.yml"
+          },
+          {
+            "path": "tools/program/validate_workflows.rb",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/01197c69b2d671cd517a900b873679c070762d64/tools/program/validate_workflows.rb"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 52011606438,
+            "displayTitle": "fix(efx): enforce sequential central checks before reconciliation (EX…",
+            "headSha": "01197c69b2d671cd517a900b873679c070762d64",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52011606438",
+            "jobs": [
+              {
+                "id": 160815056582,
+                "name": "JOB_001-EXEC_000094_governance_validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815140105,
+                "name": "JOB_002-EXEC_000094_workflow_integrity / JOB_009-EXEC_000094_workflow_structure",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815203696,
+                "name": "JOB_003-EXEC_000067_operational_scope",
+                "conclusion": "success"
+              },
+              {
+                "id": 160815337496,
+                "name": "JOB_005-EXEC_000047_pilot_validation",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160815338104,
+                "name": "JOB_004-EXEC_000067_execution_orchestration",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160815338163,
+                "name": "JOB_006-EXEC_000069_repository_reconciliation",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160815339292,
+                "name": "JOB_008-EXEC_000091_register_transaction",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160815339573,
+                "name": "JOB_007-EXEC_000082_evidence_certification",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sha": "1ea59d1b0861860159464e705a03fe442cd6d294",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/1ea59d1b0861860159464e705a03fe442cd6d294",
+        "subject": "fix(efx): verify both projection blobs from pinned candidate in isolated CI checkout (EXEC-000067)",
+        "files": [
+          {
+            "path": ".github/workflows/efx-m02.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/1ea59d1b0861860159464e705a03fe442cd6d294/.github/workflows/efx-m02.yml"
+          },
+          {
+            "path": "tools/execution/orchestrator.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/1ea59d1b0861860159464e705a03fe442cd6d294/tools/execution/orchestrator.py"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 52007385687,
+            "displayTitle": "fix(efx): verify both projection blobs from pinned candidate in isola…",
+            "headSha": "1ea59d1b0861860159464e705a03fe442cd6d294",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52007385687",
+            "jobs": [
+              {
+                "id": 160801426732,
+                "name": "EFX-010 | EXEC-000094 | Governance",
+                "conclusion": "success"
+              },
+              {
+                "id": 160801478962,
+                "name": "EFX-020 | EXEC-000094 | Workflow integrity / Validate workflow syntax and job dependencies",
+                "conclusion": "success"
+              },
+              {
+                "id": 160801526831,
+                "name": "EFX-030 | EXEC-000067 | Branch isolation",
+                "conclusion": "success"
+              },
+              {
+                "id": 160801652025,
+                "name": "EFX-040 | EXEC-000067 | P0",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801653045,
+                "name": "EFX-050 | EXEC-000047 | Pilot controls",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801653298,
+                "name": "EFX-060 | EXEC-000069 | Repository inventory, tests and consolidation",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801653341,
+                "name": "EFX-080 | EXEC-000091 | Controlled register transaction",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801653905,
+                "name": "EFX-070 | EXEC-000082 | Evidence integrity verification",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sha": "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b",
+        "subject": "feat(efx): centralize Actions in existing M02 and validate EXEC, PR and kernel scope (EXEC-000067, EXEC-000094)",
+        "files": [
+          {
+            "path": ".github/workflows/ci-workflow-integrity.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/.github/workflows/ci-workflow-integrity.yml"
+          },
+          {
+            "path": ".github/workflows/efx-m02.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/.github/workflows/efx-m02.yml"
+          },
+          {
+            "path": ".github/workflows/efx-p0.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/.github/workflows/efx-p0.yml"
+          },
+          {
+            "path": ".github/workflows/pilot-candidate.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/.github/workflows/pilot-candidate.yml"
+          },
+          {
+            "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/docs/handoff/efx-handoff-integral-v1.0.0.md"
+          },
+          {
+            "path": "tools/efx/__main__.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/tools/efx/__main__.py"
+          },
+          {
+            "path": "tools/efx/test_engine.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/tools/efx/test_engine.py"
+          },
+          {
+            "path": "tools/program/validate_workflows.rb",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/98bbe7cc4966dce0427d4f5efb73455e4d0aa23b/tools/program/validate_workflows.rb"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 52007222727,
+            "displayTitle": "feat(efx): centralize Actions in existing M02 and validate EXEC, PR a…",
+            "headSha": "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52007222727",
+            "jobs": [
+              {
+                "id": 160800913704,
+                "name": "EFX-010 | EXEC-000094 | Governance",
+                "conclusion": "success"
+              },
+              {
+                "id": 160800960948,
+                "name": "EFX-020 | EXEC-000094 | Workflow integrity / Validate workflow syntax and job dependencies",
+                "conclusion": "success"
+              },
+              {
+                "id": 160801027502,
+                "name": "EFX-030 | EXEC-000067 | Branch isolation",
+                "conclusion": "failure"
+              },
+              {
+                "id": 160801133855,
+                "name": "EFX-050 | EXEC-000047 | Pilot controls",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801134058,
+                "name": "EFX-040 | EXEC-000067 | P0",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801134548,
+                "name": "EFX-060 | EXEC-000069 | Repository inventory, tests and consolidation",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801134861,
+                "name": "EFX-070 | EXEC-000082 | Evidence integrity verification",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 160801135683,
+                "name": "EFX-080 | EXEC-000091 | Controlled register transaction",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [],
+    "predecessor_context_runs": [],
+    "artifact_links": [
+      {
+        "path": ".github/workflows/ci-workflow-integrity.yml",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": ".github/workflows/efx-m02.yml",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "01197c69b2d671cd517a900b873679c070762d64",
+          "1ea59d1b0861860159464e705a03fe442cd6d294",
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": ".github/workflows/efx-p0.yml",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": ".github/workflows/pilot-candidate.yml",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319",
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "docs/handoff/efx-handoff-integral-v1.0.0.md",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tests/test_candidate_evidence_regression.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/__main__.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319",
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/executors.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/test_engine.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319",
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/execution/orchestrator.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319",
+          "1ea59d1b0861860159464e705a03fe442cd6d294"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/branch_backup.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/branch_census.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/disposition.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/m02_run.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/m02/test_m02_completion.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/program/hold_review.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/program/program_run.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/program/validate_workflows.rb",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "5435caac9a98dd4929a135e68133ad554b1fc319",
+          "01197c69b2d671cd517a900b873679c070762d64",
+          "98bbe7cc4966dce0427d4f5efb73455e4d0aa23b"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 80,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/80",
+      "state": "OPEN",
+      "head_sha": "eef1bee32fb52d095e48eaac9947a6bdbc51a1c4",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52893955298,
+          "displayTitle": "EFX evidence: EXEC-000067 — Automação e integridade contínua",
+          "headSha": "eef1bee32fb52d095e48eaac9947a6bdbc51a1c4",
+          "status": "completed",
+          "conclusion": "action_required",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52893955298",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 0,
+      "pending_criteria": 13,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "Há CI falha nos commits-fonte: 52007222727, 52011784057",
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
+      "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
+    ]
+  }
+}

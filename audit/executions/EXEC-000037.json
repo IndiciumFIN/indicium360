@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000037",
+  "activity": "Regressão do vocabulário e distinção de autorização por etapa",
+  "ledger_status": "CANDIDATE_PARTIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "5db726afedb8be904d5d9a84a7e4b52baffbf0eb"
+  ],
+  "commit_subjects": [
+    "register: EXEC-000037 reconciliar testes de vocabulário"
+  ],
+  "affected_artifacts": [
+    "registers/work-status/r.w.artifact-work-status.register.json"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Escopo identificado",
+      "status": "PARCIAL",
+      "evidence": [
+        "Regressão do vocabulário e distinção de autorização por etapa"
+      ]
+    },
+    {
+      "id": "CHK-02",
+      "description": "Atividades e subatividades reconciliadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Entregáveis identificados e versionados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Dependências verificadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Reutilização de controles avaliada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Contratos aplicáveis validados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Implementação técnica comprovada",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Testes aplicáveis comprovados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "CI vinculada ao escopo",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Ressalvas formalizadas",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Registros reconciliados",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Revisão e homologação aplicável",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Validar autorização por etapa",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": {
+    "id": "EXEC-000037",
+    "run_id": 51701998345,
+    "ci_status": "APROVADO",
+    "source": "Evidência de CI anterior registrada no ledger",
+    "closure": "NAO_INFERIDA"
+  },
+  "publication_authorized": false,
+  "formal_closure_authorized": false
+}

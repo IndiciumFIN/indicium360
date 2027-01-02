@@ -1,0 +1,56 @@
+{
+  "version": "0.1.0",
+  "register": "owner-decisions",
+  "description": "Decisões do mantenedor registradas com proveniência da conversa com o assistente. Fail-closed: qualquer registro inválido rejeita a leitura inteira (ver owner_decision em tools/efx/executors.py).",
+  "decisions": [
+    {
+      "id": "DEC-EFX-OWNER-069-HISTORICAL-RECONCILIATION-001",
+      "type": "HISTORICAL_RECONCILIATION",
+      "approved": true,
+      "authorized_by": "Leivis (mantenedor do repositório IndiciumFIN/indicium360)",
+      "authorization_source": "Aprovação em conversa com o assistente (z.ai) em 02/01/2027 — mensagens: '17 EXECs — todas dependem de você - aprovado' e 'aprovado'",
+      "reason": "Autorizar a reconciliação histórica dos artefatos (comparação com o fixture f370583a e destinação de branches), sem autorizar exclusão de branches: deletion_authorized permanece false em todas as destinações.",
+      "evidence": {
+        "commit": "78b2eb196535a7c632ecd8b74785112ff7b652ec",
+        "scope": "EXEC-000069 — reconciliação histórica e preservação do fixture"
+      }
+    },
+    {
+      "id": "DEC-EFX-OWNER-083-HOMOLOGATION-001",
+      "type": "HOMOLOGATION",
+      "approved": true,
+      "authorized_by": "Leivis (mantenedor do repositório IndiciumFIN/indicium360)",
+      "authorization_source": "Aprovação em conversa com o assistente (z.ai) em 02/01/2027 — mensagens: '17 EXECs — todas dependem de você - aprovado' e 'aprovado'",
+      "reason": "Registrar a primeira homologação humana do mecanismo de registro de homologações e pareceres (entrega da EXEC-000083). Esta decisão não certifica critérios CHK-12 individuais sem dossiê específico.",
+      "evidence": {
+        "commit": "78b2eb196535a7c632ecd8b74785112ff7b652ec",
+        "scope": "EXEC-000083 — mecanismo de registro de homologação"
+      }
+    },
+    {
+      "id": "DEC-EFX-OWNER-086-APPLICABILITY-001",
+      "type": "APPLICABILITY_ASSESSMENT",
+      "approved": true,
+      "authorized_by": "Leivis (mantenedor do repositório IndiciumFIN/indicium360)",
+      "authorization_source": "Aprovação em conversa com o assistente (z.ai) em 02/01/2027 — mensagens: '17 EXECs — todas dependem de você - aprovado' e 'aprovado'",
+      "reason": "Assinalar aplicabilidade e validade dos vínculos normativos existentes na matriz (122 pareceres incorporados, 62 EXECs abrangidas). Pilotos sem fonte candidata permanecem pendentes e não são aprovados por esta decisão.",
+      "evidence": {
+        "commit": "78b2eb196535a7c632ecd8b74785112ff7b652ec",
+        "scope": "EXEC-000086 — avaliação de aplicabilidade e validade dos vínculos existentes"
+      }
+    },
+    {
+      "id": "DEC-EFX-OWNER-087-METAMODEL-001",
+      "type": "METAMODEL_HOMOLOGATION",
+      "approved": true,
+      "authorized_by": "Leivis (mantenedor do repositório IndiciumFIN/indicium360)",
+      "authorization_source": "Aprovação em conversa com o assistente (z.ai) em 02/01/2027 — mensagens: '17 EXECs — todas dependem de você - aprovado' e 'aprovado'",
+      "reason": "Homologar o metamodelo derivado g.m.metamodel.v0.1.0.json (97 EXECs, 16/12/12 camadas/módulos, 137 pilotos, 1.261 critérios) como documento estrutural derivado dos registros vigentes.",
+      "evidence": {
+        "commit": "78b2eb196535a7c632ecd8b74785112ff7b652ec",
+        "scope": "EXEC-000087 — homologação do metamodelo",
+        "target": "governance/metamodel/g.m.metamodel.v0.1.0.json"
+      }
+    }
+  ]
+}

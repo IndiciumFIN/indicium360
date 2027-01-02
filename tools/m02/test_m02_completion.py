@@ -1,13 +1,65 @@
 import base64, io, struct, tempfile, unittest, zipfile, zlib, hashlib, json
 from pathlib import Path
+from unittest.mock import patch
 from branch_backup import run
 from dependency_extraction import extract
 from disposition import build, prove
 from format_validation import manifest, validate
 from identity import path_collisions, resolve_aliases
-from m02_run import execute
+from m02_run import execute, operational_pin
 from ownership import classify_path
 from secret_scan import scan, scan_bytes
+
+
+class PinSelection(unittest.TestCase):
+    def test_consolidation_targets_pull_request_base_branch(self):
+        workflow = (Path(__file__).resolve().parents[2] / '.github/workflows/efx-m02.yml').read_text()
+        self.assertIn(
+            'TARGET_BRANCH: ${{ github.event.pull_request.base.ref || github.ref_name }}',
+            workflow)
+        self.assertIn('--target "$TARGET_BRANCH"', workflow)
+        self.assertNotIn('--target "$GITHUB_REF_NAME"', workflow)
+
+    def test_pr_uses_operational_base_not_merge_sha(self):
+        with tempfile.TemporaryDirectory() as d:
+            event = Path(d) / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'ChuchuBeleza', 'sha': 'a'*40}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event), 'GITHUB_SHA': 'b'*40}
+            self.assertEqual(operational_pin(env), 'a'*40)
+            event.write_text(json.dumps({'pull_request': {'base': {'ref': 'main', 'sha': 'a'*40}}}))
+            with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_BASE'):
+                operational_pin(env)
+
+    def test_operational_push_and_local(self):
+        self.assertIsNone(operational_pin({}))
+        env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'push',
+               'GITHUB_REF': 'refs/heads/ChuchuBeleza', 'GITHUB_SHA': 'b'*40}
+        self.assertEqual(operational_pin(env), 'b'*40)
+        with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_REF'):
+            operational_pin(dict(env, GITHUB_REF='refs/heads/main'))
+
+    def test_consolidation_uses_operational_pin(self):
+        import os
+        import consolidation_ci
+
+        branches = {'ChuchuBeleza': 'a'*40, 'side': 'b'*40}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, output = root / 'source', root / 'output'
+            source.mkdir()
+            (source / 'report.json').write_text(json.dumps({'branches': branches}))
+            event = root / 'event.json'
+            event.write_text(json.dumps({'pull_request': {'base': {
+                'ref': 'ChuchuBeleza', 'sha': branches['ChuchuBeleza']}}}))
+            env = {'GITHUB_ACTIONS': 'true', 'GITHUB_EVENT_NAME': 'pull_request',
+                   'GITHUB_EVENT_PATH': str(event)}
+            with patch.dict(os.environ, env), patch.object(
+                    consolidation_ci, 'build', side_effect=RuntimeError('BUILD_SENTINEL')) as build:
+                with self.assertRaisesRegex(RuntimeError, 'BUILD_SENTINEL'):
+                    consolidation_ci.execute(source, output)
+            build.assert_called_once_with(source / 'mirror.git', branches,
+                                          target='ChuchuBeleza')
 
 
 class Repo(unittest.TestCase):
@@ -268,6 +320,11 @@ class EndToEnd(Repo):
         self.commit({'a.json': '{}'})
         with self.assertRaisesRegex(ValueError, 'INVALID_OPERATIONAL_SHA'):
             execute(str(self.repo), self.tmp / 'invalid', pinned='HEAD')
+
+    def test_missing_pinned_commit_refused(self):
+        self.commit({'a.json': '{}'})
+        with self.assertRaisesRegex(ValueError, 'MISSING_OPERATIONAL_COMMIT'):
+            execute(str(self.repo), self.tmp / 'missing', pinned='f' * 40)
 
     def test_existing_output_refused(self):
         self.commit({'a.json': '{}'})

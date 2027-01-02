@@ -3,18 +3,20 @@
 A link is official only when the source itself names an execution that exists.
 No criterion is approved and no execution is created.
 """
+import hashlib
 import json
 import re
 import subprocess
+from collections import Counter
 from pathlib import Path
 
 from tools.efx.individualization import expand
+from validators.register_versions import latest
 
 REGISTER = 'registers/execution/r.e.activity-linkage.register.json'
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 MASTER = 'planning/p.m.master-plan.plan.json'
 ACTIVITIES = 'registers/activity-registry.v0.4.0.json'
-NORMS = 'registers/normative-matrix.v0.2.0.json'
 HANDOFF = 'docs/handoff/efx-handoff-integral-v1.0.0.md'
 PLAN = 'docs/planning/efx-global-completion-candidate-v0.1.0.md'
 EXECUTION = re.compile(r'EXEC-\d{6}')
@@ -28,6 +30,11 @@ NAMED_ACTIVITY_OWNER = {
 
 def _load(root, path):
     return json.loads((Path(root) / path).read_text(encoding='utf-8'))
+
+
+def _exception_template_id(description):
+    digest = hashlib.sha256((description or '').encode('utf-8')).hexdigest()[:12]
+    return 'CHK-EXC-13-' + digest
 
 
 def _tracked(root):
@@ -61,7 +68,8 @@ def _binding(kind, identifier, owner, basis, known, population):
 def build(root):
     root = Path(root)
     ledger, master = _load(root, LEDGER), _load(root, MASTER)
-    registry, norms = _load(root, ACTIVITIES), _load(root, NORMS)
+    matrix_path = latest(root, 'normative-matrix').relative_to(root).as_posix()
+    registry, norms = _load(root, ACTIVITIES), _load(root, matrix_path)
     population = _population(ledger)
     known = set(population)
     tracked = _tracked(root)
@@ -175,10 +183,37 @@ def build(root):
             if not row['artifacts']:
                 row['artifact_gap'] = 'NO_DECLARED_ARTIFACT'
     executions = []
+    criteria_by_status = Counter()
+    criterion_definitions = {}
+    exception_templates = {}
     for number in range(1, 98):
         identifier = 'EXEC-%06d' % number
         source = population.get(identifier, {})
         criteria = ((source.get('formal_closure_check') or {}).get('criteria') or [])
+        criteria_statuses = {item['id']: item.get('status') for item in criteria}
+        criteria_by_status.update(criteria_statuses.values())
+        for item in criteria:
+            record = criterion_definitions.setdefault(item['id'], {})
+            definition = item.get('description')
+            executions_for_definition = record.setdefault(definition, [])
+            executions_for_definition.append(identifier)
+            if item['id'] == 'CHK-13':
+                template_id = _exception_template_id(definition)
+                template = exception_templates.setdefault(template_id, {
+                    'id': template_id, 'source_criterion': 'CHK-13', 'description': definition,
+                    'instances': [],
+                })
+                template['instances'].append({
+                    'execution': identifier, 'status': item.get('status'),
+                    'evidence_recorded': bool(item.get('evidence')),
+                })
+        criterion_instances = [
+            {'id': _exception_template_id(item.get('description')) if item['id'] == 'CHK-13' else item['id'],
+             'source_criterion': item['id'],
+             'classification': 'EXCEPTION' if item['id'] == 'CHK-13' else 'STANDARD',
+             'status': item.get('status'), 'evidence_recorded': bool(item.get('evidence'))}
+            for item in criteria
+        ]
         open_criteria = [item['id'] for item in criteria if item.get('status') not in {'APROVADO', 'NAO_APLICAVEL'} or not item.get('evidence')]
         if number <= 15:
             reconciliation, review = 'ABSORBED_BY_HISTORICAL_REVIEW', 'EXEC-000048'
@@ -189,7 +224,9 @@ def build(root):
         else:
             reconciliation, review = 'OPEN', None
         executions.append({'id': identifier, 'status': source.get('status'), 'reconciliation': reconciliation,
-                           'review_owner': review, 'criteria': len(criteria), 'open_criteria': len(open_criteria),
+                           'review_owner': review, 'criteria': len(criteria), 'criterion_statuses': criteria_statuses,
+                           'criterion_instances': criterion_instances,
+                           'open_criteria': len(open_criteria),
                            'linked': sum(row['owner'] == identifier and row['disposition'] == 'RECONCILED' for row in bindings),
                            'retained': sum(str(row['disposition']).startswith('RETAINED') and row['owner'] == identifier for row in bindings),
                            'certified': False, 'formal_closure': False, 'conclusion': 'NOT_CERTIFIED'})
@@ -202,8 +239,28 @@ def build(root):
     retained = [row for row in bindings if str(row['disposition']).startswith('RETAINED')]
     holds = sum(row['disposition'] == 'HOLD_MAPPING' for row in bindings)
     status = 'RECONCILIATION_PENDING_MAPPING' if holds else 'RECONCILIATION_CLOSED_GATES_OPEN'
-    return {'version': '0.3.2', 'status': status, 'certified': False, 'formal_closure': False,
+    criteria_by_status = {key: criteria_by_status.get(key, 0)
+                          for key in ('PENDENTE', 'PARCIAL', 'APROVADO', 'NAO_APLICAVEL')}
+    criterion_reuse = [
+        {'id': criterion_id,
+         'classification': 'STANDARD' if criterion_id != 'CHK-13' else 'EXCEPTION',
+         'execution_count': sum(len(ids) for ids in definitions.values()),
+         'description_variants': len(definitions), 'definition_reusable': len(definitions) == 1,
+         'reusable_definition_variants': sum(len(ids) > 1 for ids in definitions.values()),
+         'reusable_execution_count': sum(len(ids) for ids in definitions.values() if len(ids) > 1),
+         'definitions': [{'description': description, 'execution_count': len(ids),
+                          'template_id': _exception_template_id(description) if criterion_id == 'CHK-13' else criterion_id,
+                          'reusable': len(ids) > 1, 'executions': ids}
+                         for description, ids in sorted(definitions.items(), key=lambda item: str(item[0]))]}
+        for criterion_id, definitions in sorted(criterion_definitions.items())
+    ]
+    for template in exception_templates.values():
+        template['execution_count'] = len(template['instances'])
+        template['reusable'] = template['execution_count'] > 1
+    exception_templates = sorted(exception_templates.values(), key=lambda row: row['id'])
+    return {'version': '0.3.4', 'status': status, 'certified': False, 'formal_closure': False,
             'source_commit': head, 'bindings': bindings, 'activities': activities, 'executions': executions,
+            'criterion_reuse': criterion_reuse, 'exception_templates': exception_templates,
             'historical_closure': historical,
             'counts': {'bindings': len(bindings), 'official': sum(row['official'] for row in bindings),
                        'reconciled': sum(row['disposition'] == 'RECONCILED' for row in bindings),
@@ -216,6 +273,12 @@ def build(root):
                        'gates_satisfied': sum(bool(row['gate'] and row['gate']['satisfied']) for row in activities),
                        'executions': len(executions),
                        'executions_certified': sum(row['certified'] for row in executions),
+                       'criteria_total': sum(criteria_by_status.values()),
+                       'criteria_by_status': criteria_by_status,
+                       'criteria_reusable': sum(row['classification'] == 'STANDARD' for row in criterion_reuse),
+                       'exception_templates': len(exception_templates),
+                       'exception_instances': sum(row['execution_count'] for row in exception_templates),
+                       'reusable_exception_templates': sum(row['reusable'] for row in exception_templates),
                        'historical_criteria_closed': sum(item['closed_criteria'] for item in historical.values()),
                        'deliverables_not_individually_bound': sum(len(pilot.get('documentation') or []) for pilot in master.get('pilots') or [])}}
 

@@ -47,6 +47,10 @@ def proposals(root):
     for row in register_candidates(Path(root), ledger, fixed, reconciliation_diagnostics(ledger, fixed)):
         if row['operations']:
             files[row['path']] = row['operations']
+    from tools.efx.chk_gates import gate_operations
+    concluded = gate_operations(ledger, root)
+    if concluded:
+        files.setdefault(LEDGER, []).extend(concluded)
     return files
 
 
@@ -86,6 +90,7 @@ def dry_run(root, export=None):
             idempotent = not proposals(work)
             ok = idempotent and not any(c['returncode'] for c in checks.values())
             if ok and export:
+                Path(export).mkdir(parents=True, exist_ok=True)
                 for path in changed:
                     target = Path(export) / path
                     target.parent.mkdir(parents=True, exist_ok=True)

@@ -9,6 +9,8 @@ sys.path.insert(0, str(ROOT / 'tools' / 'm02'))
 from dependency_extraction import extract
 from tree_inventory import inventory
 from format_validation import validate
+from m02_run import operational_pin
+from tools.efx.review_conditions import ACCEPTED_DRIFT, CANDIDATE_COMMIT
 
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 WORK = 'registers/work-status/r.w.artifact-work-status.register.json'
@@ -303,8 +305,28 @@ def historical_baseline():
                  for path in ('MAIN-INVENTORY.json', WORK))
 
 
-def m10_bidirectional(mirror, branches, direct, planned, head):
-    source = 'f370583a225b0a305b173b7268484c767cb8e85d'
+def module_trace(review, head, source, drift, population, files):
+    """Check independently signed per-EXEC trace rows against the current tree."""
+    proof = review.get('m10', {})
+    rows = proof.get('traces', [])
+    if (not population or review.get('source_commit') != head or proof.get('candidate') != source
+            or proof.get('accepted_drift') != drift or not isinstance(rows, list)
+            or len(rows) != len(population) or {r['execution'] for r in rows} != set(population)):
+        return False
+    for r in rows:
+        implementation, test = r.get('implementation'), r.get('test')
+        if (not str(r.get('requirement') or '').strip() or implementation not in files
+                or test not in files or not Path(test).name.startswith('test_')
+                or implementation == test or r.get('outcome') != 'PASS'
+                or r.get('implementation_blob') != files[implementation]
+                or r.get('test_blob') != files[test]
+                or not re.fullmatch('[0-9a-f]{64}', r.get('evidence_sha256', ''))):
+            return False
+    return True
+
+
+def m10_bidirectional(mirror, branches, direct, planned, head, review=None):
+    source = CANDIDATE_COMMIT
     historical, work = historical_baseline()
     if historical['truncated'] or historical['commit'] != work['source_commit']:
         raise ValueError('REGISTER_SNAPSHOT_MISMATCH')
@@ -331,20 +353,30 @@ def m10_bidirectional(mirror, branches, direct, planned, head):
     drift = sorted(p for p in set(tree) | set(aligned) if tree.get(p) != aligned.get(p))
     broken = baseline != registered or len(registered) != len(work['artifacts']) or set(tree) != set(aligned) or renames != expected_renames
     # Explicit candidate differences remain on HOLD. Any further change fails.
-    expected_drift = {
-        "00.Template/assets/js/components.min.js": "3017d192bbdcb1709a2805128ed71a80a1a95767",
-        "00.Template/assets/js/scripts.min.js": "d693353e33396b762db330b2a02d886e119c4028",
-        "div/assets/js/scripts.js": "c89b75e778557c53ba77fddb66576c8c712933d6",
-        "efx-audit-catalog/SHA256SUMS": "ee22abf9687d1ec78ca4a7318f17805326a50e95",
-        "teste/global-scripts.js": "9122efd5db1c6d6ab2e6b8ff468c3fd2c4e7e724"
-}
+    expected_drift = ACCEPTED_DRIFT
     if {p: tree.get(p) for p in drift} != expected_drift:
         broken = True
-    return result('FAIL' if broken else 'HOLD',
-                  {'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
+    population = sorted(set(direct) | set(planned))
+    files = {}
+    for entry in filter(None, git(ROOT, 'ls-tree', '-r', '-z', head)[1].split(chr(0))):
+        meta, path = entry.split(chr(9), 1)
+        mode, kind, oid = meta.split()
+        if kind == 'blob' and mode in ('100644', '100755'):
+            files[path] = oid
+    trace_ok = module_trace(review or {}, head, source, expected_drift, population, files)
+    remaining = []
+    if not trace_ok:
+        remaining.append('rastrear requisito -> implementação -> teste -> evidência por EXEC')
+    if not review:
+        remaining.append('revisor independente')
+    if untested:
+        remaining.append('módulos sem teste importador')
+    return result('FAIL' if broken else 'HOLD' if remaining else 'PASS_CANDIDATE',
+                  {'trace_verified': trace_ok, 'required_executions': population,
+                   'drift_to_review': expected_drift, 'register_to_artifact_errors': missing_file[:50], 'artifact_to_register_errors': missing_record[:50],
                    'historical_object_evidence': historical_evidence, 'candidate_tree': candidate_evidence['tree'], 'candidate_commit': source, 'candidate_drift': drift, 'candidate_renames': renames, 'historical_match': baseline == registered, 'modules_without_importing_test': untested,
                    'executions_in_ledger_or_plan': len(set(direct) | set(planned))},
-                  ['rastrear requisito -> implementação -> teste -> evidência por EXEC', 'revisor independente'])
+                  remaining)
 
 
 def m12_retirement(mirror, branches, rows, backup):
@@ -792,13 +824,15 @@ def policy_inventory(root, ledger):
     """EXEC-000094. Measure the checked-out tree without running any discovered code."""
     from tools.efx.executors import EXECUTORS, OPEN
     from tools.execution.orchestrator import candidate_closure_criteria, dependency_diagnostics, reconciliation_diagnostics
+    from validators.register_versions import latest
     from validators.validate_registers import pilot_relationship_diagnostics, validate_execution_closure
     root = Path(root)
     def read(name):
         return json.loads((root/name).read_bytes())
     master, work = read(PLAN), read(WORK)
     rec = read('registers/r.r.register-reconciliation.register.json')
-    norms = read('registers/normative-matrix.v0.2.0.json')['pilots']
+    matrix_path = latest(root, 'normative-matrix').relative_to(root).as_posix()
+    norms = read(matrix_path)['pilots']
     direct, planned = rows_by_id(ledger)
     plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
     active = {k:v for k,v in planned.items() if v['status'] in OPEN}
@@ -887,7 +921,7 @@ def policy_inventory(root, ledger):
         'formal_closure':False,'canonical_writeback':False}
 
 
-def isolation_register_evidence(root, head, ledger, historical, backup, branches):
+def isolation_register_evidence(root, head, ledger, historical, backup, branches, review=None):
     """Bind isolation evidence to existing register snapshots, without authorizing writeback."""
     from validators.dependency_fingerprints import fingerprint_file
     from tools.efx.__main__ import dynamic_main_references, isolation_dependency_paths
@@ -907,7 +941,7 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
             findings.extend(dynamic_main_references(path, (root / path).read_text(encoding='utf-8')))
     graph = extract(root, head)
     roots = [p for p in tracked if p.startswith('.github/workflows/') and p.endswith(('.yml', '.yaml'))]
-    diagnostics = isolation_dependency_paths(graph, roots, findings)
+    diagnostics = isolation_dependency_paths(graph, roots, findings, review)
     _, planned = rows_by_id(ledger)
     bindings = ['EXEC-000067', 'EXEC-000069', 'EXEC-000082', 'EXEC-000091']
     if not set(bindings).issubset(planned):
@@ -922,6 +956,21 @@ def isolation_register_evidence(root, head, ledger, historical, backup, branches
             'canonical_writeback': False, 'formal_closure': False}
 
 
+def isolation_inputs(evidence, root, m02):
+    """Bind only local, allowlisted files. Never persist runner-specific paths."""
+    root, m02 = Path(root), Path(m02)
+    expected = (LEDGER, WORK, PLAN, 'registers/r.r.register-reconciliation.register.json')
+    if set(evidence['register_sha256']) != set(expected):
+        raise ValueError('ISOLATION_REGISTER_SCOPE')
+    def regular(base, name):
+        target = base / name
+        if target.resolve() != base.resolve() / name or not target.is_file():
+            raise ValueError('ISOLATION_INPUT_MISSING_OR_LINK:' + name)
+        return str(target)
+    return dict(evidence, backup_path=regular(m02, 'branches.bundle'),
+                register_paths={name: regular(root, name) for name in expected})
+
+
 def isolation_audit(evidence, modules, head):
     """Consolidate existing controls; a 64-hex string is not a verified digest."""
     dependencies = evidence['dependency_diagnostics']
@@ -932,8 +981,9 @@ def isolation_audit(evidence, modules, head):
         if not isinstance(digest, str) or re.fullmatch(r'[0-9a-f]{64}', digest) is None:
             return False
         try:
-            return hashlib.sha256(Path(path).read_bytes()).hexdigest() == digest
-        except OSError:
+            from validators.dependency_fingerprints import fingerprint_file
+            return fingerprint_file(path) == digest
+        except (OSError, ValueError):
             return False
 
     backup_state = verified_digest(evidence.get('backup_sha256'), evidence.get('backup_path'))
@@ -969,12 +1019,20 @@ def isolation_audit(evidence, modules, head):
             'status': status, 'formal_closure': False, 'canonical_writeback': False}
 
 
+def check_operational_snapshot(branches, env, head):
+    """A PR compares against its ChuchuBeleza base, never the temporary merge SHA."""
+    expected = operational_pin(env) or head
+    observed = branches.get('ChuchuBeleza')
+    if 'main' in branches or observed != expected:
+        raise ValueError(f'OPERATIONAL_SNAPSHOT_MISMATCH: expected={expected} observed={observed} head={head}')
+    return expected
+
+
 def execute(m02, output):
     m02, output = Path(m02).resolve(), Path(output).resolve()
     report = json.loads((m02 / 'report.json').read_text())
     branches, mirror = report['branches'], m02 / 'mirror.git'
-    if 'main' in branches or branches.get('ChuchuBeleza') != git(ROOT, 'rev-parse', 'HEAD')[1].strip():
-        raise ValueError('OPERATIONAL_SNAPSHOT_MISMATCH')
+    operational = check_operational_snapshot(branches, os.environ, git(ROOT, 'rev-parse', 'HEAD')[1].strip())
     rows = json.loads((m02 / 'g04-disposition.json').read_text())
     backup = json.loads((m02 / 'g09-backup.json').read_text())
     output.mkdir(parents=True, exist_ok=False)
@@ -1004,7 +1062,8 @@ def execute(m02, output):
     save('automatic-reconciliation.json', reconcile_controls(ROOT, ledger))
     # Census is evidence only, available even if a subsequent functional suite fails.
     from pending_inventory import build as build_pending_inventory
-    pending_inventory = build_pending_inventory(ROOT, m02, head, direct, planned, controls, ABSORPTION)
+    pending_inventory = build_pending_inventory(ROOT, m02, head, direct, planned, controls, ABSORPTION,
+                                               operational=operational)
     gap_report = {'source_commit': head, 'ledger_version': ledger['version'],
                   'mode': 'DISCOVERY_ONLY', 'gaps': [], 'program_diagnostics_complete': False,
                   'pending_inventory': pending_inventory, 'formal_closure': False, 'canonical_writeback': False}
@@ -1053,12 +1112,38 @@ def execute(m02, output):
     modules['M08'] = m08_dossiers(output, direct, planned, ledger['version'], head)
     consolidation, modules['M09'] = m09_consolidation(mirror, branches, rows)
     save('m09-consolidation-plan.json', consolidation)
-    modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head)
+    from tools.efx.__main__ import reviewed_evidence
+    review = reviewed_evidence(head)
+    modules['M10'] = m10_bidirectional(mirror, branches, direct, planned, head, review)
     isolation = isolation_register_evidence(ROOT, head, ledger,
-         modules['M10']['evidence']['historical_object_evidence'], backup, branches)
+         modules['M10']['evidence']['historical_object_evidence'], backup, branches, review)
     save('isolation-register-evidence.json', isolation)
-    audit = isolation_audit(isolation, modules, head)
+    audit = isolation_audit(isolation_inputs(isolation, ROOT, m02), modules, head)
+    deps = isolation['dependency_diagnostics']
+    audit['scope_review'] = {
+        'dependency_coverage': deps['coverage'],
+        'reachable_count': deps['reachable_count'],
+        'unresolved': deps['unresolved'], 'skipped': deps['skipped'],
+        'module_status': modules['M10']['status'],
+        'module_remaining': modules['M10']['remaining'],
+        'untested_modules': modules['M10']['evidence']['modules_without_importing_test'],
+        'dynamic_dependencies_certified': deps['transitive_certification'],
+    }
+    print('EXEC-000082 isolation:', json.dumps(audit['checks'], sort_keys=True))
     save('isolation-audit.json', audit)
+    from tools.efx.review_conditions import build_conditions
+    conditions = build_conditions(ROOT, head)
+    save('review-conditions.json', conditions)
+    print('EXEC-000082 conditions:', json.dumps(
+        {'checks': conditions['checks'], 'blockers': conditions['blockers']}, sort_keys=True))
+    from tools.efx.pending_gates import build_pending_gates
+    pending = build_pending_gates(ROOT, head)
+    save('pending-gates.json', pending)
+    print('EXEC-000075 pending gates:', json.dumps({
+        'criteria_closable': pending['criterion_closure']['closable_now'],
+        'modules_certified': pending['module_certification']['certified_count'],
+        'interfaces_verified': pending['operational_integration']['interface_verified'],
+    }, sort_keys=True))
     if audit['status'] == 'FAIL':
         modules['M10']['status'] = 'FAIL'
     retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)

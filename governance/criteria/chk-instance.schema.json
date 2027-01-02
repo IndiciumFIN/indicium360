@@ -1,0 +1,25 @@
+{
+  "version": "0.1.0",
+  "status": "SCHEMA_ONLY",
+  "formal_closure": false,
+  "writes_ledger": false,
+  "result_allowed": ["HOLD"],
+  "qualification_allowed": ["CANDIDATE_OBSERVATION", "AWAITING_PERSON"],
+  "required": [
+    "execution_id",
+    "criterion",
+    "order",
+    "mode",
+    "recorded_status",
+    "qualification",
+    "result",
+    "accepted",
+    "formal_closure",
+    "writes_ledger",
+    "observed",
+    "evidence_sha256",
+    "artifact_refs",
+    "activity_refs",
+    "layer_refs"
+  ]
+}

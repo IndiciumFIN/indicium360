@@ -1,0 +1,184 @@
+{
+  "version": "1.0.0",
+  "execution": "EXEC-000075",
+  "criterion": "CHK-03",
+  "result": "PASS",
+  "rule": "STABLE_ARTIFACT_BLOBS",
+  "artifacts": [
+    {
+      "path": "audit/au.r.control-reuse-assessment.report.json",
+      "blob": "2f58f9b8775fa4a3dc8e9f44f12605b3f14d3696"
+    },
+    {
+      "path": "audit/au.r.reconciliation-audit.report.json",
+      "blob": "f50f63df2605d504708a1d229a3dae39ec97b9c7"
+    },
+    {
+      "path": "audit/executions/EXEC-000075.json",
+      "blob": "fb388b27e47a4f60cd0c978a298c2d2ec5fe58d7"
+    },
+    {
+      "path": "audit/semantics/aprovacao-104.md",
+      "blob": "6721d0d13c446eb11113ca569755f9cbb8dd8e54"
+    },
+    {
+      "path": "audit/semantics/pendencias-077.proposta.csv",
+      "blob": "4b9cd06e4871eb080f208be14bd63ef60f9424bf"
+    },
+    {
+      "path": "audit/semantics/pendencias-077.proposta.json",
+      "blob": "27821314524cce29f0b6488e4e16a9c1c15a7618"
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.1.0/au.r.control-reuse-assessment.report.json",
+      "blob": "2b59a42cf8818d3239f789758828b48308c9198d"
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.2.0/au.r.control-reuse-assessment.report.json",
+      "blob": "1db8894e1f45f0436587b216dba793efe994b6fc"
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.3.0/au.r.control-reuse-assessment.report.json",
+      "blob": "39b3a5662d198d34ed01603318b4d2e1adad7ba5"
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.4.0/au.r.control-reuse-assessment.report.json",
+      "blob": "d18f1a0a8ec96ba321afad2cba6d02183d44e80f"
+    },
+    {
+      "path": "audit/version/control-reuse-assessment/0.5.0/au.r.control-reuse-assessment.report.json",
+      "blob": "995719b76984f2a4d7b9e816f88b6588db732186"
+    },
+    {
+      "path": "governance/criteria/chk-instance.schema.json",
+      "blob": "72ba8b140678b330d99833f776f4a793a17a3e32"
+    },
+    {
+      "path": "governance/criteria/chk-reusable.templates.json",
+      "blob": "5005c2706fcee49fefec49edb40eee906423bd62"
+    },
+    {
+      "path": "governance/criteria/chk-template-approval.request.json",
+      "blob": "7b27f6cb09c338ec5afb01e58ad573ed153c8c9f"
+    },
+    {
+      "path": "registers/work-status/r.w.approval-corrections.register.json",
+      "blob": "519e539923623faa0c6270571933c2dbd8c2f988"
+    },
+    {
+      "path": "tests/test_approval_localization.py",
+      "blob": "7541ef1e87a072cc3c12ae4cb8aa9490230ca2bf"
+    },
+    {
+      "path": "tests/test_execution_closure.py",
+      "blob": "12d78bd37a029f1573b5cf80717495b4ca4194b8"
+    },
+    {
+      "path": "tools/efx/chk_gates.py",
+      "blob": "1ec3ae1ffef70e1b86006aca2597380d38ccc274"
+    },
+    {
+      "path": "tools/efx/chk_semantics.py",
+      "blob": "c4b37afcc660fd9b775cb7c7809fdf339e1a76d0"
+    },
+    {
+      "path": "tools/efx/criterion_batch.py",
+      "blob": "0b551f30136df734e90e8f46d6181bb4afa24c58"
+    },
+    {
+      "path": "tools/efx/criterion_proposals.py",
+      "blob": "b4d3284e24eec94d1bf533158646576c85c640a7"
+    },
+    {
+      "path": "tools/efx/criterion_templates.py",
+      "blob": "25d3acee953350df756b8833d7946b10a95034c1"
+    },
+    {
+      "path": "tools/efx/delivery_matrix.py",
+      "blob": "2edf704b1c86fec8a393b828cf8e151440743ffd"
+    },
+    {
+      "path": "tools/efx/pending_gates.py",
+      "blob": "2e2433c69742c565921adcb3492e1d4259eabd93"
+    },
+    {
+      "path": "tools/efx/qualification.py",
+      "blob": "1a4db55ab14544b2882f5bffd5423e2438964e7f"
+    },
+    {
+      "path": "tools/efx/test_chk_gates.py",
+      "blob": "bb2097cf508d33af1f1329ff317f28401c61d22b"
+    },
+    {
+      "path": "tools/efx/test_chk_semantics.py",
+      "blob": "7a7748c74b035d1fa06cbedde49ccdc19258e9bb"
+    },
+    {
+      "path": "tools/efx/test_criterion_batch.py",
+      "blob": "95c5c7983c8f284623001a22f5ea4fb43847d848"
+    },
+    {
+      "path": "tools/efx/test_criterion_proposals.py",
+      "blob": "0d4ab691f96d6334189f548a9f710ad414ecfffc"
+    },
+    {
+      "path": "tools/efx/test_criterion_templates.py",
+      "blob": "9976f6ec8ea1fb1daeaf044871ab24c1a7133e7e"
+    },
+    {
+      "path": "tools/efx/test_delivery_matrix.py",
+      "blob": "70a5102b7cd12ad89a5fd600d10a3b65ea99c04a"
+    },
+    {
+      "path": "tools/efx/test_pendencies.py",
+      "blob": "a5f5679ec208f6f80095aa2ccc73174d8ef62508"
+    },
+    {
+      "path": "tools/efx/test_pending_gates.py",
+      "blob": "0f4ff372a9c571c6e29c1e5c09058e23ce4cc4a7"
+    },
+    {
+      "path": "tools/efx/test_qualification.py",
+      "blob": "ecaedeef9b392ecb5d86aa72716350e20b7e81f5"
+    },
+    {
+      "path": "tools/m02/closure_gate.py",
+      "blob": "69a1bb85a50c93fa7fc842d9e6b1064926bebdec"
+    },
+    {
+      "path": "tools/m02/loss_reconciliation.py",
+      "blob": "d817652ce92a3aeabdb06d8213e257e9ca9b491e"
+    },
+    {
+      "path": "tools/m02/test_closure_gate.py",
+      "blob": "a29d2c5906182f43bbd7f9e8169531c032230986"
+    },
+    {
+      "path": "tools/m02/test_loss_reconciliation.py",
+      "blob": "5b673e53d5b0dfa2ed2a620f0f8171098de49ec8"
+    },
+    {
+      "path": "tools/program/hold_review.py",
+      "blob": "3f701daac7b06f8c4c140d6bd94e21b80a7b2906"
+    },
+    {
+      "path": "tools/program/integrity_audit.py",
+      "blob": "6714a595d0ec0bf363ab113210821d0b23706d83"
+    },
+    {
+      "path": "tools/program/test_active_plan_integrity.py",
+      "blob": "0bf34f84a83695ce34172fde41bf8da406a64d0e"
+    },
+    {
+      "path": "tools/program/test_hold_review.py",
+      "blob": "ab1a8e90d46f6867fdc8652e291691e5e02922b4"
+    },
+    {
+      "path": "tools/program/test_integrity_audit.py",
+      "blob": "fc50fd1efc20718ec6ab01de6c8240ce4da4621b"
+    }
+  ],
+  "formal_closure": false,
+  "reviewer_authenticated": false,
+  "writes_ledger": false
+}

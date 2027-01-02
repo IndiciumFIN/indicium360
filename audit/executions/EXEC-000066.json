@@ -1,0 +1,334 @@
+{
+  "version": "1.0.0",
+  "exec": "EXEC-000066",
+  "activity": "Integridade arquitetural",
+  "ledger_status": "PARCIAL",
+  "audit_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "audit_commit": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+  "source_commits": [
+    "ff37ba7d72ca0224133808d85f8af914af3063aa"
+  ],
+  "commit_subjects": [
+    "fix(efx): clear CI blockers, catalog capabilities and restore the publication hold"
+  ],
+  "affected_artifacts": [
+    ".github/workflows/efx-m02.yml",
+    "registers/work-status/r.w.artifact-work-status.register.json",
+    "tools/efx/capability_inventory.py",
+    "tools/efx/inventory_sync.py",
+    "tools/efx/test_capability_inventory.py",
+    "tools/efx/test_engine.py",
+    "tools/execution/orchestrator.py",
+    "tools/program/validate_workflows.rb"
+  ],
+  "dependencies": [],
+  "formal_closure_status": "PENDENTE_VALIDACAO",
+  "criteria": [
+    {
+      "id": "CHK-01",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-02",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-03",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-04",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-05",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-06",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-07",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-08",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-09",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-10",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-11",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-12",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    },
+    {
+      "id": "CHK-13",
+      "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
+      "status": "PENDENTE",
+      "evidence": []
+    }
+  ],
+  "evidence": null,
+  "publication_authorized": false,
+  "formal_closure_authorized": false,
+  "traceability_audit": {
+    "schema": "efx-exec-traceability-v1",
+    "audited_at": "2026-12-31T04:33:20+00:00",
+    "audit_base_sha": "695343b9eee712e5c8c3c1841023c0bd09f6af90",
+    "audit_base_branch": "ChuchuBeleza",
+    "source_commit_evidence": [
+      {
+        "sha": "ff37ba7d72ca0224133808d85f8af914af3063aa",
+        "url": "https://github.com/IndiciumFIN/indicium360/commit/ff37ba7d72ca0224133808d85f8af914af3063aa",
+        "subject": "fix(efx): clear CI blockers, catalog capabilities and restore the publication hold",
+        "files": [
+          {
+            "path": ".github/workflows/efx-m02.yml",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/.github/workflows/efx-m02.yml"
+          },
+          {
+            "path": "registers/work-status/r.w.artifact-work-status.register.json",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/registers/work-status/r.w.artifact-work-status.register.json"
+          },
+          {
+            "path": "tools/efx/capability_inventory.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/efx/capability_inventory.py"
+          },
+          {
+            "path": "tools/efx/inventory_sync.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/efx/inventory_sync.py"
+          },
+          {
+            "path": "tools/efx/test_capability_inventory.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/efx/test_capability_inventory.py"
+          },
+          {
+            "path": "tools/efx/test_engine.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/efx/test_engine.py"
+          },
+          {
+            "path": "tools/execution/orchestrator.py",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/execution/orchestrator.py"
+          },
+          {
+            "path": "tools/program/validate_workflows.rb",
+            "url": "https://github.com/IndiciumFIN/indicium360/blob/ff37ba7d72ca0224133808d85f8af914af3063aa/tools/program/validate_workflows.rb"
+          }
+        ],
+        "workflow_runs": [
+          {
+            "databaseId": 52101395794,
+            "displayTitle": "fix(efx): clear CI blockers, catalog capabilities and restore the pub…",
+            "headSha": "ff37ba7d72ca0224133808d85f8af914af3063aa",
+            "status": "completed",
+            "conclusion": "failure",
+            "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52101395794",
+            "jobs": [
+              {
+                "id": 161102911547,
+                "name": "JOB_001-EXEC_000094_governance_validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103080359,
+                "name": "JOB_002-EXEC_000094_workflow_integrity / JOB_009-EXEC_000094_workflow_structure",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103127895,
+                "name": "JOB_003-EXEC_000067_operational_scope",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103276678,
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_010-EXEC_000067_execution_checkpoints",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103775722,
+                "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_011-EXEC_000067_execution_reproducibility",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103873982,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_012-EXEC_000047_artifact_validation",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103874010,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_015-EXEC_000067_execution_batch",
+                "conclusion": "success"
+              },
+              {
+                "id": 161103953767,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_013-EXEC_000047_preliminary_audit",
+                "conclusion": "success"
+              },
+              {
+                "id": 161104019836,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_014-EXEC_000047_register_integrity",
+                "conclusion": "success"
+              },
+              {
+                "id": 161104110869,
+                "name": "JOB_005-EXEC_000047_pilot_validation / JOB_016-EXEC_000091_register_preparation",
+                "conclusion": "success"
+              },
+              {
+                "id": 161104168979,
+                "name": "JOB_006-EXEC_000069_repository_reconciliation",
+                "conclusion": "failure"
+              },
+              {
+                "id": 161104950073,
+                "name": "JOB_007-EXEC_000082_evidence_certification",
+                "conclusion": "success"
+              },
+              {
+                "id": 161105000237,
+                "name": "JOB_008-EXEC_000091_register_transaction",
+                "conclusion": "skipped"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "historical_ci_evidence": [],
+    "predecessor_context_runs": [],
+    "artifact_links": [
+      {
+        "path": ".github/workflows/efx-m02.yml",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "registers/work-status/r.w.artifact-work-status.register.json",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/capability_inventory.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/inventory_sync.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/test_capability_inventory.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/efx/test_engine.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/execution/orchestrator.py",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      },
+      {
+        "path": "tools/program/validate_workflows.rb",
+        "relation": "touched_by_source_commit",
+        "commits": [
+          "ff37ba7d72ca0224133808d85f8af914af3063aa"
+        ],
+        "candidate_ownership_only": true
+      }
+    ],
+    "unmapped_files_touched_by_source_commits": [],
+    "dossier_pr": {
+      "number": 79,
+      "url": "https://github.com/IndiciumFIN/indicium360/pull/79",
+      "state": "OPEN",
+      "head_sha": "67043a540a288784f343eff576dcb29b670e72b3",
+      "base_branch": "ChuchuBeleza",
+      "validation_runs": [
+        {
+          "databaseId": 52893947359,
+          "displayTitle": "EFX evidence: EXEC-000066 — Integridade arquitetural",
+          "headSha": "67043a540a288784f343eff576dcb29b670e72b3",
+          "status": "completed",
+          "conclusion": "action_required",
+          "url": "https://github.com/IndiciumFIN/indicium360/actions/runs/52893947359",
+          "jobs": []
+        }
+      ]
+    },
+    "formal_closure": {
+      "status": "HOLD",
+      "approved_criteria": 0,
+      "partial_criteria": 0,
+      "pending_criteria": 13,
+      "total_criteria": 13,
+      "authorized": false,
+      "publication_authorized": false
+    },
+    "gaps": [
+      "Há CI falha nos commits-fonte: 52101395794",
+      "13/13 critérios permanecem sem aprovação formal; CI/commit não certificam conclusão.",
+      "A validação da PR requer ação/aprovação; nenhum job foi executado nesse run."
+    ]
+  }
+}

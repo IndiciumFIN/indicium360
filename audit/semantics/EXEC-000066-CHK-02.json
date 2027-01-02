@@ -1,0 +1,32 @@
+[
+  {
+    "id": "EXEC-000066-A01",
+    "status": "PARCIAL",
+    "activity": "Detect and resolve path identity collisions"
+  },
+  {
+    "id": "EXEC-000066-A01-T01",
+    "status": "CONCLUIDO",
+    "activity": "Validate diagnostic in CI"
+  },
+  {
+    "id": "EXEC-000066-A01-T02",
+    "status": "PENDENTE",
+    "activity": "Resolve collision without loss and reconcile CE/EFX boundary"
+  },
+  {
+    "id": "EXEC-000066-A02",
+    "status": "PARCIAL",
+    "activity": "Reconcile complete platform inventory against independent Git trees and existing registers"
+  },
+  {
+    "id": "EXEC-000066-A02-T01",
+    "status": "PENDENTE",
+    "activity": "Reconcile 100 candidate paths with existing governance registers and classify scope"
+  },
+  {
+    "id": "EXEC-000066-A02-T02",
+    "status": "PENDENTE",
+    "activity": "Implement CI scope completeness gate with independent tree population and explicit exclusions"
+  }
+]

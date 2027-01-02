@@ -15,8 +15,23 @@ STATUS = 'registers/work-status/r.w.artifact-work-status.register.json'
 PILOTS = 'registers/pilot-registry.v0.2.0.json'
 
 
-def git_rows(root):
-    raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', 'HEAD'], cwd=root)
+def reset_changed_evidence(previous, stages, *, changed_blob=False, changed_identity=False):
+    """Reset candidate stage evidence after an artifact or identity changes."""
+    if changed_blob or changed_identity or not (previous or {}).get('stages'):
+        return (
+            {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in stages},
+            {},
+        )
+    return previous['stages'], previous.get('stage_fingerprints') or {}
+
+
+def carried_evidence(previous, *, changed):
+    """Evidence records follow an artifact only while blob and identity are unchanged."""
+    return [] if changed or not previous else list(previous.get('evidence') or [])
+
+
+def git_rows(root, ref='HEAD'):
+    raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', ref], cwd=root)
     rows = []
     for entry in filter(None, raw.split(b'\0')):
         meta, path = entry.split(b'\t', 1)
@@ -58,17 +73,36 @@ def reconcile(root):
         else:
             current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
                        'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
-        changed = previous and previous.get('blob_sha') not in (None, oid)
-        if changed or not (previous or {}).get('stages'):
-            stages = {stage: 'DONE' if stage == 'inventory' else 'PENDING' for stage in status['stages']}
-        else:
-            stages = previous['stages']
+            if previous and previous.get('aliases'):
+                current['aliases'] = previous['aliases']
+            if previous and previous.get('human_review'):
+                current['human_review'] = previous['human_review']
+            if previous and previous.get('approved_by'):
+                current['approved_by'] = previous['approved_by']
+        changed = previous and previous.get('blob_sha') != oid
+        identity_changed = previous and (
+            previous.get('pilot_ref') != current.get('pilot_ref')
+            or previous.get('semantic_candidate') != current.get('semantic_candidate')
+        )
+        stages, fingerprints = reset_changed_evidence(
+            previous,
+            status['stages'],
+            changed_blob=bool(changed),
+            changed_identity=bool(identity_changed),
+        )
         current['stages'] = stages
+        current['stage_fingerprints'] = fingerprints
+        kept = carried_evidence(previous, changed=bool(changed or identity_changed))
+        current.pop('evidence', None)
+        if kept:
+            current['evidence'] = kept
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
+    gitlinks = sum(row['type'] == 'commit' for row in entries)
     inventory = dict(inventory, commit=head, tree_sha=tree,
-                     counts={'total': files + directories, 'files': files, 'directories': directories},
+                     counts={'total': len(entries), 'files': files, 'directories': directories,
+                             'gitlinks': gitlinks},
                      entries=entries)
     counts = Counter(row['pilot_ref'] for row in artifacts)
     scope = {key: value for key, value in history.items() if key != 'rows'}

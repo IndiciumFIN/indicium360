@@ -24,14 +24,21 @@ def execute(repo, store):
     dependencies = {e: r.get('dependencies') or [] for e, r in active.items()}
     keys = checkpoints.keys(head, dependencies)
     results, reused = {}, []
-    for eid in sorted(active):
+    from tools.efx.intelligence import ordered, supplement
+    invalidated = set()
+    for eid in ordered(repo.plan['items']):
+        if eid not in active:
+            continue
         saved = store.get(eid, keys[eid])
+        if invalidated.intersection(dependencies[eid]):
+            saved = None
         if saved is None:
+            invalidated.add(eid)
             if eid not in EXECUTORS:
                 saved = {'id': eid, 'status': 'HOLD_NO_EXECUTOR', 'checks': []}
             else:
                 try:
-                    checks = EXECUTORS[eid](repo)
+                    checks = EXECUTORS[eid](repo) + supplement(repo, head, eid)
                     saved = {'id': eid, 'checks': checks,
                              'status': 'CHECKS_PASSED_NOT_CLOSED' if checks and all(c['ok'] for c in checks)
                              else 'HOLD_CHECKS'}
@@ -92,6 +99,19 @@ def run(root, out, store_dir):
     from tools.efx.criterion_proposals import project_evidence
     evidence = project_evidence(repo.ledger, repo.plan, head, results)
     save(out / 'all-criterion-evidence.json', evidence)
+    # EXEC-000074 / EXEC-000075: qualify the evidence before integrity certification.
+    from tools.efx.qualification import qualify
+    qualification = qualify(repo, head, results, evidence)
+    save(out / 'criterion-qualification.json', qualification)
+    print('VALIDATION_COVERAGE', json.dumps(qualification['validation_coverage'], sort_keys=True))
+    print('SCOPED_EVIDENCE', json.dumps(qualification['qualified'], sort_keys=True))
+    from tools.efx.intelligence import build
+    report = build(repo, head, results, qualification, transaction)
+    save(out / 'delivery-intelligence.json', report)
+    print('DELIVERY_INTELLIGENCE', json.dumps(report['summary'], sort_keys=True))
+    for eid, row in report['deliveries'].items():
+        if 90 <= int(eid.split('-')[-1]) <= 96:
+            print('ENGINE_RESULT', eid, row['execution'], row['failed'], row['qualified'])
     save(out / 'transaction.json', transaction)
     failed = sum(not c['ok'] for r in results.values() for c in r['checks'])
     summary = {'source_commit': head, 'open': len(results),
@@ -103,6 +123,8 @@ def run(root, out, store_dir):
                'transaction': transaction['status'], 'reused_checkpoints': len(reused),
                'formal_plan_population': len(formal_plan['items']),
                'criterion_evidence_population': evidence['criteria_count'],
+               'technical_qualification': qualification['counts'],
+               'executions_with_scoped_proof': len(qualification['qualified']),
                'criteria_with_new_observations': evidence['with_new_observations'],
                'formal_plan_pending': len(formal_plan['pending_formal_ids']),
                'formal_plan_lanes': formal_plan['counts'],
@@ -122,6 +144,18 @@ def verify(root, out):
         raise SystemExit('SOURCE_MISMATCH')
     if certificate['files'] != certify(out):
         raise SystemExit('EVIDENCE_MISMATCH')
+    from tools.efx.qualification import qualify
+    def read(name):
+        return json.loads((out / name).read_bytes())
+    replay = qualify(Repo(root), head, read('executions.json'), read('all-criterion-evidence.json'))
+    if replay != read('criterion-qualification.json'):
+        raise SystemExit('QUALIFICATION_REPLAY_MISMATCH')
+    print('QUALIFICATION_REPLAY_OK', replay['counts'])
+    from tools.efx.intelligence import build
+    report = build(Repo(root), head, read('executions.json'), replay, read('transaction.json'))
+    if report != read('delivery-intelligence.json'):
+        raise SystemExit('INTELLIGENCE_REPLAY_MISMATCH')
+    print('INTELLIGENCE_REPLAY_OK', report['summary'])
     print('VERIFIED', len(certificate['files']), 'files for', head)
 
 

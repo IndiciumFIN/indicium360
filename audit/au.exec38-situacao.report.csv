@@ -1,0 +1,39 @@
+﻿exec;status_no_ledger;atividade;criterios_abertos;checagens_reprovadas;encerravel
+EXEC-000047;PARCIAL;Confirmar CI do metamodelo e reconciliar falhas;13;;nao
+EXEC-000048;PARCIAL;Reconciliar estados históricos EXEC 001–015 e evidências;13;;nao
+EXEC-000049;PARCIAL;Reconciliar estados históricos EXEC 016–045 e evidências;13;;nao
+EXEC-000063;PARCIAL;Fundação e governança;13;subactivities_concluded;nao
+EXEC-000064;PARCIAL;Qualidade técnica e funcional;13;;nao
+EXEC-000065;PARCIAL;Relacionamentos e normativos;13;subactivities_concluded,pilots_linked,pilots_with_contract_ref;nao
+EXEC-000066;PARCIAL;Integridade arquitetural;13;subactivities_concluded;nao
+EXEC-000067;PARCIAL;Automação e integridade contínua;13;;nao
+EXEC-000068;PLANEJADO;Auditoria e homologação;13;human_review_recorded;nao
+EXEC-000069;PLANEJADO;Reconciliação integral do inventário das duas branches;13;no_fixture_path_lost;nao
+EXEC-000070;PLANEJADO;Classificação de conteúdos duplicados;13;;nao
+EXEC-000071;PLANEJADO;Artefatos sem vínculos obrigatórios;13;;nao
+EXEC-000072;PLANEJADO;Artefatos desnecessários e obsoletos;13;;nao
+EXEC-000073;PLANEJADO;Divergências entre registers;13;;nao
+EXEC-000074;PLANEJADO;Atividades, pendências e entregáveis;13;requirements_ready_for_execution;nao
+EXEC-000075;PLANEJADO;Gate independente de completude;13;;nao
+EXEC-000076;PARCIAL;Política de registro de novas atividades;13;;nao
+EXEC-000077;PLANEJADO;Auditoria consolidada e homologação;13;validators.validate_registers;nao
+EXEC-000078;PLANEJADO;Segregação de identidades e permissões;13;single_write_job;nao
+EXEC-000079;PLANEJADO;Agente auditor independente;13;validators.validate_registers,authenticated_auditor_deployed;nao
+EXEC-000080;PLANEJADO;Autenticação de pareceres;13;authenticated_opinion_bound;nao
+EXEC-000081;PLANEJADO;Publicação automática condicionada;13;authenticated_approval_required;nao
+EXEC-000082;PLANEJADO;Auditoria pós-publicação;13;;nao
+EXEC-000083;PLANEJADO;Testes de segurança e homologação;13;;nao
+EXEC-000084;PLANEJADO;"Reconciliar individualmente as 60 propostas normativas com as atividades existentes e namespaces; preservar origem e disposição de cada item";13;proposal_sources_versioned;nao
+EXEC-000085;PLANEJADO;"Investigar metadados de licenciamento e fontes oficiais, incluindo REG-30; bloquear ingestão sem autorização comprovada";13;licence_artifacts_present,official_source_licences_verified;nao
+EXEC-000086;PLANEJADO;Avaliar aplicabilidade, vigência e cobertura normativa por plataforma;13;every_pilot_has_candidate_source;nao
+EXEC-000087;PLANEJADO;Homologar metamodelo normativo e contratos após confronto com estruturas existentes;13;;nao
+EXEC-000088;PLANEJADO;Verificar SHA-256 dos bytes do catálogo Python e reconciliar expectativas de proveniência;13;external_provenance_expectations;nao
+EXEC-000089;PARCIAL;Validar restauração Git e namespace dos diretórios sem duplicar controles;13;;nao
+EXEC-000090;PARCIAL;Integrar inventário dinâmico ao orquestrador reutilizando current_position e Kernel;13;;nao
+EXEC-000091;PARCIAL;Integrar reconciliação automática de registers em modo candidato, com idempotência e proveniência;13;;nao
+EXEC-000092;PLANEJADO;Integrar identidade de artefato, versões e aliases históricos sem renumeração;13;;nao
+EXEC-000093;PLANEJADO;Integrar validação referencial e contratos aplicáveis, incluindo lacuna EXEC;13;;nao
+EXEC-000094;PARCIAL;Integrar descoberta de scripts, testes, workflows e cobertura CI;13;;nao
+EXEC-000095;PARCIAL;Integrar resolução de dependências e checkpoint_resume com invalidação transitiva;13;;nao
+EXEC-000096;PLANEJADO;Integrar contratos do executor e auditor independente ao orquestrador;13;;nao
+EXEC-000097;PLANEJADO;Integrar publicação condicionada e auditoria pós-commit sem autorreferência;13;;nao

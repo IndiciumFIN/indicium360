@@ -1,0 +1,8472 @@
+{
+  "version": "1.0.0",
+  "result": "GAP",
+  "rows": [
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "PROSE_NOT_EVIDENCE"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "PROSE_NOT_EVIDENCE"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "PROSE_NOT_EVIDENCE"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "PROSE_NOT_EVIDENCE"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-02",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-04",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "OPEN_DEPENDENCY"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-05",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "DECISION_PER_ARTIFACT_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-06",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-07",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-08",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-09",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-10",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-11",
+      "verdict": "SEMANTIC_GAP",
+      "gaps": [
+        "EVIDENCE_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-12",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-13",
+      "verdict": "AWAITING_PERSON",
+      "gaps": [
+        "HUMAN_DECISION_ABSENT"
+      ]
+    }
+  ],
+  "formal_closure": false,
+  "writes_ledger": false
+}

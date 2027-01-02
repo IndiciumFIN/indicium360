@@ -67,10 +67,11 @@ class Pendencies(unittest.TestCase):
         self.assertTrue(all(not item['creates_execution'] and not item['certified'] for item in row['package_rows']))
         self.assertTrue(all(item['mapped_execution'] for item in row['member_rows'] if item['group'] == 'LEGACY-001-046'))
 
-    def test_superseded_publication_keeps_its_classification(self):
+    def test_publication_goes_through_a_reviewed_pull_request(self):
         text = (ROOT / '.github/workflows/efx-m02.yml').read_text()
-        self.assertIn("not in ('PUBLISHED', 'NO_CHANGES', 'HOLD_STALE_SOURCE')", text)
-        self.assertNotIn("get('publication') != 'PUBLISHED'", text)
+        self.assertNotIn("remote('push'", text)
+        self.assertIn("publication='CANDIDATE_READY'", text)
+        self.assertIn("proof.get('source_commit') != os.environ['GITHUB_SHA']", text)
 
     def test_historical_population_is_not_operational(self):
         from tools.efx.historical_scope import LABELS, census
@@ -90,7 +91,59 @@ class Pendencies(unittest.TestCase):
         self.assertGreater(document['counts']['official'], 0)
         self.assertEqual(document['counts']['gates_satisfied'], 0)
         self.assertEqual(document['counts']['executions'], 97)
-        self.assertEqual(document['counts']['historical_criteria_closed'], 0)
+        self.assertEqual(document['counts']['executions_certified'], 0)
+        self.assertFalse(document['historical_closure']['001-015']['formal_closure'])
+        self.assertFalse(document['historical_closure']['016-046']['formal_closure'])
+        self.assertEqual(document['counts']['historical_criteria_closed'],
+                         document['historical_closure']['001-015']['closed_criteria']
+                         + document['historical_closure']['016-046']['closed_criteria'])
+        self.assertEqual(document['counts']['criteria_total'], 1261)
+        statuses = document['counts']['criteria_by_status']
+        self.assertEqual(sum(statuses.values()), 1261)
+        self.assertEqual(statuses['NAO_APLICAVEL'], 0)
+        self.assertGreater(statuses['APROVADO'], 0)
+        self.assertEqual(document['counts']['criteria_reusable'], 12)
+        self.assertEqual(document['counts']['exception_templates'], 69)
+        self.assertEqual(document['counts']['exception_instances'], 97)
+        self.assertEqual(document['counts']['reusable_exception_templates'], 1)
+        executions = {row['id']: row for row in document['executions']}
+        self.assertEqual(set(executions['EXEC-000073']['criterion_statuses']), {
+            f'CHK-{n:02d}' for n in range(1, 14)})
+        self.assertEqual(executions['EXEC-000073']['criterion_statuses']['CHK-08'], 'PARCIAL')
+        self.assertEqual(executions['EXEC-000073']['criterion_statuses']['CHK-11'], 'PARCIAL')
+        self.assertEqual(executions['EXEC-000074']['criterion_statuses']['CHK-07'], 'PARCIAL')
+        self.assertEqual(executions['EXEC-000074']['criterion_statuses']['CHK-08'], 'PARCIAL')
+        self.assertTrue(all(not row['formal_closure'] for row in document['executions']))
+        criteria = {row['id']: row for row in document['criterion_reuse']}
+        for number in range(1, 13):
+            self.assertTrue(criteria[f'CHK-{number:02d}']['definition_reusable'])
+            self.assertEqual(criteria[f'CHK-{number:02d}']['classification'], 'STANDARD')
+            self.assertEqual(criteria[f'CHK-{number:02d}']['execution_count'], 97)
+        self.assertFalse(criteria['CHK-13']['definition_reusable'])
+        self.assertEqual(criteria['CHK-13']['classification'], 'EXCEPTION')
+        self.assertEqual(criteria['CHK-13']['description_variants'], 69)
+        shared_chk13 = [row for row in criteria['CHK-13']['definitions'] if row['reusable']]
+        self.assertEqual(len(shared_chk13), 1)
+        self.assertEqual(shared_chk13[0]['execution_count'], 29)
+        shared_exception = [row for row in document['exception_templates'] if row['reusable']]
+        self.assertEqual(len(shared_exception), 1)
+        self.assertEqual(shared_exception[0]['id'], shared_chk13[0]['template_id'])
+        self.assertEqual(shared_exception[0]['execution_count'], 29)
+        self.assertTrue(all(set(f'CHK-{number:02d}' for number in range(1, 13)) <= set(row['criterion_statuses'])
+                            for row in document['executions']))
+        self.assertTrue(all(sum(item['classification'] == 'EXCEPTION' for item in row['criterion_instances']) == 1
+                            for row in document['executions']))
+        self.assertTrue(all(item['status'] == row['criterion_statuses']['CHK-13']
+                            for row in document['executions']
+                            for item in row['criterion_instances'] if item['classification'] == 'EXCEPTION'))
+        self.assertEqual(sum(len(row['criterion_instances']) for row in document['executions']), 1261)
+        for template in document['exception_templates']:
+            for instance in template['instances']:
+                exec_row = executions[instance['execution']]
+                linked = next(row for row in exec_row['criterion_instances'] if row['id'] == template['id'])
+                self.assertEqual(linked['status'], instance['status'])
+                self.assertEqual(linked['evidence_recorded'], instance['evidence_recorded'])
+        self.assertEqual(sum(row['execution_count'] for row in document['exception_templates']), 97)
         first, second = document['historical_closure']['001-015'], document['historical_closure']['016-046']
         self.assertEqual((first['criteria'], second['criteria']), (195, 403))
         self.assertFalse(first['formal_closure'] or second['formal_closure'])
