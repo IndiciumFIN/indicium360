@@ -496,7 +496,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -506,7 +506,8 @@
       },
       "stage_fingerprints": {
         "inventory": "71ad626cb31fa0bdab823260914475dab5069ab6a93453b5384de9b8aed44b61",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "ffaa935200faaa79a65bc0cc7730cc7f9367be4099f8e0123738f37d005e9a32"
       },
       "evidence": [
         {
@@ -515,6 +516,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "ffaa935200faaa79a65bc0cc7730cc7f9367be4099f8e0123738f37d005e9a32"
         }
       ]
     },
@@ -4596,7 +4602,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -4606,7 +4612,8 @@
       },
       "stage_fingerprints": {
         "inventory": "5684cd3ffb3560fdc8c9150b2ee0ca661a5d8a6dc4e0fb7f18c0a0925e932719",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "983174faa1658be79193250bb3c9feceb166d900fd392f809ac61d3fdbe9c656"
       },
       "evidence": [
         {
@@ -4615,6 +4622,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "983174faa1658be79193250bb3c9feceb166d900fd392f809ac61d3fdbe9c656"
         }
       ]
     },
@@ -4648,7 +4660,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -4658,7 +4670,8 @@
       },
       "stage_fingerprints": {
         "inventory": "672a59e61d8d47feda979deb479d04764acc10141859f6000ffe4eb761a36664",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "6c44262fa7c63a65f5b1e6d0a103cbda63ff4debdf25e89775eaf4dd466ee8a6"
       },
       "evidence": [
         {
@@ -4667,6 +4680,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "6c44262fa7c63a65f5b1e6d0a103cbda63ff4debdf25e89775eaf4dd466ee8a6"
         }
       ]
     },
@@ -4854,7 +4872,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -4864,7 +4882,8 @@
       },
       "stage_fingerprints": {
         "inventory": "e0e15e8e48e0b0de6a87842824db5e6e124bf5b7f4bee2ed18978fffe1aa3ec5",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "a9d4f1e60def03a2738f704f32a51c0da8c7af437da72d668db27652614ecb7a"
       },
       "evidence": [
         {
@@ -4873,6 +4892,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "a9d4f1e60def03a2738f704f32a51c0da8c7af437da72d668db27652614ecb7a"
         }
       ]
     },
@@ -5082,7 +5106,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -5092,7 +5116,8 @@
       },
       "stage_fingerprints": {
         "inventory": "fe1df57686f73d65b77a98dec91b24946d4b90f2d3e398283b6640bb10f48cf6",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "450a88e28255027d1ce5d8ab677ced408ec32cfd4fc5d88a196aab6f9804d6d2"
       },
       "evidence": [
         {
@@ -5101,6 +5126,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "450a88e28255027d1ce5d8ab677ced408ec32cfd4fc5d88a196aab6f9804d6d2"
         }
       ]
     },
@@ -7576,7 +7606,7 @@
       "pilot_assignment": "NO_HISTORICAL_IDENTITY",
       "stages": {
         "inventory": "DONE",
-        "classification": "PENDING",
+        "classification": "DONE",
         "content_review": "PENDING",
         "pilot_mapping": "PENDING",
         "normative_mapping": "PENDING",
@@ -7586,7 +7616,8 @@
       },
       "stage_fingerprints": {
         "inventory": "e33afecb667b46956745d43c15bea943eb4ac2baab7a57e8fcabfd0ed1797290",
-        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670"
+        "human_approval": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
+        "classification": "10122f22a0284c8d650363ad2e190e0f141884ec4d80326e583a02f1bf9b6883"
       },
       "evidence": [
         {
@@ -7595,6 +7626,11 @@
           "sha256": "06f0915658164793ba4669095b47bf590779e7a11a5706b46e5a27004d2ec670",
           "approved_at": "2027-01-02T12:40:18.159+00:00",
           "status": "APPROVED"
+        },
+        {
+          "stage": "classification",
+          "ref": "registers/artifact-classification.v0.2.0.json",
+          "sha256": "10122f22a0284c8d650363ad2e190e0f141884ec4d80326e583a02f1bf9b6883"
         }
       ]
     }
