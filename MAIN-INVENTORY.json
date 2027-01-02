@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "452f7de87583992f7aeffcb1744d34fa71a36013",
-  "tree_sha": "af23b343305c23f7a9c1b0d77355e36246a9c4c1",
+  "commit": "c55c6f5e3d5c930aac85919e79165bfb1f00f149",
+  "tree_sha": "5409e89a0bf26af7c0e0729f2adc36cee275a077",
   "truncated": false,
   "counts": {
     "total": 398,
@@ -198,14 +198,14 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "3ee78069e87b3ff3c009eb64e2ea6c643166a634",
+      "sha": "8a5d05284cd9bc49d6fcb2555bea62d6ff27a3a1",
       "size": 75661
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "3e53b9ea18512ae6f2d5467cc957d38336ba4ae6"
+      "sha": "58875473448d7f38502d8ca10938bcc67f63fdbe"
     },
     {
       "path": "audit/au.aprovacao-humana-evidencia.report.csv",
@@ -253,8 +253,8 @@
       "path": "audit/au.subatividades-detalhamento-proposto.report.csv",
       "type": "blob",
       "mode": "100644",
-      "sha": "02ec70c5ed80c4494abdbcd65fde94954a49e477",
-      "size": 5347
+      "sha": "af1bd9eeb44fdd60a36e7d34b617bde9368bb3af",
+      "size": 5386
     },
     {
       "path": "audit/executions",
@@ -1140,7 +1140,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "29725164e435f84c0372867699d49f9986350084"
+      "sha": "a61004fa8185ce5911c91280624940ba8c072a37"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1489,7 +1489,7 @@
       "path": "registers/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "0244609ae55ccf6971f15bb358ff5fea6f6a1fca"
+      "sha": "4a1bf56aa05de85f47b54741c586903d41125c54"
     },
     {
       "path": "registers/execution/r.e.activity-linkage.register.json",
@@ -1502,8 +1502,8 @@
       "path": "registers/execution/r.e.delivery-matrix.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "c29be8bd03f33c1677bb8cbe82b443d57da6d410",
-      "size": 344314
+      "sha": "eefd334e9d98b5e2e3af9fcb5b8c11bdfdab9144",
+      "size": 384449
     },
     {
       "path": "registers/execution/r.e.execution-ledger.register.json",
@@ -1688,7 +1688,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "17978ad1dafd26b95fc118f2f08e072b0c80e8c7",
+      "sha": "e279ff1b233b3226ef2cbcdabb06490ff15eaa0c",
       "size": 32940
     },
     {
@@ -1702,14 +1702,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "61e50c5a52c4cb652861d2b31e4d6f930d9a96b6"
+      "sha": "542c4532d6efc28bb2b21ecc3374e1a3b54844c6"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "9d815a585fb34aecbd5abd84342282577b493d08",
-      "size": 584790
+      "sha": "1e2ee282096f1c2c769752940975ef278f33dca0",
+      "size": 554658
     },
     {
       "path": "registers/work-status/version",
@@ -1831,14 +1831,14 @@
       "path": "tests",
       "type": "tree",
       "mode": "040000",
-      "sha": "ce8bef68691f200648c84d48077f8bd3a408d54d"
+      "sha": "6e7a8c58845b9dfb48e2271440f7cd5386faed3a"
     },
     {
       "path": "tests/test_approval_localization.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "6f7be270f603b3c62053da697bd49dd0283520b6",
-      "size": 6637
+      "sha": "92537b47dfe277afc269467715342b46e85cb5ab",
+      "size": 6454
     },
     {
       "path": "tests/test_candidate_evidence_regression.py",
@@ -1907,20 +1907,20 @@
       "path": "tests/test_registers.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "fa2ed96bde176511814becb0e74bac51569579f8",
-      "size": 5491
+      "sha": "e817c19ed46d19d3a1ea98cd6ef11c21996cab10",
+      "size": 5475
     },
     {
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "9be01b5da6dbd80810a4bac6ae9ac7b8334c4cd6"
+      "sha": "de28fc47df262768a91a2c316e86158db2cbc399"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "a81ea9bf12cb483e74789c966e5c869daf0379ad"
+      "sha": "150624958b2594659ed446707a755a190e5e70b9"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -1989,8 +1989,8 @@
       "path": "tools/efx/delivery_matrix.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "b57c5475f9c3d3a3293d547f16eb1cffd62a446d",
-      "size": 14811
+      "sha": "39065d57181dee2b1596642926993c12182b93d7",
+      "size": 16803
     },
     {
       "path": "tools/efx/duplicate_classification.py",
@@ -2129,8 +2129,8 @@
       "path": "tools/efx/test_delivery_matrix.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "7707b1551b582847fcabd9ac5a9b3fee9fab8552",
-      "size": 5111
+      "sha": "c13fcb40ca789546704516f0b7f5b68d33d9cdb0",
+      "size": 5846
     },
     {
       "path": "tools/efx/test_engine.py",
@@ -2699,7 +2699,7 @@
       "path": "validators",
       "type": "tree",
       "mode": "040000",
-      "sha": "a97f838207abd2333eb0a65bafd7acc6b56d1eae"
+      "sha": "85d60a517101dfa2ba54999c13ea93150e2cfec3"
     },
     {
       "path": "validators/checkpoint_resume.py",
@@ -2740,8 +2740,8 @@
       "path": "validators/validate_registers.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "0b9eb7b514fa2a87e65c7c27294677883e060d30",
-      "size": 24810
+      "sha": "1fdf4c5ccc0d72094d7743d9d4db7e2778a38171",
+      "size": 24768
     }
   ],
   "source_scope": {
