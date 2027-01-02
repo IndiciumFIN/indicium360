@@ -750,3 +750,49 @@ Este diagnóstico não prova ausência física de código ou testes quando a mat
 - Destinação das 11 EXECs históricas (microlote 4.2, EXEC-071/074): candidato por camada, sem nova EXEC.
 - `vertical_requirements_are_bound`: exige inventário funcional (E05/E06/E07 = 54/146/146).
 - Vinculação JOB × EXEC × atividade × critério × teste (4.3, EXEC-075/094) e transação dos registros (4.4, EXEC-073/091) seguem os microlotes aprovados.
+
+
+---
+
+## Adendo 3 — Correção dos pacotes, destinação das 11 EXECs e individualização por requisito (Lote 4.2, 02/01/2027)
+
+Execução dos microlotes 4.1–4.3 da auditoria de completude, sem criação de arquivos, workflows ou EXECs. Arquivos alterados: `docs/planning/efx-global-completion-candidate-v0.1.0.md`, `planning/p.m.master-plan.plan.json`, `tools/efx/individualization.py`, `tools/efx/executors.py`, `tools/program/test_pending_inventory.py` e este relatório — todos com proprietário declarado (EXEC-000074 e EXEC-000096).
+
+### 1. Microlote 4.1 — 27 pacotes horizontais corrigidos
+
+O dono da camada passou a constar na lista de EXECs de cada um dos 27 pacotes com `owner_in_declared_refs=false`, como coordenador declarado; as demais EXECs permanecem executoras. O preâmbulo do documento passa a distinguir coordenação de execução (INC-05). `owner_scope_mismatch` fica vazio e o check `package_owner_matches_declared_scope` volta a passar; `official_linkage.build` não muda, pois o dono do PLAN_PACKAGE continua sendo o primeiro número da coluna.
+
+### 2. Microlote 4.2 — destinação das 11 EXECs históricas
+
+| EXEC | Escopo (Ledger) | Camada destino | Justificativa |
+|---|---|---|---|
+| EXEC-000050 | Revisão de seis workflows e identificação de pares idênticos | H08 | control, script, workflow |
+| EXEC-000052 | Validar reabertura, identidade e transições | H04 | identity, version, artifact-work-status |
+| EXEC-000053 | Migrar estados para português e validar regressão | H04 | migration, version |
+| EXEC-000055 | Validar precisão interna, semântica e evidências dos artefatos | H03 | artifact-type, template, field-rationale |
+| EXEC-000056 | Reconciliar 5.480 relações documentais e 137 pilotos | H09 | pilot, test |
+| EXEC-000057 | Completar mapeamento normativo, 62 pilotos sem vínculo | H13 | external-normative, applicability |
+| EXEC-000058 | Reconciliar nomenclatura, diretórios, versões e dependências | H04 | naming, identity, version |
+| EXEC-000059 | Automatizar atualização dos registros, ledger e falhas | H07 | validator, updater, generator |
+| EXEC-000060 | Consolidar as duas CIs no Núcleo e testar ponta a ponta | H08 | control, script, workflow |
+| EXEC-000061 | Auditar sequencial e inverso, reconciliar pendências | H14 | evidence, approval, planning-integrity |
+| EXEC-000062 | Preparar homologação humana dos 137 pilotos | H09 | pilot, test |
+
+Destinação registrada como `execution_refs` candidato nas camadas do master-plan (status CANDIDATE preservado; nenhuma binding oficial criada; `official_linkage.build` inalterado, pois a linkage lê apenas o `owner` das linhas). Cobertura bidirecional passa de 86/97 para **97/97**: zero EXECs sem destinação nas duas fontes.
+
+### 3. Microlote 4.3 — individualização por requisito no motor existente
+
+`tools/efx/individualization.py` ampliado de forma aditiva, preservando todos os campos e invariantes canônicos (`progress: None`, `certified: 0`, `canonical_writeback: False`, `ENUMERATED_NOT_ASSESSED`):
+
+- `requirement_rows`: 87 requisitos individuais (16 camadas + 12 módulos + 12 verticais + 47 pacotes), cada um com `coordinator`, `executors` (executores distintos do coordenador — resolve INC-05), `binding_candidates` e `bind_status` (CANDIDATE/HOLD_MAPPING/UNBOUND — resolve INC-04 na dimensão de requisitos);
+- `tests` e `test_gap` por requisito e por camada/módulo, derivados da delivery matrix (resolve INC-02 com lacuna explícita, sem inferir cobertura);
+- `associated_executions` + `association_basis` substituem o campo que associava EXECs como `dependencies` (resolve INC-01);
+- validação de escopo das verticais com paridade às horizontais (`owner_in_declared_refs`, `vertical_scope_mismatch` — resolve INC-06);
+- membros de grupos com `individualization` INDIVIDUAL_MAPPING (46 mapeados) ou GROUP_INHERITED (INC-04);
+- `assessment` mensurável por estrutura (resolve INC-07 como diagnóstico; INC-08 permanece por desenho: gravação canônica continua desabilitada até writeback autorizado).
+
+O executor da EXEC-000074 (`executors.py`, artefato da EXEC-000096) recebe seis checks que exercitam a nova capacidade — todos devem passar sem alterar nenhum check existente. Testes de regressão do census acrescentados em `tools/program/test_pending_inventory.py` com fixtures herméticos. Os 346 casos E05–E07 seguem dependentes do inventário funcional (slots 54/146/146 por contrato do executor).
+
+### 4. Efeitos no WF central
+
+Com 97/97 EXECs destinadas e os 87 requisitos individualmente enumerados com binding único, o WF central passa a consumir a matriz de camadas diretamente do censo (`requirement_rows`) — cada requisito tem coordenador, executores e gap de teste explícito. A verificação executável por requisito (4.6–4.7) e a medição de progresso por camada (4.8) seguem como próximos microlotes sobre essa base.

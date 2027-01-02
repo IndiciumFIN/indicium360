@@ -78,3 +78,72 @@ class PendingInventoryTests(unittest.TestCase):
         data[ACTIVITIES]['activities'].append(data[ACTIVITIES]['activities'][0])
         with self.assertRaisesRegex(ValueError,'DUPLICATE_OR_EMPTY_SOURCE_KEY'):
             self.census(data)
+
+
+class IndividualizationTests(unittest.TestCase):
+    """Amplified census: per-requirement rows, coordinator separation, explicit gaps."""
+
+    def _fixture(self, root):
+        import json
+        doc = root / 'docs' / 'planning'
+        doc.mkdir(parents=True)
+        (doc / 'efx-global-completion-candidate-v0.1.0.md').write_text(
+            '| Pacote | Camada | EXECs a reconciliar | Entrega | Peso | Estado |\n'
+            '|---|---|---|---|---:|---|\n'
+            '| H01.01 | Governanca | 063 | x | 1.00 | NOT_ASSESSED |\n'
+            '| H01.02 | Governanca | 076, 063 | x | 1.00 | NOT_ASSESSED |\n', encoding='utf-8')
+        (root / 'registers' / 'execution').mkdir(parents=True)
+        matrix = {'executions': [
+            {'id': 'EXEC-000063', 'tests': ['tools/efx/test_a.py']},
+            {'id': 'EXEC-000076', 'tests': []}]}
+        (root / 'registers' / 'execution' / 'r.e.delivery-matrix.register.json').write_text(
+            json.dumps(matrix), encoding='utf-8')
+        linkage = {'bindings': [
+            {'kind': 'LAYER', 'id': 'H01', 'owner': 'EXEC-000063'},
+            {'kind': 'PLAN_PACKAGE', 'id': 'H01.01', 'owner': 'EXEC-000063'},
+            {'kind': 'PLAN_PACKAGE', 'id': 'H01.02', 'owner': 'EXEC-000076'}]}
+        (root / 'registers' / 'execution' / 'r.e.activity-linkage.register.json').write_text(
+            json.dumps(linkage), encoding='utf-8')
+        master = {'identifier_reconciliation': {'links': {
+            'layer': [{'id': 'H01', 'owner': 'EXEC-000063', 'execution_refs': ['EXEC-000063', 'EXEC-000076']}],
+            'module': [{'id': 'M01', 'owner': 'EXEC-000063', 'execution_refs': ['EXEC-000063']}],
+            'vertical': [{'id': 'E01', 'owner': 'EXEC-000063', 'execution_refs': ['EXEC-000063']}],
+            'group': [{'id': 'LEGACY-001-002', 'owner': 'EXEC-000048', 'execution_refs': ['EXEC-000048']}]}},
+            'pilots': []}
+        return master
+
+    def test_requirements_enumerated_with_coordinator_separation(self):
+        import tempfile
+        from tools.efx.individualization import census
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
+            row = census(root, self._fixture(root), known, 2)
+            self.assertEqual(row['counts']['requirements'], 4)
+            packages = {item['id']: item for item in row['requirement_rows'] if item['structure'] == 'PACKAGE'}
+            self.assertEqual(packages['H01.02']['coordinator'], 'EXEC-000063')
+            self.assertEqual(packages['H01.02']['executors'], ['EXEC-000076'])
+            self.assertEqual(packages['H01.02']['bind_status'], 'CANDIDATE')
+            self.assertEqual(row['assessment']['unbound'], 0)
+            self.assertTrue(row['assessment']['measurable'])
+            self.assertIsNone(row['progress'])
+            self.assertEqual(row['owner_scope_mismatch'], [])
+
+    def test_association_not_dependency_and_tests_gap(self):
+        import tempfile
+        from tools.efx.individualization import census
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
+            row = census(root, self._fixture(root), known, 2)
+            self.assertTrue(row['layers'])
+            for item in row['layers']:
+                self.assertNotIn('dependencies', item)
+                self.assertEqual(item['associated_executions'], item['execution_refs'])
+            by_id = {item['id']: item for item in row['requirement_rows']}
+            self.assertEqual(by_id['H01']['tests'], ['tools/efx/test_a.py'])
+            self.assertIsNone(by_id['H01']['test_gap'])
+            self.assertEqual(by_id['M01']['test_gap'], 'NO_TEST_BOUND')
+            self.assertEqual(row['vertical_scope_mismatch'], [])
+            self.assertTrue(all('individualization' in item for item in row['member_rows']))
+            self.assertEqual(row['assessment']['members_with_individual_binding'], 2)

@@ -326,7 +326,34 @@ def exec_074(r):
             check('architecture_has_no_inferred_binding', len(bound) == 40 and all(item['status'] == 'HOLD_MAPPING' and not item['certified'] for item in bound),
                   {'hold': len(bound)}),
             check('enumerated_records_remain_unassessed', row['certified'] == 0 and row['progress'] is None and row['legacy_named'] + row['legacy_gap'] == row['legacy_declared'], row['counts']),
-            *_linkage_checks(r)]
+            *_linkage_checks(r),
+            check('requirements_individually_enumerated',
+                  row['counts']['requirements'] == 87 and row['assessment']['unbound'] == 0
+                  and all(item['bind_status'] in ('CANDIDATE', 'HOLD_MAPPING') for item in row['requirement_rows']),
+                  {'requirements': row['assessment']['requirements'], 'unbound': row['assessment']['unbound'],
+                   'hold_mapping': row['assessment']['hold_mapping']}),
+            check('association_separated_from_dependency',
+                  all('dependencies' not in item for item in row['layers'] + row['modules'])
+                  and all(item['association_basis'] == 'ENUMERATED_ASSOCIATION'
+                          for item in row['layers'] + row['modules']),
+                  {'association_key': 'associated_executions'}),
+            check('vertical_scope_validated',
+                  row['vertical_scope_mismatch'] == []
+                  and all('owner_in_declared_refs' in item for item in row['verticals']),
+                  {'mismatch': row['vertical_scope_mismatch']}),
+            check('group_members_individually_flagged',
+                  all('individualization' in item for item in row['member_rows'])
+                  and row['assessment']['members_with_individual_binding'] == row['legacy_named'],
+                  {'individual': row['assessment']['members_with_individual_binding'],
+                   'inherited': len(row['member_rows']) - row['assessment']['members_with_individual_binding']}),
+            check('tests_enumerated_with_explicit_gaps',
+                  all('test_gap' in item for item in row['requirement_rows']),
+                  {'with_tests': row['assessment']['requirements_with_tests'],
+                   'gaps': row['assessment']['requirements'] - row['assessment']['requirements_with_tests']}),
+            check('progress_measurable_and_canonical_frozen',
+                  row['assessment']['measurable'] is True and row['progress'] is None
+                  and row['canonical_writeback'] is False,
+                  {'requirements': row['assessment']['requirements'], 'progress': row['progress']})]
 
 
 def exec_075(r):
