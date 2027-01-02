@@ -345,6 +345,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/CHK-02-matrix.json",
+      "reason": "Matriz criada para os CHK sem subatividade. Só o CHK-02 fecha."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "audit/chk-evidence/EXEC-000075-CHK-03.json",
       "reason": "Manifesto dos artefatos estáveis. Fecha só o CHK-03 desta EXEC."
     },
@@ -363,6 +371,14 @@
       "owner": "EXEC-000075",
       "path": "audit/chk-evidence/gaps.json",
       "reason": "Catálogo das checagens sem evidência suficiente. Não aprova critério."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/pending-matrix.json",
+      "reason": "Execução dos CHK e subatividades abertos pela matriz. Não aprova."
     },
     {
       "activity_ref": "EXEC-000001",

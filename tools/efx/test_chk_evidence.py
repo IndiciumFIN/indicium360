@@ -116,6 +116,47 @@ class ChkEvidenceTests(unittest.TestCase):
                     visit(value)
         visit(ledger)
 
+    def test_every_execution_has_a_subactivity_for_each_criterion(self):
+        from tools.efx.chk_evidence import _winners
+        ledger = json.loads((ROOT / 'registers/execution/r.e.execution-ledger.register.json').read_text(encoding='utf-8'))
+        winners = _winners(ledger)
+        self.assertEqual(len(winners), 97)
+        preserved = False
+        approved = {criterion: set() for criterion in ('CHK-02', 'CHK-04', 'CHK-12')}
+        for execution_id, record in winners.items():
+            identifiers = {row.get('id') for row in record.get('subactivities') or []}
+            preserved = preserved or 'EXEC-000050-A01' in identifiers
+            for criterion in ('CHK-01', 'CHK-02', 'CHK-04', 'CHK-13'):
+                self.assertIn('%s-%s' % (execution_id, criterion), identifiers)
+        self.assertTrue(preserved)
+
+        def visit(node):
+            if isinstance(node, dict) and isinstance(node.get('formal_closure_check'), dict):
+                check = node['formal_closure_check']
+                self.assertIsNot(check.get('certified'), True)
+                for row in check.get('criteria') or []:
+                    if row.get('id') in approved and row.get('status') == 'APROVADO':
+                        approved[row['id']].add(node['id'])
+            if isinstance(node, dict):
+                for value in node.values():
+                    visit(value)
+            elif isinstance(node, list):
+                for value in node:
+                    visit(value)
+        visit(ledger)
+        self.assertEqual(len(approved['CHK-02']), 97)
+        self.assertEqual(approved['CHK-04'], set())
+        self.assertEqual(approved['CHK-12'], set())
+
+    def test_pending_items_run_through_the_matrix_without_approval(self):
+        document = json.loads((ROOT / 'audit/chk-evidence/pending-matrix.json').read_text(encoding='utf-8'))
+        self.assertEqual(document['criteria_executed'], 970)
+        self.assertEqual(document['subactivities_executed'], 995)
+        self.assertEqual(document['approved'], 0)
+        self.assertFalse(document['formal_closure'] or document['writes_ledger'])
+        self.assertTrue(all(row['result'] == 'GAP' for row in document['criteria']))
+        self.assertTrue(all(row['status'] != 'CONCLUIDO' and row['result'] == 'GAP' for row in document['subactivities']))
+
 
 if __name__ == '__main__':
     unittest.main()
