@@ -1,91 +1,91 @@
 ﻿requisito;estrutura;coordenadora;depende_de;base;confianca;decisao
-H01;LAYER;EXEC-000063;H01.01 H01.02 H01.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H02;LAYER;EXEC-000066;H02.01 H02.02 H02.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H03;LAYER;EXEC-000047;H03.01 H03.02 H03.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H04;LAYER;EXEC-000069;H04.01 H04.02 H04.03 H04.04;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H05;LAYER;EXEC-000083;H05.01 H05.02 H05.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H06;LAYER;EXEC-000066;H06.01 H06.02 H06.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H07;LAYER;EXEC-000067;H07.01 H07.02 H07.03 H07.04;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H08;LAYER;EXEC-000094;H08.01 H08.02 H08.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H09;LAYER;EXEC-000064;H09.01 H09.02 H09.03 H09.04;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H10;LAYER;EXEC-000074;H10.01 H10.02 H10.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H11;LAYER;EXEC-000074;H11.01 H11.02;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H12;LAYER;EXEC-000074;H12.01 H12.02;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H13;LAYER;EXEC-000086;H13.01 H13.02 H13.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H14;LAYER;EXEC-000075;H14.01 H14.02 H14.03;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H14;LAYER;EXEC-000075;H10 H11 H12;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;
-H15;LAYER;EXEC-000089;H15.01 H15.02;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H15;LAYER;EXEC-000089;H04;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;
-H16;LAYER;EXEC-000097;H16.01 H16.02;composição: a camada só fica pronta depois dos seus pacotes;alta;
-H16;LAYER;EXEC-000097;H08;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;
-M01;MODULE;EXEC-000063;nenhuma;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M02;MODULE;EXEC-000069;M01;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M03;MODULE;EXEC-000076;M02;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M04;MODULE;EXEC-000065;M03;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M05;MODULE;EXEC-000086;M04;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M06;MODULE;EXEC-000064;M05;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M07;MODULE;EXEC-000067;M06;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M08;MODULE;EXEC-000074;M07;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M09;MODULE;EXEC-000070;M08;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M10;MODULE;EXEC-000094;M09;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M11;MODULE;EXEC-000077;M10;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-M12;MODULE;EXEC-000089;M11;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;
-E01;VERTICAL;EXEC-000047;;vertical: nenhuma fonte declara dependência;sem proposta;
-E02;VERTICAL;EXEC-000047;;vertical: nenhuma fonte declara dependência;sem proposta;
-E03;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E04;VERTICAL;EXEC-000069;;vertical: nenhuma fonte declara dependência;sem proposta;
-E05;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E06;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E07;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E08;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E09;VERTICAL;EXEC-000078;;vertical: nenhuma fonte declara dependência;sem proposta;
-E10;VERTICAL;EXEC-000068;;vertical: nenhuma fonte declara dependência;sem proposta;
-E11;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-E12;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;
-H01.01;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;
-H01.02;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;
-H01.03;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;
-H02.01;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H02.02;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H02.03;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H03.01;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;
-H03.02;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;
-H03.03;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;
-H04.01;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;
-H04.02;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;
-H04.03;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;
-H04.04;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;
-H05.01;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;
-H05.02;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;
-H05.03;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;
-H06.01;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H06.02;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H06.03;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;
-H07.01;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;
-H07.02;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;
-H07.03;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;
-H07.04;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;
-H08.01;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;
-H08.02;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;
-H08.03;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;
-H09.01;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;
-H09.02;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;
-H09.03;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;
-H09.04;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;
-H10.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H10.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H10.03;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H11.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H11.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H12.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H12.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;
-H13.01;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;
-H13.02;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;
-H13.03;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;
-H14.01;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;
-H14.02;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;
-H14.03;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;
-H15.01;PACKAGE;EXEC-000089;;pacote: nenhuma fonte declara dependência;sem proposta;
-H15.02;PACKAGE;EXEC-000089;;pacote: nenhuma fonte declara dependência;sem proposta;
-H16.01;PACKAGE;EXEC-000097;;pacote: nenhuma fonte declara dependência;sem proposta;
-H16.02;PACKAGE;EXEC-000097;;pacote: nenhuma fonte declara dependência;sem proposta;
+H01;LAYER;EXEC-000063;H01.01 H01.02 H01.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H02;LAYER;EXEC-000066;H02.01 H02.02 H02.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H03;LAYER;EXEC-000047;H03.01 H03.02 H03.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H04;LAYER;EXEC-000069;H04.01 H04.02 H04.03 H04.04;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H05;LAYER;EXEC-000083;H05.01 H05.02 H05.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H06;LAYER;EXEC-000066;H06.01 H06.02 H06.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H07;LAYER;EXEC-000067;H07.01 H07.02 H07.03 H07.04;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H08;LAYER;EXEC-000094;H08.01 H08.02 H08.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H09;LAYER;EXEC-000064;H09.01 H09.02 H09.03 H09.04;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H10;LAYER;EXEC-000074;H10.01 H10.02 H10.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H11;LAYER;EXEC-000074;H11.01 H11.02;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H12;LAYER;EXEC-000074;H12.01 H12.02;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H13;LAYER;EXEC-000086;H13.01 H13.02 H13.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H14;LAYER;EXEC-000075;H14.01 H14.02 H14.03;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H14;LAYER;EXEC-000075;H10 H11 H12;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;RECUSADA
+H15;LAYER;EXEC-000089;H15.01 H15.02;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H15;LAYER;EXEC-000089;H04;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;RECUSADA
+H16;LAYER;EXEC-000097;H16.01 H16.02;composição: a camada só fica pronta depois dos seus pacotes;alta;APROVADA
+H16;LAYER;EXEC-000097;H08;dependência do Ledger entre a EXEC coordenadora e a da outra camada;baixa;RECUSADA
+M01;MODULE;EXEC-000063;nenhuma;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M02;MODULE;EXEC-000069;M01;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M03;MODULE;EXEC-000076;M02;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M04;MODULE;EXEC-000065;M03;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M05;MODULE;EXEC-000086;M04;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M06;MODULE;EXEC-000064;M05;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M07;MODULE;EXEC-000067;M06;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M08;MODULE;EXEC-000074;M07;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M09;MODULE;EXEC-000070;M08;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M10;MODULE;EXEC-000094;M09;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M11;MODULE;EXEC-000077;M10;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+M12;MODULE;EXEC-000089;M11;gates sequenciais do plano de encerramento v1.0 (M01 a M12);média;APROVADA
+E01;VERTICAL;EXEC-000047;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E02;VERTICAL;EXEC-000047;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E03;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E04;VERTICAL;EXEC-000069;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E05;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E06;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E07;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E08;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E09;VERTICAL;EXEC-000078;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E10;VERTICAL;EXEC-000068;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E11;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+E12;VERTICAL;EXEC-000064;;vertical: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H01.01;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H01.02;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H01.03;PACKAGE;EXEC-000063;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H02.01;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H02.02;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H02.03;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H03.01;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H03.02;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H03.03;PACKAGE;EXEC-000047;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H04.01;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H04.02;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H04.03;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H04.04;PACKAGE;EXEC-000069;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H05.01;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H05.02;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H05.03;PACKAGE;EXEC-000083;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H06.01;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H06.02;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H06.03;PACKAGE;EXEC-000066;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H07.01;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H07.02;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H07.03;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H07.04;PACKAGE;EXEC-000067;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H08.01;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H08.02;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H08.03;PACKAGE;EXEC-000094;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H09.01;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H09.02;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H09.03;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H09.04;PACKAGE;EXEC-000064;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H10.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H10.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H10.03;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H11.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H11.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H12.01;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H12.02;PACKAGE;EXEC-000074;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H13.01;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H13.02;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H13.03;PACKAGE;EXEC-000086;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H14.01;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H14.02;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H14.03;PACKAGE;EXEC-000075;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H15.01;PACKAGE;EXEC-000089;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H15.02;PACKAGE;EXEC-000089;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H16.01;PACKAGE;EXEC-000097;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE
+H16.02;PACKAGE;EXEC-000097;;pacote: nenhuma fonte declara dependência;sem proposta;INDEPENDENTE

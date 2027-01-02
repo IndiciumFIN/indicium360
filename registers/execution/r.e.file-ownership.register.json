@@ -1621,6 +1621,14 @@
    "batch": "A"
   },
   {
+   "path": "registers/execution/r.e.requirement-dependencies.register.json",
+   "owner": "EXEC-000074",
+   "activity_ref": "M01-R44",
+   "reason": "Herdado do leitor do registro (tools/efx/individualization.py); atribuído em 2027-01-02, fora dos lotes aprovados, sujeito a revisão.",
+   "consumer_execs": [],
+   "batch": "HERDADO"
+  },
+  {
    "path": "registers/execution/version/execution-ledger/0.21.0/r.e.execution-ledger.register.json",
    "owner": "EXEC-000091",
    "activity_ref": "M01-R29",

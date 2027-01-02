@@ -293,3 +293,17 @@ class IndividualizationTests(unittest.TestCase):
             self.assertIn('TEST_ARTIFACT_MISSING:tests/__efx_missing_fixture__.py',
                           result['rows'][0]['gaps'])
             self.assertFalse(result['rows'][0]['artifact_paths_verified'])
+
+    def test_declared_dependencies_reject_unknown_self_and_duplicate(self):
+        from tools.efx.individualization import declare_dependencies
+        def apply(items):
+            return declare_dependencies([{'id': 'a'}, {'id': 'b'}], {'requirements': items})
+        rows = apply([{'id': 'b', 'depends_on': ['a']}])
+        self.assertEqual(rows[1]['dependencies'], ['a'])
+        self.assertNotIn('dependencies', rows[0])
+        for items in ([{'id': 'z', 'depends_on': []}], [{'id': 'a', 'depends_on': ['a']}],
+                      [{'id': 'a', 'depends_on': ['z']}], [{'id': 'a', 'depends_on': ['b', 'b']}],
+                      [{'id': 'a', 'depends_on': []}, {'id': 'a', 'depends_on': []}]):
+            with self.assertRaises(ValueError):
+                apply(items)
+

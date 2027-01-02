@@ -8,6 +8,7 @@ from pathlib import Path
 PACKAGES = Path('docs/planning/efx-global-completion-candidate-v0.1.0.md')
 LINKAGE = Path('registers/execution/r.e.activity-linkage.register.json')
 MATRIX = Path('registers/execution/r.e.delivery-matrix.register.json')
+DEPENDENCIES = Path('registers/execution/r.e.requirement-dependencies.register.json')
 SAME_PREFIX = re.compile(r'^([A-Z]+)(\d+)-\1(\d+)$')
 HYPHENATED = re.compile(r'^([A-Z]+)-(\d+)-(\d+)$')
 PACKAGE_ROW = re.compile(r'^\| (H\d{2}\.\d{2}) \| [^|]+ \| ([^|]+) \|', re.M)
@@ -237,6 +238,20 @@ def requirement_gate_ready(execution, expected=87):
             and execution.get('formal_closure') is False)
 
 
+def declare_dependencies(requirement_rows, document):
+    """Apply dependencies declared by a person. Undeclared requirements stay unassessed."""
+    rows = {row['id']: row for row in requirement_rows}
+    seen = set()
+    for item in document['requirements']:
+        rid, needs = item['id'], item['depends_on']
+        if (rid in seen or rid not in rows or not isinstance(needs, list) or rid in needs
+                or len(set(needs)) != len(needs) or set(needs) - rows.keys()):
+            raise ValueError('INVALID_REQUIREMENT_DEPENDENCY:' + rid)
+        seen.add(rid)
+        rows[rid]['dependencies'] = list(needs)
+    return requirement_rows
+
+
 def census(root, master, known, legacy_declared=None):
     root = Path(root)
     links = (master.get('identifier_reconciliation') or {}).get('links') or {}
@@ -352,6 +367,9 @@ def census(root, master, known, legacy_declared=None):
                         + [requirement_row('MODULE', row) for row in modules]
                         + [requirement_row('VERTICAL', row) for row in verticals]
                         + [requirement_row('PACKAGE', row) for row in packages])
+    declared_dependencies = _optional_json(root, DEPENDENCIES)
+    if declared_dependencies:
+        declare_dependencies(requirement_rows, declared_dependencies)
     assessment = {'requirements': len(requirement_rows),
                   'with_unique_binding': sum(row['bind_status'] == 'CANDIDATE' for row in requirement_rows),
                   'hold_mapping': sum(row['bind_status'] == 'HOLD_MAPPING' for row in requirement_rows),

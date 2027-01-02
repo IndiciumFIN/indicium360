@@ -1,0 +1,531 @@
+{
+ "version": "0.1.0",
+ "status": "DECLARED_HOLD_REVIEW",
+ "rule": "Dependência só por declaração; não prova execução, não aprova critério nem encerra EXEC.",
+ "decided_on": "2027-01-02",
+ "decided_by": "mantenedor do repositório, por aprovação em conversa com o assistente; não é revisão formal de PR",
+ "source": "audit/au.dependencias-requisitos-propostas.report.csv",
+ "rejected": "3 linhas de baixa confiança derivadas do Ledger",
+ "requirements": [
+  {
+   "id": "E01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E04",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E05",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E06",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E07",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E08",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E09",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E10",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E11",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "E12",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H01",
+   "depends_on": [
+    "H01.01",
+    "H01.02",
+    "H01.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H01.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H01.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H01.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H02",
+   "depends_on": [
+    "H02.01",
+    "H02.02",
+    "H02.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H02.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H02.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H02.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H03",
+   "depends_on": [
+    "H03.01",
+    "H03.02",
+    "H03.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H03.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H03.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H03.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H04",
+   "depends_on": [
+    "H04.01",
+    "H04.02",
+    "H04.03",
+    "H04.04"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H04.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H04.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H04.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H04.04",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H05",
+   "depends_on": [
+    "H05.01",
+    "H05.02",
+    "H05.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H05.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H05.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H05.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H06",
+   "depends_on": [
+    "H06.01",
+    "H06.02",
+    "H06.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H06.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H06.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H06.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H07",
+   "depends_on": [
+    "H07.01",
+    "H07.02",
+    "H07.03",
+    "H07.04"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H07.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H07.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H07.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H07.04",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H08",
+   "depends_on": [
+    "H08.01",
+    "H08.02",
+    "H08.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H08.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H08.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H08.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H09",
+   "depends_on": [
+    "H09.01",
+    "H09.02",
+    "H09.03",
+    "H09.04"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H09.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H09.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H09.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H09.04",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H10",
+   "depends_on": [
+    "H10.01",
+    "H10.02",
+    "H10.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H10.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H10.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H10.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H11",
+   "depends_on": [
+    "H11.01",
+    "H11.02"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H11.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H11.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H12",
+   "depends_on": [
+    "H12.01",
+    "H12.02"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H12.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H12.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H13",
+   "depends_on": [
+    "H13.01",
+    "H13.02",
+    "H13.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H13.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H13.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H13.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H14",
+   "depends_on": [
+    "H14.01",
+    "H14.02",
+    "H14.03"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H14.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H14.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H14.03",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H15",
+   "depends_on": [
+    "H15.01",
+    "H15.02"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H15.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H15.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H16",
+   "depends_on": [
+    "H16.01",
+    "H16.02"
+   ],
+   "basis": "composição: a camada só fica pronta depois dos seus pacotes"
+  },
+  {
+   "id": "H16.01",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "H16.02",
+   "depends_on": [],
+   "basis": "declarado independente pelo mantenedor"
+  },
+  {
+   "id": "M01",
+   "depends_on": [],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M02",
+   "depends_on": [
+    "M01"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M03",
+   "depends_on": [
+    "M02"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M04",
+   "depends_on": [
+    "M03"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M05",
+   "depends_on": [
+    "M04"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M06",
+   "depends_on": [
+    "M05"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M07",
+   "depends_on": [
+    "M06"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M08",
+   "depends_on": [
+    "M07"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M09",
+   "depends_on": [
+    "M08"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M10",
+   "depends_on": [
+    "M09"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M11",
+   "depends_on": [
+    "M10"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  },
+  {
+   "id": "M12",
+   "depends_on": [
+    "M11"
+   ],
+   "basis": "gates sequenciais do plano de encerramento v1.0 (M01 a M12)"
+  }
+ ]
+}
