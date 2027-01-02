@@ -1136,6 +1136,14 @@ def execute(m02, output):
     save('review-conditions.json', conditions)
     print('EXEC-000082 conditions:', json.dumps(
         {'checks': conditions['checks'], 'blockers': conditions['blockers']}, sort_keys=True))
+    from tools.efx.pending_gates import build_pending_gates
+    pending = build_pending_gates(ROOT, head)
+    save('pending-gates.json', pending)
+    print('EXEC-000075 pending gates:', json.dumps({
+        'criteria_closable': pending['criterion_closure']['closable_now'],
+        'modules_certified': pending['module_certification']['certified_count'],
+        'interfaces_verified': pending['operational_integration']['interface_verified'],
+    }, sort_keys=True))
     if audit['status'] == 'FAIL':
         modules['M10']['status'] = 'FAIL'
     retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)

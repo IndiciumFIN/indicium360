@@ -355,3 +355,5 @@ tools/efx/efx_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
 tools/efx/test_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
 tools/efx/review_conditions.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000082
 tools/efx/test_review_conditions.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000082
+tools/efx/pending_gates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+tools/efx/test_pending_gates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075

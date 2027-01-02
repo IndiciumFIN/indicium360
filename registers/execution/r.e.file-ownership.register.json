@@ -2253,6 +2253,14 @@
     },
     {
       "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/pending_gates.py",
+      "reason": "Mede encerramento de critérios, certificação de módulos e integração operacional. Não conclui nenhum dos três."
+    },
+    {
+      "activity_ref": "EXEC-000075",
       "batch": "F",
       "consumer_execs": [
         "EXEC-000001"
@@ -2426,6 +2434,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_pendencies.py",
       "reason": "Auditoria dos critérios, completude de execução e regressões."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/test_pending_gates.py",
+      "reason": "Trava a medição dos três gates abertos sem permitir encerramento."
     },
     {
       "activity_ref": "EXEC-000069",
