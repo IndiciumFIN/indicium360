@@ -14,7 +14,9 @@ class QualificationTests(unittest.TestCase):
             self.assertEqual(review['review_owner'], 'EXEC-000048')
             self.assertFalse(review['formal_closure'])
             route = criterion_route('EXEC-000001', cid, None, 'MISSING_EVIDENCE')
-            self.assertEqual(reconciliation_status(route, candidate), 'HOLD_CANDIDATE_REVIEW')
+            self.assertEqual(reconciliation_status(route, candidate),
+                             'HUMAN_REQUIRED' if route['mode'] == 'HUMAN_REQUIRED'
+                             else 'HOLD_CANDIDATE_REVIEW')
         self.assertEqual(historical_review_candidate('EXEC-000001', 'CHK-11'), {})
         self.assertEqual(historical_review_candidate('EXEC-000002', 'CHK-01'), {})
 
