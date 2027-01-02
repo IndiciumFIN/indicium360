@@ -310,6 +310,8 @@ def exec_074(r):
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
     row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
+    from tools.efx.individualization import requirement_execution
+    execution = requirement_execution(row['requirement_rows'])
     bound = exact_bind([item['id'] for item in row['layers'] + row['modules'] + row['verticals']], [])
     return [check('traceability_computed', groups, len(groups)),
             check('every_group_has_explicit_reference', not unlinked, unlinked),
@@ -353,7 +355,24 @@ def exec_074(r):
             check('progress_measurable_and_canonical_frozen',
                   row['assessment']['measurable'] is True and row['progress'] is None
                   and row['canonical_writeback'] is False,
-                  {'requirements': row['assessment']['requirements'], 'progress': row['progress']})]
+                  {'requirements': row['assessment']['requirements'], 'progress': row['progress']}),
+            check('requirements_executed_in_workflow',
+                  execution['progress']['totals']['requirements'] == 87 and execution['progress']['totals']['unbound'] == 0
+                  and execution['progress']['totals']['executable_pass'] + execution['progress']['totals']['executable_hold'] == 87
+                  and all(not item['creates_execution'] and not item['certified']
+                          and item['status'] in ('EXECUTABLE_PASS', 'EXECUTABLE_HOLD')
+                          for item in execution['rows']),
+                  {'pass': execution['progress']['totals']['executable_pass'],
+                   'hold': execution['progress']['totals']['executable_hold'],
+                   'by_structure': execution['progress']['by_structure']}),
+            check('layer_progress_automated',
+                  len(execution['progress']['by_structure']) == 40
+                  and all(item['requirements'] > 0 for item in execution['progress']['by_structure'].values())
+                  and all('requirements' in item for item in execution['progress']['packages_by_layer'].values())
+                  and row['assessment']['canonical_writeback'] is False,
+                  {'structures': len(execution['progress']['by_structure']),
+                   'package_layers': len(execution['progress']['packages_by_layer']),
+                   'totals': execution['progress']['totals']})]
 
 
 def exec_075(r):

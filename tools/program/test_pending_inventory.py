@@ -149,3 +149,25 @@ class IndividualizationTests(unittest.TestCase):
             self.assertEqual(row['vertical_scope_mismatch'], [])
             self.assertTrue(all('individualization' in item for item in row['member_rows']))
             self.assertEqual(row['assessment']['members_with_individual_binding'], 2)
+
+    def test_requirement_execution_and_layer_progress(self):
+        import tempfile
+        from tools.efx.individualization import census, requirement_execution
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
+            row = census(root, self._fixture(root), known, 2)
+            execution = requirement_execution(row['requirement_rows'])
+            totals = execution['totals']
+            self.assertEqual(totals['requirements'], 5)
+            self.assertEqual(totals['unbound'], 0)
+            self.assertEqual(totals['executable_pass'] + totals['executable_hold'], 5)
+            self.assertTrue(all(item['status'] in ('EXECUTABLE_PASS', 'EXECUTABLE_HOLD')
+                                and not item['creates_execution'] and not item['certified']
+                                for item in execution['rows']))
+            self.assertEqual(len(execution['progress']['by_structure']), 3)
+            self.assertEqual(len(execution['progress']['packages_by_layer']), 1)
+            self.assertTrue(all('requirements' in item
+                                for item in execution['progress']['packages_by_layer'].values()))
+            self.assertFalse(execution['canonical_writeback'])
+            self.assertFalse(execution['formal_closure'])

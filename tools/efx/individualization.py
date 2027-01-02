@@ -62,6 +62,64 @@ def _optional_json(root, path):
         return None
 
 
+def requirement_execution(requirement_rows):
+    """Per-requirement executable gate and per-layer progress. Diagnostic only.
+
+    A requirement is EXECUTABLE_PASS when it has a unique binding candidate and
+    at least one bound test and script; otherwise EXECUTABLE_HOLD with explicit
+    gaps. Nothing here certifies, closes or writes back.
+    """
+    rows = []
+    for row in requirement_rows:
+        gaps = []
+        if row['bind_status'] == 'UNBOUND':
+            gaps.append('NO_BINDING')
+        if row['test_gap']:
+            gaps.append(row['test_gap'])
+        if row['script_gap']:
+            gaps.append(row['script_gap'])
+        rows.append({'id': row['id'], 'structure': row['structure'], 'layer': row.get('layer'),
+                     'status': 'EXECUTABLE_PASS' if not gaps else 'EXECUTABLE_HOLD',
+                     'gaps': gaps, 'certified': False, 'formal_closure': False,
+                     'creates_execution': False})
+    def bucket(rows, key):
+        counts = {}
+        for row in rows:
+            name = key(row)
+            counts.setdefault(name, {'requirements': 0, 'executable_pass': 0, 'executable_hold': 0,
+                                     'with_tests': 0, 'with_scripts': 0})
+            counts[name]['requirements'] += 1
+            counts[name]['executable_pass'] += row['status'] == 'EXECUTABLE_PASS'
+            counts[name]['executable_hold'] += row['status'] == 'EXECUTABLE_HOLD'
+        return dict(sorted(counts.items()))
+    source = {row['id']: row for row in requirement_rows}
+    gate = {row['id']: row for row in rows}
+    def coverage(name):
+        total = len(source.get(name, {}).get('tests') or [])
+        return total
+    by_structure = {}
+    for name, count in bucket([r for r in rows if r['structure'] != 'PACKAGE'],
+                              lambda r: r['id']).items():
+        by_structure[name] = dict(count,
+                                  test_coverage=coverage(name),
+                                  script_coverage=len(source.get(name, {}).get('scripts') or []))
+    packages_by_layer = {}
+    for name, count in bucket([r for r in rows if r['structure'] == 'PACKAGE'],
+                              lambda r: r.get('layer') or 'H00').items():
+        members = [source[r['id']] for r in rows if r['structure'] == 'PACKAGE' and (r.get('layer') or 'H00') == name]
+        packages_by_layer[name] = dict(count,
+                                       with_tests=sum(bool(m['tests']) for m in members),
+                                       with_scripts=sum(bool(m['scripts']) for m in members))
+    totals = {'requirements': len(rows),
+              'executable_pass': sum(r['status'] == 'EXECUTABLE_PASS' for r in rows),
+              'executable_hold': sum(r['status'] == 'EXECUTABLE_HOLD' for r in rows),
+              'unbound': sum(r['status'] == 'EXECUTABLE_UNBOUND' for r in rows)}
+    return {'rows': rows, 'progress': {'by_structure': by_structure,
+                                       'packages_by_layer': packages_by_layer,
+                                       'totals': totals},
+            'canonical_writeback': False, 'formal_closure': False}
+
+
 def census(root, master, known, legacy_declared=None):
     root = Path(root)
     links = (master.get('identifier_reconciliation') or {}).get('links') or {}
@@ -126,6 +184,13 @@ def census(root, master, known, legacy_declared=None):
     if linkage:
         for binding in linkage.get('bindings') or []:
             binding_owners.setdefault(binding.get('id'), set()).add(binding.get('owner'))
+    code_by_execution = {}
+    if matrix:
+        for execution in matrix.get('executions') or []:
+            code_by_execution[execution['id']] = sorted(execution.get('code') or [])
+    linkage_activities = (linkage or {}).get('activities') or []
+    linkage_subactivities = [item for item in (linkage or {}).get('bindings') or []
+                             if item.get('kind') == 'EXEC_SUBACTIVITY']
 
     def tests_for(refs):
         return sorted({path for ref in refs for path in tests_by_execution.get(ref, [])})
@@ -150,12 +215,20 @@ def census(root, master, known, legacy_declared=None):
         refs = list(row.get('execution_refs') or [])
         tests = tests_for(refs)
         candidates = sorted({owner for owner in binding_owners.get(row['id']) or set() if owner})
+        scripts = sorted({path for ref in refs for path in code_by_execution.get(ref, [])} - set(tests))
+        activities = sorted({item['id'] for item in linkage_activities if item.get('owner') in refs})
+        subactivities = sorted({item['id'] for item in linkage_subactivities if item.get('owner') in refs})
         return {'id': row['id'], 'structure': kind, 'coordinator': row.get('owner'),
+                'layer': row.get('layer'),
                 'executors': [ref for ref in refs if ref != row.get('owner')],
                 'binding_candidates': candidates,
                 'bind_status': ('CANDIDATE' if len(candidates) == 1
                                 else 'HOLD_MAPPING' if candidates else 'UNBOUND'),
                 'tests': tests, 'test_gap': None if tests else 'NO_TEST_BOUND',
+                'scripts': scripts, 'script_gap': None if scripts else 'NO_SCRIPT_BOUND',
+                'activities': activities,
+                'activity_gap': None if activities else 'NO_ACTIVITY_BOUND',
+                'subactivities': subactivities,
                 'certified': False, 'formal_closure': False, 'creates_execution': False}
 
     requirement_rows = ([requirement_row('LAYER', row) for row in layers]
@@ -167,6 +240,8 @@ def census(root, master, known, legacy_declared=None):
                   'hold_mapping': sum(row['bind_status'] == 'HOLD_MAPPING' for row in requirement_rows),
                   'unbound': sum(row['bind_status'] == 'UNBOUND' for row in requirement_rows),
                   'requirements_with_tests': sum(bool(row['tests']) for row in requirement_rows),
+                  'requirements_with_scripts': sum(bool(row['scripts']) for row in requirement_rows),
+                  'requirements_with_activities': sum(bool(row['activities']) for row in requirement_rows),
                   'members_with_individual_binding': sum(row['individualization'] == 'INDIVIDUAL_MAPPING'
                                                          for row in member_rows),
                   'measurable': True, 'canonical_writeback': False}

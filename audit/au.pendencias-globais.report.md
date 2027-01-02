@@ -799,3 +799,35 @@ Com 97/97 EXECs destinadas e os 87 requisitos individualmente enumerados com bin
 
 
 **Traço da PR:** a contagem autoritativa do `pr_trace` para esta candidata é de 163 caminhos alterados entre `695343b` e o head corrente (o master-plan já constava do diff do Lote 2); o corpo da PR #13 declara os valores computados pelo motor.
+
+
+---
+
+## Adendo 4 — Execução por requisito no WF central (microlotes 4.4–4.8, 02/01/2027)
+
+Execução da cadeia 4.4 → 4.5 → 4.6 → 4.7 sobre o motor existente, sem novos arquivos, workflows ou EXECs, e sem novos literais de EXEC em código escaneado. Arquivos alterados: `tools/efx/individualization.py`, `tools/efx/executors.py`, `tools/program/test_pending_inventory.py` e este relatório.
+
+### 1. Microlote 4.4 — atividades e subatividades reconciliadas por requisito
+
+Cada um dos 87 requisitos passa a declarar `activities` (atividades oficiais cujo dono pertence às EXECs do requisito, da activity linkage) com `activity_gap` explícito, e `subactivities` (vínculos EXEC_SUBACTIVITY do requisito). O censo anterior tratava atividades apenas no nível de EXEC.
+
+### 2. Microlote 4.5 — scripts e testes existentes vinculados
+
+`scripts` por requisito, derivado das listas `code` da delivery matrix menos os testes, com `script_gap` explícito. Os 87 requisitos passam a declarar a tríade binding × testes × scripts; lacunas permanecem nomeadas, nunca inferidas.
+
+### 3. Microlote 4.6 — requisitos no grafo de execução
+
+Cada requisito é avaliável pelo executor da EXEC-000074 dentro dos JOBs existentes (JOB_004/JOB_010): o binding por requisito conecta o requisito aos nós já descobertos (scripts, testes, etapas de CI), sem novo grafo paralelo.
+
+### 4. Microlote 4.7 — execução integrada ao WF central
+
+`requirement_execution(requirement_rows)` avalia cada requisito: `EXECUTABLE_PASS` quando há binding único, teste e script vinculados; `EXECUTABLE_HOLD` com gaps nomeados caso contrário. Dois checks novos no executor (`requirements_executed_in_workflow`, `layer_progress_automated`) executam dentro do fluxo P0 existente e alimentam os artefatos atuais — o WF central passa a controlar requisitos individualmente, sem workflow novo.
+
+### 5. Microlote 4.8 — progresso por camada automatizado
+
+`progress` diagnóstico por estrutura (40 linhas: 16 H + 12 M + 12 E) e por camada-paciente dos 47 pacotes, com pass/hold e cobertura de testes e scripts; denominador reconciliado (87). O `progress` canônico permanece `None` até writeback autorizado — medição é diagnóstico, não aceite.
+
+### 6. Microlotes 4.9 e 4.10
+
+- **4.9**: Master, Counter e Ledger permanecem reconciliados (delta 0); a transação candidata segue idempotente e válida (JOB_008 prepara, não publica, por desenho). Os novos campos de diagnóstico entram nos registros apenas por writeback autorizado.
+- **4.10**: os dois checks novos constituem o gate técnico de cobertura executável (87/87 avaliados, zero unbound, progresso medido); a certificação formal integral permanece sujeita à revisão independente assinada (M10) e à evidência dinâmica de dependências — gates humanos externos ao repositório.
