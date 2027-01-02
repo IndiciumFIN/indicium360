@@ -1,12 +1,12 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "90e8d196eead16d698905554c7f318a5e9eeb61b",
-  "tree_sha": "0bec8f8dbc629c14cded1aa85dec8536323895e9",
+  "commit": "7f58b3544d5bc8103c1ee4e6194a7305f422f23c",
+  "tree_sha": "3c51b500bbcded6acccfc5f39d18ea757685669f",
   "truncated": false,
   "counts": {
-    "total": 379,
-    "files": 326,
+    "total": 380,
+    "files": 327,
     "directories": 53
   },
   "entries": [
@@ -190,8 +190,8 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "4976efcd019d7edb00a94e01cafbe79172248150",
-      "size": 71545
+      "sha": "388352f7b36fc326b087b746e88f5289cc2fe57c",
+      "size": 71745
     },
     {
       "path": "audit",
@@ -1098,7 +1098,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "9c271417b82512f87e3f3359445c5fc09f7991cc"
+      "sha": "d96e9cb132441b2fd23fd5f83444e6a61066205e"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1625,7 +1625,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "d449dd613287eab66e1b161504c6d2da5285ddd8",
+      "sha": "9ddaea4677efe31d4e559224ad76283c23da89a2",
       "size": 32940
     },
     {
@@ -1639,14 +1639,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "088f106e5276467eb50fd7e7ecf4c6ae335070d1"
+      "sha": "3a856e92cb535bec2503ad754de69bd6d6fa188e"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "4f861ab74c7a23d416ff90672c43e3ae5b331fe3",
-      "size": 509872
+      "sha": "2eae83c142f7b8118abe2ea915a6c22251343808",
+      "size": 510595
     },
     {
       "path": "registers/work-status/version",
@@ -1851,13 +1851,13 @@
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "e6009c9e65831a441e8b428aabc19120a03d12f1"
+      "sha": "11a4aaa6623ef5c4b5cdfc6dc9668d32990f3904"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "c2f517f947df661b6b6bcd4180eac9c74dfdf55f"
+      "sha": "da58aacfbf7cda0032177f70f743e1d791a3e1c5"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -1968,8 +1968,8 @@
       "path": "tools/efx/intelligence.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "76908519f41909da48674191a3f21351d379859e",
-      "size": 10877
+      "sha": "c22ba5337ba058e91891788d6c3af4000bee0af6",
+      "size": 11744
     },
     {
       "path": "tools/efx/inventory_sync.py",
@@ -2068,6 +2068,13 @@
       "mode": "100644",
       "sha": "9daf7fe51baf30aa725efd6d6b7e43cb515250df",
       "size": 3728
+    },
+    {
+      "path": "tools/efx/test_mutual_registers.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "412b4045113ce0dd20f227a1de6cdba91d71d81b",
+      "size": 1312
     },
     {
       "path": "tools/efx/test_p0.py",
