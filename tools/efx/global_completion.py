@@ -25,7 +25,7 @@ def measures(root, results=None, layers=None):
     rows = build(root)['executions']
     population = _population(_json(root, LEDGER))
     criteria = [c for r in rows for c in r['criteria']]
-    subactivities = [s for r in rows for s in r['subactivities'] if s['parent'] is None]
+    subactivities = [s for r in rows for s in r['subactivities']]
     activities = _json(root, MASTER)['activities']
     artifacts = _json(root, latest(root, 'artifact-work-status'))['artifacts']
     owned = {p for r in rows for p in r['owned_artifacts']}
