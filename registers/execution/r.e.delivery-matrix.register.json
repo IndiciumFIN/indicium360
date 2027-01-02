@@ -9231,9 +9231,11 @@
     {
      "closed": false,
      "description": "Testes aplicáveis comprovados",
-     "evidence": [],
+     "evidence": [
+      "CI 53247149425 (JOB 011, SHA e90f151a7142): casos focados de qualificação da EXEC-000073 aprovados — test_counter_reconciliation_is_stable_after_patch e test_invalid_active_population; quatro suítes com 474 testes."
+     ],
      "id": "CHK-08",
-     "status": "PENDENTE"
+     "status": "PARCIAL"
     },
     {
      "closed": false,
@@ -9255,6 +9257,16 @@
        ],
        "source_commit": "0527adf2cbaf6b143c8cc69da664ca9bea0fb793",
        "status": "PENDENTE"
+      },
+      {
+       "description": "Divergência estrutural caracterizada no SHA auditado: MAIN-INVENTORY.json, registers/pilot-registry.v0.2.0.json e registers/work-status/r.w.artifact-work-status.register.json registram os blobs da geração imediatamente anterior (source_commit 5d2636f256f5cfac8230e920f5b6b0fc68848617); a invariância interna dos três registros está íntegra (0 divergências inventário x work-status em 329 artefatos). Correção exige transação de reconciliação dos três registros mútuos por writeback canônico autorizado (inventory_sync.apply + registers.dry_run); check register_fingerprints_current permanece em HOLD técnico.",
+       "kind": "OPEN_RESERVATION",
+       "resolution_refs": [
+        "EXEC-000073",
+        "EXEC-000091"
+       ],
+       "source_commit": "e90f151a714296e2427cdb021af7a07a498aef86",
+       "status": "PENDENTE"
       }
      ],
      "id": "CHK-10",
@@ -9263,9 +9275,11 @@
     {
      "closed": false,
      "description": "Registros reconciliados",
-     "evidence": [],
+     "evidence": [
+      "CI 53247149425: contadores reconciliados nos três ponteiros (Master, Work Status, Register Reconciliation) — versão do Ledger 0.161.2, status_counts {\"PARCIAL\": 14, \"MERGED\": 13, \"PLANEJADO\": 24}, declared_remaining 38, open_by_status 38, delta 0."
+     ],
      "id": "CHK-11",
-     "status": "PENDENTE"
+     "status": "PARCIAL"
     },
     {
      "closed": false,
@@ -9368,16 +9382,20 @@
     {
      "closed": false,
      "description": "Implementação técnica comprovada",
-     "evidence": [],
+     "evidence": [
+      "CI 53247149425 (JOB 010, SHA e90f151a7142): check traceability_computed do executor EXEC-000074 aprovado — 9 grupos de rastreabilidade computados; demais checks do executor permanecem em HOLD técnico registrado no CHK-10."
+     ],
      "id": "CHK-07",
-     "status": "PENDENTE"
+     "status": "PARCIAL"
     },
     {
      "closed": false,
      "description": "Testes aplicáveis comprovados",
-     "evidence": [],
+     "evidence": [
+      "CI 53247149425 (JOB 011, SHA e90f151a7142): casos focados tools.program.test_pr_trace (test_scope, test_evidence_is_not_approval) aprovados."
+     ],
      "id": "CHK-08",
-     "status": "PENDENTE"
+     "status": "PARCIAL"
     },
     {
      "closed": false,
@@ -9389,7 +9407,18 @@
     {
      "closed": false,
      "description": "Ressalvas formalizadas",
-     "evidence": [],
+     "evidence": [
+      {
+       "description": "Diferenças de escopo nos pacotes horizontais permanecem em revisão: checks horizontal_packages_enumerated e package_owner_matches_declared_scope do executor EXEC-000074 não integralmente aprovados no SHA auditado; frentes horizontais sem frente M01 explícita não recebem nome inventado.",
+       "kind": "OPEN_RESERVATION",
+       "resolution_refs": [
+        "EXEC-000074",
+        "EXEC-000066"
+       ],
+       "source_commit": "e90f151a714296e2427cdb021af7a07a498aef86",
+       "status": "PENDENTE"
+      }
+     ],
      "id": "CHK-10",
      "status": "PENDENTE"
     },

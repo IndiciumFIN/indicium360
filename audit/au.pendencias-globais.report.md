@@ -626,3 +626,19 @@ Registro DERIVED_HOLD_REVIEW. As linhas de gate/handoff são obrigações, não 
 - [Motor/counter](https://github.com/IndiciumFIN/indicium360/blob/506407f257c2e8434d30dc87f80162de0dc0f70a/tools/efx/counter.py).
 
 Este diagnóstico não prova ausência física de código ou testes quando a matriz não os vincula; são falhas de rastreabilidade, que exigem inspeção e execução. Os números históricos do handoff (incluindo delta 4 e 14 branches) não foram tratados como dados atuais; o contador ativo atual tem delta 0 e existem 12 refs. Não foi concedida conclusão de EXEC, ativação de escrita, exclusão, merge ou revisão independente nesta auditoria. Não foram estimados percentuais de economia sem telemetria. O ranking e a estrutura de ondas são propostas, não alterações do plano.
+
+---
+
+## Adendo de reconciliação — Lote 3 (02/01/2027)
+
+**SHA auditado:** `e90f151a714296e2427cdb021af7a07a498aef86` (PR #13, Lote 2 em commit único). Adendo manual e datado; não substitui a regeneração automática deste relatório pelo `tools/program/pending_inventory.py`. Nenhuma tabela gerada acima foi alterada.
+
+**EXEC-000073 — Divergências entre registers.** Divergência caracterizada e delimitada no SHA auditado: `MAIN-INVENTORY.json`, `registers/pilot-registry.v0.2.0.json` e `registers/work-status/r.w.artifact-work-status.register.json` registram os blobs da geração imediatamente anterior (`source_commit` `5d2636f256f5cfac8230e920f5b6b0fc68848617`), enquanto a árvore corrente contém as versões `4ce25cf7…`, `6398fb3e…` e `8bddf008…`. A invariância interna dos três registros está íntegra: 0 divergências entre inventário e work-status em 329 artefatos. A correção exige a transação de reconciliação dos três registros mútuos por writeback canônico autorizado (`inventory_sync.apply` + `registers.dry_run`); o check `register_fingerprints_current` permanece em HOLD técnico, registrado como ressalva aberta no CHK-10. Contadores reconciliados: `declared_remaining` 38, `open_by_status` 38, delta 0.
+
+**EXEC-000074 — Atividades, pendências e entregáveis.** Rastreabilidade computada na CI `53247149425` (JOB 010, check `traceability_computed` aprovado, 9 grupos). As diferenças de escopo nos pacotes horizontais permanecem em revisão pelos checks `horizontal_packages_enumerated` e `package_owner_matches_declared_scope`; frentes horizontais sem frente M01 explícita continuam sem nome inventado, como ressalva aberta no CHK-10.
+
+**Progresso formal registrado no Ledger (0.161.2).** Critérios convertidos de PENDENTE para PARCIAL com evidência da CI `53247149425`, espelhados na delivery matrix e nos dossiês: EXEC-000073 CHK-08 e CHK-11; EXEC-000074 CHK-07 e CHK-08. População de critérios passa a 72 parciais e 1.189 pendentes (antes 68/1.193). Nenhum critério foi APROVADO e nenhuma EXEC foi encerrada; `proposals` nunca excedem PARCIAL por desenho.
+
+**Certificação (JOB 007, EXEC-000082).** Permanecem 7/9 controles. Os dois controles em HOLD exigem evidência externa ao repositório: (1) M10 — revisão independente assinada vinculada ao SHA (`source_commit`, `candidate`, `accepted_drift` e uma linha de rastreio por EXEC com requisito, implementação, teste, blobs e `evidence_sha256`); (2) certificação transitiva — evidência dinâmica das dependências (`dynamic_dependencies_certified`). A configuração confiável do revisor permanece externa; o parecer do auditor deve ser de identidade distinta do executor.
+
+**Pendências fora desta entrega:** publicação remota das seis tags de backup; PRs #84 e #112 preservadas sem merge; main intacta.

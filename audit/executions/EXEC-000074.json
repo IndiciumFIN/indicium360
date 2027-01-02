@@ -64,14 +64,18 @@
     {
       "id": "CHK-07",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
-      "status": "PENDENTE",
-      "evidence": []
+      "status": "PARCIAL",
+      "evidence": [
+        "CI 53247149425 (JOB 010, SHA e90f151a7142): check traceability_computed do executor EXEC-000074 aprovado — 9 grupos de rastreabilidade computados; demais checks do executor permanecem em HOLD técnico registrado no CHK-10."
+      ]
     },
     {
       "id": "CHK-08",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
-      "status": "PENDENTE",
-      "evidence": []
+      "status": "PARCIAL",
+      "evidence": [
+        "CI 53247149425 (JOB 011, SHA e90f151a7142): casos focados tools.program.test_pr_trace (test_scope, test_evidence_is_not_approval) aprovados."
+      ]
     },
     {
       "id": "CHK-09",
@@ -83,7 +87,18 @@
       "id": "CHK-10",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
       "status": "PENDENTE",
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "OPEN_RESERVATION",
+          "status": "PENDENTE",
+          "description": "Diferenças de escopo nos pacotes horizontais permanecem em revisão: checks horizontal_packages_enumerated e package_owner_matches_declared_scope do executor EXEC-000074 não integralmente aprovados no SHA auditado; frentes horizontais sem frente M01 explícita não recebem nome inventado.",
+          "source_commit": "e90f151a714296e2427cdb021af7a07a498aef86",
+          "resolution_refs": [
+            "EXEC-000074",
+            "EXEC-000066"
+          ]
+        }
+      ]
     },
     {
       "id": "CHK-11",

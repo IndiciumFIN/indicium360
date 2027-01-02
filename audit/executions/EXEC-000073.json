@@ -71,8 +71,10 @@
     {
       "id": "CHK-08",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
-      "status": "PENDENTE",
-      "evidence": []
+      "status": "PARCIAL",
+      "evidence": [
+        "CI 53247149425 (JOB 011, SHA e90f151a7142): casos focados de qualificação da EXEC-000073 aprovados — test_counter_reconciliation_is_stable_after_patch e test_invalid_active_population; quatro suítes com 474 testes."
+      ]
     },
     {
       "id": "CHK-09",
@@ -84,13 +86,26 @@
       "id": "CHK-10",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
       "status": "PENDENTE",
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "OPEN_RESERVATION",
+          "status": "PENDENTE",
+          "description": "Divergência estrutural caracterizada no SHA auditado: MAIN-INVENTORY.json, registers/pilot-registry.v0.2.0.json e registers/work-status/r.w.artifact-work-status.register.json registram os blobs da geração imediatamente anterior (source_commit 5d2636f256f5cfac8230e920f5b6b0fc68848617); a invariância interna dos três registros está íntegra (0 divergências inventário x work-status em 329 artefatos). Correção exige transação de reconciliação dos três registros mútuos por writeback canônico autorizado (inventory_sync.apply + registers.dry_run); check register_fingerprints_current permanece em HOLD técnico.",
+          "source_commit": "e90f151a714296e2427cdb021af7a07a498aef86",
+          "resolution_refs": [
+            "EXEC-000073",
+            "EXEC-000091"
+          ]
+        }
+      ]
     },
     {
       "id": "CHK-11",
       "description": "Critério formal registrado no Ledger; reconfirmar contra EXEC e HEAD",
-      "status": "PENDENTE",
-      "evidence": []
+      "status": "PARCIAL",
+      "evidence": [
+        "CI 53247149425: contadores reconciliados nos três ponteiros (Master, Work Status, Register Reconciliation) — versão do Ledger 0.161.2, status_counts {\"PARCIAL\": 14, \"MERGED\": 13, \"PLANEJADO\": 24}, declared_remaining 38, open_by_status 38, delta 0."
+      ]
     },
     {
       "id": "CHK-12",
