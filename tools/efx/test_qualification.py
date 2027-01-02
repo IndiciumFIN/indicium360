@@ -124,3 +124,59 @@ class QualificationTests(unittest.TestCase):
             self.assertEqual(reconciliation_status(route, reconciliation_candidates(item, cid)), expected)
             self.assertFalse(route['formal_closure'])
             self.assertIsNone(route['validator_ref'])
+
+    def test_dependency_proof_is_transitive(self):
+        from tools.efx.qualification import dependency_gaps
+        rows = {'a': {'dependencies': ['b']}, 'b': {'dependencies': ['c']}, 'c': {}}
+        self.assertEqual(dependency_gaps('a', rows, {'b', 'c'}), [])
+        self.assertEqual(dependency_gaps('a', rows, {'b'}), ['OPEN:c'])
+        rows['c']['dependencies'] = ['a', 'missing']
+        self.assertEqual(dependency_gaps('a', rows, {'b', 'c'}), ['CYCLE:a', 'UNKNOWN:missing'])
+
+    def test_preflight_scopes_artifacts_and_inheritance(self):
+        from pathlib import Path
+        from tools.efx.qualification import inspect_execution, CRITERIA
+        row = dict(id='a', activity='A', status='open', merged_from=['b'],
+                   formal_closure_check={'status': 'open', 'criteria': [dict(id=c) for c in CRITERIA]})
+        source = dict(merger={'successor': 'a'}, subactivities=[dict(id='child', status='open')])
+        binding = dict(kind='k', id='i', disposition='RECONCILED', official=True)
+        artifact = dict(blob_sha='x', stages={'contract_validation': 'PENDING'})
+        reuse = dict(path='p', reviewed_blob_sha='x', rationale='reviewed', decision='REUSE')
+        inputs = ({'a': row, 'b': source}, set(), {'a': [binding]}, {'a': ['p']},
+                  {'p': artifact}, [reuse], {'p': ('100644', 'x')})
+        item = dict(linked_items={'k': ['i']}, ci_steps=[], in_active_plan=True, status='open')
+        def scan():
+            return inspect_execution(inputs, 'a', item, 'head', Path.cwd(), True)
+        gaps = scan()
+        for cid in ('CHK-02', 'CHK-03', 'CHK-05', 'CHK-11'):
+            self.assertEqual(gaps[cid], [])
+        self.assertIn('child', gaps['CHK-13'])
+        self.assertIn('UNRESOLVED_INHERITANCE:b', gaps['CHK-13'])
+        self.assertIn('CONTRACT_UNVERIFIED:p', gaps['CHK-06'])
+        binding['official'] = False
+        inputs[-1]['p'] = ('100644', 'y')
+        invalid = scan()
+        for cid in ('CHK-02', 'CHK-03', 'CHK-05', 'CHK-06', 'CHK-09', 'CHK-12'):
+            self.assertTrue(invalid[cid])
+
+    def test_preflight_population_and_replay(self):
+        from pathlib import Path
+        from tools.efx.qualification import diagnostic_inputs, inspect_execution, REGISTER, CRITERIA
+        from tools.efx.executors import Repo
+        repo = Repo(Path(__file__).resolve().parents[2])
+        matrix = index(repo.json(REGISTER)['executions'], 'id')
+        inputs = diagnostic_inputs(repo, matrix)
+        head = repo.git('rev-parse', 'HEAD').decode().strip()
+        def run():
+            return {eid: inspect_execution(inputs, eid, item, head, repo.root, True)
+                    for eid, item in matrix.items()}
+        result = run()
+        self.assertEqual(result, run())
+        self.assertEqual(sum(map(len, result.values())), 1261)
+        for gaps in result.values():
+            self.assertEqual(set(gaps), set(CRITERIA))
+            for cid in ('CHK-01', 'CHK-09', 'CHK-10', 'CHK-12'):
+                self.assertTrue(gaps[cid])
+        matrix.pop(next(iter(matrix)))
+        with self.assertRaisesRegex(ValueError, 'INVALID_EXECUTION_POPULATION'):
+            diagnostic_inputs(repo, matrix)

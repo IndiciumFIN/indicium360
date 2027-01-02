@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
-from collections import Counter
+from collections import Counter, namedtuple
 from tools.efx.delivery_matrix import CRITERIA, REGISTER, LEDGER, REQUIRED
 
 # The scope is deliberately narrower than an entire EXEC. Each case names a
@@ -256,6 +256,151 @@ def counters_match(pointers, version, counts, declared, opened):
                     and p.get('open_by_status') == opened for p in pointers))
 
 
+DiagnosticInputs = namedtuple('DiagnosticInputs', 'population closed links files work reuse tree')
+REUSE_REPORT = 'audit/au.r.control-reuse-assessment.report.json'
+
+
+def child_gaps(row):
+    for key in ('subactivities', 'remaining_activities'):
+        for child in row.get(key, []):
+            if child.get('status') != 'CONCLUIDO' or not child.get('evidence'):
+                yield child['id']
+            yield from child_gaps(child)
+
+
+def dependency_gaps(eid, population, closed):
+    """Report open transitive dependencies even when an intermediate row is merged."""
+    seen, gaps = set(), set()
+
+    def visit(node, stack):
+        if node in stack:
+            gaps.add('CYCLE:' + node)
+        elif node not in population:
+            gaps.add('UNKNOWN:' + node)
+        elif node not in seen:
+            seen.add(node)
+            if node != eid and node not in closed:
+                gaps.add('OPEN:' + node)
+            for dep in population[node].get('dependencies') or []:
+                visit(dep, stack | {node})
+
+    visit(eid, set())
+    return sorted(gaps)
+
+
+def diagnostic_inputs(repo, matrix):
+    from tools.efx.official_linkage import _population
+    from tools.efx.delivery_matrix import LINKAGE, _closed
+    from tools.efx.intelligence import OWNERSHIP
+    from tools.efx.executors import WORK
+    population = _population(repo.ledger)
+    if set(matrix) != set(population) or set(matrix) != {'EXEC-%06d' % i for i in range(1, 98)}:
+        raise ValueError('INVALID_EXECUTION_POPULATION')
+    closed, links, files = set(), {}, {}
+    for eid, row in population.items():
+        criteria = index(row['formal_closure_check']['criteria'], 'id')
+        if set(criteria) != set(CRITERIA) or set(index(matrix[eid]['criteria'], 'id')) != set(CRITERIA):
+            raise ValueError('INVALID_LEDGER_CRITERIA:' + eid)
+        for entry in matrix[eid]['criteria']:
+            stored = criteria[entry['id']]
+            if (entry['status'] != stored['status'] or entry['evidence'] != (stored.get('evidence') or [])
+                    or entry['closed'] != _closed(stored, repo.root)):
+                raise ValueError('STALE_MATRIX_CRITERION:' + eid + '/' + entry['id'])
+        if (row['formal_closure_check']['status'] == 'CONCLUIDO'
+                and all(_closed(c, repo.root) for c in criteria.values()) and not list(child_gaps(row))):
+            closed.add(eid)
+    for binding in repo.json(LINKAGE)['bindings']:
+        links.setdefault(binding.get('owner'), []).append(binding)
+    for path, row in index(repo.json(OWNERSHIP)['files'], 'path').items():
+        files.setdefault(row['owner'], []).append(path)
+    return DiagnosticInputs(population, closed, links, files, index(repo.json(WORK)['artifacts'], 'path'),
+                   repo.json(REUSE_REPORT)['candidates'], repo.tree())
+
+
+def inspect_execution(inputs, eid, item, head, root, reconciled, verified=()):
+    """Prerequisites only. Never issue approval, infer tests from file names or self-certify CI."""
+    from tools.efx.delivery_matrix import _closed
+    from validators.validate_registers import validate_audit_opinion, validate_evidence_reference
+    population, closed, links, files, work, reuse, tree = inputs
+    row = population[eid]
+    closure = row['formal_closure_check']
+    criteria = index(closure['criteria'], 'id')
+    paths = sorted(files.get(eid, []))
+    bindings = links.get(eid, [])
+    expected = sorted((b['kind'], b['id']) for b in bindings)
+    actual = sorted((k, v) for k, values in item['linked_items'].items() for v in values)
+    gaps = {cid: [] for cid in CRITERIA}
+    if not row.get('activity') and not row.get('scope'):
+        gaps['CHK-01'].append('MISSING_SCOPE')
+    gaps['CHK-01'].append('OWNER_CONFIRMATION_REQUIRED')
+    if not expected or actual != expected or len(set(expected)) != len(expected):
+        gaps['CHK-02'].append('MISSING_OR_INCONSISTENT_LINKS')
+    for b in bindings:
+        if b.get('disposition') != 'RECONCILED' or b.get('official') is not True:
+            gaps['CHK-02'].append('UNCONFIRMED:' + b['kind'] + ':' + b['id'])
+    gaps['CHK-02'].extend(child_gaps(row))
+    if not paths:
+        for cid in ('CHK-03', 'CHK-05', 'CHK-06'):
+            gaps[cid].append('NO_OWNED_ARTIFACT')
+    for path in paths:
+        artifact = work.get(path, {})
+        blob = tree.get(path, (None, None))[1]
+        if not blob or artifact.get('blob_sha') != blob:
+            gaps['CHK-03'].append('MISSING_OR_STALE:' + path)
+        decisions = [r for r in reuse if r.get('path') == path and blob
+                     and r.get('reviewed_blob_sha') == blob and r.get('rationale')
+                     and r.get('decision') in ('REUSE', 'EXTEND', 'CREATE')]
+        if len(decisions) != 1:
+            gaps['CHK-05'].append('REVIEW_REUSE:' + path)
+        if (not blob or artifact.get('blob_sha') != blob
+                or artifact.get('stages', {}).get('contract_validation') != 'DONE'
+                or not artifact.get('contract_ref')):
+            gaps['CHK-06'].append('CONTRACT_UNVERIFIED:' + path)
+    gaps['CHK-04'] = dependency_gaps(eid, population, closed)
+    if not row.get('dependencies'):
+        gaps['CHK-04'].append('CONFIRM_NO_DEPENDENCIES')
+    if row.get('reuse_execution_refs'):
+        for source in row['reuse_execution_refs']:
+            if source not in population or source == eid:
+                gaps['CHK-05'].append('INVALID_REUSE:' + source)
+    if 'CHK-07' not in verified:
+        gaps['CHK-07'].append('MISSING_FUNCTIONAL_PROOF')
+    if 'CHK-08' not in verified:
+        gaps['CHK-08'].append('MISSING_TEST_PAIR')
+    if not item['ci_steps']:
+        gaps['CHK-09'].append('NO_DIRECT_CI_STEP')
+    gaps['CHK-09'].append('AUTHENTICATE_COMPLETED_RUN_JOB_SHA')
+    reservations = criteria['CHK-10'].get('evidence') or []
+    for ref in reservations:
+        if isinstance(ref, dict) and ref.get('kind') == 'OPEN_RESERVATION':
+            gaps['CHK-10'].append('OPEN_RESERVATION')
+    gaps['CHK-10'].append('EXCEPTION_REVIEW_REQUIRED')
+    if not item['in_active_plan']:
+        gaps['CHK-11'].append('OUTSIDE_ACTIVE_PLAN')
+    if not reconciled or row.get('status') != item['status']:
+        gaps['CHK-11'].append('REGISTER_MISMATCH')
+    opinion = closure.get('audit_opinion') or {}
+    gaps['CHK-12'].extend(validate_audit_opinion(row, root))
+    if (not isinstance(opinion, dict) or opinion.get('audited_commit') != head
+            or opinion.get('result') != 'PASS' or opinion.get('blocking_findings') != []):
+        gaps['CHK-12'].append('MISSING_CURRENT_CLEAN_OPINION')
+    gaps['CHK-12'].append('AUTHENTICATE_INDEPENDENT_APPROVAL')
+    for source in row.get('merged_from', []):
+        original = population.get(source, {})
+        inherited = original.get('formal_closure_check', {}).get('criteria', [])
+        if (original.get('status') != 'MERGED' or original.get('merger', {}).get('successor') != eid
+                or not inherited or not all(_closed(c, root) for c in inherited)):
+            gaps['CHK-13'].append('UNRESOLVED_INHERITANCE:' + source)
+        gaps['CHK-13'].extend(child_gaps(original))
+    gaps['CHK-13'].append('SPECIFIC_ACCEPTANCE_TEST_REQUIRED')
+    for cid, criterion in criteria.items():
+        for ref in criterion.get('evidence') or []:
+            if not validate_evidence_reference(ref, root):
+                gaps[cid].append('UNVERIFIED_EVIDENCE_REFERENCE')
+                break
+    return gaps
+
+
 def qualify(repo, head, results, projection):
     if repo.git('rev-parse', 'HEAD').decode().strip() != head or projection['source_commit'] != head:
         raise ValueError('QUALIFICATION_COMMIT_MISMATCH')
@@ -277,7 +422,9 @@ def qualify(repo, head, results, projection):
     sources.update(rule[1] for rule in rules.values())
     sources.update(name.rsplit('.', 2)[0].replace('.', '/')+'.py' for name in names)
     from tools.efx.intelligence import OWNERSHIP
-    sources.add(OWNERSHIP)
+    from tools.efx.delivery_matrix import LINKAGE
+    sources.update((OWNERSHIP, LINKAGE, REUSE_REPORT, 'tools/efx/official_linkage.py',
+                    'tools/efx/delivery_matrix.py', 'validators/validate_registers.py'))
     sources.update(POINTERS)
     sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py'))
     pointers = [repo.json(POINTERS[0])['active_execution_plan'],
@@ -294,6 +441,7 @@ def qualify(repo, head, results, projection):
         raise ValueError('CASE_SET_MISMATCH')
     if hashes != {p: check_source(repo, p) for p in hashes}:
         raise ValueError('SOURCE_DRIFT')
+    inputs = diagnostic_inputs(repo, matrix)
     observations, by_exec, outcomes = [], {}, Counter()
     for eid, item in sorted(matrix.items()):
         record = results.get(eid)
@@ -302,6 +450,10 @@ def qualify(repo, head, results, projection):
             raise ValueError('INVALID_EXECUTOR_RESULT:' + eid)
         checks = index(record['checks'], 'name') if record else {}
         rule = rules.get(eid)
+        verified = {cid for cid in ('CHK-07', 'CHK-08')
+                    if rule and decision(cid, rule[2], checks, rule[3:], passed)}
+        gaps = inspect_execution(inputs, eid, item, head, repo.root, reconciled, verified)
+        paths = sorted(inputs.files.get(eid, []))
         qualified = []
         for cid in CRITERIA:
             c = keyed[eid, cid]
@@ -316,7 +468,7 @@ def qualify(repo, head, results, projection):
             if not original['closed'] and cid == 'CHK-07' and checks:
                 detail['observations'] = list(checks.values())
                 status = 'DIAGNOSTIC_ONLY' if all(x['ok'] for x in checks.values()) else 'CHECKS_INCOMPLETE'
-            if not original['closed'] and rule and decision(cid, rule[2], checks, rule[3:], passed):
+            if not original['closed'] and cid in verified:
                 status = 'SCOPED_VERIFIED'
                 qualified.append(cid)
                 detail.update(scope=rule[0], implementation=rule[1], cases=list(rule[3:]),
@@ -329,13 +481,33 @@ def qualify(repo, head, results, projection):
                 detail.update(scope='Contagem e versão do plano ativo nos três registros',
                               pointers=list(POINTERS), counts=counts, open=len(results),
                               residual=['Verificar os demais campos e a publicação dos registros.'])
-            detail['validation_route'] = criterion_route(eid, cid, rule, status, checks)
+            if cid == 'CHK-03':
+                detail['artifact_identity'] = [
+                    dict(path=p, commit=head, blob=inputs.tree.get(p, (None, None))[1],
+                         registered_blob=inputs.work.get(p, {}).get('blob_sha')) for p in paths]
+                if not original['closed'] and paths and not gaps[cid] and record is not None:
+                    status = 'SCOPED_VERIFIED'
+                    qualified.append(cid)
+                    detail.update(scope='Identidade Git dos arquivos com dono principal declarado',
+                                  residual=['Confirmar a lista integral de entregáveis e o aceite.'])
+            route = criterion_route(eid, cid, rule, status, checks)
+            if cid == 'CHK-03' and paths and record is not None:
+                route.update(mechanism='inspect_execution',
+                             validator_ref='tools.efx.qualification:inspect_execution',
+                             register_refs=[OWNERSHIP, POINTERS[1]], binding_status='SCOPED_BINDING')
+            detail['validation_route'] = route
             detail['reconciliation_candidates'] = reconciliation_candidates(item, cid)
             detail['reconciliation_status'] = reconciliation_status(detail['validation_route'], detail['reconciliation_candidates'])
             structural_refs = detail['validation_route']['structural_check_refs']
             if structural_refs:
                 detail['structural_observations'] = [checks[k] for k in structural_refs if k in checks]
                 detail['structural_missing'] = [k for k in structural_refs if k not in checks or checks[k].get('observed') is None]
+            detail['preflight'] = {
+                'validator': 'tools.efx.qualification:inspect_execution',
+                'executor': 'tools.efx.p0:run', 'replay': 'tools.efx.p0:verify',
+                'status': 'HOLD' if gaps[cid] else 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE',
+                'gaps': sorted(set(gaps[cid])), 'formal_closure': False,
+            }
             detail['qualification'] = status
             detail['proposed_status'] = ('PARCIAL' if status == 'SCOPED_VERIFIED'
                                          and original['status'] == 'PENDENTE' else original['status'])
@@ -346,6 +518,7 @@ def qualify(repo, head, results, projection):
     route_counts = Counter(row['validation_route']['binding_status'] for row in observations)
     family_counts = Counter(row['validation_route']['family'] for row in observations)
     return {'validation_coverage': {'population': len(observations),
+                                    'preflight': dict(Counter(row['preflight']['status'] for row in observations)),
                                     'bindings': dict(route_counts), 'families': dict(family_counts),
                                     'reconciliation': dict(Counter(row['reconciliation_status'] for row in observations)),
                                     'structural_diagnostics': dict(Counter(row['validation_route']['structural_status'] for row in observations))},
