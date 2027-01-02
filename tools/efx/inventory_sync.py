@@ -75,6 +75,10 @@ def reconcile(root):
                        'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
             if previous and previous.get('aliases'):
                 current['aliases'] = previous['aliases']
+            if previous and previous.get('human_review'):
+                current['human_review'] = previous['human_review']
+            if previous and previous.get('approved_by'):
+                current['approved_by'] = previous['approved_by']
         changed = previous and previous.get('blob_sha') != oid
         identity_changed = previous and (
             previous.get('pilot_ref') != current.get('pilot_ref')
