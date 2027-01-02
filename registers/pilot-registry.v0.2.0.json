@@ -1,7 +1,7 @@
 {
   "version": "0.2.0",
   "status": "DRAFT",
-  "source_commit": "5e4e4daa5d4a4fd597bb369365b17e7f8cec5707",
+  "source_commit": "9e47302dfae1a9b6df13a177e525e28dcf62bf84",
   "pilots": [
     {
       "id": "PIL-ACTIVITY_REGISTER",
@@ -1378,7 +1378,7 @@
       "type": "UNASSIGNED",
       "status": "DRAFT",
       "approval": "PENDING",
-      "source_count": 397,
+      "source_count": 400,
       "contract_ref": null,
       "validator_ref": null,
       "tests_ref": null
