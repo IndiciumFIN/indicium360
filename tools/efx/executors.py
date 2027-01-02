@@ -304,14 +304,14 @@ def exec_073(r):
 
 
 def exec_074(r):
-    from tools.efx.individualization import census, exact_bind
+    from tools.efx.individualization import census, exact_bind, requirement_execution, requirement_gate_ready
     from tools.program.program_run import automation_traceability
     groups = automation_traceability(r.root, r.ledger)['groups']
     unlinked = sorted(g['aut'] for g in groups if str(g.get('status', '')).startswith('HOLD'))
     known = {e['id'] for e in r.ledger['entries']} | {i['id'] for i in r.plan['items']}
     row = census(r.root, r.json(MASTER), known, (r.plan.get('document_review_queue') or {}).get('historical_baseline', {}).get('proposed_executions'))
     from tools.efx.individualization import requirement_execution
-    execution = requirement_execution(row['requirement_rows'])
+    execution = requirement_execution(row['requirement_rows'], r.root)
     bound = exact_bind([item['id'] for item in row['layers'] + row['modules'] + row['verticals']], [])
     return [check('traceability_computed', groups, len(groups)),
             check('every_group_has_explicit_reference', not unlinked, unlinked),
@@ -356,14 +356,14 @@ def exec_074(r):
                   row['assessment']['measurable'] is True and row['progress'] is None
                   and row['canonical_writeback'] is False,
                   {'requirements': row['assessment']['requirements'], 'progress': row['progress']}),
-            check('requirements_executed_in_workflow',
-                  execution['progress']['totals']['requirements'] == 87 and execution['progress']['totals']['unbound'] == 0
-                  and execution['progress']['totals']['executable_pass'] + execution['progress']['totals']['executable_hold'] == 87
-                  and all(not item['creates_execution'] and not item['certified']
-                          and item['status'] in ('EXECUTABLE_PASS', 'EXECUTABLE_HOLD')
-                          for item in execution['rows']),
-                  {'pass': execution['progress']['totals']['executable_pass'],
-                   'hold': execution['progress']['totals']['executable_hold'],
+            check('requirements_ready_for_execution',
+                  requirement_gate_ready(execution, 87),
+                  {'ready_candidate': execution['progress']['totals']['ready_candidate'],
+                   'hold': execution['progress']['totals']['hold'],
+                   'unbound': execution['progress']['totals']['unbound'],
+                   'hold_mapping': execution['progress']['totals']['hold_mapping'],
+                   'dependencies_unassessed': execution['progress']['totals']['dependencies_unassessed'],
+                   'functional_execution': 'NOT_EXECUTED',
                    'by_structure': execution['progress']['by_structure']}),
             check('layer_progress_automated',
                   len(execution['progress']['by_structure']) == 40

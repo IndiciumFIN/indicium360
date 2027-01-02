@@ -9,6 +9,7 @@ import sys
 import time
 
 from tools.efx import stages
+from tools.efx.graph import index, waves
 
 LEDGER = Path('registers/execution/r.e.execution-ledger.register.json')
 PHASES = ('audit', 'reconcile', 'execute', 'certify', 'finalize')
@@ -30,13 +31,6 @@ def save(path, obj):
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(obj, indent=2, sort_keys=True) + '\n')
     tmp.replace(path)
-
-
-def index(rows, key='id'):
-    result = {row[key]: row for row in rows}
-    if len(result) != len(rows):
-        raise ValueError('DUPLICATE_ID')
-    return result
 
 
 def branch_summary(report, history, candidate_sha, operational_sha=None):
@@ -71,19 +65,6 @@ def candidate_execution_allowed(env):
         return (env.get('GITHUB_BASE_REF') == 'ChuchuBeleza'
                 and env.get('GITHUB_HEAD_REF') != 'main')
     return event in ('push', 'workflow_dispatch') and env.get('GITHUB_REF') == 'refs/heads/ChuchuBeleza'
-
-
-def waves(rows):
-    graph = index(rows)
-    todo = set(graph)
-    result = []
-    while todo:
-        ready = sorted(k for k in todo if not todo.intersection(graph[k]['dependencies']))
-        if not ready:
-            raise ValueError('DEPENDENCY_CYCLE')
-        result.append(ready)
-        todo.difference_update(ready)
-    return result
 
 
 def retry_read(fn):

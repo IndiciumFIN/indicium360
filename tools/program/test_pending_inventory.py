@@ -150,24 +150,146 @@ class IndividualizationTests(unittest.TestCase):
             self.assertTrue(all('individualization' in item for item in row['member_rows']))
             self.assertEqual(row['assessment']['members_with_individual_binding'], 2)
 
+    def _ready_requirement(self, rid='REQ-1', **changes):
+        row = {'id': rid, 'structure': 'PACKAGE', 'layer': 'H01',
+               'bind_status': 'CANDIDATE', 'activities': ['ACT-1'], 'activity_gap': None,
+               'tests': ['tools/program/test_pending_inventory.py'], 'test_gap': None,
+               'scripts': ['tools/efx/individualization.py'], 'script_gap': None,
+               'dependencies': []}
+        row.update(changes)
+        return row
+
+    def _materialize_refs(self, root, rows):
+        for row in rows:
+            for field in ('tests', 'scripts'):
+                for reference in row.get(field) or []:
+                    path = root / reference
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text('# fixture\n', encoding='utf-8')
+
     def test_requirement_execution_and_layer_progress(self):
         import tempfile
-        from tools.efx.individualization import census, requirement_execution
+        from tools.efx.individualization import census, requirement_execution, requirement_gate_ready
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
             row = census(root, self._fixture(root), known, 2)
-            execution = requirement_execution(row['requirement_rows'])
+            self._materialize_refs(root, row['requirement_rows'])
+            execution = requirement_execution(row['requirement_rows'], root)
             totals = execution['progress']['totals']
             self.assertEqual(totals['requirements'], 5)
             self.assertEqual(totals['unbound'], 0)
-            self.assertEqual(totals['executable_pass'] + totals['executable_hold'], 5)
-            self.assertTrue(all(item['status'] in ('EXECUTABLE_PASS', 'EXECUTABLE_HOLD')
+            self.assertEqual(totals['ready_candidate'], 0)
+            self.assertEqual(totals['hold'], 5)
+            self.assertEqual(totals['dependencies_unassessed'], 5)
+            self.assertTrue(all(item['status'] == 'HOLD'
+                                and item['functional_execution_status'] == 'NOT_EXECUTED'
                                 and not item['creates_execution'] and not item['certified']
                                 for item in execution['rows']))
+            self.assertFalse(requirement_gate_ready(execution, 5))
             self.assertEqual(len(execution['progress']['by_structure']), 3)
             self.assertEqual(len(execution['progress']['packages_by_layer']), 1)
-            self.assertTrue(all('requirements' in item
-                                for item in execution['progress']['packages_by_layer'].values()))
+            package_metrics = next(iter(execution['progress']['packages_by_layer'].values()))
+            package_rows = [item for item in row['requirement_rows'] if item['structure'] == 'PACKAGE']
+            self.assertEqual(package_metrics['with_tests'], sum(bool(item['tests']) for item in package_rows))
+            self.assertEqual(package_metrics['with_scripts'], sum(bool(item['scripts']) for item in package_rows))
             self.assertFalse(execution['canonical_writeback'])
             self.assertFalse(execution['formal_closure'])
+
+    def test_requirement_readiness_fails_closed_on_binding_activity_and_reference_gaps(self):
+        from tools.efx.individualization import requirement_execution
+        root = Path(__file__).resolve().parents[2]
+        cases = [
+            (self._ready_requirement(bind_status='HOLD_MAPPING'), 'BINDING_NOT_RESOLVED'),
+            (self._ready_requirement(activities=[], activity_gap='NO_ACTIVITY_BOUND'), 'NO_ACTIVITY_BOUND'),
+            (self._ready_requirement(tests=[], test_gap='NO_TEST_BOUND'), 'NO_TEST_BOUND'),
+            (self._ready_requirement(scripts=[], script_gap='NO_SCRIPT_BOUND'), 'NO_SCRIPT_BOUND'),
+        ]
+        for row, expected_gap in cases:
+            with self.subTest(expected_gap=expected_gap):
+                result = requirement_execution([row], root)
+                self.assertEqual(result['rows'][0]['status'], 'HOLD')
+                self.assertIn(expected_gap, result['rows'][0]['gaps'])
+        ready = requirement_execution([self._ready_requirement()], root)['rows'][0]
+        self.assertEqual(ready['status'], 'READY_CANDIDATE')
+        self.assertEqual(ready['functional_execution_status'], 'NOT_EXECUTED')
+        self.assertIsNone(ready['evidence_commit'])
+
+    def test_dependency_graph_requires_explicit_resolved_edges(self):
+        from tools.efx.individualization import requirement_execution
+        root = Path(__file__).resolve().parents[2]
+        missing = self._ready_requirement()
+        missing.pop('dependencies')
+        result = requirement_execution([missing], root)
+        self.assertEqual(result['rows'][0]['dependency_status'], 'UNASSESSED')
+        self.assertIn('DEPENDENCIES_UNASSESSED', result['rows'][0]['gaps'])
+        unresolved = requirement_execution([self._ready_requirement(dependencies=['MISSING'])], root)
+        self.assertIn('UNRESOLVED_DEPENDENCY:MISSING', unresolved['rows'][0]['gaps'])
+        cycle = requirement_execution([
+            self._ready_requirement('A', dependencies=['B']),
+            self._ready_requirement('B', dependencies=['A']),
+        ], root)
+        self.assertTrue(all(item['status'] == 'HOLD' and 'DEPENDENCY_CYCLE' in item['gaps']
+                            for item in cycle['rows']))
+        blocked = requirement_execution([
+            self._ready_requirement('A', activities=[], activity_gap='NO_ACTIVITY_BOUND'),
+            self._ready_requirement('B', dependencies=['A']),
+        ], root)
+        by_id = {item['id']: item for item in blocked['rows']}
+        self.assertEqual(by_id['A']['dependency_wave'], 1)
+        self.assertEqual(by_id['B']['dependency_wave'], 2)
+        self.assertIn('DEPENDENCY_NOT_READY:A', by_id['B']['gaps'])
+        self.assertEqual(by_id['B']['status'], 'HOLD')
+
+    def test_requirement_gate_rejects_all_hold_and_counts_unbound(self):
+        from tools.efx.individualization import requirement_execution, requirement_gate_ready
+        root = Path(__file__).resolve().parents[2]
+        held = [self._ready_requirement(f'REQ-{i:03}', bind_status='HOLD_MAPPING')
+                for i in range(87)]
+        execution = requirement_execution(held, root)
+        self.assertEqual(execution['progress']['totals']['hold'], 87)
+        self.assertEqual(execution['progress']['totals']['hold_mapping'], 87)
+        self.assertFalse(requirement_gate_ready(execution, 87))
+        unbound = requirement_execution([self._ready_requirement('UNBOUND', bind_status='UNBOUND')], root)
+        self.assertEqual(unbound['progress']['totals']['unbound'], 1)
+        ready = requirement_execution([self._ready_requirement(f'REQ-{i:03}')
+                                       for i in range(87)], root)
+        self.assertTrue(requirement_gate_ready(ready, 87))
+        self.assertTrue(all(item['functional_execution_status'] == 'NOT_EXECUTED'
+                            for item in ready['rows']))
+
+    def test_layer_coverage_counters_match_referenced_artifacts(self):
+        from tools.efx.individualization import requirement_execution
+        root = Path(__file__).resolve().parents[2]
+        rows = [
+            self._ready_requirement('L1', structure='LAYER', layer='H01'),
+            self._ready_requirement('P1', structure='PACKAGE', layer='H01'),
+            self._ready_requirement('P2', structure='PACKAGE', layer='H01',
+                                    tests=[], test_gap='NO_TEST_BOUND',
+                                    scripts=[], script_gap='NO_SCRIPT_BOUND'),
+        ]
+        progress = requirement_execution(rows, root)['progress']
+        self.assertEqual(progress['by_structure']['L1']['with_tests'], 1)
+        self.assertEqual(progress['by_structure']['L1']['with_scripts'], 1)
+        self.assertEqual(progress['by_structure']['L1']['test_coverage'], 1)
+        self.assertEqual(progress['by_structure']['L1']['script_coverage'], 1)
+        self.assertEqual(progress['packages_by_layer']['H01']['requirements'], 2)
+        self.assertEqual(progress['packages_by_layer']['H01']['with_tests'], 1)
+        self.assertEqual(progress['packages_by_layer']['H01']['with_scripts'], 1)
+
+    def test_missing_artifact_path_and_missing_root_remain_hold(self):
+        import tempfile
+        from tools.efx.individualization import requirement_execution
+        row = self._ready_requirement(tests=['tests/__efx_missing_fixture__.py'])
+        result_without_root = requirement_execution([row])
+        self.assertIn('ARTIFACT_PATHS_UNASSESSED', result_without_root['rows'][0]['gaps'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / 'tools/efx/individualization.py'
+            script.parent.mkdir(parents=True)
+            script.write_text('# fixture\n', encoding='utf-8')
+            result = requirement_execution([row], root)
+            self.assertEqual(result['rows'][0]['status'], 'HOLD')
+            self.assertIn('TEST_ARTIFACT_MISSING:tests/__efx_missing_fixture__.py',
+                          result['rows'][0]['gaps'])
+            self.assertFalse(result['rows'][0]['artifact_paths_verified'])

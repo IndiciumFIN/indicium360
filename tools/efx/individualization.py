@@ -62,62 +62,179 @@ def _optional_json(root, path):
         return None
 
 
-def requirement_execution(requirement_rows):
-    """Per-requirement executable gate and per-layer progress. Diagnostic only.
+def requirement_execution(requirement_rows, root=None):
+    """Classify readiness without claiming test execution or functional proof.
 
-    A requirement is EXECUTABLE_PASS when it has a unique binding candidate and
-    at least one bound test and script; otherwise EXECUTABLE_HOLD with explicit
-    gaps. Nothing here certifies, closes or writes back.
+    Requirements are READY_CANDIDATE only when their binding, activity,
+    artifact/test references, and explicitly declared dependency graph are
+    complete. Missing dependency declarations remain HOLD; execution evidence,
+    certification, closure, and writeback are outside this diagnostic.
     """
-    rows = []
-    for row in requirement_rows:
+    from pathlib import Path
+    from tools.efx.graph import waves
+
+    requirements = list(requirement_rows)
+    root_path = Path(root).resolve() if root is not None else None
+    source = {row['id']: row for row in requirements}
+    if len(source) != len(requirements):
+        raise ValueError('DUPLICATE_REQUIREMENT_ID')
+
+    base_gaps = {}
+    dependency_map = {}
+    graph_rows = []
+    dependency_unassessed = set()
+    artifact_paths_verified = {}
+    for row in requirements:
+        rid = row['id']
         gaps = []
-        if row['bind_status'] == 'UNBOUND':
-            gaps.append('NO_BINDING')
-        if row['test_gap']:
-            gaps.append(row['test_gap'])
-        if row['script_gap']:
-            gaps.append(row['script_gap'])
-        rows.append({'id': row['id'], 'structure': row['structure'], 'layer': row.get('layer'),
-                     'status': 'EXECUTABLE_PASS' if not gaps else 'EXECUTABLE_HOLD',
-                     'gaps': gaps, 'certified': False, 'formal_closure': False,
-                     'creates_execution': False})
-    def bucket(rows, key):
+        if row.get('bind_status') != 'CANDIDATE':
+            gaps.append('BINDING_NOT_RESOLVED')
+        if row.get('activity_gap') or not row.get('activities'):
+            gaps.append(row.get('activity_gap') or 'NO_ACTIVITY_BOUND')
+        if row.get('test_gap') or not row.get('tests'):
+            gaps.append(row.get('test_gap') or 'NO_TEST_BOUND')
+        if row.get('script_gap') or not row.get('scripts'):
+            gaps.append(row.get('script_gap') or 'NO_SCRIPT_BOUND')
+
+        paths_verified = root_path is not None
+        for field, label in (('tests', 'TEST'), ('scripts', 'SCRIPT')):
+            for reference in row.get(field) or []:
+                if root_path is None:
+                    gaps.append('ARTIFACT_PATHS_UNASSESSED')
+                    paths_verified = False
+                    continue
+                if not isinstance(reference, str) or not reference:
+                    gaps.append('INVALID_' + label + '_ARTIFACT_PATH')
+                    paths_verified = False
+                    continue
+                relative = Path(reference)
+                if relative.is_absolute() or '..' in relative.parts:
+                    gaps.append('INVALID_' + label + '_ARTIFACT_PATH:' + reference)
+                    paths_verified = False
+                    continue
+                try:
+                    path = (root_path / relative).resolve()
+                    path.relative_to(root_path)
+                except (OSError, RuntimeError, ValueError):
+                    gaps.append('INVALID_' + label + '_ARTIFACT_PATH:' + reference)
+                    paths_verified = False
+                    continue
+                if not path.is_file():
+                    gaps.append(label + '_ARTIFACT_MISSING:' + reference)
+                    paths_verified = False
+        artifact_paths_verified[row['id']] = paths_verified
+
+        dependencies = row.get('dependencies')
+        if dependencies is None:
+            gaps.append('DEPENDENCIES_UNASSESSED')
+            dependency_unassessed.add(rid)
+            dependencies = []
+        elif (not isinstance(dependencies, list)
+              or any(not isinstance(dep, str) or not dep for dep in dependencies)):
+            gaps.append('INVALID_DEPENDENCIES')
+            dependencies = []
+        else:
+            if len(set(dependencies)) != len(dependencies):
+                gaps.append('DUPLICATE_DEPENDENCY')
+            for dep in sorted(set(dependencies) - set(source)):
+                gaps.append('UNRESOLVED_DEPENDENCY:' + dep)
+            dependencies = [dep for dep in dependencies if dep in source]
+
+        base_gaps[rid] = gaps
+        dependency_map[rid] = dependencies
+        graph_rows.append({'id': rid, 'dependencies': dependencies})
+
+    try:
+        wave_batches = waves(graph_rows)
+        order = [rid for wave in wave_batches for rid in wave]
+        wave_by_id = {rid: number for number, wave in enumerate(wave_batches, start=1)
+                      for rid in wave}
+    except ValueError as exc:
+        if str(exc) != 'DEPENDENCY_CYCLE':
+            raise
+        for rid in source:
+            base_gaps[rid].append('DEPENDENCY_CYCLE')
+        order = sorted(source)
+        wave_by_id = {}
+
+    statuses = {}
+    rows = []
+    for rid in order:
+        gaps = list(base_gaps[rid])
+        for dep in dependency_map[rid]:
+            if statuses.get(dep) != 'READY_CANDIDATE':
+                gaps.append('DEPENDENCY_NOT_READY:' + dep)
+        gaps = sorted(set(gaps))
+        status = 'READY_CANDIDATE' if not gaps else 'HOLD'
+        statuses[rid] = status
+        dependency_gaps = [gap for gap in gaps if gap.startswith((
+            'DEPENDENCIES_', 'INVALID_DEPENDENCIES', 'DUPLICATE_DEPENDENCY',
+            'UNRESOLVED_DEPENDENCY:', 'DEPENDENCY_CYCLE', 'DEPENDENCY_NOT_READY:'))]
+        dependency_status = ('UNASSESSED' if rid in dependency_unassessed else
+                             'BLOCKED' if dependency_gaps else 'RESOLVED')
+        source_row = source[rid]
+        rows.append({'id': rid, 'structure': source_row['structure'],
+                     'layer': source_row.get('layer'), 'status': status,
+                     'dependency_wave': wave_by_id.get(rid),
+                     'dependency_status': dependency_status,
+                     'dependencies': list(source_row.get('dependencies') or []),
+                     'gaps': gaps, 'artifact_paths_verified': artifact_paths_verified[rid],
+                     'functional_execution_status': 'NOT_EXECUTED',
+                     'evidence_commit': None, 'certified': False,
+                     'formal_closure': False, 'creates_execution': False})
+
+    def bucket(selected, key):
         counts = {}
-        for row in rows:
+        for row in selected:
             name = key(row)
-            counts.setdefault(name, {'requirements': 0, 'executable_pass': 0, 'executable_hold': 0,
-                                     'with_tests': 0, 'with_scripts': 0})
+            counts.setdefault(name, {'requirements': 0, 'ready_candidate': 0,
+                                     'hold': 0, 'with_tests': 0, 'with_scripts': 0})
             counts[name]['requirements'] += 1
-            counts[name]['executable_pass'] += row['status'] == 'EXECUTABLE_PASS'
-            counts[name]['executable_hold'] += row['status'] == 'EXECUTABLE_HOLD'
+            counts[name]['ready_candidate'] += row['status'] == 'READY_CANDIDATE'
+            counts[name]['hold'] += row['status'] == 'HOLD'
+            counts[name]['with_tests'] += bool(source[row['id']].get('tests'))
+            counts[name]['with_scripts'] += bool(source[row['id']].get('scripts'))
         return dict(sorted(counts.items()))
-    source = {row['id']: row for row in requirement_rows}
-    gate = {row['id']: row for row in rows}
-    def coverage(name):
-        total = len(source.get(name, {}).get('tests') or [])
-        return total
+
     by_structure = {}
-    for name, count in bucket([r for r in rows if r['structure'] != 'PACKAGE'],
-                              lambda r: r['id']).items():
+    for name, count in bucket([row for row in rows if row['structure'] != 'PACKAGE'],
+                              lambda row: row['id']).items():
         by_structure[name] = dict(count,
-                                  test_coverage=coverage(name),
-                                  script_coverage=len(source.get(name, {}).get('scripts') or []))
-    packages_by_layer = {}
-    for name, count in bucket([r for r in rows if r['structure'] == 'PACKAGE'],
-                              lambda r: r.get('layer') or 'H00').items():
-        members = [source[r['id']] for r in rows if r['structure'] == 'PACKAGE' and (r.get('layer') or 'H00') == name]
-        packages_by_layer[name] = dict(count,
-                                       with_tests=sum(bool(m['tests']) for m in members),
-                                       with_scripts=sum(bool(m['scripts']) for m in members))
+                                  test_coverage=len(source[name].get('tests') or []),
+                                  script_coverage=len(source[name].get('scripts') or []))
+    packages_by_layer = bucket([row for row in rows if row['structure'] == 'PACKAGE'],
+                               lambda row: row.get('layer') or 'H00')
     totals = {'requirements': len(rows),
-              'executable_pass': sum(r['status'] == 'EXECUTABLE_PASS' for r in rows),
-              'executable_hold': sum(r['status'] == 'EXECUTABLE_HOLD' for r in rows),
-              'unbound': sum(r['status'] == 'EXECUTABLE_UNBOUND' for r in rows)}
+              'ready_candidate': sum(row['status'] == 'READY_CANDIDATE' for row in rows),
+              'hold': sum(row['status'] == 'HOLD' for row in rows),
+              'unbound': sum(source[row['id']].get('bind_status') == 'UNBOUND' for row in rows),
+              'hold_mapping': sum(source[row['id']].get('bind_status') == 'HOLD_MAPPING' for row in rows),
+              'with_tests': sum(bool(source[row['id']].get('tests')) for row in rows),
+              'with_scripts': sum(bool(source[row['id']].get('scripts')) for row in rows),
+              'with_activities': sum(bool(source[row['id']].get('activities')) for row in rows),
+              'dependencies_unassessed': len(dependency_unassessed)}
     return {'rows': rows, 'progress': {'by_structure': by_structure,
-                                       'packages_by_layer': packages_by_layer,
-                                       'totals': totals},
+                                        'packages_by_layer': packages_by_layer,
+                                        'totals': totals},
             'canonical_writeback': False, 'formal_closure': False}
+
+
+def requirement_gate_ready(execution, expected=87):
+    """Return whether the expected population is ready, never executed/certified."""
+    totals = execution.get('progress', {}).get('totals', {})
+    rows = execution.get('rows') or []
+    return (totals.get('requirements') == expected
+            and totals.get('ready_candidate') == expected
+            and totals.get('hold') == 0
+            and totals.get('unbound') == 0
+            and totals.get('hold_mapping') == 0
+            and len(rows) == expected
+            and all(row.get('status') == 'READY_CANDIDATE'
+                    and row.get('functional_execution_status') == 'NOT_EXECUTED'
+                    and not row.get('certified') and not row.get('formal_closure')
+                    and not row.get('creates_execution') for row in rows)
+            and execution.get('canonical_writeback') is False
+            and execution.get('formal_closure') is False)
 
 
 def census(root, master, known, legacy_declared=None):
