@@ -120,6 +120,20 @@ def structural_diagnostic(required, checks):
     return 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE'
 
 
+# Explicit register checks: never accept an empty set (vacuous truth).
+REGISTER_CHECKS = {
+    73: ('register_paths_unique', 'register_fingerprints_current'),
+    91: ('candidate_transaction_idempotent', 'candidate_transaction_validates'),
+}
+
+
+def register_scope_verified(eid, checks, pointers, reconciled):
+    required = REGISTER_CHECKS.get(int(eid.split('-')[-1]), ())
+    return (reconciled is True and len(pointers) == len(POINTERS)
+            and all(eid in p.get('execution_ids', []) for p in pointers)
+            and structural_diagnostic(required, checks) == 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE')
+
+
 def criterion_route(eid, cid, rule, qualification, checks=None):
     """Route each criterion without treating a route or file mention as proof."""
     family, mode = CRITERION_ROUTES[cid]
@@ -137,7 +151,8 @@ def criterion_route(eid, cid, rule, qualification, checks=None):
         'validator_ref': ('tools.efx.qualification:' + mechanism) if mechanism else None,
         'implementation_ref': rule[1] if scoped else None,
         'test_refs': list(rule[3:]) if scoped else [],
-        'required_checks': list(rule[2]) if (scoped and cid == 'CHK-07') or counters else [],
+        'required_checks': list(REGISTER_CHECKS[int(eid.split('-')[-1])]) if counters else
+                           list(rule[2]) if scoped and cid == 'CHK-07' else [],
         'register_refs': list(POINTERS) if counters else [],
         'acceptance_requirement': REQUIRED[cid],
         'approval_policy': 'AUTHORIZED_REVIEW_REQUIRED',
@@ -285,15 +300,17 @@ def qualify(repo, head, results, projection):
                               required_checks=rule[2] if cid == 'CHK-07' else [],
                               residual=['Confirmar cobertura integral do critério e aceite autorizado.'])
             if (not original['closed'] and cid == 'CHK-11' and rule and reconciled
-                    and int(eid.split('-')[-1]) in (73, 91)
-                    and all(eid in p.get('execution_ids', []) for p in pointers)
-                    and all(checks.get(k, {}).get('ok') is True for k in rule[2])):
+                    and register_scope_verified(eid, checks, pointers, reconciled)):
                 status = 'SCOPED_VERIFIED'
                 qualified.append(cid)
                 detail.update(scope='Contagem e versão do plano ativo nos três registros',
                               pointers=list(POINTERS), counts=counts, open=len(results),
                               residual=['Verificar os demais campos e a publicação dos registros.'])
             detail['validation_route'] = criterion_route(eid, cid, rule, status, checks)
+            structural_refs = detail['validation_route']['structural_check_refs']
+            if structural_refs:
+                detail['structural_observations'] = [checks[k] for k in structural_refs if k in checks]
+                detail['structural_missing'] = [k for k in structural_refs if k not in checks or checks[k].get('observed') is None]
             detail['qualification'] = status
             detail['proposed_status'] = ('PARCIAL' if status == 'SCOPED_VERIFIED'
                                          and original['status'] == 'PENDENTE' else original['status'])
