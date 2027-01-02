@@ -1,3 +1,4 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -53,6 +54,22 @@ class GlobalCompletionTests(unittest.TestCase):
         for key in ('D05', 'D09', 'D13', 'D15', 'D16', 'D17', 'D19', 'D20'):
             self.assertFalse(by_id[key]['measured'])
             self.assertIsNone(by_id[key]['done'])
+
+    def test_the_weight_review_does_not_publish_a_percentage(self):
+        policy = json.loads((ROOT / gc.MASTER).read_text(encoding='utf-8'))['completion_policy']
+        digest = hashlib.sha256(json.dumps(
+            policy, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        parecer = json.loads((ROOT / 'audit/semantics/politica-completude-0.1.0.parecer.json').read_text(encoding='utf-8'))
+        self.assertEqual(parecer['decision'], 'PESOS_ACEITOS')
+        self.assertEqual(parecer['policy_sha256'], digest)
+        self.assertFalse(policy['approved'])
+        self.assertFalse(parecer['approved'] or parecer['publication_authorized']
+                         or parecer['writes_ledger'] or parecer['formal_closure'])
+        self.assertIsNone(parecer['global_percent'])
+        out = gc.report(ROOT)
+        self.assertFalse(out['policy_approved'])
+        self.assertIsNone(out['global_percent'])
+        self.assertEqual(out['global_status'], 'HOLD_POLICY_NOT_APPROVED')
 
 
 if __name__ == '__main__':

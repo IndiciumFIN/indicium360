@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "decision": "PESOS_ACEITOS",
+  "decided_at": "2027-01-02",
+  "policy_version": "0.1.0",
+  "policy_sha256": "f9711924d69c9afd7e59e1796aac3f6d2f49d655f18d461593c8f240a1316e24",
+  "source_commit": "8b5d92c9554f4ddb2c9f3b63770b7828697e2eab",
+  "approved": false,
+  "publication_authorized": false,
+  "global_percent": null,
+  "formal_closure": false,
+  "writes_ledger": false,
+  "note": "Parecer do mantenedor: os dez pesos foram aceitos. O percentual não é publicado e approved permanece falso enquanto houver dimensão sem medida."
+}

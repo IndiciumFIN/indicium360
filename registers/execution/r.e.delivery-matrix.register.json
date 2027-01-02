@@ -11694,6 +11694,7 @@
    },
    "owned_artifacts": [
     "audit/executions/EXEC-000073.json",
+    "audit/semantics/politica-completude-0.1.0.parecer.json",
     "tools/efx/exec38_diagnostics.py",
     "tools/efx/global_completion.py",
     "tools/efx/test_exec38_diagnostics.py",

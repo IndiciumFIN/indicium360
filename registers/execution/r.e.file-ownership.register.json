@@ -1197,6 +1197,14 @@
       "reason": "As 77 pendências enviadas completas para aprovação. Não conclui critério nem piloto."
     },
     {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "audit/semantics/politica-completude-0.1.0.parecer.json",
+      "reason": "Parecer dos pesos da completude. Não aprova a política nem publica percentual."
+    },
+    {
       "activity_ref": "M01-R36",
       "batch": "C",
       "consumer_execs": [],
