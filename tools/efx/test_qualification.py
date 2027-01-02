@@ -77,3 +77,21 @@ class QualificationTests(unittest.TestCase):
         self.assertIsNone(route['validator_ref'])
         self.assertEqual(route['test_refs'], [])
         self.assertEqual(route['approval_policy'], 'AUTHORIZED_REVIEW_REQUIRED')
+
+
+    def test_structural_reconciliation_never_implies_acceptance(self):
+        from tools.efx.qualification import criterion_route, STRUCTURAL_BINDINGS
+        self.assertEqual(len(STRUCTURAL_BINDINGS), 11)
+        for (number, cid), names in STRUCTURAL_BINDINGS.items():
+            eid = 'EXEC-%06d' % number
+            checks = {name: {'ok': True, 'observed': 0} for name in names}
+            route = criterion_route(eid, cid, None, 'MISSING_EVIDENCE', checks)
+            self.assertEqual(route['structural_status'], 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE')
+            self.assertEqual(route['execution_status'], 'HOLD_NOT_VERIFIED')
+            self.assertFalse(route['formal_closure'])
+            checks[names[0]]['ok'] = False
+            self.assertEqual(criterion_route(eid, cid, None, 'MISSING_EVIDENCE', checks)
+                             ['structural_status'], 'HOLD_CHECK_FAILED')
+            del checks[names[0]]
+            self.assertEqual(criterion_route(eid, cid, None, 'MISSING_EVIDENCE', checks)
+                             ['structural_status'], 'HOLD_MISSING_OBSERVATION')
