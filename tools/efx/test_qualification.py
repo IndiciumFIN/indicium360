@@ -280,3 +280,69 @@ class AutomationCycleTests(unittest.TestCase):
         rows = evidence_change_impacts(population, {'p': 'c'*64, 'q': None})
         self.assertEqual([r['path'] for r in rows], ['p', 'q'])
         self.assertTrue(all(r['status'] == 'HOLD_EVIDENCE_REQUALIFICATION' for r in rows))
+
+
+class ClosureBatchTests(unittest.TestCase):
+    def fixture(self):
+        from tools.efx.qualification import closure_batch
+        pop = {
+            'a': {'commit': 'historic', 'formal_closure_check': {'criteria': [
+                {'id': 'CHK-01', 'status': 'APROVADO', 'evidence': ['file:p#sha256:h']}]}},
+            'b': {'merger': {'successor': 'c'}, 'formal_closure_check': {'criteria': [
+                {'id': 'CHK-13', 'status': 'PENDENTE', 'evidence': []}]}},
+            'c': {'merged_from': ['b'], 'formal_closure_check': {'criteria': [
+                {'id': 'CHK-08', 'status': 'PENDENTE', 'evidence': []}]}},
+        }
+        plan = {'items': [{'id': 'a', 'lane': 'HISTORICAL_REVIEW', 'review_refs': ['c']},
+                          {'id': 'b', 'lane': 'MERGED_REVIEW', 'review_refs': ['c']},
+                          {'id': 'c', 'lane': 'EXECUTION_QUEUE', 'review_refs': []}]}
+        observations = [
+            {'execution': 'a', 'criterion': 'CHK-01', 'recorded': 'APROVADO', 'qualification': 'FORMALLY_CLOSED'},
+            {'execution': 'b', 'criterion': 'CHK-13', 'recorded': 'PENDENTE', 'qualification': 'MISSING_EVIDENCE'},
+            {'execution': 'c', 'criterion': 'CHK-08', 'recorded': 'PENDENTE', 'qualification': 'SCOPED_VERIFIED',
+             'scope': 'positive and negative case', 'residual': ['independent review'], 'cases': ['test']},
+        ]
+        ticket = {'execution': 'b', 'criterion': 'CHK-13', 'id': 'b/CHK-13',
+                  'approval_required': ['OWNER_ACCEPTANCE'], 'deliverable': 'Review', 'gaps': ['HOLD']}
+        cycle = {'queue': [ticket], 'remediation_plan': {'tickets': [ticket]}}
+        results = {'c': {'status': 'HOLD_CHECKS', 'checks': [{'name': 'gate', 'observed': False, 'ok': False}]}}
+        return [pop, plan, observations, cycle, results, lambda r: True, lambda r: r == 'historic', 'head']
+
+    def test_closure_batch_lanes_and_scoped_proposals(self):
+        from tools.efx.qualification import closure_batch
+        args = self.fixture()
+        batch = closure_batch(*args)
+        self.assertEqual(batch, closure_batch(*args))
+        self.assertEqual(batch['summary']['executions'], 3)
+        self.assertEqual(batch['summary']['criteria'], 3)
+        self.assertEqual(batch['summary']['merged_reciprocal'], 1)
+        self.assertEqual(batch['summary']['historical_commits_available'], 1)
+        self.assertEqual(batch['summary']['new_partial_proposals'], 1)
+        self.assertEqual(batch['summary']['failed_checks'], 1)
+        self.assertEqual(batch['proposals'][0]['proposed'], 'PARCIAL')
+        self.assertEqual(batch['approval_requests'][0]['decision'], 'PENDING')
+        self.assertFalse(batch['canonical_writeback'])
+        self.assertFalse(batch['publication_authorized'])
+        self.assertTrue(all(not r['formal_closure'] for r in batch['dossiers']))
+
+    def test_closure_batch_rejects_wrong_inheritance_and_stale_status(self):
+        from tools.efx.qualification import closure_batch
+        args = self.fixture()
+        args[0]['c']['merged_from'] = []
+        with self.assertRaisesRegex(ValueError, 'CLOSURE_BATCH_INHERITANCE_MISMATCH'):
+            closure_batch(*args)
+        args = self.fixture()
+        args[2][0]['recorded'] = 'PENDENTE'
+        with self.assertRaisesRegex(ValueError, 'CLOSURE_BATCH_STALE_CRITERION'):
+            closure_batch(*args)
+
+    def test_closure_batch_rejects_evidence_drift_and_missing_ticket(self):
+        from tools.efx.qualification import closure_batch
+        args = self.fixture()
+        args[5] = lambda r: False
+        with self.assertRaisesRegex(ValueError, 'CLOSURE_BATCH_EVIDENCE_DRIFT'):
+            closure_batch(*args)
+        args = self.fixture()
+        args[3]['remediation_plan']['tickets'] = []
+        with self.assertRaisesRegex(ValueError, 'CLOSURE_BATCH_CRITERION_MISMATCH'):
+            closure_batch(*args)

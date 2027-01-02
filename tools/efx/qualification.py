@@ -638,6 +638,108 @@ def automation_cycle(inputs, matrix, results, observations, pilots, master,
             'formal_closure': False, 'canonical_writeback': False, 'publication_authorized': False}
 
 
+def closure_batch(population, formal_plan, observations, cycle, results,
+                  verify_reference, commit_available, head):
+    """Prepare a reproducible review batch for active, merged and historic obligations.
+
+    A scoped technical result is a candidate partial proposal, not acceptance.
+    Historical existence and reciprocal inheritance cannot certify implementation.
+    """
+    plan = index(formal_plan['items'], 'id')
+    if set(plan) != set(population):
+        raise ValueError('CLOSURE_BATCH_POPULATION_MISMATCH')
+    expected = {(eid, c['id']) for eid, row in population.items()
+                for c in row['formal_closure_check']['criteria']}
+    observed = {(r['execution'], r['criterion']): r for r in observations}
+    ticket_rows = cycle['remediation_plan']['tickets']
+    tickets = {(r['execution'], r['criterion']): r for r in ticket_rows}
+    queue = {(r['execution'], r['criterion']) for r in cycle['queue']}
+    if (len(observed) != len(observations) or set(observed) != expected
+            or len(tickets) != len(ticket_rows) or set(tickets) != queue
+            or not queue <= expected):
+        raise ValueError('CLOSURE_BATCH_CRITERION_MISMATCH')
+    active = {eid for eid, row in plan.items() if row['lane'] == 'EXECUTION_QUEUE'}
+    if set(results) != active:
+        raise ValueError('CLOSURE_BATCH_EXECUTOR_MISMATCH')
+    refs = {}
+    dossiers, proposals, decisions, failed = [], [], [], []
+    for eid in sorted(population):
+        row, lane = population[eid], plan[eid]
+        successor = (row.get('merger') or {}).get('successor')
+        reciprocal = (successor in population and eid in
+                      (population[successor].get('merged_from') or [])) if successor else None
+        review_refs = lane['review_refs']
+        if lane['lane'] == 'MERGED_REVIEW' and (not reciprocal or review_refs != [successor]):
+            raise ValueError('CLOSURE_BATCH_INHERITANCE_MISMATCH:' + eid)
+        if lane['lane'] == 'HISTORICAL_REVIEW' and (not review_refs or not set(review_refs) <= set(population)):
+            raise ValueError('CLOSURE_BATCH_HISTORICAL_OWNER_MISSING:' + eid)
+        historical = row.get('commit')
+        history_available = bool(historical and commit_available(historical))
+        result = results.get(eid, {})
+        for check in result.get('checks', []):
+            if not check['ok']:
+                failed.append({'execution': eid, **check})
+        criteria = []
+        for criterion in row['formal_closure_check']['criteria']:
+            cid = criterion['id']
+            item = observed[eid, cid]
+            if criterion['status'] != item['recorded']:
+                raise ValueError('CLOSURE_BATCH_STALE_CRITERION:' + eid + '/' + cid)
+            proofs = []
+            for reference in criterion.get('evidence') or []:
+                if isinstance(reference, str):
+                    if reference not in refs:
+                        refs[reference] = bool(verify_reference(reference))
+                    verified = refs[reference]
+                else:
+                    verified = False
+                proofs.append({'reference': reference, 'verified': verified})
+            if criterion['status'] == 'APROVADO' and (not proofs or not all(r['verified'] for r in proofs)):
+                raise ValueError('CLOSURE_BATCH_EVIDENCE_DRIFT:' + eid + '/' + cid)
+            ticket = tickets.get((eid, cid))
+            if ticket and ticket['approval_required']:
+                decisions.append({'execution': eid, 'criterion': cid, 'lane': lane['lane'],
+                                  'request': ticket['deliverable'], 'reviewers': ticket['approval_required'],
+                                  'gaps': ticket['gaps'], 'decision': 'PENDING',
+                                  'review_refs': review_refs, 'ticket_ref': ticket['id'],
+                                  'formal_closure': False})
+            if item['qualification'] == 'SCOPED_VERIFIED' and criterion['status'] != 'APROVADO':
+                if not item.get('scope') or not item.get('residual'):
+                    raise ValueError('CLOSURE_BATCH_UNSCOPED_PROPOSAL:' + eid + '/' + cid)
+                proposals.append({'execution': eid, 'criterion': cid, 'recorded': criterion['status'],
+                                  'proposed': 'PARCIAL' if criterion['status'] == 'PENDENTE' else criterion['status'],
+                                  'scope': item['scope'], 'implementation': item.get('implementation'),
+                                  'cases': item.get('cases', []), 'required_checks': item.get('required_checks', []),
+                                  'pointers': item.get('pointers', []), 'residual': item['residual'],
+                                  'approval': 'PENDING_INDIVIDUAL_REVIEW', 'source_commit': head,
+                                  'formal_closure': False})
+            criteria.append({'id': cid, 'recorded': criterion['status'],
+                             'qualification': item['qualification'], 'proofs': proofs,
+                             'ticket_ref': ticket['id'] if ticket else None,
+                             'formal_closure': False})
+        dossiers.append({'execution': eid, 'lane': lane['lane'], 'review_refs': review_refs,
+                         'historical_commit': historical, 'historical_commit_available': history_available,
+                         'successor': successor, 'merge_reciprocal': reciprocal,
+                         'inherited': row.get('merged_from') or [],
+                         'executor_status': result.get('status', 'NOT_ACTIVE_REVIEW_ONLY'),
+                         'criteria': criteria, 'source_commit': head, 'formal_closure': False})
+    return {'source_commit': head, 'dossiers': dossiers, 'proposals': proposals,
+            'approval_requests': decisions, 'failed_checks': failed,
+            'summary': {'executions': len(dossiers), 'criteria': len(expected),
+                        'lanes': dict(Counter(r['lane'] for r in dossiers)),
+                        'tickets': len(tickets), 'unrouted': 0,
+                        'scoped_proposals': len(proposals),
+                        'new_partial_proposals': sum(r['recorded'] == 'PENDENTE' for r in proposals),
+                        'approval_requests': len(decisions),
+                        'unique_file_references': sum(r.startswith('file:') for r in refs),
+                        'verified_file_references': sum(r.startswith('file:') and ok for r, ok in refs.items()),
+                        'merged_reciprocal': sum(r['merge_reciprocal'] is True for r in dossiers),
+                        'historical_commits_available': sum(r['lane'] == 'HISTORICAL_REVIEW' and
+                                                           r['historical_commit_available'] for r in dossiers),
+                        'failed_checks': len(failed), 'formal_closures': 0},
+            'canonical_writeback': False, 'publication_authorized': False, 'formal_closure': False}
+
+
 def qualify(repo, head, results, projection):
     if repo.git('rev-parse', 'HEAD').decode().strip() != head or projection['source_commit'] != head:
         raise ValueError('QUALIFICATION_COMMIT_MISMATCH')
@@ -760,7 +862,17 @@ def qualify(repo, head, results, projection):
     cycle = automation_cycle(inputs, matrix, results, observations,
                              repo.json(pilot_register)['pilots'],
                              repo.json(POINTERS[0]), repo.json(LINKAGE), reconciled, head)
-    return {'automation_cycle': cycle,
+    from tools.efx.counter import expanded_formal_plan
+    from validators.validate_registers import validate_evidence_reference
+    import re
+    def history_available(ref):
+        return (isinstance(ref, str) and re.fullmatch(r'[0-9a-f]{7,40}', ref)
+                and subprocess.run(['git', 'cat-file', '-e', ref + '^{commit}'], cwd=repo.root,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
+    batch = closure_batch(inputs.population, expanded_formal_plan(repo.ledger, repo.plan),
+                          observations, cycle, results,
+                          lambda ref: validate_evidence_reference(ref, repo.root), history_available, head)
+    return {'automation_cycle': cycle, 'closure_batch': batch,
             'validation_coverage': {'population': len(observations),
                                     'preflight': dict(Counter(row['preflight']['status'] for row in observations)),
                                     'bindings': dict(route_counts), 'families': dict(family_counts),
