@@ -39932,11 +39932,13 @@
      "status": "PENDENTE"
     },
     {
-     "closed": false,
+     "closed": true,
      "description": "CI vinculada ao escopo",
-     "evidence": [],
+     "evidence": [
+      "file:audit/chk-evidence/CHK-09.json#sha256:d94f8255c69d4ffd1edc0b0e55927e52d77bc80abca87146e0b31200ed9c7687"
+     ],
      "id": "CHK-09",
-     "status": "PENDENTE"
+     "status": "APROVADO"
     },
     {
      "closed": false,
@@ -40377,7 +40379,7 @@
         "id": "CHK-09",
         "mapping_status": "PROPOSED_REVIEW",
         "official": false,
-        "owner_criterion_status": "PENDENTE",
+        "owner_criterion_status": "APROVADO",
         "reason": "Correspondência lexical com: ci, job, run."
        }
       ],
@@ -47877,11 +47879,13 @@
      "status": "PENDENTE"
     },
     {
-     "closed": false,
+     "closed": true,
      "description": "CI vinculada ao escopo",
-     "evidence": [],
+     "evidence": [
+      "file:audit/chk-evidence/CHK-09.json#sha256:d94f8255c69d4ffd1edc0b0e55927e52d77bc80abca87146e0b31200ed9c7687"
+     ],
      "id": "CHK-09",
-     "status": "PENDENTE"
+     "status": "APROVADO"
     },
     {
      "closed": false,
@@ -48241,7 +48245,7 @@
         "id": "CHK-09",
         "mapping_status": "PROPOSED_REVIEW",
         "official": false,
-        "owner_criterion_status": "PENDENTE",
+        "owner_criterion_status": "APROVADO",
         "reason": "Correspondência lexical com: ci, job, run."
        }
       ],
@@ -55514,8 +55518,11 @@
     ".github/workflows/efx-m02.yml",
     ".github/workflows/efx-p0.yml",
     ".github/workflows/pilot-candidate.yml",
+    "audit/chk-evidence/CHK-09.json",
     "audit/executions/EXEC-000094.json",
+    "tools/efx/ci_qualification.py",
     "tools/efx/runtime_coverage.py",
+    "tools/efx/test_ci_qualification.py",
     "tools/efx/test_runtime_coverage.py",
     "tools/efx/trace/sitecustomize.py",
     "tools/program/archive_rulesets.py",

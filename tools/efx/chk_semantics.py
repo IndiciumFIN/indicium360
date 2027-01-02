@@ -124,6 +124,26 @@ def _recorded(criterion, kind):
     return False, ['SCOPE_RESULT_ABSENT']
 
 
+def _authenticated_ci(execution, root):
+    """CHK-09 matches only a completed successful run that covered every declared step."""
+    evidence = next((row.get('evidence') or [] for row in execution.get('criteria') or [] if row.get('id') == 'CHK-09'), [])
+    if evidence_kind(evidence, root) != 'INTEGRITY':
+        return False, ['CI_RUN_NOT_AUTHENTICATED']
+    for ref in evidence:
+        try:
+            document = json.loads((Path(root) / ref.split('#', 1)[0][5:]).read_text(encoding='utf-8'))
+        except (OSError, UnicodeError, json.JSONDecodeError, IndexError):
+            continue
+        if not isinstance(document, dict) or document.get('conclusion') != 'success':
+            continue
+        jobs = {job.get('name'): job.get('conclusion') for job in document.get('jobs') or []}
+        matched = next((row for row in document.get('rows') or [] if row.get('execution') == execution.get('id')), None)
+        if (matched and matched.get('result') == 'QUALIFIED' and matched.get('sha') == document.get('head_sha')
+                and matched.get('jobs') and all(jobs.get(name) == 'success' for name in matched['jobs'])):
+            return True, []
+    return False, ['CI_RUN_NOT_AUTHENTICATED']
+
+
 def evaluate(execution, certificates, root):
     """One verdict per CHK. semantic_ok does not accept, certify, or write."""
     root = Path(root)
@@ -134,6 +154,9 @@ def evaluate(execution, certificates, root):
         if criterion == 'CHK-01':
             ok, gaps = _confirmation(execution, root)
             verdict = 'SEMANTIC_OK' if ok else 'AWAITING_PERSON'
+        elif criterion == 'CHK-09':
+            ok, gaps = _authenticated_ci(execution, root)
+            verdict = 'SEMANTIC_OK' if ok else 'SEMANTIC_GAP'
         elif criterion in HUMAN:
             gaps = ['AUTHENTICATION_ABSENT'] if kind == 'INTEGRITY' else ['HUMAN_DECISION_ABSENT']
             ok = False

@@ -1,0 +1,1157 @@
+{
+  "version": "1.0.0",
+  "criterion": "CHK-09",
+  "run_id": 53354713403,
+  "head_sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3",
+  "workflow": ".github/workflows/efx-m02.yml",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "JOB_001-EXEC_000094_governance_validation",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_002-EXEC_000094_workflow_integrity / JOB_009-EXEC_000094_workflow_structure",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_003-EXEC_000067_operational_scope",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_010-EXEC_000067_execution_checkpoints",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_004-EXEC_000067_execution_orchestration / JOB_011-EXEC_000067_execution_reproducibility",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_005-EXEC_000047_pilot_validation / JOB_012-EXEC_000047_artifact_validation",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_005-EXEC_000047_pilot_validation / JOB_013-EXEC_000047_preliminary_audit",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_005-EXEC_000047_pilot_validation / JOB_014-EXEC_000047_register_integrity",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_005-EXEC_000047_pilot_validation / JOB_015-EXEC_000067_execution_batch",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_005-EXEC_000047_pilot_validation / JOB_016-EXEC_000091_register_preparation",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_006-EXEC_000069_repository_reconciliation",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_007-EXEC_000082_evidence_certification",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_008-EXEC_000091_register_transaction",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_017-EXEC_000094_required_check",
+      "conclusion": "success"
+    },
+    {
+      "name": "JOB_019-EXEC_000094_ruleset_archive_pr",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "JOB_018-EXEC_000097_register_pr",
+      "conclusion": "skipped"
+    }
+  ],
+  "rows": [
+    {
+      "execution": "EXEC-000001",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000002",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000003",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000004",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000005",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000006",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000007",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000008",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000009",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000010",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000011",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000012",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000013",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000014",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000015",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000016",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000017",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000018",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000019",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000020",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000021",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000022",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000023",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000024",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000025",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000026",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000027",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000028",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000029",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000030",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000031",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000032",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000033",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000034",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000035",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000036",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000037",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000038",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000039",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000040",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000041",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000042",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000043",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000044",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000045",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000046",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000047",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "WORKFLOW_NOT_IN_RUN:.github/workflows/pilot-candidate.yml"
+      ],
+      "jobs": [],
+      "steps": 18,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000048",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000049",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000050",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000051",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000052",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000053",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000054",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000055",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000056",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000057",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000058",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000059",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000060",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000061",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000062",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000063",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000064",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000065",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000066",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000067",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "WORKFLOW_NOT_IN_RUN:.github/workflows/efx-p0.yml",
+        "WORKFLOW_NOT_IN_RUN:.github/workflows/pilot-candidate.yml"
+      ],
+      "jobs": [
+        "JOB_003-EXEC_000067_operational_scope"
+      ],
+      "steps": 18,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000068",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000069",
+      "criterion": "CHK-09",
+      "result": "QUALIFIED",
+      "gaps": [],
+      "jobs": [
+        "JOB_006-EXEC_000069_repository_reconciliation"
+      ],
+      "steps": 13,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000070",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000071",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000072",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000073",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000074",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000075",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000076",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000077",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000078",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000079",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000080",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000081",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000082",
+      "criterion": "CHK-09",
+      "result": "QUALIFIED",
+      "gaps": [],
+      "jobs": [
+        "JOB_007-EXEC_000082_evidence_certification"
+      ],
+      "steps": 2,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000083",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000084",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000085",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000086",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000087",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000088",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000089",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000090",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000091",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "WORKFLOW_NOT_IN_RUN:.github/workflows/pilot-candidate.yml"
+      ],
+      "jobs": [
+        "JOB_008-EXEC_000091_register_transaction"
+      ],
+      "steps": 10,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000092",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000093",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000094",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "JOB_NOT_SUCCESS:JOB_019-EXEC_000094_ruleset_archive_pr",
+        "WORKFLOW_NOT_IN_RUN:.github/workflows/ci-workflow-integrity.yml"
+      ],
+      "jobs": [
+        "JOB_001-EXEC_000094_governance_validation",
+        "JOB_017-EXEC_000094_required_check"
+      ],
+      "steps": 10,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000095",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000096",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "NO_DIRECT_CI_STEP"
+      ],
+      "jobs": [],
+      "steps": 0,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    },
+    {
+      "execution": "EXEC-000097",
+      "criterion": "CHK-09",
+      "result": "GAP",
+      "gaps": [
+        "JOB_NOT_SUCCESS:JOB_018-EXEC_000097_register_pr"
+      ],
+      "jobs": [],
+      "steps": 5,
+      "sha": "b028584414fc79412a8720dd1f6d0bd53e14d3f3"
+    }
+  ],
+  "qualified": 2,
+  "formal_closure": false,
+  "reviewer_authenticated": false,
+  "writes_ledger": false
+}

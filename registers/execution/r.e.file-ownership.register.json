@@ -349,6 +349,14 @@
       "reason": "Matriz criada para os CHK sem subatividade. Só o CHK-02 fecha."
     },
     {
+      "activity_ref": "EXEC-000094",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000094",
+      "path": "audit/chk-evidence/CHK-09.json",
+      "reason": "Qualificação do CHK-09 pela CI concluída. Só fecha a EXEC com todos os passos aprovados."
+    },
+    {
       "activity_ref": "EXEC-000075",
       "batch": "HERDADO",
       "consumer_execs": [],
@@ -2328,6 +2336,14 @@
       "reason": "Veredito semântico por CHK, sem fechar gate nem escrever o Ledger."
     },
     {
+      "activity_ref": "EXEC-000094",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000094",
+      "path": "tools/efx/ci_qualification.py",
+      "reason": "Qualifica o CHK-09 por run, job e SHA. Rejeita CI em andamento."
+    },
+    {
       "activity_ref": "M01-R29",
       "batch": "F",
       "consumer_execs": [
@@ -2608,6 +2624,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_chk_semantics.py",
       "reason": "Prova que prosa não é semântica e que o conteúdo não fecha o gate."
+    },
+    {
+      "activity_ref": "EXEC-000094",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000094",
+      "path": "tools/efx/test_ci_qualification.py",
+      "reason": "Prova que CI incompleta e passo de outro workflow não qualificam o CHK-09."
     },
     {
       "activity_ref": "EXEC-000075",

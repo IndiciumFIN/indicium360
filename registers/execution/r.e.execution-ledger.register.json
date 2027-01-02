@@ -21483,8 +21483,17 @@
                 {
                   "id": "CHK-09",
                   "description": "CI vinculada ao escopo",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-09.json#sha256:d94f8255c69d4ffd1edc0b0e55927e52d77bc80abca87146e0b31200ed9c7687"
+                  ],
+                  "gate": {
+                    "id": "CHK-09",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-10",
@@ -24813,8 +24822,17 @@
                 {
                   "id": "CHK-09",
                   "description": "CI vinculada ao escopo",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-09.json#sha256:d94f8255c69d4ffd1edc0b0e55927e52d77bc80abca87146e0b31200ed9c7687"
+                  ],
+                  "gate": {
+                    "id": "CHK-09",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-10",
