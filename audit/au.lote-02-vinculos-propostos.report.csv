@@ -332,6 +332,11 @@ tools/program/validate_workflows.rb;sim;APROVADO_LOTE_F;;;0;EXEC-000094
 tools/efx/graph.py;sim;HERDADO;;;0;EXEC-000067
 audit/au.dependencias-requisitos-propostas.report.csv;sim;HERDADO;;;0;EXEC-000071
 registers/execution/r.e.requirement-dependencies.register.json;sim;HERDADO;;;0;EXEC-000074
+registers/normative-matrix.v0.3.0.json;sim;APROVADO_LOTE_F;;;0;EXEC-000086
+tools/efx/normative_matrix.py;sim;APROVADO_LOTE_F;;;0;EXEC-000087
+tools/efx/test_normative_matrix.py;sim;APROVADO_LOTE_F;;;0;EXEC-000087
+tools/efx/tree_reconciliation.py;sim;APROVADO_LOTE_F;;;0;EXEC-000069
+tools/efx/test_tree_reconciliation.py;sim;APROVADO_LOTE_F;;;0;EXEC-000069
 .github/CODEOWNERS;sim;FONTE_UNICA;EXEC-000078;;1;EXEC-000078
 governance/metamodel/g.m.metamodel.v0.1.0.json;sim;FONTE_UNICA;EXEC-000087;;1;EXEC-000087
 tools/efx/test_graph.py;sim;FONTE_UNICA;EXEC-000067;;1;EXEC-000067

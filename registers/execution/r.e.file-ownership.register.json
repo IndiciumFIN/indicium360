@@ -1,18 +1,18 @@
 {
   "approval_scope": {
-    "accepted_in_chat": 313,
+    "accepted_in_chat": 318,
     "batches": {
       "A": 33,
       "B": 1,
       "C": 143,
       "D": 17,
       "E": 97,
-      "F": 39
+      "F": 44
     },
     "formal_closure": false,
     "previous": 17,
     "publication_authorized": false,
-    "source_commit": "5d2636f256f5cfac8230e920f5b6b0fc68848617"
+    "source_commit": "b26be4996073bce00e41781f0439008f1ba52c1b"
   },
   "branch_backup": [
     {
@@ -1776,6 +1776,14 @@
       "reason": "Matriz normativa: vigência, aplicabilidade e cobertura."
     },
     {
+      "activity_ref": "M01-R13",
+      "batch": "F",
+      "consumer_execs": [],
+      "owner": "EXEC-000086",
+      "path": "registers/normative-matrix.v0.3.0.json",
+      "reason": "Versão atual da matriz normativa EFX, com propriedade aprovada."
+    },
+    {
       "activity_ref": "M01-R10",
       "batch": "C",
       "consumer_execs": [],
@@ -2132,6 +2140,14 @@
       "reason": "Decisão prévia preservada"
     },
     {
+      "activity_ref": "EXEC-000087",
+      "batch": "F",
+      "consumer_execs": [],
+      "owner": "EXEC-000087",
+      "path": "tools/efx/normative_matrix.py",
+      "reason": "Implementação da matriz normativa EFX e validação de referências."
+    },
+    {
       "activity_ref": "M01-R44",
       "batch": "F",
       "consumer_execs": [
@@ -2280,6 +2296,14 @@
       "reason": "Conferência dos registros do plano e das referências cruzadas"
     },
     {
+      "activity_ref": "EXEC-000087",
+      "batch": "F",
+      "consumer_execs": [],
+      "owner": "EXEC-000087",
+      "path": "tools/efx/test_normative_matrix.py",
+      "reason": "Testes da implementação e dos contratos da matriz normativa EFX."
+    },
+    {
       "activity_ref": "M01-R35",
       "batch": "F",
       "consumer_execs": [],
@@ -2330,12 +2354,28 @@
       "reason": "Catálogo e cobertura técnica de scripts, funções e suites."
     },
     {
+      "activity_ref": "M01-R01",
+      "batch": "F",
+      "consumer_execs": [],
+      "owner": "EXEC-000069",
+      "path": "tools/efx/test_tree_reconciliation.py",
+      "reason": "Testes do gate integral de inventário e cobertura oficial de proprietários."
+    },
+    {
       "activity_ref": "M01-R33",
       "batch": "C",
       "consumer_execs": [],
       "owner": "EXEC-000094",
       "path": "tools/efx/trace/sitecustomize.py",
       "reason": "Instrumentação da execução observada, sem equivaler a aceitação."
+    },
+    {
+      "activity_ref": "M01-R01",
+      "batch": "F",
+      "consumer_execs": [],
+      "owner": "EXEC-000069",
+      "path": "tools/efx/tree_reconciliation.py",
+      "reason": "Reconciliação integral da árvore Git com inventário e Work Status."
     },
     {
       "activity_ref": "EXEC-000071",
