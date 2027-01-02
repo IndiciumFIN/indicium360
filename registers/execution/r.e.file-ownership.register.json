@@ -207,6 +207,14 @@
    "batch": "A"
   },
   {
+   "path": "audit/au.dependencias-requisitos-propostas.report.csv",
+   "owner": "EXEC-000071",
+   "activity_ref": "M01-R07",
+   "reason": "Herdado do relatório de propostas do Lote 2, mesmo tipo de artefato; atribuído em 2027-01-02, fora dos lotes aprovados, sujeito a revisão.",
+   "consumer_execs": [],
+   "batch": "HERDADO"
+  },
+  {
    "path": "audit/au.lote-02-vinculos-propostos.report.csv",
    "owner": "EXEC-000071",
    "activity_ref": "M01-R07",
