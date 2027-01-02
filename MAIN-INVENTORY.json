@@ -1,12 +1,12 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "5ba2ddc6176981f4335b5adee67a13836a8dccf6",
-  "tree_sha": "0f56d22c160c11c9a0b62c5bfd5725c748db7182",
+  "commit": "ea7d843dc33d5075ed78a1da034d42aae3026e29",
+  "tree_sha": "78543c7c68c7d4d1a14c3eb01345adfe1d204c56",
   "truncated": false,
   "counts": {
-    "total": 371,
-    "files": 318,
+    "total": 378,
+    "files": 325,
     "directories": 53
   },
   "entries": [
@@ -14,7 +14,7 @@
       "path": ".github",
       "type": "tree",
       "mode": "040000",
-      "sha": "febf43727bc523a23a35a9c19e134c3789389caa"
+      "sha": "157b2665691b52fb3b5b7c63c899de30b8a713e6"
     },
     {
       "path": ".github/pull_request_template.md",
@@ -156,7 +156,7 @@
       "path": ".github/workflows",
       "type": "tree",
       "mode": "040000",
-      "sha": "1dc1596fbe73fba973ddeb0bcc17c0da24ae9d3c"
+      "sha": "95aafbd0541fc2908de50fb6365c1028bd4673e5"
     },
     {
       "path": ".github/workflows/ci-workflow-integrity.yml",
@@ -169,8 +169,8 @@
       "path": ".github/workflows/efx-m02.yml",
       "type": "blob",
       "mode": "100644",
-      "sha": "85ed5a873ac390911fc7d561e625bfd0cfcc0151",
-      "size": 34314
+      "sha": "ecf5dd5b595c743aa7a0ff0dc0f573006b136225",
+      "size": 34406
     },
     {
       "path": ".github/workflows/efx-p0.yml",
@@ -190,14 +190,14 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "103ace5099ba066d1215f7b2e120d57da6855fab",
-      "size": 69487
+      "sha": "32262ba2d2d195063aaa385adc1e6dd6432d59e9",
+      "size": 70266
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "04a9f07c243d999663a3caae8884247bc5696fe0"
+      "sha": "5bdccfba3df44c8ee07da81c8ab9c0eadcd41f3f"
     },
     {
       "path": "audit/au.pendencias-globais.report.md",
@@ -210,8 +210,8 @@
       "path": "audit/au.r.control-reuse-assessment.report.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "f8d8676902406f14b07a1a91a1fb04d2e49f7d90",
-      "size": 163376
+      "sha": "2f58f9b8775fa4a3dc8e9f44f12605b3f14d3696",
+      "size": 163838
     },
     {
       "path": "audit/au.r.reconciliation-audit.report.json",
@@ -1091,7 +1091,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "4a81762c4b9f91824d0a188677705edf380dbde7"
+      "sha": "643a4ea277ad8aa904525f7d190f0d4ddf978373"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1440,7 +1440,7 @@
       "path": "registers/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "ea76404444227bc9fbdde1ba78b7f94a26f905b0"
+      "sha": "4a3c4e4fe471ce4349b7a12f5c468cce68615a89"
     },
     {
       "path": "registers/execution/r.e.activity-linkage.register.json",
@@ -1453,8 +1453,8 @@
       "path": "registers/execution/r.e.delivery-matrix.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "f10c6b6658e237ea8e57e3ebfba67f9ee8c69eb8",
-      "size": 338275
+      "sha": "f5c0fa7674f7d0b32f8813388972f50142e46938",
+      "size": 339421
     },
     {
       "path": "registers/execution/r.e.execution-ledger.register.json",
@@ -1618,28 +1618,28 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "d678d0b54955e739dac5a041a8874d4fa38f8723",
+      "sha": "a57c6038393ac7784f6eccb38e092e60432610c0",
       "size": 32940
     },
     {
       "path": "registers/r.r.register-reconciliation.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "9c404f78597e65d9112d11b8f7cb9f444109276f",
-      "size": 54183
+      "sha": "6b8671b09fdf6fb8321cca4ef6e76128baa7e4c0",
+      "size": 54645
     },
     {
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "b6ac7ad909522703d8c7911a9b99459a7859001d"
+      "sha": "e31fa86bcf519171fc7603837b115f0c4a5164ff"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "7f11b2b21080402d04f72e80d19fcc9721f900c8",
-      "size": 501957
+      "sha": "d303e9635153579b66885932bc165d62a6e629cc",
+      "size": 504927
     },
     {
       "path": "registers/work-status/version",
@@ -1844,13 +1844,13 @@
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "ed2c1333ee83d2e2f3deae6f41a73104eab1211c"
+      "sha": "e6009c9e65831a441e8b428aabc19120a03d12f1"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "90a71b9b9188d31ccec420cb274d67a554da2210"
+      "sha": "c2f517f947df661b6b6bcd4180eac9c74dfdf55f"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -1958,11 +1958,18 @@
       "size": 6840
     },
     {
+      "path": "tools/efx/intelligence.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "76908519f41909da48674191a3f21351d379859e",
+      "size": 10877
+    },
+    {
       "path": "tools/efx/inventory_sync.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "0cf8ae91dee0cc1d571c42d48c7372e929ca6ddc",
-      "size": 5858
+      "sha": "5ceffb83c9f5a33c5a98382f0ec5b6d2fbe72aaf",
+      "size": 6663
     },
     {
       "path": "tools/efx/official_linkage.py",
@@ -1975,8 +1982,15 @@
       "path": "tools/efx/p0.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "1587b8b0a70c69f67867fc37b107ceafbb3261b2",
-      "size": 6745
+      "sha": "08d89d2bbee409d0b53fe8bf5dea997f0c0e1634",
+      "size": 8656
+    },
+    {
+      "path": "tools/efx/qualification.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bef261170d83844106a06bf2f0b7a276cacead99",
+      "size": 12540
     },
     {
       "path": "tools/efx/registers.py",
@@ -2035,6 +2049,20 @@
       "size": 17964
     },
     {
+      "path": "tools/efx/test_execution_id_pointers.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "522183140f24ef391ab7a861cf64543c0d1f186c",
+      "size": 1764
+    },
+    {
+      "path": "tools/efx/test_intelligence.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9daf7fe51baf30aa725efd6d6b7e43cb515250df",
+      "size": 3728
+    },
+    {
       "path": "tools/efx/test_p0.py",
       "type": "blob",
       "mode": "100644",
@@ -2056,6 +2084,13 @@
       "size": 832
     },
     {
+      "path": "tools/efx/test_qualification.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "369ac62ec82b439d868fa9a5ec7a08735e72dba3",
+      "size": 2108
+    },
+    {
       "path": "tools/efx/test_readiness_target.py",
       "type": "blob",
       "mode": "100644",
@@ -2066,8 +2101,8 @@
       "path": "tools/efx/test_runtime_coverage.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "df9f4c5b7b84337c5acd9adc1d1104af5ec5931a",
-      "size": 2075
+      "sha": "28c9b460e88d785b696f9cd674b049b74ca3b94b",
+      "size": 2911
     },
     {
       "path": "tools/efx/trace",
@@ -2086,20 +2121,20 @@
       "path": "tools/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "de973edad5fdaeb499012e3487a138650b4e2339"
+      "sha": "c72e9922ff0676c0d6cdb995ac873b3a453ca35a"
     },
     {
       "path": "tools/execution/orchestrator.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "202ffa681fe7f7e8d134d6c08330ae2845ce74b4",
-      "size": 59111
+      "sha": "ed9a64c975c9c9edbca3b60be9fc658aaa60e0c5",
+      "size": 59329
     },
     {
       "path": "tools/m02",
       "type": "tree",
       "mode": "040000",
-      "sha": "697a487f781dcaf1ee4f06660d31901ae8352ae9"
+      "sha": "9c4b0c370284bc7fc17a391b8b2bea14a9b5a36c"
     },
     {
       "path": "tools/m02/README.md",
@@ -2210,8 +2245,8 @@
       "path": "tools/m02/m02_run.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "ff93425dc263282aceed6044fa4a65c6a6d52adc",
-      "size": 9605
+      "sha": "2877e712ab750ba305d084eb5782a04a2fd4907d",
+      "size": 9655
     },
     {
       "path": "tools/m02/ownership.py",
@@ -2336,8 +2371,8 @@
       "path": "tools/m02/test_m02_completion.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "035d557ea91f19f4176a1f4d93b00518ffe26e5d",
-      "size": 16162
+      "sha": "f3e5f3bf3acb6e906dcba00f79c8a291f144c15a",
+      "size": 16405
     },
     {
       "path": "tools/m02/test_m02_pipeline.py",
@@ -2371,7 +2406,7 @@
       "path": "tools/program",
       "type": "tree",
       "mode": "040000",
-      "sha": "6f5687e132b6ec7286b8bfc433e07faaa4b384e6"
+      "sha": "c58ef1e18b8235464cccb9502b9a3f1ea0153ddc"
     },
     {
       "path": "tools/program/archive_rulesets.py",
@@ -2409,11 +2444,18 @@
       "size": 23905
     },
     {
+      "path": "tools/program/pr_trace.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2802e2a34da60ce861b594356520dcc1315db25e",
+      "size": 4503
+    },
+    {
       "path": "tools/program/program_run.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "3600ecb20b596ed380c8d638afd83687311578c3",
-      "size": 62636
+      "sha": "9119a1bdb961ab17a165bc76cec07786183bdf5b",
+      "size": 64063
     },
     {
       "path": "tools/program/remaining_automations.py",
@@ -2465,11 +2507,18 @@
       "size": 4419
     },
     {
+      "path": "tools/program/test_pr_trace.py",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5ad40fa5881107a516f67c82a1417d8e4971cc55",
+      "size": 1202
+    },
+    {
       "path": "tools/program/test_program_run.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "50e584cb62894294138ac51c015bd413cd09e00a",
-      "size": 12776
+      "sha": "831f471db6ce07de7b5668249e7f01187e4df6d0",
+      "size": 14915
     },
     {
       "path": "tools/program/test_remaining_automations.py",
