@@ -105,7 +105,11 @@ names.each do |file|
     manifest << [file, job.fetch('name')]
     deps = Array(job['needs'])
     deps.each { |d| abort "UNKNOWN_JOB_DEPENDENCY #{d}" unless jobs.key?(d) }
-    abort 'WRITE_FORBIDDEN' unless job.fetch('permissions',{}).all? { |k,v| %w[contents actions].include?(k) && v == 'read' }
+    permissions = job.fetch('permissions',{})
+    abort 'WRITE_FORBIDDEN' unless permissions.all? do |key,value|
+      value == 'read' && (%w[contents actions].include?(key) ||
+        (id == 'WF_01_JOB_006_repository_reconciliation' && key == 'pull-requests'))
+    end
     if file == central
       if previous.between?(2, 8)
         predecessor = jobs.keys.find { |key| key.start_with?(format('WF_01_JOB_%03d_', previous - 1)) }

@@ -90,6 +90,9 @@ jobs:
     name: JOB_006-EXEC_000069_repository_reconciliation
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - id: JOB_006_exec_000069_act_010
         name: JOB_006_exec_000069_act_010 - actions/checkout
@@ -107,6 +110,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/program-metrics"
           python3 -B -m tools.program.pr_trace "$RUNNER_TEMP/program-metrics/pr-trace.json"

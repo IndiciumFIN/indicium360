@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from urllib.request import Request, urlopen
 
 from tools.efx.delivery_matrix import CRITERIA, REGISTER, REQUIRED, render
 
@@ -39,6 +40,29 @@ def check(body, number, base, head, count, files):
             raise ValueError('MISSING_PR_RELATIONS')
 
 
+def live_pr_body(number, event_pr, env):
+    repository = env.get('GITHUB_REPOSITORY')
+    token = env.get('GH_TOKEN')
+    if not repository or not token:
+        raise RuntimeError('PR_TRACE_API_CREDENTIALS_REQUIRED')
+    api_url = env.get('GITHUB_API_URL', 'https://api.github.com').rstrip('/')
+    headers = {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': f'Bearer {token}',
+        'X-GitHub-Api-Version': '2022-11-28',
+    }
+    request = Request(
+        f'{api_url}/repos/{repository}/pulls/{number}',
+        headers=headers,
+    )
+    with urlopen(request, timeout=15) as response:
+        current_pr = json.loads(response.read())
+    for ref in ('base', 'head'):
+        if current_pr[ref]['sha'] != event_pr[ref]['sha']:
+            raise ValueError('PR_EVENT_STALE:' + ref)
+    return current_pr.get('body') or ''
+
+
 def review(row, paths):
     if sorted(c['id'] for c in row['criteria']) != sorted(CRITERIA):
         raise ValueError('INCOMPLETE_CRITERIA ' + row['id'])
@@ -61,6 +85,7 @@ def main(output):
     commits, paths = snapshot(base, head)
     body = pr.get('body') or ''
     if number == 13 or '<!-- efx-trace:v1 -->' in body:
+        body = live_pr_body(number, pr, os.environ)
         check(body, number, base, head, len(commits), len(paths))
     raw = Path(REGISTER).read_text(encoding='utf-8')
     if render(Path.cwd()) != raw:
