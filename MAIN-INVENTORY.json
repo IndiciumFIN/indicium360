@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "ddf8787b9fe48d59b1a3e750b6da06fa425e28b2",
-  "tree_sha": "e78e725be6376e59bfbf9fb586c8ab5b6c155c06",
+  "commit": "39866795cd1e467be4add0d564fbf453f1f56d29",
+  "tree_sha": "f47bc5a408727cee27216cb26ce1fd89d873703a",
   "truncated": false,
   "counts": {
     "total": 383,
@@ -190,21 +190,21 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "4ce25cf7ff57012d5f1a0f26589af7d2f57e89f3",
-      "size": 72633
+      "sha": "0bf3bb5f608ace992ad757807315bc2283c0ea12",
+      "size": 72805
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "2d4c1e9d999170584ec03eb82d9d8643f4ea1077"
+      "sha": "9f37fdd64a820af1620ca9944126b31b8fd7be10"
     },
     {
       "path": "audit/au.lote-02-vinculos-propostos.report.csv",
       "type": "blob",
       "mode": "100644",
-      "sha": "1e3d2b88c7afce0252ecbe9f19e7025fa180a095",
-      "size": 27053
+      "sha": "0eec350f5bab7edcdd01bf405d7977fc60968e62",
+      "size": 27100
     },
     {
       "path": "audit/au.pendencias-globais.report.md",
@@ -1098,7 +1098,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "9882c22dbd37ccdefc815e2fb42d03178a61366e"
+      "sha": "4007084dfa4f3771a451eed973cb7a8ff1139ed7"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1447,7 +1447,7 @@
       "path": "registers/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "bf0db0e422e76c35e35bf89ed890f6e9e97a955f"
+      "sha": "6200ddf5b43aa0c7665d299f72ed5b6a49531706"
     },
     {
       "path": "registers/execution/r.e.activity-linkage.register.json",
@@ -1474,8 +1474,8 @@
       "path": "registers/execution/r.e.file-ownership.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "e24a595c22734c29ec6f2ea5d347dbac173cdbb0",
-      "size": 80522
+      "sha": "2d1b44dc910eb20063a860e51d4cab212d43b6b0",
+      "size": 80845
     },
     {
       "path": "registers/execution/version",
@@ -1632,7 +1632,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "6398fb3e1484e6a1de1c0a02c9b9760af12fb7fe",
+      "sha": "2b05769e9a1555d9686c6d19e15f85fd6a49694a",
       "size": 32940
     },
     {
@@ -1646,14 +1646,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "aaabfc1bb2ce41a25def090a18a0a1d39132edf8"
+      "sha": "300919faf0760a8f34b0db458818e77f94c18826"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "8bddf0085651f6ad6b446aa403291780a9f02134",
-      "size": 512744
+      "sha": "e4ea61d7ef3b939229317597ed3ac160a966fa56",
+      "size": 513439
     },
     {
       "path": "registers/work-status/version",
