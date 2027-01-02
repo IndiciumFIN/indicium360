@@ -1,4 +1,4 @@
-"""A concluded CHK is written alone. Certification waits until every gate of that execution is written."""
+"""A concluded CHK is a candidate operation. The canonical ledger stays untouched."""
 import hashlib
 import json
 import tempfile
@@ -24,7 +24,7 @@ class ChkGateTests(unittest.TestCase):
         self.assertNotIn('gate', criteria[0])
         self.assertNotIn('certified', entry['formal_closure_check'])
 
-    def test_one_concluded_gate_is_written_and_does_not_certify(self):
+    def test_one_concluded_gate_is_recorded_and_does_not_certify(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / 'note.md').write_bytes(b'ok')
@@ -36,28 +36,41 @@ class ChkGateTests(unittest.TestCase):
             result = apply({'entries': [entry]}, root)
             self.assertEqual([row['criterion'] for row in result['writes']], ['CHK-01'])
             self.assertEqual(result['certified'], [])
-            self.assertTrue(criteria[0]['gate']['closed'])
+            self.assertEqual(criteria[0]['gate']['evidence_scope'], 'INTEGRITY_ONLY')
+            self.assertFalse(criteria[0]['gate']['reviewer_authenticated'])
             self.assertTrue(all('gate' not in row for row in criteria[1:]))
             self.assertFalse(certify(entry, root))
 
-    def test_certification_waits_for_every_gate(self):
+    def test_not_applicable_alone_does_not_certify_without_authorization(self):
         criteria = [{'id': cid, 'status': 'NAO_APLICAVEL', 'justification': 'fora do nucleo'} for cid in CHK]
         entry = _entry(criteria)
-        root = Path('.')
-        for cid in CHK[:-1]:
-            close_gate(entry, cid, root)
-        self.assertFalse(certify(entry, root))
-        close_gate(entry, CHK[-1], root)
-        self.assertTrue(certify(entry, root))
-        self.assertTrue(entry['formal_closure_check']['certified'])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for cid in CHK:
+                close_gate(entry, cid, root)
+            self.assertFalse(certify(entry, root))
+            (root / 'authorization.md').write_bytes(b'authorized')
+            digest = hashlib.sha256(b'authorized').hexdigest()
+            self.assertTrue(certify(entry, root, 'file:authorization.md#sha256:' + digest))
+            self.assertTrue(entry['formal_closure_check']['certified'])
 
-    def test_the_live_ledger_has_nothing_to_write(self):
+    def test_a_certified_execution_is_not_rewritten(self):
+        criteria = [{'id': cid, 'status': 'NAO_APLICAVEL', 'justification': 'fora',
+                     'gate': {'closed': True}} for cid in CHK]
+        entry = _entry(criteria)
+        entry['formal_closure_check']['certified'] = True
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(ValueError):
+                close_gate(entry, 'CHK-01', Path(folder))
+        result = apply({'entries': [entry]}, Path('.'))
+        self.assertEqual(result['writes'], [])
+
+    def test_the_canonical_ledger_is_not_written_without_authorization(self):
         path = ROOT / LEDGER
         before = path.read_bytes()
         result = apply_file(ROOT)
-        self.assertEqual(result['writes'], [])
-        self.assertEqual(result['certified'], [])
-        self.assertFalse(result['file_written'])
+        self.assertEqual(result['status'], 'AUTHORIZATION_REQUIRED')
+        self.assertFalse(result['file_written'] or result['canonical_mutation'])
         self.assertEqual(path.read_bytes(), before)
         self.assertEqual(json.loads(before)['version'], json.loads(path.read_bytes())['version'])
 

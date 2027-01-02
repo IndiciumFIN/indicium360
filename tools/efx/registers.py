@@ -47,6 +47,10 @@ def proposals(root):
     for row in register_candidates(Path(root), ledger, fixed, reconciliation_diagnostics(ledger, fixed)):
         if row['operations']:
             files[row['path']] = row['operations']
+    from tools.efx.chk_gates import gate_operations
+    concluded = gate_operations(ledger, root)
+    if concluded:
+        files.setdefault(LEDGER, []).extend(concluded)
     return files
 
 
