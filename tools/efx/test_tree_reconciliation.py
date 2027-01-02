@@ -45,6 +45,16 @@ class FullTreeReconciliation(unittest.TestCase):
         self.assertEqual(result['ownership_status'], 'HOLD_OWNER_ASSIGNMENT')
         self.assertEqual(result['gaps']['files_without_declared_owner'], ['nested/tool.py'])
 
+    def test_candidate_owner_does_not_replace_declared_owner(self):
+        ownership = {'files': [
+            row for row in self.ownership['files']
+            if row['path'] != 'nested/tool.py'
+        ] + [{'path': 'nested/tool.py', 'candidate_owner': 'CANDIDATE-X'}]}
+        result = evaluate(self.source, self.source, self.inventory, self.status,
+                          self.pilots, ownership, [])
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['gaps']['files_without_declared_owner'], ['nested/tool.py'])
+
     def test_unregistered_file_outside_prior_artifact_set_fails(self):
         extra = row('root-extra.dat', 'blob', 'f' * 40, size=3)
         result = evaluate(self.source, self.source + [extra], self.inventory, self.status,
