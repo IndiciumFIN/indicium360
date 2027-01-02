@@ -62,3 +62,18 @@ class QualificationTests(unittest.TestCase):
         self.assertEqual(criterion_route('EXEC-000073', 'CHK-11', RULES[73],
                                         'MISSING_EVIDENCE')['mechanism'], 'counters_match')
         self.assertEqual(CRITERION_ROUTES['CHK-12'][1], 'HUMAN_REQUIRED')
+
+
+    def test_explicit_validator_references_are_scope_limited(self):
+        from tools.efx.qualification import criterion_route, RULES, POINTERS
+        route = criterion_route('EXEC-000074', 'CHK-07', RULES[74], 'MISSING_EVIDENCE')
+        self.assertEqual(route['validator_ref'], 'tools.efx.qualification:decision')
+        self.assertEqual(route['required_checks'], ['traceability_computed'])
+        self.assertEqual(len(route['test_refs']), 2)
+        self.assertEqual(route['execution_status'], 'HOLD_NOT_VERIFIED')
+        route = criterion_route('EXEC-000073', 'CHK-11', RULES[73], 'MISSING_EVIDENCE')
+        self.assertEqual(route['register_refs'], list(POINTERS))
+        route = criterion_route('EXEC-000074', 'CHK-13', RULES[74], 'MISSING_EVIDENCE')
+        self.assertIsNone(route['validator_ref'])
+        self.assertEqual(route['test_refs'], [])
+        self.assertEqual(route['approval_policy'], 'AUTHORIZED_REVIEW_REQUIRED')
