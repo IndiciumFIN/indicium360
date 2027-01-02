@@ -24,7 +24,7 @@ class FullTreeReconciliation(unittest.TestCase):
             {'path': r['path'], 'blob_sha': r['sha']} for r in self.source if r['type'] == 'blob'
         ]}
         self.pilots = {}
-        self.ownership = {'files': [{'path': 'nested/tool.py', 'owner': 'EXEC-000001'}]}
+        self.ownership = {'files': [{'path': 'nested/tool.py', 'owner': 'OWNER-X'}]}
 
     def test_full_tree_includes_root_and_directories(self):
         result = evaluate(self.source, self.source, self.inventory, self.status,
