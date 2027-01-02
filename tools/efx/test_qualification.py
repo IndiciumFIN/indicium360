@@ -43,3 +43,22 @@ class QualificationTests(unittest.TestCase):
         self.assertFalse(counters_match(pointers[:2], 'v', counts, 1, 1))
         pointers[2]['version'] = 'old'
         self.assertFalse(counters_match(pointers, 'v', counts, 1, 1))
+
+
+    def test_criterion_routes_cover_population_without_approval(self):
+        from tools.efx.qualification import CRITERION_ROUTES, criterion_route, RULES
+        from tools.efx.delivery_matrix import CRITERIA
+        self.assertEqual(set(CRITERION_ROUTES), set(CRITERIA))
+        for n in range(1, 98):
+            eid = 'EXEC-%06d' % n
+            for cid in CRITERIA:
+                route = criterion_route(eid, cid, RULES.get(n), 'MISSING_EVIDENCE')
+                self.assertFalse(route['formal_closure'])
+                self.assertEqual(route['execution_status'], 'HOLD_NOT_VERIFIED')
+        self.assertEqual(criterion_route('EXEC-000074', 'CHK-08', RULES[74],
+                                        'SCOPED_VERIFIED')['mechanism'], 'decision')
+        self.assertEqual(criterion_route('EXEC-000074', 'CHK-13', RULES[74],
+                                        'MISSING_EVIDENCE')['binding_status'], 'HOLD_SPECIFIC_BINDING')
+        self.assertEqual(criterion_route('EXEC-000073', 'CHK-11', RULES[73],
+                                        'MISSING_EVIDENCE')['mechanism'], 'counters_match')
+        self.assertEqual(CRITERION_ROUTES['CHK-12'][1], 'HUMAN_REQUIRED')
