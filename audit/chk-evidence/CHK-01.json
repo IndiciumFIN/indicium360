@@ -1,7 +1,9 @@
 {
   "version": "1.0.0",
   "criterion": "CHK-01",
-  "result": "RECORDED_NOT_CONFIRMED",
+  "result": "CONFIRMED",
+  "decision_text": "Os 97, inclusive o título da atividade",
+  "decided_at": "2027-01-02",
   "rows": [
     {
       "execution": "EXEC-000001",
@@ -9,8 +11,8 @@
       "activity": "M01 register reconciliation validator",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000002",
@@ -18,8 +20,8 @@
       "activity": "M01 register reconciliation tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000003",
@@ -27,8 +29,8 @@
       "activity": "Candidate CI and version resolution",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000004",
@@ -36,8 +38,8 @@
       "activity": "Verify candidate CI and add resolver tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000005",
@@ -45,8 +47,8 @@
       "activity": "Verify 15-test CI and implement conservative checkpoint resume",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000006",
@@ -54,8 +56,8 @@
       "activity": "Checkpoint resume tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000007",
@@ -63,8 +65,8 @@
       "activity": "Dependency fingerprint implementation and five tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000008",
@@ -72,8 +74,8 @@
       "activity": "Inventory checkpoint fingerprint integration preparation",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000009",
@@ -81,8 +83,8 @@
       "activity": "Inventory checkpoint tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000010",
@@ -90,8 +92,8 @@
       "activity": "Persist inventory fingerprints",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000011",
@@ -99,8 +101,8 @@
       "activity": "CI fingerprint verification and activity registry",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000012",
@@ -108,8 +110,8 @@
       "activity": "Pinned laboratory inventory and CI observation",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000013",
@@ -117,8 +119,8 @@
       "activity": "Map pinned lab artifacts to candidate activities",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000014",
@@ -126,8 +128,8 @@
       "activity": "Lab activity mapping validator and five tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000015",
@@ -135,8 +137,8 @@
       "activity": "Candidate activity closure dependencies and criteria",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000016",
@@ -144,8 +146,8 @@
       "activity": "Normative discovery matrix for 75 pilots",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000017",
@@ -153,8 +155,8 @@
       "activity": "M01 reopened expanded master plan and dossier baseline",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000018",
@@ -162,8 +164,8 @@
       "activity": "Reconcile pilot and normative registers; classify register freshness",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000019",
@@ -171,8 +173,8 @@
       "activity": "Reconcile activity fronts and execute preliminary bidirectional audit",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000020",
@@ -180,8 +182,8 @@
       "activity": "Pinned lab inventory and complete register file census at snapshot",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000021",
@@ -189,8 +191,8 @@
       "activity": "Naming deviation inventory and canonical candidate register publication",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000022",
@@ -198,8 +200,8 @@
       "activity": "Canonical resolver candidate and manual immutable snapshots",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000023",
@@ -207,8 +209,8 @@
       "activity": "Candidate directory contracts and individual pilot gap census",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000024",
@@ -216,8 +218,8 @@
       "activity": "Existing control candidate census and mandatory reuse assessment",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000025",
@@ -225,8 +227,8 @@
       "activity": "Review six existing validators and extend resolver without duplicate control",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000026",
@@ -234,8 +236,8 @@
       "activity": "Review six pinned main control artifacts and reconcile overlaps",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000027",
@@ -243,8 +245,8 @@
       "activity": "Review existing register and governance controls",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000028",
@@ -252,8 +254,8 @@
       "activity": "Review existing editorial batch master and regression tests",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000029",
@@ -261,8 +263,8 @@
       "activity": "Reconcile existing CONTROL template and enable manual CI trigger",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000030",
@@ -270,8 +272,8 @@
       "activity": "Inventário inicial de estados e avaliação de compatibilidade para português",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000031",
@@ -279,8 +281,8 @@
       "activity": "Reconciliação da CI anterior e busca nominal inicial de dicionário",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000032",
@@ -288,8 +290,8 @@
       "activity": "Reconciliação de estados históricos em português e CI anterior",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000033",
@@ -297,8 +299,8 @@
       "activity": "Adequação inicial do validador existente para estados em português",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000034",
@@ -306,8 +308,8 @@
       "activity": "Testes de regressão da homologação bilíngue",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000035",
@@ -315,8 +317,8 @@
       "activity": "Homologação técnica da regressão anterior e endurecimento da aprovação humana candidata",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000036",
@@ -324,8 +326,8 @@
       "activity": "Validação do vocabulário candidato e reconciliação quantitativa dos estados",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000037",
@@ -333,8 +335,8 @@
       "activity": "Regressão do vocabulário e distinção de autorização por etapa",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000038",
@@ -342,8 +344,8 @@
       "activity": "Restrições contextuais candidatas por etapa e reconciliação da CI",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000039",
@@ -351,8 +353,8 @@
       "activity": "Ampliação das restrições contextuais candidatas e testes",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000040",
@@ -360,8 +362,8 @@
       "activity": "Explicitação dos oito domínios candidatos e testes de cardinalidade",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000041",
@@ -369,8 +371,8 @@
       "activity": "Implementação candidata da comparação histórica de estados",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000042",
@@ -378,8 +380,8 @@
       "activity": "Integração da comparação histórica à CI candidata",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000043",
@@ -387,8 +389,8 @@
       "activity": "Reforço da validação histórica de estados e reconciliação da CI",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000044",
@@ -396,8 +398,8 @@
       "activity": "Separação inicial dos jobs de integridade",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000045",
@@ -405,8 +407,8 @@
       "activity": "Reutilização do validador de contratos de objetos na CI 01",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000046",
@@ -414,8 +416,8 @@
       "activity": "Integração do metamodelo e planejamento de conclusão",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000047",
@@ -423,8 +425,8 @@
       "activity": "Confirmar CI do metamodelo e reconciliar falhas",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000048",
@@ -432,8 +434,8 @@
       "activity": "Reconciliar estados históricos EXEC 001–015 e evidências",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000049",
@@ -441,8 +443,8 @@
       "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000050",
@@ -450,8 +452,8 @@
       "activity": "Revisar 118 controles restantes em lotes e resolver quatro sobreposições",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000051",
@@ -459,8 +461,8 @@
       "activity": "Consolidar dicionário, contratos e consumidores de estados",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000052",
@@ -468,8 +470,8 @@
       "activity": "Validar reabertura, identidade e transições com evidências",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000053",
@@ -477,8 +479,8 @@
       "activity": "Migrar estados para português e validar regressão",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000054",
@@ -486,8 +488,8 @@
       "activity": "Validar instâncias e templates dos 507 artefatos",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000055",
@@ -495,8 +497,8 @@
       "activity": "Validar precisão interna, semântica e evidências dos artefatos",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000056",
@@ -504,8 +506,8 @@
       "activity": "Reconciliar 5480 relações documentais e 137 pilotos",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000057",
@@ -513,8 +515,8 @@
       "activity": "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000058",
@@ -522,8 +524,8 @@
       "activity": "Reconciliar nomenclatura, diretórios, versões e dependências",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000059",
@@ -531,8 +533,8 @@
       "activity": "Automatizar atualização dos registros, ledger e falhas sem loops",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000060",
@@ -540,8 +542,8 @@
       "activity": "Consolidar as duas CIs no Núcleo e testar ponta a ponta",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000061",
@@ -549,8 +551,8 @@
       "activity": "Auditar sequencialmente e em sentido inverso, reconciliar pendências",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000062",
@@ -558,8 +560,8 @@
       "activity": "Preparar homologação humana dos 137 pilotos e decisão de publicação",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000063",
@@ -567,8 +569,8 @@
       "activity": "Fundação e governança",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000064",
@@ -576,8 +578,8 @@
       "activity": "Qualidade técnica e funcional",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000065",
@@ -585,8 +587,8 @@
       "activity": "Relacionamentos e normativos",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000066",
@@ -594,8 +596,8 @@
       "activity": "Integridade arquitetural",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000067",
@@ -603,8 +605,8 @@
       "activity": "Automação e integridade contínua",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000068",
@@ -612,8 +614,8 @@
       "activity": "Auditoria e homologação",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000069",
@@ -621,8 +623,8 @@
       "activity": "Reconciliação integral do inventário das duas branches",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000070",
@@ -630,8 +632,8 @@
       "activity": "Classificação de conteúdos duplicados",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000071",
@@ -639,8 +641,8 @@
       "activity": "Artefatos sem vínculos obrigatórios",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000072",
@@ -648,8 +650,8 @@
       "activity": "Artefatos desnecessários e obsoletos",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000073",
@@ -657,8 +659,8 @@
       "activity": "Divergências entre registers",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000074",
@@ -666,8 +668,8 @@
       "activity": "Atividades, pendências e entregáveis",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000075",
@@ -675,8 +677,8 @@
       "activity": "Gate independente de completude",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000076",
@@ -684,8 +686,8 @@
       "activity": "Política de registro de novas atividades",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000077",
@@ -693,8 +695,8 @@
       "activity": "Auditoria consolidada e homologação",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000078",
@@ -702,8 +704,8 @@
       "activity": "Segregação de identidades e permissões",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000079",
@@ -711,8 +713,8 @@
       "activity": "Agente auditor independente",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000080",
@@ -720,8 +722,8 @@
       "activity": "Autenticação de pareceres",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000081",
@@ -729,8 +731,8 @@
       "activity": "Publicação automática condicionada",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000082",
@@ -738,8 +740,8 @@
       "activity": "Auditoria pós-publicação",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000083",
@@ -747,8 +749,8 @@
       "activity": "Testes de segurança e homologação",
       "excluded": null,
       "delimitation": "SCOPE_RECORDED",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000084",
@@ -756,8 +758,8 @@
       "activity": "Reconciliar individualmente as 60 propostas normativas com as atividades existentes e namespaces; preservar origem e disposição de cada item",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000085",
@@ -765,8 +767,8 @@
       "activity": "Investigar metadados de licenciamento e fontes oficiais, incluindo REG-30; bloquear ingestão sem autorização comprovada",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000086",
@@ -774,8 +776,8 @@
       "activity": "Avaliar aplicabilidade, vigência e cobertura normativa por plataforma",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000087",
@@ -783,8 +785,8 @@
       "activity": "Homologar metamodelo normativo e contratos após confronto com estruturas existentes",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000088",
@@ -792,8 +794,8 @@
       "activity": "Verificar SHA-256 dos bytes do catálogo Python e reconciliar expectativas de proveniência",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000089",
@@ -801,8 +803,8 @@
       "activity": "Validar restauração Git e namespace dos diretórios sem duplicar controles",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000090",
@@ -810,8 +812,8 @@
       "activity": "Integrar inventário dinâmico ao orquestrador reutilizando current_position e Kernel",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000091",
@@ -819,8 +821,8 @@
       "activity": "Integrar reconciliação automática de registers em modo candidato, com idempotência e proveniência",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000092",
@@ -828,8 +830,8 @@
       "activity": "Integrar identidade de artefato, versões e aliases históricos sem renumeração",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000093",
@@ -837,8 +839,8 @@
       "activity": "Integrar validação referencial e contratos aplicáveis, incluindo lacuna EXEC",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000094",
@@ -846,8 +848,8 @@
       "activity": "Integrar descoberta de scripts, testes, workflows e cobertura CI",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000095",
@@ -855,8 +857,8 @@
       "activity": "Integrar resolução de dependências e checkpoint_resume com invalidação transitiva",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000096",
@@ -864,8 +866,8 @@
       "activity": "Integrar contratos do executor e auditor independente ao orquestrador",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     },
     {
       "execution": "EXEC-000097",
@@ -873,8 +875,8 @@
       "activity": "Integrar publicação condicionada e auditoria pós-commit sem autorreferência",
       "excluded": null,
       "delimitation": "ACTIVITY_ONLY",
-      "responsible": null,
-      "decision": null
+      "responsible": "mantenedor",
+      "decision": "CONFIRMADO"
     }
   ],
   "formal_closure": false,

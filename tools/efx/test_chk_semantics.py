@@ -70,7 +70,11 @@ class ChkSemanticTests(unittest.TestCase):
         report = evaluate_all(ROOT)
         self.assertEqual(report['instances'], report['executions'] * len(CRITERIA))
         self.assertGreater(report['prose_refused'], 0)
-        self.assertEqual(report['awaiting_person'], report['executions'] * len(('CHK-01', 'CHK-10', 'CHK-12', 'CHK-13')))
+        rows = report['rows']
+        awaiting = [row for row in rows if row['verdict'] == 'AWAITING_PERSON']
+        self.assertEqual(len(awaiting), report['executions'] * 3)
+        self.assertTrue(all(row['criterion'] in {'CHK-10', 'CHK-12', 'CHK-13'} for row in awaiting))
+        self.assertTrue(all(row['semantic_ok'] for row in rows if row['criterion'] == 'CHK-01'))
         self.assertFalse(report['formal_closure'] or report['writes_ledger'] or report['accepted'])
         self.assertTrue(all(row['verdict'] in {'SEMANTIC_OK', 'SEMANTIC_GAP', 'AWAITING_PERSON'} for row in report['rows']))
         self.assertTrue(all(row['verdict'] == 'SEMANTIC_OK' for row in report['rows'] if row['semantic_ok']))

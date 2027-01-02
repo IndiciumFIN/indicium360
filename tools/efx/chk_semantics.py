@@ -1,4 +1,5 @@
 """Semantic verdict for one CHK. A matching meaning is still not a closed gate."""
+import json
 import subprocess
 from pathlib import Path
 
@@ -53,6 +54,35 @@ def _artifacts(root, paths):
     return mismatches
 
 
+def _boundary(execution):
+    scope = str(execution.get('scope') or '').strip()
+    activity = str(execution.get('activity') or execution.get('title') or '').strip()
+    return execution.get('scope_boundary') or scope or activity
+
+
+def _confirmation(execution, root):
+    """CHK-01 is confirmed only when the cited file repeats the recorded boundary."""
+    recorded = {row['id']: row for row in execution.get('criteria') or []}
+    evidence = (recorded.get('CHK-01') or {}).get('evidence') or []
+    if evidence_kind(evidence, root) != 'INTEGRITY':
+        return False, ['HUMAN_DECISION_ABSENT']
+    expected = _boundary(execution)
+    for ref in evidence:
+        relative = ref.split('#', 1)[0][5:]
+        try:
+            document = json.loads((Path(root) / relative).read_text(encoding='utf-8'))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        rows = document.get('rows') if isinstance(document, dict) else None
+        matched = next((row for row in rows or [] if row.get('execution') == execution.get('id')), None)
+        if matched is None:
+            continue
+        if (document.get('result') == 'CONFIRMED' and matched.get('decision') == 'CONFIRMADO'
+                and str(matched.get('responsible') or '').strip() and matched.get('included') == expected):
+            return True, []
+    return False, ['HUMAN_DECISION_ABSENT']
+
+
 def _content(criterion, execution, certificates, root):
     if criterion == 'CHK-02':
         rows = execution.get('subactivities') or []
@@ -100,7 +130,10 @@ def evaluate(execution, certificates, root):
     rows = []
     for criterion in CRITERIA:
         kind = evidence_kind((recorded.get(criterion) or {}).get('evidence') or [], root)
-        if criterion in HUMAN:
+        if criterion == 'CHK-01':
+            ok, gaps = _confirmation(execution, root)
+            verdict = 'SEMANTIC_OK' if ok else 'AWAITING_PERSON'
+        elif criterion in HUMAN:
             gaps = ['AUTHENTICATION_ABSENT'] if kind == 'INTEGRITY' else ['HUMAN_DECISION_ABSENT']
             ok = False
             verdict = 'AWAITING_PERSON'
@@ -122,6 +155,10 @@ def evaluate_all(root):
     root = Path(root)
     executions = build(root)['executions']
     certificates = {row['id']: row['certificate'] for row in executions}
+    from tools.efx.chk_evidence import scope_boundaries
+    boundaries = scope_boundaries(root)
+    for execution in executions:
+        execution['scope_boundary'] = (boundaries.get(execution['id']) or {}).get('included', '')
     rows = [item for execution in executions for item in evaluate(execution, certificates, root)]
     if any(row['accepted'] or row['formal_closure'] or row['writes_ledger'] for row in rows):
         raise ValueError('SEMANTIC_OVERREACH')

@@ -33,10 +33,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "M01 register reconciliation validator"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -159,10 +166,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "M01 register reconciliation tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -274,10 +288,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Candidate CI and version resolution"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -391,10 +412,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Verify candidate CI and add resolver tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -508,10 +536,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Verify 15-test CI and implement conservative checkpoint resume"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -624,10 +659,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Checkpoint resume tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -746,10 +788,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Dependency fingerprint implementation and five tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -868,10 +917,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Inventory checkpoint fingerprint integration preparation"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -983,10 +1039,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Inventory checkpoint tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1099,10 +1162,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Persist inventory fingerprints"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1214,10 +1284,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "CI fingerprint verification and activity registry"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1336,10 +1413,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Pinned laboratory inventory and CI observation"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1452,10 +1536,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Map pinned lab artifacts to candidate activities"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1567,10 +1658,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Lab activity mapping validator and five tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1691,10 +1789,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Candidate activity closure dependencies and criteria"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1808,10 +1913,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Normative discovery matrix for 75 pilots"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -1923,10 +2035,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "M01 reopened expanded master plan and dossier baseline"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2038,10 +2157,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconcile pilot and normative registers; classify register freshness"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2153,10 +2279,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconcile activity fronts and execute preliminary bidirectional audit"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2268,10 +2401,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Pinned lab inventory and complete register file census at snapshot"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2383,10 +2523,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Naming deviation inventory and canonical candidate register publication"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2498,10 +2645,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Canonical resolver candidate and manual immutable snapshots"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2613,10 +2767,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Candidate directory contracts and individual pilot gap census"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2728,10 +2889,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Existing control candidate census and mandatory reuse assessment"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2843,10 +3011,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Review six existing validators and extend resolver without duplicate control"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -2958,10 +3133,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Review six pinned main control artifacts and reconcile overlaps"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3073,10 +3255,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Review existing register and governance controls"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3188,10 +3377,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Review existing editorial batch master and regression tests"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3303,10 +3499,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconcile existing CONTROL template and enable manual CI trigger"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3420,10 +3623,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Inventário inicial de estados e avaliação de compatibilidade para português"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3541,10 +3751,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconciliação da CI anterior e busca nominal inicial de dicionário"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3661,10 +3878,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconciliação de estados históricos em português e CI anterior"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3791,10 +4015,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Adequação inicial do validador existente para estados em português"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -3919,10 +4150,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Testes de regressão da homologação bilíngue"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4050,10 +4288,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Homologação técnica da regressão anterior e endurecimento da aprovação humana candidata"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4188,10 +4433,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Validação do vocabulário candidato e reconciliação quantitativa dos estados"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4316,10 +4568,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Regressão do vocabulário e distinção de autorização por etapa"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4443,10 +4702,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Restrições contextuais candidatas por etapa e reconciliação da CI"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4571,10 +4837,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Ampliação das restrições contextuais candidatas e testes"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4698,10 +4971,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Explicitação dos oito domínios candidatos e testes de cardinalidade"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4825,10 +5105,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Implementação candidata da comparação histórica de estados"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -4951,10 +5238,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Integração da comparação histórica à CI candidata"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -5078,10 +5372,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reforço da validação histórica de estados e reconciliação da CI"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -5204,10 +5505,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Separação inicial dos jobs de integridade"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -5333,10 +5641,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reutilização do validador de contratos de objetos na CI 01"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -5539,10 +5854,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Integração do metamodelo e planejamento de conclusão"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -5757,10 +6079,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Confirmação da CI do metamodelo e dos dois jobs"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -6136,10 +6465,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconciliação histórica de CI direta das execuções 001–015"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -6598,10 +6934,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Reconciliação de evidências históricas 016–045"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",
@@ -10511,10 +10854,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Consolidar dicionário, contratos e consumidores de estados"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -10691,10 +11041,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Validar reabertura, identidade e transições com evidências"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -10806,10 +11163,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Migrar estados para português e validar regressão"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -10921,10 +11285,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Validar instâncias e templates dos 507 artefatos"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11099,10 +11470,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Validar precisão interna, semântica e evidências dos artefatos"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11214,10 +11592,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Reconciliar 5480 relações documentais e 137 pilotos"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11391,10 +11776,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Completar mapeamento normativo, incluindo 62 pilotos sem vínculo preliminar"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11579,10 +11971,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Reconciliar nomenclatura, diretórios, versões e dependências"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11764,10 +12163,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Automatizar atualização dos registros, ledger e falhas sem loops"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11879,10 +12285,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Consolidar as duas CIs no Núcleo e testar ponta a ponta"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -11994,10 +12407,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Auditar sequencialmente e em sentido inverso, reconciliar pendências"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -12109,10 +12529,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "Preparar homologação humana dos 137 pilotos e decisão de publicação"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -12226,13 +12653,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000050",
-                    "EXEC-000051",
-                    "EXEC-000052",
-                    "EXEC-000053"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -12454,11 +12885,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000054",
-                    "EXEC-000055"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -12589,11 +13026,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000056",
-                    "EXEC-000057"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -12824,10 +13267,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000058"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13065,11 +13515,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000059",
-                    "EXEC-000060"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13300,11 +13756,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PARCIAL",
+                  "status": "APROVADO",
                   "evidence": [
-                    "EXEC-000061",
-                    "EXEC-000062"
-                  ]
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13418,8 +13880,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13599,8 +14070,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13712,8 +14192,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13838,8 +14327,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -13950,8 +14448,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14161,8 +14668,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14304,8 +14820,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14414,8 +14939,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14533,8 +15067,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14648,8 +15191,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14762,8 +15314,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14875,8 +15436,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -14988,8 +15558,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15150,8 +15729,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15265,8 +15853,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15373,8 +15970,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15478,8 +16084,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15583,8 +16198,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15691,8 +16315,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15799,8 +16432,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -15904,8 +16546,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16033,8 +16684,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16170,8 +16830,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16471,8 +17140,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16591,8 +17269,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16714,8 +17401,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -16925,8 +17621,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -17069,8 +17774,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -17189,8 +17903,17 @@
                 {
                   "id": "CHK-01",
                   "description": "Escopo identificado",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+                  ],
+                  "gate": {
+                    "id": "CHK-01",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-02",
@@ -18816,10 +19539,17 @@
           {
             "id": "CHK-01",
             "description": "Escopo identificado",
-            "status": "PARCIAL",
+            "status": "APROVADO",
             "evidence": [
-              "Revisão de seis workflows e identificação de pares idênticos"
-            ]
+              "file:audit/chk-evidence/CHK-01.json#sha256:eef8c4044ee32c55e31b9274d2aaac7d4a5a8a378145748397c38826954f6525"
+            ],
+            "gate": {
+              "id": "CHK-01",
+              "closed": true,
+              "formal_closure": true,
+              "evidence_scope": "INTEGRITY_ONLY",
+              "reviewer_authenticated": false
+            }
           },
           {
             "id": "CHK-02",

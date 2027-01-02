@@ -65,24 +65,75 @@ def write_gaps(root):
     return _write(root, 'audit/chk-evidence/gaps.json', document)
 
 
-def write_chk01(root):
-    """Record the scope already written on each execution. A person still confirms it."""
+def scope_boundaries(root):
     root = Path(root)
     ledger = json.loads((root / LEDGER).read_text(encoding='utf-8'))
-    rows = []
+    boundaries = {}
     for entry in _targets(ledger):
         activity = str(entry.get('activity') or entry.get('title') or '').strip()
         scope = str(entry.get('scope') or '').strip()
         included = scope or activity
-        if not included:
-            continue
-        rows.append({'execution': entry['id'], 'included': included, 'activity': activity,
-                     'excluded': None, 'delimitation': 'SCOPE_RECORDED' if scope else 'ACTIVITY_ONLY',
-                     'responsible': None, 'decision': None})
-    document = {'version': '1.0.0', 'criterion': 'CHK-01', 'result': 'RECORDED_NOT_CONFIRMED',
+        if included:
+            boundaries[entry['id']] = {'activity': activity, 'included': included,
+                                       'delimitation': 'SCOPE_RECORDED' if scope else 'ACTIVITY_ONLY'}
+    return boundaries
+
+
+def write_chk01(root, confirmed=False):
+    """Record the scope already written on each execution."""
+    root = Path(root)
+    rows = []
+    for execution, row in sorted(scope_boundaries(root).items()):
+        rows.append({'execution': execution, 'included': row['included'], 'activity': row['activity'],
+                     'excluded': None, 'delimitation': row['delimitation'],
+                     'responsible': 'mantenedor' if confirmed else None,
+                     'decision': 'CONFIRMADO' if confirmed else None})
+    document = {'version': '1.0.0', 'criterion': 'CHK-01',
+                'result': 'CONFIRMED' if confirmed else 'RECORDED_NOT_CONFIRMED',
+                'decision_text': 'Os 97, inclusive o título da atividade' if confirmed else None,
+                'decided_at': '2027-01-02' if confirmed else None,
                 'rows': rows, 'formal_closure': False, 'reviewer_authenticated': False,
                 'writes_ledger': False}
     return _write(root, 'audit/chk-evidence/CHK-01.json', document)
+
+
+def _chk01_holders(ledger):
+    """The copy that actually carries CHK-01. A plan stub must not hide it."""
+    chosen = {}
+
+    def consider(node):
+        if not isinstance(node, dict) or not str(node.get('id', '')).startswith('EXEC-'):
+            return
+        check = node.get('formal_closure_check')
+        if not isinstance(check, dict):
+            return
+        if any(item.get('id') == 'CHK-01' for item in check.get('criteria') or []):
+            chosen[node['id']] = node
+
+    for entry in ledger.get('entries') or []:
+        consider(entry)
+        for item in (entry.get('completion_plan') or {}).get('items') or []:
+            consider(item)
+    return [chosen[key] for key in sorted(chosen)]
+
+
+def confirm_chk01(root):
+    """Close CHK-01 after the maintainer accepts the recorded boundary. The execution stays uncertified."""
+    root = Path(root)
+    reference = write_chk01(root, confirmed=True)
+    ledger = json.loads((root / LEDGER).read_text(encoding='utf-8'))
+    closed = []
+    for entry in _chk01_holders(ledger):
+        row = next(item for item in entry['formal_closure_check']['criteria'] if item.get('id') == 'CHK-01')
+        row['status'] = 'APROVADO'
+        row['evidence'] = [reference]
+        close_gate(entry, 'CHK-01', root)
+        closed.append(entry['id'])
+        if entry.get('formal_closure_check', {}).get('certified') is True:
+            raise ValueError('EXEC_CERTIFIED_BY_ONE_GATE:' + entry['id'])
+    if closed:
+        (root / LEDGER).write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return closed
 
 
 def apply_missing_chk03(root):
