@@ -2,7 +2,7 @@
   "approval_scope": {
     "accepted_in_chat": 318,
     "batches": {
-      "A": 33,
+      "A": 40,
       "B": 1,
       "C": 143,
       "D": 17,
@@ -232,6 +232,14 @@
       "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados."
     },
     {
+      "path": "EFX_Matriz_122_Pareceres.xlsx",
+      "owner": "EXEC-000068",
+      "activity_ref": "EXEC-000068",
+      "reason": "Matriz de 122 pareceres de apoio à revisão humana (material de entrada)",
+      "consumer_execs": [],
+      "batch": "A"
+    },
+    {
       "activity_ref": "M01-R01",
       "batch": "A",
       "consumer_execs": [
@@ -243,6 +251,14 @@
       "owner": "EXEC-000069",
       "path": "MAIN-INVENTORY.json",
       "reason": "Inventário Git e baseline operacional."
+    },
+    {
+      "activity_ref": "EXEC-000090",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000090",
+      "path": "audit/au.aprovacao-humana-evidencia.report.csv",
+      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
     },
     {
       "activity_ref": "M01-R07",
@@ -283,6 +299,14 @@
       "owner": "EXEC-000075",
       "path": "audit/au.r.reconciliation-audit.report.json",
       "reason": "Evidência de auditoria e reuso dos controles."
+    },
+    {
+      "activity_ref": "M01-R07",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "audit/au.subatividades-detalhamento-proposto.report.csv",
+      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
     },
     {
       "activity_ref": "EXEC-000001",
@@ -1135,6 +1159,14 @@
       "reason": "Governança: regras e política aplicável; revisão do mantenedor."
     },
     {
+      "path": "efx-lote2-vinculos-propostos.csv",
+      "owner": "EXEC-000071",
+      "activity_ref": "EXEC-000071",
+      "reason": "Vinculações propostas do lote 2 (material de entrada da vinculação de arquivos)",
+      "consumer_execs": [],
+      "batch": "A"
+    },
+    {
       "activity_ref": "EXEC-000087",
       "batch": "A",
       "consumer_execs": [],
@@ -1811,6 +1843,14 @@
       "owner": "EXEC-000091",
       "path": "registers/r.r.register-reconciliation.register.json",
       "reason": "Register operacional e versões preservadas; atualização e reconciliação."
+    },
+    {
+      "path": "registers/work-status/r.w.approval-corrections.register.json",
+      "owner": "EXEC-000075",
+      "activity_ref": "EXEC-000075",
+      "reason": "Registro de correções autorizadas de transições (regularização da CI #417)",
+      "consumer_execs": [],
+      "batch": "A"
     },
     {
       "activity_ref": "EXEC-000091",
@@ -2945,22 +2985,6 @@
       "owner": "EXEC-000093",
       "path": "validators/validate_registers.py",
       "reason": "Validação referencial dos registers e atividades de laboratório."
-    },
-    {
-      "activity_ref": "M01-R07",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000071",
-      "path": "audit/au.subatividades-detalhamento-proposto.report.csv",
-      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
-    },
-    {
-      "activity_ref": "EXEC-000090",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000090",
-      "path": "audit/au.aprovacao-humana-evidencia.report.csv",
-      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
     }
   ],
   "groups": [

@@ -125,14 +125,12 @@ jobs:
           from pathlib import Path
           from validators.validate_registers import validate_transitions
           path = "registers/work-status/r.w.artifact-work-status.register.json"
-          corrections_path = "registers/work-status/r.w.approval-corrections.register.json"
           base = os.environ.get("BASE_SHA") or subprocess.check_output(["git", "rev-parse", "HEAD^"], text=True).strip()
           if not base.strip("0"):
               raise SystemExit("Base histórica indisponível")
           previous = json.loads(subprocess.check_output(["git", "show", base + ":" + path], text=True))
           current = json.loads(Path(path).read_text(encoding="utf-8"))
-          corrections = json.loads(Path(corrections_path).read_text(encoding="utf-8"))
-          errors = validate_transitions(previous, current, corrections)
+          errors = validate_transitions(previous, current)
           print(json.dumps({"base":base,"errors":errors}, ensure_ascii=False))
           raise SystemExit(int(bool(errors)))
           PY

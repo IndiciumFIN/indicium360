@@ -10528,6 +10528,7 @@
     ]
    },
    "owned_artifacts": [
+    "EFX_Matriz_122_Pareceres.xlsx",
     "audit/executions/EXEC-000068.json"
    ],
    "priority": null,
@@ -11103,6 +11104,7 @@
     "audit/au.lote-02-vinculos-propostos.report.csv",
     "audit/au.subatividades-detalhamento-proposto.report.csv",
     "audit/executions/EXEC-000071.json",
+    "efx-lote2-vinculos-propostos.csv",
     "registers/artifact-classification.v0.1.0.json",
     "registers/artifact-classification.v0.2.0.json",
     "registers/execution/r.e.file-ownership.register.json",
@@ -11978,6 +11980,7 @@
     "audit/version/control-reuse-assessment/0.4.0/au.r.control-reuse-assessment.report.json",
     "audit/version/control-reuse-assessment/0.5.0/au.r.control-reuse-assessment.report.json",
     "registers/execution/r.e.delivery-matrix.register.json",
+    "registers/work-status/r.w.approval-corrections.register.json",
     "tests/test_approval_localization.py",
     "tests/test_execution_closure.py",
     "tools/efx/criterion_proposals.py",
