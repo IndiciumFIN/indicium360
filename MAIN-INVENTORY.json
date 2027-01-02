@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "f870d7b1df55fa81cb43380eedb2ff5c80dd1fd2",
-  "tree_sha": "c620ad566005f70e4e595d4c5b97e51134dfc24b",
+  "commit": "35d7d9a61b2c4cb7658e82266fbcf904fa4618dc",
+  "tree_sha": "c8c68aa2977e4f2e3041a0ee35f0854940ed5531",
   "truncated": false,
   "counts": {
     "total": 396,
@@ -198,8 +198,8 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "546d8c4d0607331927b266a74d25934e8fcd2872",
-      "size": 75254
+      "sha": "4412929ae3d493e5b4288c4f246fc09e15f58fd5",
+      "size": 75253
     },
     {
       "path": "audit",
@@ -1126,7 +1126,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "0d0a49045cc5b291e910a065b1dd7fff3c423bf9"
+      "sha": "d7b45c68af57695eb911bd0d4faf357294eb1edf"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1674,7 +1674,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "da56eaab280afa2c9bc97212c6e2acde86cf1a24",
+      "sha": "1577b152f4091bcbb5533a2e1edc4ca8291e9b76",
       "size": 32940
     },
     {
@@ -1688,14 +1688,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "122a76a195381c293377ce335df141c50644e837"
+      "sha": "2ac31dc746be846a07c3d097dd002ba49a59eceb"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "261610f4f25f10e5967ffed95947283b9a98159c",
-      "size": 522001
+      "sha": "992b52f72aef29924acbef2df1528d7387ff7518",
+      "size": 757981
     },
     {
       "path": "registers/work-status/version",
@@ -1817,14 +1817,14 @@
       "path": "tests",
       "type": "tree",
       "mode": "040000",
-      "sha": "6e7a8c58845b9dfb48e2271440f7cd5386faed3a"
+      "sha": "ce8bef68691f200648c84d48077f8bd3a408d54d"
     },
     {
       "path": "tests/test_approval_localization.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "92537b47dfe277afc269467715342b46e85cb5ab",
-      "size": 6454
+      "sha": "6f7be270f603b3c62053da697bd49dd0283520b6",
+      "size": 6637
     },
     {
       "path": "tests/test_candidate_evidence_regression.py",
@@ -1893,8 +1893,8 @@
       "path": "tests/test_registers.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "e817c19ed46d19d3a1ea98cd6ef11c21996cab10",
-      "size": 5475
+      "sha": "fa2ed96bde176511814becb0e74bac51569579f8",
+      "size": 5491
     },
     {
       "path": "tools",
@@ -2685,7 +2685,7 @@
       "path": "validators",
       "type": "tree",
       "mode": "040000",
-      "sha": "85d60a517101dfa2ba54999c13ea93150e2cfec3"
+      "sha": "a97f838207abd2333eb0a65bafd7acc6b56d1eae"
     },
     {
       "path": "validators/checkpoint_resume.py",
@@ -2726,8 +2726,8 @@
       "path": "validators/validate_registers.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "1fdf4c5ccc0d72094d7743d9d4db7e2778a38171",
-      "size": 24768
+      "sha": "0b9eb7b514fa2a87e65c7c27294677883e060d30",
+      "size": 24810
     }
   ],
   "source_scope": {
