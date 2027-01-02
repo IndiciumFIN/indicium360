@@ -93,13 +93,45 @@ CRITERION_ROUTES = {
 }
 
 
-def criterion_route(eid, cid, rule, qualification):
+# EXEC-000075: existing executor checks relevant to a criterion, but narrower
+# than its full acceptance requirement. Never promote these diagnostics to PASS.
+STRUCTURAL_BINDINGS = {
+    (74, 'CHK-02'): ('every_group_has_explicit_reference', 'grouped_identifiers_are_individual'),
+    (71, 'CHK-03'): ('every_tracked_file_registered',),
+    (72, 'CHK-03'): ('registered_paths_exist',),
+    (73, 'CHK-03'): ('register_paths_unique', 'register_fingerprints_current'),
+    (90, 'CHK-03'): ('inventory_deterministic', 'inventory_covers_git_tree'),
+    (92, 'CHK-03'): ('artifact_identity_unique', 'renames_have_recorded_aliases'),
+    (95, 'CHK-04'): ('dependency_graph_acyclic_and_resolved',),
+    (93, 'CHK-04'): ('references_resolve',),
+    (70, 'CHK-05'): ('duplicates_classified_by_hash', 'copies_justified'),
+    (77, 'CHK-06'): ('validators.validate_registers', 'validators.inventory_checkpoints'),
+    (96, 'CHK-06'): ('kernel_contract_loads',),
+}
+
+
+def structural_diagnostic(required, checks):
+    if not required:
+        return 'HOLD_SPECIFIC_BINDING'
+    if any(name not in checks or checks[name].get('observed') is None for name in required):
+        return 'HOLD_MISSING_OBSERVATION'
+    if any(checks[name].get('ok') is not True for name in required):
+        return 'HOLD_CHECK_FAILED'
+    return 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE'
+
+
+def criterion_route(eid, cid, rule, qualification, checks=None):
     """Route each criterion without treating a route or file mention as proof."""
     family, mode = CRITERION_ROUTES[cid]
     scoped = bool(rule and (cid == 'CHK-08' or (cid == 'CHK-07' and rule[2])))
     counters = bool(rule and cid == 'CHK-11' and eid in ('EXEC-000073', 'EXEC-000091'))
     mechanism = ('decision' if scoped else 'counters_match' if counters else None)
+    structural = STRUCTURAL_BINDINGS.get((int(eid.split('-')[-1]), cid), ())
     return {
+        'structural_check_refs': list(structural),
+        'structural_validator_ref': 'tools.efx.qualification:structural_diagnostic' if structural else None,
+        'structural_executor_ref': 'tools.efx.executors:exec_%03d' % int(eid.split('-')[-1]) if structural else None,
+        'structural_status': structural_diagnostic(structural, checks or {}),
         'family': family, 'mode': mode,
         'mechanism': mechanism,
         'validator_ref': ('tools.efx.qualification:' + mechanism) if mechanism else None,
@@ -261,7 +293,7 @@ def qualify(repo, head, results, projection):
                 detail.update(scope='Contagem e versão do plano ativo nos três registros',
                               pointers=list(POINTERS), counts=counts, open=len(results),
                               residual=['Verificar os demais campos e a publicação dos registros.'])
-            detail['validation_route'] = criterion_route(eid, cid, rule, status)
+            detail['validation_route'] = criterion_route(eid, cid, rule, status, checks)
             detail['qualification'] = status
             detail['proposed_status'] = ('PARCIAL' if status == 'SCOPED_VERIFIED'
                                          and original['status'] == 'PENDENTE' else original['status'])
@@ -272,7 +304,8 @@ def qualify(repo, head, results, projection):
     route_counts = Counter(row['validation_route']['binding_status'] for row in observations)
     family_counts = Counter(row['validation_route']['family'] for row in observations)
     return {'validation_coverage': {'population': len(observations),
-                                    'bindings': dict(route_counts), 'families': dict(family_counts)},
+                                    'bindings': dict(route_counts), 'families': dict(family_counts),
+                                    'structural_diagnostics': dict(Counter(row['validation_route']['structural_status'] for row in observations))},
             'source_commit':head, 'run':os.getenv('GITHUB_RUN_ID'), 'attempt':os.getenv('GITHUB_RUN_ATTEMPT'),
             'source_sha256':hashes, 'results_sha256':digest(canonical(results)),
             'projection_sha256':digest(canonical(projection)), 'cases':passed, 'qualified':by_exec,
