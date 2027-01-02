@@ -111,3 +111,16 @@ class QualificationTests(unittest.TestCase):
             self.assertFalse(register_scope_verified(eid, checks, pointers, True))
             checks[required[0]].update(observed=0, ok=False)
             self.assertFalse(register_scope_verified(eid, checks, pointers, True))
+
+
+    def test_candidate_reconciliation_does_not_infer_validator(self):
+        from tools.efx.qualification import criterion_route, reconciliation_candidates, reconciliation_status
+        item = {'code': ['example.py'], 'tests': ['test_example.py'], 'ci_steps': []}
+        for cid, expected in [('CHK-07', 'HOLD_CANDIDATE_REVIEW'),
+                              ('CHK-08', 'HOLD_CANDIDATE_REVIEW'),
+                              ('CHK-09', 'HOLD_NO_IDENTIFIED_MECHANISM'),
+                              ('CHK-12', 'HUMAN_REQUIRED')]:
+            route = criterion_route('EXEC-000001', cid, None, 'MISSING_EVIDENCE')
+            self.assertEqual(reconciliation_status(route, reconciliation_candidates(item, cid)), expected)
+            self.assertFalse(route['formal_closure'])
+            self.assertIsNone(route['validator_ref'])
