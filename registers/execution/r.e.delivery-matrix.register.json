@@ -5641,7 +5641,8 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
-    "tools/execution/orchestrator.py"
+    "tools/execution/orchestrator.py",
+    "tools/program/test_pending_inventory.py"
    ],
    "criteria": [
     {
@@ -7457,6 +7458,7 @@
     "tools/efx/official_linkage.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py"
    ],
    "criteria": [
@@ -9795,7 +9797,8 @@
    "code": [
     "tools/efx/executors.py",
     "tools/execution/orchestrator.py",
-    "tools/program/program_run.py"
+    "tools/program/program_run.py",
+    "tools/program/test_pending_inventory.py"
    ],
    "criteria": [
     {
