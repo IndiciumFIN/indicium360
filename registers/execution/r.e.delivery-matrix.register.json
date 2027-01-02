@@ -62,6 +62,7 @@
     "tests/test_execution_closure.py",
     "tests/test_execution_reconciliation.py",
     "tests/test_registers.py",
+    "tools/efx/qualification.py",
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_p0.py",
