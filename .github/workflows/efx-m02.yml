@@ -104,7 +104,10 @@ jobs:
         name: JOB_006_exec_000069_act_020 - Validate workflow structure before expensive execution
         env:
           EFX_APPROVAL_TOKEN: ${{ github.token }}
-        run: ruby tools/program/validate_workflows.rb
+        run: |
+          mkdir -p "$RUNNER_TEMP/program-metrics"
+          ruby tools/program/validate_workflows.rb
+          python3 -B -m tools.efx.tree_reconciliation --head "$GITHUB_SHA" --output "$RUNNER_TEMP/program-metrics/git-tree-reconciliation.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - id: JOB_006_exec_000069_act_030
         name: JOB_006_exec_000069_act_030 - Plan incremental impact in shadow mode
         env:

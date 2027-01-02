@@ -25,8 +25,8 @@ def reset_changed_evidence(previous, stages, *, changed_blob=False, changed_iden
     return previous['stages'], previous.get('stage_fingerprints') or {}
 
 
-def git_rows(root):
-    raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', 'HEAD'], cwd=root)
+def git_rows(root, ref='HEAD'):
+    raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', ref], cwd=root)
     rows = []
     for entry in filter(None, raw.split(b'\0')):
         meta, path = entry.split(b'\t', 1)
@@ -86,8 +86,10 @@ def reconcile(root):
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
+    gitlinks = sum(row['type'] == 'commit' for row in entries)
     inventory = dict(inventory, commit=head, tree_sha=tree,
-                     counts={'total': files + directories, 'files': files, 'directories': directories},
+                     counts={'total': len(entries), 'files': files, 'directories': directories,
+                             'gitlinks': gitlinks},
                      entries=entries)
     counts = Counter(row['pilot_ref'] for row in artifacts)
     scope = {key: value for key, value in history.items() if key != 'rows'}

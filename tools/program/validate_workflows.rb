@@ -127,6 +127,11 @@ names.each do |file|
         abort 'MISSING_SCOPE_BINDING' unless job.dig('outputs','eligible') == '${{ steps.JOB_003_exec_000067_act_040.outputs.eligible }}' &&
           job.fetch('steps').any? { |s| s['id'] == 'JOB_003_exec_000067_act_040' && s['run'] == 'python3 -B -m tools.efx --check-scope' }
       end
+      if previous == 6
+        reconciliation = job.fetch('steps').find { |s| s['id'] == 'JOB_006_exec_000069_act_020' }
+        abort 'FULL_GIT_TREE_RECONCILIATION_REQUIRED' unless reconciliation &&
+          reconciliation['run'].to_s.include?('python3 -B -m tools.efx.tree_reconciliation --head "$GITHUB_SHA"')
+      end
       abort 'FAILURE_SUPPRESSION' if job['continue-on-error'] || job.fetch('steps',[]).any? { |s| s['continue-on-error'] }
       if previous == 8
         publish = job.fetch('steps').find { |s| s['id'] == 'JOB_008_exec_000091_act_040' }
