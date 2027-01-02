@@ -2945,6 +2945,22 @@
       "owner": "EXEC-000093",
       "path": "validators/validate_registers.py",
       "reason": "Validação referencial dos registers e atividades de laboratório."
+    },
+    {
+      "activity_ref": "M01-R07",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000071",
+      "path": "audit/au.subatividades-detalhamento-proposto.report.csv",
+      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
+    },
+    {
+      "activity_ref": "M01-R07",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000090",
+      "path": "audit/au.aprovacao-humana-evidencia.report.csv",
+      "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
     }
   ],
   "groups": [

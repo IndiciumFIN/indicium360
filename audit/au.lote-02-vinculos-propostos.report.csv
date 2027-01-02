@@ -341,3 +341,5 @@ tools/efx/test_tree_reconciliation.py;sim;APROVADO_LOTE_F;;;0;EXEC-000069
 governance/metamodel/g.m.metamodel.v0.1.0.json;sim;FONTE_UNICA;EXEC-000087;;1;EXEC-000087
 tools/efx/test_graph.py;sim;FONTE_UNICA;EXEC-000067;;1;EXEC-000067
 tools/efx/test_checkpoint_concurrency.py;sim;FONTE_UNICA;EXEC-000095;;1;EXEC-000095
+audit/au.subatividades-detalhamento-proposto.report.csv;sim;HERDADO;;;0;EXEC-000071
+audit/au.aprovacao-humana-evidencia.report.csv;sim;HERDADO;;;0;EXEC-000090
