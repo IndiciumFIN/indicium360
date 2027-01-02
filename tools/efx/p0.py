@@ -24,14 +24,21 @@ def execute(repo, store):
     dependencies = {e: r.get('dependencies') or [] for e, r in active.items()}
     keys = checkpoints.keys(head, dependencies)
     results, reused = {}, []
-    for eid in sorted(active):
+    from tools.efx.intelligence import ordered, supplement
+    invalidated = set()
+    for eid in ordered(repo.plan['items']):
+        if eid not in active:
+            continue
         saved = store.get(eid, keys[eid])
+        if invalidated.intersection(dependencies[eid]):
+            saved = None
         if saved is None:
+            invalidated.add(eid)
             if eid not in EXECUTORS:
                 saved = {'id': eid, 'status': 'HOLD_NO_EXECUTOR', 'checks': []}
             else:
                 try:
-                    checks = EXECUTORS[eid](repo)
+                    checks = EXECUTORS[eid](repo) + supplement(repo, head, eid)
                     saved = {'id': eid, 'checks': checks,
                              'status': 'CHECKS_PASSED_NOT_CLOSED' if checks and all(c['ok'] for c in checks)
                              else 'HOLD_CHECKS'}
@@ -97,6 +104,13 @@ def run(root, out, store_dir):
     qualification = qualify(repo, head, results, evidence)
     save(out / 'criterion-qualification.json', qualification)
     print('SCOPED_EVIDENCE', json.dumps(qualification['qualified'], sort_keys=True))
+    from tools.efx.intelligence import build
+    report = build(repo, head, results, qualification, transaction)
+    save(out / 'delivery-intelligence.json', report)
+    print('DELIVERY_INTELLIGENCE', json.dumps(report['summary'], sort_keys=True))
+    for eid, row in report['deliveries'].items():
+        if 90 <= int(eid.split('-')[-1]) <= 96:
+            print('ENGINE_RESULT', eid, row['execution'], row['failed'], row['qualified'])
     save(out / 'transaction.json', transaction)
     failed = sum(not c['ok'] for r in results.values() for c in r['checks'])
     summary = {'source_commit': head, 'open': len(results),
@@ -136,6 +150,11 @@ def verify(root, out):
     if replay != read('criterion-qualification.json'):
         raise SystemExit('QUALIFICATION_REPLAY_MISMATCH')
     print('QUALIFICATION_REPLAY_OK', replay['counts'])
+    from tools.efx.intelligence import build
+    report = build(Repo(root), head, read('executions.json'), replay, read('transaction.json'))
+    if report != read('delivery-intelligence.json'):
+        raise SystemExit('INTELLIGENCE_REPLAY_MISMATCH')
+    print('INTELLIGENCE_REPLAY_OK', report['summary'])
     print('VERIFIED', len(certificate['files']), 'files for', head)
 
 

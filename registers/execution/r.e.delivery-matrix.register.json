@@ -11570,7 +11570,9 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -11668,7 +11670,6 @@
    ],
    "dependencies": [],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -11694,7 +11695,9 @@
     "EXEC-000069"
    ],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar reconciliação automática de registers em modo candidato, com idempotência e proveniência",
@@ -11743,7 +11746,9 @@
    ],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/validate_workflows.rb"
@@ -11869,7 +11874,6 @@
     "EXEC-000090"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "CRITERIA_OPEN"
    ],
    "id": "EXEC-000091",
@@ -11893,7 +11897,9 @@
     "EXEC-000075"
    ],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar identidade de artefato, versões e aliases históricos sem renumeração",
@@ -11901,6 +11907,8 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py"
    ],
@@ -12001,7 +12009,6 @@
     "EXEC-000090"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -12027,7 +12034,9 @@
     "EXEC-000087"
    ],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar validação referencial e contratos aplicáveis, incluindo lacuna EXEC",
@@ -12035,7 +12044,9 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -12135,7 +12146,6 @@
     "EXEC-000092"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -12161,7 +12171,9 @@
     "EXEC-000087"
    ],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar descoberta de scripts, testes, workflows e cobertura CI",
@@ -12211,8 +12223,10 @@
    "code": [
     "tools/efx/__main__.py",
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
     "tools/efx/official_linkage.py",
     "tools/efx/test_engine.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/validate_workflows.rb"
@@ -12376,7 +12390,8 @@
    ],
    "status": "PARCIAL",
    "tests": [
-    "tools/efx/test_engine.py"
+    "tools/efx/test_engine.py",
+    "tools/efx/test_intelligence.py"
    ]
   },
   {
@@ -12385,8 +12400,10 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
     "tools/efx/official_linkage.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -12486,7 +12503,6 @@
     "EXEC-000090"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -12516,7 +12532,9 @@
     "EXEC-000074"
    ],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar contratos do executor e auditor independente ao orquestrador",
@@ -12524,6 +12542,8 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/intelligence.py",
+    "tools/efx/test_intelligence.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -12623,7 +12643,6 @@
     "EXEC-000095"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -12644,7 +12663,9 @@
     "EXEC-000080"
    ],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_intelligence.py"
+   ]
   },
   {
    "activity": "Integrar publicação condicionada e auditoria pós-commit sem autorreferência",

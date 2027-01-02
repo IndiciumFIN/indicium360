@@ -18,7 +18,20 @@ from tools.efx.delivery_matrix import CRITERIA, REGISTER, LEDGER, REQUIRED
 P = 'tools.efx.test_p0.'
 M = 'tools.efx.test_delivery_matrix.DeliveryMatrixTests.test_'
 A = 'tools.program.test_program_run.Tests.test_'
+I = 'tools.efx.test_intelligence.Intelligence.test_'
 RULES = {
+    92: ('Identidade e colisões de aliases em renomeações',
+         'tools/efx/intelligence.py', ['artifact_identity_unique', 'identity_no_collision'],
+         I+'alias', I+'conflict'),
+    93: ('Resolução de referências e detecção de órfãos',
+         'tools/efx/intelligence.py', ['references_resolve', 'individualized_refs_resolve'],
+         I+'reference', I+'orphan'),
+    94: ('Classificação de scripts, testes e workflows sem presumir cobertura',
+         'tools/efx/intelligence.py', ['functional_inventory_runs', 'discovered_scripts_tests_workflows'],
+         I+'discovery', I+'no_inferred_coverage'),
+    96: ('Contrato de resultados e rejeição de aprovação pelo executor',
+         'tools/efx/intelligence.py', ['kernel_contract_loads', 'executor_and_auditor_are_distinct'],
+         I+'review', I+'forgery'),
     67: ('Isolamento da execução de PR e detecção de referências',
          'tools/efx/__main__.py', [],
          P+'Controls.test_candidate_execution_scope_accepts_pr_merge_without_accepting_main',
@@ -51,7 +64,7 @@ RULES = {
          P+'Transaction.test_empty_validated_transaction_exports_empty_patch',
          P+'Transaction.test_no_file_written_when_one_proposal_fails'),
     95: ('Invalidação transitiva do checkpoint e rejeição de ciclos',
-         'tools/efx/checkpoints.py', ['dependency_graph_acyclic_and_resolved'],
+         'tools/efx/checkpoints.py', ['dependency_graph_acyclic_and_resolved', 'diff_impact_expanded'],
          P+'Checkpoints.test_dependency_change_invalidates_transitively_only',
          P+'Checkpoints.test_cycle_rejected'),
 }
@@ -148,6 +161,7 @@ def qualify(repo, head, results, projection):
     sources.update(rule[1] for rule in rules.values())
     sources.update(name.rsplit('.', 2)[0].replace('.', '/')+'.py' for name in names)
     sources.update(POINTERS)
+    sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py'))
     pointers = [repo.json(POINTERS[0])['active_execution_plan'],
                 repo.json(POINTERS[1])['checkpoint']['active_execution_plan'],
                 repo.json(POINTERS[2])['active_plan_reconciliation']]
