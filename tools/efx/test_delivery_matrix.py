@@ -1,4 +1,6 @@
 import copy
+import json
+from collections import Counter
 import unittest
 from pathlib import Path
 
@@ -64,11 +66,33 @@ class DeliveryMatrixTests(unittest.TestCase):
         items = list(self.matrix['other_open_activities'])
         items.extend(sub for row in executions.values() for sub in row['subactivities'])
         linkage = self.matrix['activity_criterion_linkage']
-        self.assertEqual(len(items), 293)
+        # Reconcile source identities, not a frozen population count.
+        ledger = json.loads((ROOT / dm.LEDGER).read_text(encoding='utf-8'))
+        population = dm._population(ledger)
+        expected = []
+        for record in population.values():
+            for sub in record.get('subactivities') or []:
+                expected.append((record['id'], sub['id'], None, sub.get('status'), sub.get('activity')))
+                for task in sub.get('remaining_activities') or []:
+                    expected.append((record['id'], task['id'], sub['id'], task.get('status'), task.get('activity')))
+        observed = [(row['id'], sub['id'], sub['parent'], sub['status'], sub['activity'])
+                    for row in executions.values() for sub in row['subactivities']]
+        self.assertEqual(Counter(observed), Counter(expected))
+        self.assertEqual(len(observed), len({(r[0], r[1]) for r in observed}))
+        source = json.loads((ROOT / dm.LINKAGE).read_text(encoding='utf-8'))
+        owners = {row['id']: row['owner'] for row in source['bindings'] if row.get('owner')}
+        expected_other = dm.open_activities(ROOT, owners)
+        self.assertEqual(Counter((r['kind'], r['id'], r['owner']) for r in expected_other),
+                         Counter((r['kind'], r['id'], r['owner']) for r in self.matrix['other_open_activities']))
+        self.assertEqual(len(items), len(expected) + len(expected_other))
         self.assertEqual(linkage['activities'], len(items))
         self.assertEqual(linkage['with_candidate_criteria'], len(items))
-        self.assertEqual(linkage['proposed_review'], 270)
-        self.assertEqual(linkage['hold_no_owner'], 23)
+        expected_holds = sum(not r.get('owner') or r['owner'] not in executions for r in expected_other)
+        self.assertEqual(linkage['hold_no_owner'], expected_holds)
+        self.assertEqual(linkage['proposed_review'], len(items) - expected_holds)
+        self.assertEqual(Counter(r['chk_linkage']['status'] for r in items),
+                         Counter({'PROPOSED_REVIEW': len(items) - expected_holds,
+                                  'HOLD_NO_OWNER': expected_holds}))
         self.assertEqual(linkage['official_links'], 0)
         for item in items:
             proposal = item['chk_linkage']
@@ -87,6 +111,39 @@ class DeliveryMatrixTests(unittest.TestCase):
                                  source_statuses[candidate['id']], item['id'])
                 self.assertFalse(candidate['official'], item['id'])
                 self.assertFalse(candidate['formal_closure'], item['id'])
+
+    def test_activity_linkage_matches_every_ledger_criterion_and_gate(self):
+        ledger = json.loads((ROOT / dm.LEDGER).read_text(encoding='utf-8'))
+        population = dm._population(ledger)
+        register = json.loads((ROOT / dm.LINKAGE).read_text(encoding='utf-8'))
+        rows = {r['id']: r for r in register['executions']}
+        self.assertEqual(len(rows), len(register['executions']))
+        self.assertEqual(set(rows), set(population))
+        counts = Counter()
+        open_by_execution = {}
+        for eid, record in population.items():
+            source = record['formal_closure_check']['criteria']
+            expected = {c['id']: c['status'] for c in source}
+            counts.update(expected.values())
+            self.assertEqual(rows[eid]['criterion_statuses'], expected, eid)
+            instances = rows[eid]['criterion_instances']
+            self.assertEqual(len(instances), len(source), eid)
+            self.assertEqual({c['source_criterion']: (c['status'], c['evidence_recorded']) for c in instances},
+                             {c['id']: (c['status'], bool(c.get('evidence'))) for c in source}, eid)
+            open_ids = [c['id'] for c in source
+                        if c['status'] not in {'APROVADO', 'NAO_APLICAVEL'} or not c.get('evidence')]
+            open_by_execution[eid] = open_ids
+            self.assertEqual(rows[eid]['open_criteria'], len(open_ids), eid)
+            self.assertFalse(rows[eid]['certified'])
+        self.assertEqual(register['counts']['criteria_by_status'],
+                         {k: counts[k] for k in ('PENDENTE', 'PARCIAL', 'APROVADO', 'NAO_APLICAVEL')})
+        for item in register['bindings'] + register['activities']:
+            gate = item.get('gate')
+            if gate:
+                self.assertEqual(gate['execution'], item['owner'])
+                self.assertEqual(gate['open'], open_by_execution[item['owner']], item['id'])
+                self.assertFalse(gate['satisfied'])
+                self.assertFalse(gate['formal_closure'])
 
     def test_missing_pilot_contract_proposes_the_contract_chk_without_approval(self):
         pilots = [row for row in self.matrix['other_open_activities']
