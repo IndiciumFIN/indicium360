@@ -77,7 +77,25 @@ def links(matrix):
     return refs
 
 
-def inventory(tree, records, delta, refs, known):
+# These registers record each other's blob, so a write can only cite the version it replaced.
+MUTUAL = ('MAIN-INVENTORY.json', 'registers/pilot-registry.v0.2.0.json', WORK)
+
+
+def one_write_behind(repo, head, records):
+    """Mutual registers whose recorded blob is exactly the one their last write replaced."""
+    recorded = {r['path']: r.get('blob_sha') for r in records}
+    behind = set()
+    for path in MUTUAL:
+        last = repo.git('log', '-1', '--format=%H', head, '--', path).decode().strip()
+        if not last:
+            continue
+        previous = repo.git('ls-tree', last + '^', '--', path).decode().split()
+        if previous and recorded.get(path) == previous[2]:
+            behind.add(path)
+    return behind
+
+
+def inventory(tree, records, delta, refs, known, behind=frozenset()):
     owners, conflicts = identities(records)
     registered = {r['path']: r for r in records}
     rows, seeds, unresolved = [], set(), []
@@ -99,7 +117,7 @@ def inventory(tree, records, delta, refs, known):
             gaps.append('RENAME_UNRECONCILED')
         if path not in registered:
             gaps.append('NOT_REGISTERED')
-        elif oid and registered[path].get('blob_sha') != oid:
+        elif oid and registered[path].get('blob_sha') != oid and path not in behind:
             gaps.append('STALE_BLOB')
         if not ids:
             gaps.append('NO_EXEC_REFERENCE')
@@ -139,7 +157,9 @@ def observed(repo, head):
             for path, (_, prior) in delta.items():
                 for key in (path, prior):
                     refs[path].update(old.get(key, set()).intersection(matrix))
-        rows = inventory(repo.tree(), repo.json(WORK)['artifacts'], delta, refs, set(matrix))
+        records = repo.json(WORK)['artifacts']
+        rows = inventory(repo.tree(), records, delta, refs, set(matrix),
+                         one_write_behind(repo, head, records))
         return (matrix, base, delta, *rows)
     return repo.memo(('delivery', head), scan)
 
