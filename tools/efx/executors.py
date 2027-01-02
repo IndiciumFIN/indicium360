@@ -295,12 +295,17 @@ def exec_072(r):
 
 
 def exec_073(r):
-    ids = [a['path'] for a in r.json(WORK)['artifacts']]
+    from tools.efx.intelligence import one_write_behind
+    records = r.json(WORK)['artifacts']
+    ids = [a['path'] for a in records]
     tree = r.tree()
-    stale = sorted(a['path'] for a in r.json(WORK)['artifacts']
-                   if a['path'] in tree and a.get('blob_sha') != tree[a['path']][1])
+    # The mutual registers record each other, so each may cite the version its last write replaced.
+    behind = one_write_behind(r, 'HEAD', records)
+    stale = sorted(a['path'] for a in records
+                   if a['path'] in tree and a.get('blob_sha') != tree[a['path']][1] and a['path'] not in behind)
     return [check('register_paths_unique', len(ids) == len(set(ids)), len(ids)),
-            check('register_fingerprints_current', not stale, {'stale': len(stale), 'sample': stale[:30]})]
+            check('register_fingerprints_current', not stale,
+                  {'stale': len(stale), 'sample': stale[:30], 'one_write_behind': sorted(behind)})]
 
 
 def exec_074(r):

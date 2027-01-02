@@ -9182,6 +9182,7 @@
     "tests/test_candidate_evidence_regression.py",
     "tools/efx/executors.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_mutual_registers.py",
     "tools/efx/test_p0.py",
     "tools/execution/orchestrator.py",
     "tools/program/hold_review.py"
@@ -9330,6 +9331,7 @@
    "status": "PLANEJADO",
    "tests": [
     "tests/test_candidate_evidence_regression.py",
+    "tools/efx/test_mutual_registers.py",
     "tools/efx/test_p0.py"
    ]
   },

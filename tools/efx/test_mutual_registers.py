@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.efx import intelligence
+from tools.efx import executors, intelligence
 
 PATH = 'MAIN-INVENTORY.json'
 
@@ -34,6 +34,28 @@ class OneWriteBehindTests(unittest.TestCase):
             for blob, expected in zip(blobs, (set(), {PATH}, set())):
                 records = [{'path': PATH, 'blob_sha': blob}]
                 self.assertEqual(intelligence.one_write_behind(repo, 'HEAD', records), expected)
+
+    def test_register_check_tolerates_only_one_write_on_mutual_registers(self):
+        other = 'notes.json'
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Repo(temp)
+            repo.git('init', '-q')
+            blobs = {PATH: [], other: []}
+            for text in ('one', 'two', 'three'):
+                for path in blobs:
+                    (Path(temp) / path).write_text(path + text)
+                repo.git('add', '-A')
+                repo.git('commit', '-qm', text)
+                for path in blobs:
+                    blobs[path].append(repo.git('rev-parse', 'HEAD:' + path).decode().strip())
+            def fingerprints(mutual, plain):
+                records = [{'path': PATH, 'blob_sha': mutual}, {'path': other, 'blob_sha': plain}]
+                repo.tree = lambda: {p: ('100644', b[-1]) for p, b in blobs.items()}
+                repo.json = lambda _: {'artifacts': records}
+                return {c['name']: c['ok'] for c in executors.exec_073(repo)}['register_fingerprints_current']
+            self.assertTrue(fingerprints(blobs[PATH][1], blobs[other][2]))
+            self.assertFalse(fingerprints(blobs[PATH][0], blobs[other][2]))
+            self.assertFalse(fingerprints(blobs[PATH][2], blobs[other][1]))
 
 
 if __name__ == '__main__':
