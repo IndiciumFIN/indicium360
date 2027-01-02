@@ -65,6 +65,7 @@
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py",
     "tools/program/test_active_plan_integrity.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py",
@@ -185,6 +186,7 @@
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py",
     "tools/program/test_active_plan_integrity.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py",
@@ -9186,6 +9188,7 @@
     "tools/efx/qualification.py",
     "tools/efx/test_mutual_registers.py",
     "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py",
     "tools/execution/orchestrator.py",
     "tools/program/hold_review.py"
    ],
@@ -9334,7 +9337,8 @@
    "tests": [
     "tests/test_candidate_evidence_regression.py",
     "tools/efx/test_mutual_registers.py",
-    "tools/efx/test_p0.py"
+    "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py"
    ]
   },
   {
