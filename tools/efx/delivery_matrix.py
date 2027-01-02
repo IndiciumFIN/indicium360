@@ -6,6 +6,7 @@ be rebuilt from the files in the tree, so a shallow checkout can verify it.
 Commit history and open branches only enrich the pull request bodies.
 """
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -37,6 +38,9 @@ REQUIRED = {
     'CHK-12': 'parecer de revisão e homologação por pessoa autorizada',
     'CHK-13': 'critério específico da EXEC com teste de aceite próprio',
 }
+OWNERSHIP = 'registers/execution/r.e.file-ownership.register.json'
+DEPENDENCIES = 'registers/execution/r.e.requirement-dependencies.register.json'
+PROPOSALS = 'audit/au.subatividades-detalhamento-proposto.report.csv'
 STEP = re.compile(r'^\s*(?:-\s+)?id:\s*(JOB_\d+_exec_(\d{6})_act_\d+)\s*$', re.MULTILINE)
 CODE = re.compile(r'\.(py|rb|js|ps1|sh)$')
 TEST = re.compile(r'(^|/)test[_-][^/]*\.(py|ps1|js)$')
@@ -113,6 +117,26 @@ def open_activities(root, owners):
     return rows
 
 
+def _proposals(root):
+    """Detail proposed for subactivities. A blank decision means it is not approved."""
+    with open(Path(root) / PROPOSALS, encoding='utf-8-sig', newline='') as handle:
+        return {row['subatividade']: {
+            'delivery': row['entrega_proposta'], 'passes_when': row['aceite_passa_quando'],
+            'fails_when': row['aceite_falha_quando'], 'depends_on': row['depende_de'],
+            'open_question': row['bloqueio_ou_decisao'], 'decision': row['decisao'] or None,
+        } for row in csv.DictReader(handle, delimiter=';')}
+
+
+def _subactivities(record, proposals):
+    """Subactivities and the tasks still open under them, in Ledger order."""
+    rows = []
+    for item in record.get('subactivities') or []:
+        for parent, node in [(None, item)] + [(item['id'], t) for t in item.get('remaining_activities') or []]:
+            rows.append({'id': node['id'], 'parent': parent, 'status': node.get('status'),
+                         'activity': node.get('activity'), 'proposal': proposals.get(node['id'])})
+    return rows
+
+
 def build(root):
     root = Path(root)
     ledger = _json(root, LEDGER)
@@ -124,6 +148,12 @@ def build(root):
             owners[row['id']] = row['owner']
             bindings.setdefault(row['owner'], {}).setdefault(row['kind'], []).append(row['id'])
     steps, texts = _automation(root, _tracked(root))
+    proposals = _proposals(root)
+    owned = {}
+    for item in _json(root, OWNERSHIP)['files']:
+        if item.get('owner'):
+            owned.setdefault(item['owner'], []).append(item['path'])
+    declared = {r['id']: r['depends_on'] for r in _json(root, DEPENDENCIES)['requirements']}
     rows = []
     for eid in sorted(i for i in population if re.fullmatch(r'EXEC-\d{6}', i)):
         record = population[eid]
@@ -155,6 +185,10 @@ def build(root):
             'id': eid, 'in_active_plan': eid in plan,
             'activity': record.get('activity') or record.get('title') or record.get('scope'),
             'status': record.get('status'), 'priority': record.get('priority'),
+            'subactivities': _subactivities(record, proposals),
+            'owned_artifacts': sorted(owned.get(eid, [])),
+            'requirements': [{'id': i, 'depends_on': declared[i]}
+                             for i in sorted(declared) if owners.get(i) == eid],
             'dependencies': dependencies, 'reuse': record.get('reuse_execution_refs') or [],
             'linked_items': {k: sorted(v) for k, v in sorted(bindings.get(eid, {}).items())},
             'ci_steps': steps.get(eid, []), 'code': named, 'tests': tests,
@@ -162,7 +196,9 @@ def build(root):
             'certificate': 'HOLD' if 'CRITERIA_OPEN' in gaps else 'ELIGIBLE_FOR_REVIEW',
         })
     return {'version': '0.1.0', 'status': 'DERIVED_HOLD_REVIEW', 'active_plan': plan,
-            'sources': [LEDGER, LINKAGE, MASTER, HANDOFF, WORKFLOWS], 'canonical_write': False,
+            'sources': [LEDGER, LINKAGE, MASTER, HANDOFF, WORKFLOWS, OWNERSHIP, DEPENDENCIES, PROPOSALS],
+            'canonical_write': False,
+            'unassigned_requirements': sorted(i for i in declared if not owners.get(i)),
             'executions': rows, 'other_open_activities': open_activities(root, owners)}
 
 

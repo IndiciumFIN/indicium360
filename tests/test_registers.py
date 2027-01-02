@@ -78,7 +78,7 @@ class RegisterTests(unittest.TestCase):
         self.check("STAGE_MISMATCH")
     def test_approval(self):
         self.s["artifacts"][0]["stages"]["human_approval"]="DONE"
-        self.assertEqual(validate(self.i,self.s,self.p), [])
+        self.check("APPROVAL_NOT_SUPPORTED")
     def test_pilot_approval(self):
         self.p["pilots"][0]["approval"]="APPROVED"
         self.check("APPROVAL_NOT_SUPPORTED")

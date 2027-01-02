@@ -38,6 +38,18 @@ class DeliveryMatrixTests(unittest.TestCase):
             self.assertFalse(dm._closed({'status': 'APROVADO', 'evidence': evidence}, ROOT))
         self.assertFalse(dm._closed({'status': 'NAO_APLICAVEL', 'justification': ' '}, ROOT))
 
+    def test_subactivities_artifacts_and_requirements_are_consolidated(self):
+        rows = self.matrix['executions']
+        subs = [s for r in rows for s in r['subactivities']]
+        self.assertEqual(len(subs), len({s['id'] for s in subs}))
+        self.assertEqual(sum(bool(s['proposal']) for s in subs), 9)
+        self.assertTrue(all(s['proposal']['decision'] is None for s in subs if s['proposal']))
+        paths = [p for r in rows for p in r['owned_artifacts']]
+        self.assertEqual(len(paths), len(set(paths)))
+        listed = [q['id'] for r in rows for q in r['requirements']] + self.matrix['unassigned_requirements']
+        self.assertEqual(len(listed), len(set(listed)))
+        self.assertEqual(len(listed), 87)
+
     def test_open_work_outside_the_executions_is_listed(self):
         rows = self.matrix['other_open_activities']
         count = {}

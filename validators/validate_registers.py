@@ -16,7 +16,7 @@ STAGE_ALLOWED = {
     "normative_mapping": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "CANDIDATE", "CANDIDATO", "DONE", "CONCLUIDO"},
     "contract_validation": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
     "technical_completion": {"PENDING", "PENDENTE", "PARTIAL", "PARCIAL", "DONE", "CONCLUIDO"},
-    "human_approval": {"PENDING", "PENDENTE", "DONE", "CONCLUIDO"},
+    "human_approval": {"PENDING", "PENDENTE"},
 }
 
 # Provisional transition check for unchanged artifact identities.
@@ -150,7 +150,7 @@ def validate(inventory, status, pilots):
             elif stage not in STAGE_ALLOWED or value not in STAGE_ALLOWED[stage]:
                 errors.append("STAGE_STATE_NOT_ALLOWED:"+x["path"]+":"+stage)
         human = x["stages"].get("human_approval")
-        if not isinstance(human, str) or human not in {"PENDING", "PENDENTE", "DONE", "CONCLUIDO"}:
+        if not isinstance(human, str) or human not in {"PENDING", "PENDENTE"}:
             errors.append("APPROVAL_NOT_SUPPORTED:"+x["path"])
     for key, p in registry.items():
         if counts[key] != p["source_count"]: errors.append("COUNT_MISMATCH:"+key)
