@@ -163,6 +163,29 @@ def criterion_route(eid, cid, rule, qualification, checks=None):
     }
 
 
+# EXEC-000075: inventory existing references even for historical EXECs.
+# A candidate reference is not a scope-specific validator or executed evidence.
+def reconciliation_candidates(item, cid):
+    fields = {'CHK-02': ('linked_items',), 'CHK-03': ('code',),
+              'CHK-04': ('dependencies',), 'CHK-05': ('reuse',),
+              'CHK-06': ('code',), 'CHK-07': ('code',),
+              'CHK-08': ('tests',), 'CHK-09': ('ci_steps',),
+              'CHK-13': ('tests',)}
+    return {key: item[key] for key in fields.get(cid, ()) if item.get(key)}
+
+
+def reconciliation_status(route, candidates):
+    if route['mechanism']:
+        return 'SCOPED_BINDING'
+    if route['structural_check_refs']:
+        return 'DIAGNOSTIC_BINDING'
+    if route['mode'] == 'HUMAN_REQUIRED':
+        return 'HUMAN_REQUIRED'
+    if candidates:
+        return 'HOLD_CANDIDATE_REVIEW'
+    return 'HOLD_NO_IDENTIFIED_MECHANISM'
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -307,6 +330,8 @@ def qualify(repo, head, results, projection):
                               pointers=list(POINTERS), counts=counts, open=len(results),
                               residual=['Verificar os demais campos e a publicação dos registros.'])
             detail['validation_route'] = criterion_route(eid, cid, rule, status, checks)
+            detail['reconciliation_candidates'] = reconciliation_candidates(item, cid)
+            detail['reconciliation_status'] = reconciliation_status(detail['validation_route'], detail['reconciliation_candidates'])
             structural_refs = detail['validation_route']['structural_check_refs']
             if structural_refs:
                 detail['structural_observations'] = [checks[k] for k in structural_refs if k in checks]
@@ -322,6 +347,7 @@ def qualify(repo, head, results, projection):
     family_counts = Counter(row['validation_route']['family'] for row in observations)
     return {'validation_coverage': {'population': len(observations),
                                     'bindings': dict(route_counts), 'families': dict(family_counts),
+                                    'reconciliation': dict(Counter(row['reconciliation_status'] for row in observations)),
                                     'structural_diagnostics': dict(Counter(row['validation_route']['structural_status'] for row in observations))},
             'source_commit':head, 'run':os.getenv('GITHUB_RUN_ID'), 'attempt':os.getenv('GITHUB_RUN_ATTEMPT'),
             'source_sha256':hashes, 'results_sha256':digest(canonical(results)),
