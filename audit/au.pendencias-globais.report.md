@@ -642,3 +642,111 @@ Este diagnóstico não prova ausência física de código ou testes quando a mat
 **Certificação (JOB 007, EXEC-000082).** Permanecem 7/9 controles. Os dois controles em HOLD exigem evidência externa ao repositório: (1) M10 — revisão independente assinada vinculada ao SHA (`source_commit`, `candidate`, `accepted_drift` e uma linha de rastreio por EXEC com requisito, implementação, teste, blobs e `evidence_sha256`); (2) certificação transitiva — evidência dinâmica das dependências (`dynamic_dependencies_certified`). A configuração confiável do revisor permanece externa; o parecer do auditor deve ser de identidade distinta do executor.
 
 **Pendências fora desta entrega:** publicação remota das seis tags de backup; PRs #84 e #112 preservadas sem merge; main intacta.
+
+---
+
+## Adendo 2 — Matriz central de execução das camadas (Lote 4.1, 02/01/2027)
+
+**SHA base:** `9b776d9d551f22bf84b1a91631e3de7b5fb384a7`. Censo reproduzido com `tools/efx/individualization.py` sobre `planning/p.m.master-plan.plan.json` (`identifier_reconciliation.links`) e `docs/planning/efx-global-completion-candidate-v0.1.0.md`, confrontado com `registers/execution/r.e.activity-linkage.register.json` (669 vínculos). Enumeração não é avaliação nem encerramento; nenhuma gravação canônica foi feita neste adendo.
+
+### 1. Estrutura enumerada
+
+| Estrutura | Total | Observação |
+|---|---|---|
+| Camadas horizontais H01–H16 | 16 | master-plan links |
+| Módulos M01–M12 | 12 | master-plan links |
+| Verticais E01–E12 | 12 | contrato do executor: E05=54, E06=146, E07=146 casos G2/G3/G4 (contrato do executor) |
+| Pacotes Hxx.xx | 47 | 0 duplicados |
+| Membros de grupos | 174 | LEGACY-001-046: 46 mapeados; gap declarado 60−46=14 |
+| Donos/refs desconhecidos | 0 | zero requisitos órfãos no universo master-plan |
+| Pilotos sem contrato | 137/137 | censo |
+| Entregáveis de piloto não individualizados | 5.480/5.480 | censo |
+
+### 2. Cobertura bidirecional EXEC × camadas
+
+| Fonte de destinação | EXECs com destinação | EXECs sem destinação |
+|---|---:|---:|
+| Activity Linkage (owner de vínculo) | 39 | 58 |
+| Master-plan links (H+M+E+pacotes+legacy) | 86 | 11 |
+| **União das duas fontes** | **86 de 97** | **11** |
+
+**Sem destinação nas duas fontes:** EXEC-000050, 000052, 000053, 000055, 000056, 000057, 000058, 000059, 000060, 000061, 000062 — todas MERGED no Ledger e já na fila formal (MERGED_REVIEW). Destinação de camada deve ser registrada como candidato, sem criar EXECs novas. A contagem "60 fora das matrizes" do corpo deste relatório (31/12) considerou somente owners da linkage; o master-plan cobre 46 históricas via LEGACY-001-046 — os dois universos devem ser reconciliados um no outro.
+
+### 3. Divergência de escopo nos pacotes horizontais — causa objetiva do HOLD da EXEC-074
+
+27 de 47 pacotes têm o dono da camada fora do conjunto de EXECs declaradas no pacote (`owner_in_declared_refs=false`) — é isto que falha em `horizontal_packages_enumerated`:
+
+| Pacote | Dono da camada | EXECs declaradas no pacote |
+|---|---|---|
+| H01.02 | 063 | 076 |
+| H01.03 | 063 | 048, 049 |
+| H02.02 | 066 | 093 |
+| H02.03 | 066 | 090 |
+| H03.02 | 047 | 087 |
+| H03.03 | 047 | 074 |
+| H04.02 | 069 | 070, 072 |
+| H04.03 | 069 | 071, 092 |
+| H04.04 | 069 | 073, 091 |
+| H05.01 | 083 | 078 |
+| H05.03 | 083 | 088 |
+| H06.02 | 066 | 069 |
+| H06.03 | 066 | 074 |
+| H07.02 | 067 | 095 |
+| H07.04 | 067 | 096 |
+| H09.03 | 064 | 074 |
+| H09.04 | 064 | 075 |
+| H10.01 | 074 | 067 |
+| H10.02 | 074 | 090 |
+| H11.02 | 074 | 064 |
+| H12.02 | 074 | 048, 049 |
+| H13.01 | 086 | 065, 084 |
+| H13.02 | 086 | 085 |
+| H14.02 | 075 | 079, 080 |
+| H14.03 | 075 | 077, 082 |
+| H15.02 | 089 | 095 |
+| H16.02 | 097 | 082 |
+
+**Decisão proposta (candidata, HOLD_REVIEW, sem gravação canônica):** incluir o dono da camada como executor coordenador ou consumidor explícito em cada pacote, preservando as refs atuais; alternativa é reclassificar o dono pacote a pacote. Decisão cabe à EXEC-000074 com EXEC-000066 e EXEC-000075 (gate de completude).
+
+### 4. Camadas, módulos e verticais (dono e EXECs vinculadas)
+
+| Camada | Dono | EXECs |
+|---|---|---|
+| H01 | 063 | 063, 075, 076 |
+| H02 | 066 | 066, 089, 090, 093 |
+| H03 | 047 | 047, 051, 054, 063, 074, 087, 093 |
+| H04 | 069 | 063, 069, 090, 091, 092 |
+| H05 | 083 | 078, 083, 088, 089, 094, 095 |
+| H06 | 066 | 064, 066, 074, 093 |
+| H07 | 067 | 067, 075, 091, 094, 095 |
+| H08 | 094 | 067, 094 |
+| H09 | 064 | 064, 065, 074, 094 |
+| H10 | 074 | 074 |
+| H11 | 074 | 064, 074 |
+| H12 | 074 | 074 |
+| H13 | 086 | 063, 084, 085, 086 |
+| H14 | 075 | 075, 076, 080, 082 |
+| H15 | 089 | 078, 083, 089 |
+| H16 | 097 | 068, 077, 096, 097 |
+
+| Módulo | Dono | Vertical | Dono | EXECs |
+|---|---|---|---|---|
+| M01 | 063 | E01 | 047 | 047, 064, 065, 071, 074, 093 |
+| M02 | 069 | E02 | 047 | 047, 064, 075, 093 |
+| M03 | 076 | E03 | 064 | 064, 066, 074, 093 |
+| M04 | 065 | E04 | 069 | 069, 070, 073, 075 |
+| M05 | 086 | E05 | 064 | 064, 067, 074, 075, 094 |
+| M06 | 064 | E06 | 064 | 064, 067, 074, 075, 094 |
+| M07 | 067 | E07 | 064 | 064, 067, 074, 075, 094 |
+| M08 | 074 | E08 | 064 | 064, 074, 075 |
+| M09 | 070 | E09 | 078 | 078, 083, 088, 089, 094, 095 |
+| M10 | 094 | E10 | 068 | 068, 077, 078, 079, 080, 081, 082, 083, 096, 097 |
+| M11 | 077 | E11 | 064 | 064, 074, 085, 086 |
+| M12 | 089 | E12 | 064 | 064, 074, 085, 086 |
+
+### 5. Efeitos no WF central e próximos microlotes
+
+- `horizontal_packages_enumerated` (EXEC-074): FAIL por 27 `owner_scope_mismatch` — bloqueia o CHK-07 integral; microlote 4.1 fecha com a decisão dono×refs.
+- Destinação das 11 EXECs históricas (microlote 4.2, EXEC-071/074): candidato por camada, sem nova EXEC.
+- `vertical_requirements_are_bound`: exige inventário funcional (E05/E06/E07 = 54/146/146).
+- Vinculação JOB × EXEC × atividade × critério × teste (4.3, EXEC-075/094) e transação dos registros (4.4, EXEC-073/091) seguem os microlotes aprovados.
