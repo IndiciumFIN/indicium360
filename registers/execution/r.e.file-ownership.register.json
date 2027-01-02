@@ -329,6 +329,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/CHK-01.json",
+      "reason": "Escopo já escrito nas EXECs. Sem responsável e sem decisão, o CHK-01 não fecha."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "audit/chk-evidence/EXEC-000075-CHK-03.json",
       "reason": "Manifesto dos artefatos estáveis. Fecha só o CHK-03 desta EXEC."
     },

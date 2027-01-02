@@ -65,6 +65,26 @@ def write_gaps(root):
     return _write(root, 'audit/chk-evidence/gaps.json', document)
 
 
+def write_chk01(root):
+    """Record the scope already written on each execution. A person still confirms it."""
+    root = Path(root)
+    ledger = json.loads((root / LEDGER).read_text(encoding='utf-8'))
+    rows = []
+    for entry in _targets(ledger):
+        activity = str(entry.get('activity') or entry.get('title') or '').strip()
+        scope = str(entry.get('scope') or '').strip()
+        included = scope or activity
+        if not included:
+            continue
+        rows.append({'execution': entry['id'], 'included': included, 'activity': activity,
+                     'excluded': None, 'delimitation': 'SCOPE_RECORDED' if scope else 'ACTIVITY_ONLY',
+                     'responsible': None, 'decision': None})
+    document = {'version': '1.0.0', 'criterion': 'CHK-01', 'result': 'RECORDED_NOT_CONFIRMED',
+                'rows': rows, 'formal_closure': False, 'reviewer_authenticated': False,
+                'writes_ledger': False}
+    return _write(root, 'audit/chk-evidence/CHK-01.json', document)
+
+
 def apply_missing_chk03(root):
     """Create CHK-03 evidence and close that gate only where the blobs match."""
     root = Path(root)

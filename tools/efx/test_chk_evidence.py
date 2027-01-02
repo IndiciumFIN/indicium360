@@ -61,6 +61,33 @@ class ChkEvidenceTests(unittest.TestCase):
             self.assertEqual(manifest['result'], 'PASS')
             self.assertFalse(manifest['formal_closure'])
 
+    def test_chk01_records_scope_without_a_decision(self):
+        document = json.loads((ROOT / 'audit/chk-evidence/CHK-01.json').read_text(encoding='utf-8'))
+        self.assertEqual(document['result'], 'RECORDED_NOT_CONFIRMED')
+        self.assertFalse(document['formal_closure'] or document['reviewer_authenticated'] or document['writes_ledger'])
+        self.assertEqual(len(document['rows']), 97)
+        self.assertTrue(all(row['included'] and row['decision'] is None and row['responsible'] is None
+                            for row in document['rows']))
+        self.assertEqual(sum(row['delimitation'] == 'SCOPE_RECORDED' for row in document['rows']), 15)
+        ledger = json.loads((ROOT / 'registers/execution/r.e.execution-ledger.register.json').read_text(encoding='utf-8'))
+        statuses = []
+
+        def visit(node):
+            if isinstance(node, dict) and isinstance(node.get('formal_closure_check'), dict):
+                for row in node['formal_closure_check'].get('criteria') or []:
+                    if row.get('id') == 'CHK-01':
+                        statuses.append(row.get('status'))
+                        self.assertNotEqual(row.get('status'), 'APROVADO')
+            if isinstance(node, dict):
+                for value in node.values():
+                    visit(value)
+            elif isinstance(node, list):
+                for value in node:
+                    visit(value)
+        visit(ledger)
+        self.assertEqual(statuses.count('PARCIAL'), 68)
+        self.assertEqual(statuses.count('PENDENTE'), 29)
+
 
 if __name__ == '__main__':
     unittest.main()

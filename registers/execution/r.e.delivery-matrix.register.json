@@ -12047,6 +12047,7 @@
     "tools/efx/official_linkage.py",
     "tools/efx/p0.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_chk_evidence.py",
     "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py",
     "tools/efx_layer_auditor.py",
@@ -12279,6 +12280,7 @@
    "owned_artifacts": [
     "audit/au.r.control-reuse-assessment.report.json",
     "audit/au.r.reconciliation-audit.report.json",
+    "audit/chk-evidence/CHK-01.json",
     "audit/chk-evidence/EXEC-000075-CHK-03.json",
     "audit/chk-evidence/gaps.json",
     "audit/executions/EXEC-000075.json",
@@ -12345,6 +12347,7 @@
    "status": "PLANEJADO",
    "subactivities": [],
    "tests": [
+    "tools/efx/test_chk_evidence.py",
     "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py"
    ]
@@ -15006,6 +15009,7 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_chk_evidence.py",
     "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py",
     "tools/efx_layer_auditor.py",
@@ -15232,6 +15236,7 @@
    "status": "PARCIAL",
    "subactivities": [],
    "tests": [
+    "tools/efx/test_chk_evidence.py",
     "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py"
    ]
