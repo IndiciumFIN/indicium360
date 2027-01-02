@@ -7470,7 +7470,6 @@
     "tests/test_execution_closure.py",
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
-    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_pending_inventory.py",
@@ -7623,7 +7622,6 @@
    "status": "PARCIAL",
    "tests": [
     "tests/test_execution_closure.py",
-    "tools/efx/test_delivery_matrix.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py"
    ]
@@ -9843,7 +9841,6 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
-    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_pending_inventory.py"
@@ -9966,7 +9963,6 @@
    "reuse": [],
    "status": "PARCIAL",
    "tests": [
-    "tools/efx/test_delivery_matrix.py",
     "tools/program/test_pending_inventory.py"
    ]
   },

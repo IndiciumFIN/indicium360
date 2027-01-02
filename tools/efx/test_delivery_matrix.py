@@ -8,6 +8,10 @@ from tools.efx_layer_auditor import LayerAuditor, _criteria_population
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def exec_ref(number):
+    return f'EXEC-{number:06d}'
+
+
 class DeliveryMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -67,10 +71,20 @@ class DeliveryMatrixTests(unittest.TestCase):
         self.assertEqual(self.layer_audit['vertical_completed'], 12)
         self.assertEqual(self.layer_audit['horizontal_certified'], 0)
         self.assertEqual(self.layer_audit['vertical_certified'], 0)
+        self.assertEqual(self.layer_audit['execs_linked_to_layers'], 97)
+        self.assertEqual(self.layer_audit['orphan_count'], 0)
+        expected_h01_execs = ([exec_ref(i) for i in range(1, 46)]
+                              + [exec_ref(i) for i in (48, 49, 63, 75, 76)])
         self.assertEqual(
             self.layer_audit['horizontal']['H01']['execs'],
-            ['EXEC-000063', 'EXEC-000075', 'EXEC-000076'],
+            expected_h01_execs,
         )
+        self.assertEqual(self.layer_audit['horizontal']['H01']['owner'], exec_ref(63))
+        self.assertIn(exec_ref(46), self.layer_audit['horizontal']['H03']['execs'])
+        self.assertIn(exec_ref(72), self.layer_audit['horizontal']['H04']['execs'])
+        self.assertEqual(self.layer_audit['horizontal']['H12']['owner'], exec_ref(74))
+        self.assertIn(exec_ref(48), self.layer_audit['horizontal']['H12']['execs'])
+        self.assertIn(exec_ref(49), self.layer_audit['horizontal']['H12']['execs'])
         self.assertEqual(
             self.layer_audit['vertical']['E01']['execs'],
             ['EXEC-000047', 'EXEC-000064', 'EXEC-000065',
