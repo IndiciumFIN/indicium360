@@ -7623,6 +7623,7 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_graph.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -7723,7 +7724,6 @@
    ],
    "dependencies": [],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -7762,7 +7762,9 @@
    "priority": null,
    "reuse": [],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/efx/test_graph.py"
+   ]
   },
   {
    "activity": "Relacionamentos e normativos",
@@ -10705,6 +10707,8 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_checkpoint_concurrency.py",
+    "tools/efx/test_graph.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -10804,7 +10808,6 @@
     "EXEC-000082"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -10829,7 +10832,10 @@
    "priority": null,
    "reuse": [],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_checkpoint_concurrency.py",
+    "tools/efx/test_graph.py"
+   ]
   },
   {
    "activity": "Reconciliar individualmente as 60 propostas normativas com as atividades existentes e namespaces; preservar origem e disposição de cada item",
