@@ -78,6 +78,7 @@ def evaluate(source_rows, head_rows, inventory, status, pilots, ownership, chang
         'work_status_covers_every_blob': not work_path_mismatches and not duplicate_paths['work_status'],
         'work_status_hashes_match_snapshot': not work_hash_mismatches,
         'ownership_records_reference_existing_blobs': not owner_extras and not duplicate_paths['ownership'],
+        'every_blob_has_declared_owner': not owner_gaps,
     }
     return {
         'checks': checks,
@@ -125,6 +126,20 @@ def audit(root, head='HEAD'):
     changed_paths = [path.decode('utf-8', 'surrogateescape') for path in changed_paths.split(b'\0') if path]
 
     report = evaluate(source_rows, head_rows, inventory, status, pilots, ownership, changed_paths)
+    from tools.efx.delivery_matrix import REGISTER
+    from tools.efx.executors import Repo
+    matrix = {row['id']: row for row in _document(root, head, REGISTER)['executions']}
+    ownership_allocation = intelligence.ownership_for(Repo(root), matrix)
+    ownership_holds = {
+        path: row['suggestions'] for path, row in ownership_allocation.items()
+        if row['state'] == 'HOLD_REVIEW'
+    }
+    report['gaps']['files_without_declared_owner'] = sorted(ownership_holds)
+    report['owner_candidates'] = ownership_holds
+    report['counts']['files_without_declared_owner'] = len(ownership_holds)
+    report['checks']['every_blob_has_declared_owner'] = not ownership_holds
+    report['ownership_status'] = 'PASS' if not ownership_holds else 'HOLD_OWNER_ASSIGNMENT'
+    report['ok'] = all(report['checks'].values())
     expected_counts = _counts(source_rows)
     internal_errors = []
     if not ancestor:

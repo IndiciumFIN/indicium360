@@ -24,16 +24,26 @@ class FullTreeReconciliation(unittest.TestCase):
             {'path': r['path'], 'blob_sha': r['sha']} for r in self.source if r['type'] == 'blob'
         ]}
         self.pilots = {}
-        self.ownership = {'files': [{'path': 'nested/tool.py', 'owner': 'OWNER-X'}]}
+        self.ownership = {'files': [
+            {'path': r['path'], 'owner': 'OWNER-X'}
+            for r in self.source if r['type'] == 'blob'
+        ]}
 
     def test_full_tree_includes_root_and_directories(self):
         result = evaluate(self.source, self.source, self.inventory, self.status,
                           self.pilots, self.ownership, [])
         self.assertTrue(result['ok'])
         self.assertEqual(result['counts']['recorded_tree']['total'], 5)
+        self.assertEqual(result['ownership_status'], 'PASS')
+
+    def test_missing_owner_blocks_global_pass(self):
+        ownership = {'files': self.ownership['files'][:-1]}
+        result = evaluate(self.source, self.source, self.inventory, self.status,
+                          self.pilots, ownership, [])
+        self.assertFalse(result['ok'])
+        self.assertFalse(result['checks']['every_blob_has_declared_owner'])
         self.assertEqual(result['ownership_status'], 'HOLD_OWNER_ASSIGNMENT')
-        self.assertEqual(result['gaps']['files_without_declared_owner'],
-                         ['.hidden-root-file', 'MAIN-INVENTORY.json'])
+        self.assertEqual(result['gaps']['files_without_declared_owner'], ['nested/tool.py'])
 
     def test_unregistered_file_outside_prior_artifact_set_fails(self):
         extra = row('root-extra.dat', 'blob', 'f' * 40, size=3)
