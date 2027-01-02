@@ -2016,6 +2016,16 @@
    "batch": "F"
   },
   {
+   "path": "tools/efx/graph.py",
+   "owner": "EXEC-000067",
+   "activity_ref": "M01-R30",
+   "reason": "Herdado de tools/efx/__main__.py, de onde o código foi extraído; atribuído em 2027-01-02, fora dos lotes aprovados, sujeito a revisão.",
+   "consumer_execs": [
+    "EXEC-000074"
+   ],
+   "batch": "HERDADO"
+  },
+  {
    "path": "tools/efx/historical_closure.py",
    "owner": "EXEC-000048",
    "activity_ref": "EXEC-000048",
