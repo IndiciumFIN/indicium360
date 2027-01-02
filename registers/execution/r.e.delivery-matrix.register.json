@@ -203,6 +203,7 @@
     "tests/test_execution_reconciliation.py",
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py",
     "tools/program/test_active_plan_integrity.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_remaining_automations.py"
@@ -318,6 +319,7 @@
     "tests/test_execution_reconciliation.py",
     "tools/efx/test_activity_naming.py",
     "tools/efx/test_p0.py",
+    "tools/efx/test_qualification.py",
     "tools/program/test_active_plan_integrity.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_remaining_automations.py"
@@ -5650,6 +5652,8 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/qualification.py",
+    "tools/efx/test_qualification.py",
     "tools/execution/orchestrator.py",
     "tools/program/test_pending_inventory.py"
    ],
@@ -5813,6 +5817,7 @@
    "reuse": [],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_qualification.py",
     "tools/program/test_pending_inventory.py"
    ]
   },
