@@ -1,0 +1,770 @@
+{
+  "version": "1.0.0",
+  "criterion": "CHK-02",
+  "result": "EXECUTED",
+  "executed": 97,
+  "passed": 9,
+  "rows": [
+    {
+      "execution": "EXEC-000001",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000002",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000003",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000004",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000005",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000006",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000007",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000008",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000009",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000010",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000011",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000012",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000013",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000014",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000015",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000016",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000017",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000018",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000019",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000020",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000021",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000022",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000023",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000024",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000025",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000026",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000027",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000028",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000029",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000030",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000031",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000032",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000033",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000034",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000035",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000036",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000037",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000038",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000039",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000040",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000041",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000042",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000043",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000044",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000045",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000046",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000047",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000048",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000049",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000050",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 6
+    },
+    {
+      "execution": "EXEC-000051",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 2
+    },
+    {
+      "execution": "EXEC-000052",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000053",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000054",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 2
+    },
+    {
+      "execution": "EXEC-000055",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000056",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 2
+    },
+    {
+      "execution": "EXEC-000057",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 2
+    },
+    {
+      "execution": "EXEC-000058",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 2
+    },
+    {
+      "execution": "EXEC-000059",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000060",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000061",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000062",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000063",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 3
+    },
+    {
+      "execution": "EXEC-000064",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000065",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 4
+    },
+    {
+      "execution": "EXEC-000066",
+      "result": "PASS",
+      "gaps": [],
+      "subactivities": 6
+    },
+    {
+      "execution": "EXEC-000067",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000068",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000069",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000070",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000071",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000072",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000073",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000074",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000075",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000076",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000077",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000078",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000079",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000080",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000081",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000082",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000083",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000084",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000085",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000086",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000087",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000088",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000089",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000090",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000091",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000092",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000093",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000094",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000095",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000096",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    },
+    {
+      "execution": "EXEC-000097",
+      "result": "GAP",
+      "gaps": [
+        "NO_ACTIVITY"
+      ],
+      "subactivities": 0
+    }
+  ],
+  "formal_closure": false,
+  "reviewer_authenticated": false,
+  "writes_ledger": false
+}

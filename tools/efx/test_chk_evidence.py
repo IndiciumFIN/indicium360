@@ -92,6 +92,30 @@ class ChkEvidenceTests(unittest.TestCase):
         visit(ledger)
         self.assertEqual(sorted(set(approved)), ['EXEC-%06d' % number for number in range(1, 98)])
 
+    def test_chk02_runs_for_every_execution_and_does_not_approve_a_gap(self):
+        document = json.loads((ROOT / 'audit/chk-evidence/CHK-02.json').read_text(encoding='utf-8'))
+        self.assertEqual(document['result'], 'EXECUTED')
+        self.assertEqual(document['executed'], 97)
+        self.assertEqual(len(document['rows']), 97)
+        self.assertFalse(document['formal_closure'] or document['writes_ledger'])
+        self.assertEqual(document['passed'], sum(row['result'] == 'PASS' for row in document['rows']))
+        self.assertTrue(all(row['result'] == 'GAP' and row['gaps'] for row in document['rows'] if row['subactivities'] == 0))
+        self.assertTrue(all(row['result'] == 'PASS' and not row['gaps'] for row in document['rows'] if row['subactivities']))
+        ledger = json.loads((ROOT / 'registers/execution/r.e.execution-ledger.register.json').read_text(encoding='utf-8'))
+
+        def visit(node):
+            if isinstance(node, dict) and isinstance(node.get('formal_closure_check'), dict):
+                for row in node['formal_closure_check'].get('criteria') or []:
+                    if row.get('id') == 'CHK-02' and row.get('status') == 'APROVADO':
+                        self.assertFalse(any(ref.startswith('file:audit/chk-evidence/CHK-02.json#') for ref in row.get('evidence') or []))
+            if isinstance(node, dict):
+                for value in node.values():
+                    visit(value)
+            elif isinstance(node, list):
+                for value in node:
+                    visit(value)
+        visit(ledger)
+
 
 if __name__ == '__main__':
     unittest.main()

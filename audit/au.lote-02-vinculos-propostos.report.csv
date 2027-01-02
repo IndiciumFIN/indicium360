@@ -301,6 +301,7 @@ tools/efx/__main__.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
 tools/efx/checkpoints.py;não;APROVADO_LOTE_F;;;0;EXEC-000095
 tools/efx/chk_evidence.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 audit/chk-evidence/CHK-01.json;sim;HERDADO;;;0;EXEC-000075
+audit/chk-evidence/CHK-02.json;sim;HERDADO;;;0;EXEC-000075
 audit/chk-evidence/EXEC-000075-CHK-03.json;sim;HERDADO;;;0;EXEC-000075
 audit/chk-evidence/EXEC-000091-CHK-03.json;sim;HERDADO;;;0;EXEC-000091
 audit/chk-evidence/gaps.json;sim;HERDADO;;;0;EXEC-000075

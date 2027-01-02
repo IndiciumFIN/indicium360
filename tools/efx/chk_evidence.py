@@ -136,6 +136,27 @@ def confirm_chk01(root):
     return closed
 
 
+def execute_chk02(root):
+    """Run CHK-02 on every execution. A missing activity matrix stays a gap."""
+    root = Path(root)
+    from tools.efx.chk_semantics import evaluate
+    executions = build(root)['executions']
+    certificates = {row['id']: row['certificate'] for row in executions}
+    rows = []
+    for execution in executions:
+        verdict = next(item for item in evaluate(execution, certificates, root) if item['criterion'] == 'CHK-02')
+        rows.append({'execution': execution['id'],
+                     'result': 'PASS' if verdict['semantic_ok'] else 'GAP',
+                     'gaps': verdict['gaps'],
+                     'subactivities': len(execution.get('subactivities') or [])})
+    document = {'version': '1.0.0', 'criterion': 'CHK-02', 'result': 'EXECUTED',
+                'executed': len(rows), 'passed': sum(row['result'] == 'PASS' for row in rows),
+                'rows': rows, 'formal_closure': False, 'reviewer_authenticated': False,
+                'writes_ledger': False}
+    reference = _write(root, 'audit/chk-evidence/CHK-02.json', document)
+    return {'reference': reference, 'executed': document['executed'], 'passed': document['passed']}
+
+
 def apply_missing_chk03(root):
     """Create CHK-03 evidence and close that gate only where the blobs match."""
     root = Path(root)

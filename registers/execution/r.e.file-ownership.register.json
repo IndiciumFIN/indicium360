@@ -337,6 +337,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/CHK-02.json",
+      "reason": "Execução do CHK-02 nas 97 EXECs. Lacuna não aprova."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "audit/chk-evidence/EXEC-000075-CHK-03.json",
       "reason": "Manifesto dos artefatos estáveis. Fecha só o CHK-03 desta EXEC."
     },
