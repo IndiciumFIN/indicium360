@@ -250,3 +250,33 @@ class AutomationCycleTests(unittest.TestCase):
         args[3].pop()
         with self.assertRaisesRegex(ValueError, 'AUTOMATION_POPULATION_MISMATCH'):
             automation_cycle(*args)
+
+
+    def test_remediation_exhaustive_and_approval_separated(self):
+        from tools.efx.qualification import automation_cycle
+        report = automation_cycle(*self.fixture())
+        plan = report['remediation_plan']
+        self.assertEqual(plan['targeted'], len(report['queue']))
+        self.assertEqual(plan['unrouted'], 0)
+        self.assertEqual(len(set(t['id'] for t in plan['tickets'])), len(report['queue']))
+        for t in plan['tickets']:
+            self.assertFalse(t['commit_ready'])
+            self.assertFalse(t['formal_closure'])
+            self.assertTrue(t['deliverable'])
+        by_id = {t['id']: t for t in plan['tickets']}
+        self.assertEqual(by_id['a/CHK-04']['approval_required'], ['OWNER_NO_DEPENDENCY'])
+        self.assertEqual(by_id['b/CHK-04']['dependency_refs'], ['a'])
+        self.assertEqual(by_id['b/CHK-04']['approval_required'], [])
+        self.assertEqual(by_id['a/CHK-12']['approval_required'], ['INDEPENDENT_REVIEWER'])
+        self.assertEqual(by_id['b/CHK-05']['reuse_review_paths'], ['q'])
+        self.assertEqual(by_id['a/CHK-09']['next_gate'], 'AUTHENTICATED_CI')
+
+    def test_evidence_change_impacts_detects_edits_and_removal(self):
+        from tools.efx.qualification import evidence_change_impacts
+        population = {'a': {'formal_closure_check': {'criteria': [
+            {'id': 'CHK-03', 'status': 'APROVADO', 'evidence': ['file:p#sha256:' + 'a'*64]},
+            {'id': 'CHK-07', 'status': 'PARCIAL', 'evidence': ['file:q#sha256:' + 'b'*64]}]}}}
+        self.assertEqual(evidence_change_impacts(population, {'p': 'a'*64}), [])
+        rows = evidence_change_impacts(population, {'p': 'c'*64, 'q': None})
+        self.assertEqual([r['path'] for r in rows], ['p', 'q'])
+        self.assertTrue(all(r['status'] == 'HOLD_EVIDENCE_REQUALIFICATION' for r in rows))

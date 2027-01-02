@@ -429,6 +429,89 @@ def inspect_execution(inputs, eid, item, head, root, reconciled, verified=()):
     return gaps
 
 
+# Candidate work packages are not proof. Each criterion has an explicit
+# deliverable and a release condition; approval is separate from code review.
+REMEDIATION = {
+    'CHK-01': ('CONFIRM_SCOPE', 'Confirmar escopo, exclusões e responsável da EXEC.', 'OWNER_SCOPE'),
+    'CHK-02': ('INDIVIDUALIZE_ACTIVITIES', 'Reconciliar subatividades reais, donos e vínculos por critério; rejeitar cópias de modelos.', 'OWNER_MAPPING'),
+    'CHK-03': ('RECONCILE_ARTIFACTS', 'Conferir entregáveis, caminho, versão, identidade Git e proprietário.', None),
+    'CHK-04': ('RESOLVE_DEPENDENCIES', 'Resolver dependências abertas, ciclos e referências; comprovar cada predecessor.', 'OWNER_NO_DEPENDENCY'),
+    'CHK-05': ('REVIEW_REUSE', 'Registrar decisão REUSE, EXTEND ou CREATE com justificativa por blob.', 'OWNER_REUSE'),
+    'CHK-06': ('VALIDATE_CONTRACT', 'Vincular contrato versionado, executar validador e registrar resultado do escopo.', None),
+    'CHK-07': ('IMPLEMENT_VALIDATE', 'Implementar requisito funcional específico e executar validação do escopo.', None),
+    'CHK-08': ('EXECUTE_TEST_PAIR', 'Executar testes positivos e negativos específicos, com resultados reproduzíveis.', None),
+    'CHK-09': ('AUTHENTICATE_CI', 'Vincular run concluído, job, SHA e resultado autenticados; não usar a própria execução em andamento.', None),
+    'CHK-10': ('REVIEW_EXCEPTIONS', 'Registrar ressalvas, decisões, impactos e condições de encerramento.', 'OWNER_EXCEPTION'),
+    'CHK-11': ('RECONCILE_REGISTERS', 'Reconciliar Master, Ledger, Counter e vínculos; validar transação candidata.', None),
+    'CHK-12': ('INDEPENDENT_REVIEW', 'Obter parecer independente sobre SHA, testes e ressalvas, de pessoa autorizada.', 'INDEPENDENT_REVIEWER'),
+    'CHK-13': ('EXECUTE_ACCEPTANCE', 'Definir teste de aceite individual da EXEC, executar e tratar heranças.', 'OWNER_ACCEPTANCE'),
+}
+
+
+def remediation_plan(queue, matrix, dependencies, artifacts, head):
+    """Create exhaustive work tickets, preserving gates and exact source references."""
+    by_exec = {row['execution']: row for row in dependencies}
+    owned = {}
+    for row in artifacts:
+        owned.setdefault(row['owner'], []).append(row)
+    tickets = []
+    for row in queue:
+        eid, cid = row['execution'], row['criterion']
+        action, deliverable, reviewer = REMEDIATION[cid]
+        deps = by_exec[eid]
+        if cid == 'CHK-04' and deps['direct']:
+            reviewer = None
+        paths = sorted(r['path'] for r in owned.get(eid, []))
+        approvals = [reviewer] if reviewer else []
+        tickets.append({
+            'id': eid + '/' + cid, 'execution': eid, 'criterion': cid,
+            'action': action, 'deliverable': deliverable, 'acceptance': REQUIRED[cid],
+            'recorded': row['recorded'], 'gaps': row['gaps'],
+            'scope_artifacts': paths, 'existing_validator': row.get('validator_ref'),
+            'existing_tests': matrix[eid].get('tests') or [],
+            'existing_ci_steps': matrix[eid].get('ci_steps') or [],
+            'candidate_refs': row.get('candidate_refs', {}),
+            'dependency_refs': deps['direct'] if cid == 'CHK-04' else [],
+            'reuse_review_paths': sorted(r['path'] for r in owned.get(eid, [])
+                                         if r['reuse_status'] == 'HOLD_REUSE_REVIEW') if cid == 'CHK-05' else [],
+            'approval_required': approvals,
+            'next_gate': ('REVIEW_PROPOSAL' if approvals else 'AUTHENTICATED_CI'
+                          if cid == 'CHK-09' else 'IMPLEMENT_AND_TEST'),
+            'commit_policy': 'CANDIDATE_ONLY_AFTER_PREVIOUS_CI_AND_LOCAL_VALIDATION',
+            'closure_policy': 'AUTHORIZED_EVIDENCE_AND_ACCEPTANCE_REQUIRED',
+            'source_commit': head, 'formal_closure': False, 'commit_ready': False,
+        })
+    identities = [t['id'] for t in tickets]
+    if len(set(identities)) != len(queue) or len(tickets) != len(queue):
+        raise ValueError('REMEDIATION_POPULATION_MISMATCH')
+    return {'tickets': tickets, 'targeted': len(tickets), 'queue_population': len(queue),
+            'unrouted': 0, 'approval_proposals': [t['id'] for t in tickets if t['approval_required']],
+            'by_action': dict(Counter(t['action'] for t in tickets)),
+            'by_gate': dict(Counter(t['next_gate'] for t in tickets)),
+            'commit_ready': False, 'formal_closure': False}
+
+
+def evidence_change_impacts(population, proposed_sha256):
+    """Identify hash-bound evidence invalidated by proposed file contents.
+
+    A removed path is represented by None. Never refresh a recorded hash
+    automatically; requalification and an authorized decision are required.
+    """
+    impacts = []
+    for eid, row in sorted(population.items()):
+        for criterion in row['formal_closure_check']['criteria']:
+            for ref in criterion.get('evidence') or []:
+                if not isinstance(ref, str) or not ref.startswith('file:') or '#sha256:' not in ref:
+                    continue
+                path, expected = ref[5:].rsplit('#sha256:', 1)
+                if path in proposed_sha256 and proposed_sha256[path] != expected:
+                    impacts.append({'execution': eid, 'criterion': criterion['id'],
+                                    'recorded': criterion['status'], 'path': path,
+                                    'recorded_sha256': expected, 'candidate_sha256': proposed_sha256[path],
+                                    'status': 'HOLD_EVIDENCE_REQUALIFICATION'})
+    return sorted(impacts, key=lambda r: (r['execution'], r['criterion'], r['path']))
+
+
 def automation_cycle(inputs, matrix, results, observations, pilots, master,
                      linkage, reconciled, head):
     """Execute read-only candidate controls across the exact criterion population.
@@ -540,7 +623,8 @@ def automation_cycle(inputs, matrix, results, observations, pilots, master,
                        'tests': matrix[eid].get('tests') or [],
                        'status': 'HOLD_AUTHENTICATED_COMPLETED_RUN_REQUIRED'} for eid in sorted(matrix)]
     return {'source_commit': head, 'criteria_population': len(expected),
-            'queue': queue, 'queue_by_criterion': dict(Counter(r['criterion'] for r in queue)),
+            'queue': queue, 'remediation_plan': remediation_plan(queue, matrix, dependencies, artifacts, head),
+            'queue_by_criterion': dict(Counter(r['criterion'] for r in queue)),
             'dependencies': dependencies, 'artifacts': artifacts, 'pilots': pilot_rows,
             'groups': groups, 'ci_candidates': run_candidates,
             'register_reconciliation': {'status': 'HOLD' if register_gaps else 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE',
