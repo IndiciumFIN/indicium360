@@ -2154,7 +2154,9 @@
     {
       "activity_ref": "EXEC-000075",
       "batch": "F",
-      "consumer_execs": [],
+      "consumer_execs": [
+        "EXEC-000001"
+      ],
       "owner": "EXEC-000075",
       "path": "tools/efx/qualification.py",
       "reason": "Responsabilidade funcional do componente ou teste"
@@ -2304,7 +2306,9 @@
     {
       "activity_ref": "EXEC-000075",
       "batch": "F",
-      "consumer_execs": [],
+      "consumer_execs": [
+        "EXEC-000001"
+      ],
       "owner": "EXEC-000075",
       "path": "tools/efx/test_qualification.py",
       "reason": "Responsabilidade funcional do componente ou teste"
@@ -2353,7 +2357,9 @@
     {
       "activity_ref": "M01-R35",
       "batch": "F",
-      "consumer_execs": [],
+      "consumer_execs": [
+        "EXEC-000001"
+      ],
       "owner": "EXEC-000067",
       "path": "tools/execution/orchestrator.py",
       "reason": "Orquestrador central e dependências de execução."
@@ -2893,6 +2899,7 @@
       "activity_ref": "M01-R20",
       "batch": "C",
       "consumer_execs": [
+        "EXEC-000001",
         "EXEC-000069"
       ],
       "owner": "EXEC-000093",
