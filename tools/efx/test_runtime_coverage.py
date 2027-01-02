@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from tools.efx.inventory_sync import reset_changed_evidence, write_all
+from tools.efx.inventory_sync import carried_evidence, reset_changed_evidence, write_all
 from tools.efx.runtime_coverage import measure
 
 
@@ -45,6 +45,12 @@ class TransactionalWriteTest(unittest.TestCase):
         )
         self.assertEqual(stages, {'inventory': 'DONE', 'contract': 'PENDING'})
         self.assertEqual(fingerprints, {})
+
+    def test_sync_keeps_evidence_only_for_unchanged_artifacts(self):
+        previous = {'evidence': [{'stage': 'classification', 'ref': 'x'}]}
+        self.assertEqual(carried_evidence(previous, changed=False), previous['evidence'])
+        self.assertEqual(carried_evidence(previous, changed=True), [])
+        self.assertEqual(carried_evidence(None, changed=False), [])
 
     def test_a_failed_replace_restores_every_file(self):
         with tempfile.TemporaryDirectory() as folder:

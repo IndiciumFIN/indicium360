@@ -25,6 +25,11 @@ def reset_changed_evidence(previous, stages, *, changed_blob=False, changed_iden
     return previous['stages'], previous.get('stage_fingerprints') or {}
 
 
+def carried_evidence(previous, *, changed):
+    """Evidence records follow an artifact only while blob and identity are unchanged."""
+    return [] if changed or not previous else list(previous.get('evidence') or [])
+
+
 def git_rows(root, ref='HEAD'):
     raw = subprocess.check_output(['git', 'ls-tree', '-r', '-t', '-l', '-z', ref], cwd=root)
     rows = []
@@ -83,6 +88,10 @@ def reconcile(root):
         )
         current['stages'] = stages
         current['stage_fingerprints'] = fingerprints
+        kept = carried_evidence(previous, changed=bool(changed or identity_changed))
+        current.pop('evidence', None)
+        if kept:
+            current['evidence'] = kept
         artifacts.append(current)
     files = sum(row['type'] == 'blob' for row in entries)
     directories = sum(row['type'] == 'tree' for row in entries)
