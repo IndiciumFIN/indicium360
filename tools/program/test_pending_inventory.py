@@ -158,7 +158,7 @@ class IndividualizationTests(unittest.TestCase):
             known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
             row = census(root, self._fixture(root), known, 2)
             execution = requirement_execution(row['requirement_rows'])
-            totals = execution['totals']
+            totals = execution['progress']['totals']
             self.assertEqual(totals['requirements'], 5)
             self.assertEqual(totals['unbound'], 0)
             self.assertEqual(totals['executable_pass'] + totals['executable_hold'], 5)
