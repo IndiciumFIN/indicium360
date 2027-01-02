@@ -1175,6 +1175,14 @@
       "batch": "A"
     },
     {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "governance/criteria/chk-reusable.templates.json",
+      "reason": "Doze templates reutilizáveis, CHK-01 a CHK-12. Não executa lote e não aprova critério."
+    },
+    {
       "activity_ref": "EXEC-000071",
       "batch": "HERDADO",
       "consumer_execs": [],
@@ -2132,6 +2140,14 @@
     },
     {
       "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/criterion_templates.py",
+      "reason": "Valida os templates reutilizáveis e recusa resultado que não seja HOLD."
+    },
+    {
+      "activity_ref": "EXEC-000075",
       "batch": "F",
       "consumer_execs": [],
       "owner": "EXEC-000075",
@@ -2336,6 +2352,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_criterion_proposals.py",
       "reason": "Auditoria dos critérios, completude de execução e regressões."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/test_criterion_templates.py",
+      "reason": "Trava os doze templates e a recusa de aprovação antes do lote."
     },
     {
       "activity_ref": "EXEC-000075",

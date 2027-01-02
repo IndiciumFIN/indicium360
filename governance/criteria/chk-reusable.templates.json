@@ -1,0 +1,152 @@
+{
+  "version": "0.1.0",
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "batch_execution_authorized": false,
+  "formal_closure": false,
+  "publication_authorized": false,
+  "writes_ledger": false,
+  "excluded": {
+    "CHK-13": "EXCEPTION_NOT_REUSABLE"
+  },
+  "ci": {
+    "workflow": ".github/workflows/efx-m02.yml",
+    "governance_command": "python3 -B -m tools.efx --governance",
+    "test_command": "python3 -B -m unittest discover -s tools/efx -p 'test_*.py'",
+    "direct_command": "python3 -B -m tools.efx.criterion_templates",
+    "parallel_workflow": false
+  },
+  "templates": [
+    {
+      "id": "CHK-01",
+      "order": 1,
+      "family": "scope_confirmation",
+      "mode": "HUMAN_ASSISTED",
+      "acceptance": "delimitação do escopo confirmada por responsável",
+      "source": null,
+      "slots": ["execution_id", "included", "excluded", "responsible", "decision"],
+      "human_slots": ["responsible", "decision"],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-02",
+      "order": 2,
+      "family": "activity_reconciliation",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "matriz de atividades e subatividades reconciliadas",
+      "source": "tools/efx/individualization.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-03",
+      "order": 3,
+      "family": "artifact_identity",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "lista de entregáveis com caminho, versão e SHA",
+      "source": "tools/efx/delivery_matrix.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-04",
+      "order": 4,
+      "family": "dependency_satisfaction",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "dependências satisfeitas, com evidência de cada uma",
+      "source": "tools/efx/graph.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-05",
+      "order": 5,
+      "family": "reuse_assessment",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "avaliação de reuso: reutilizar, atualizar ou criar, por artefato",
+      "source": "tools/efx/qualification.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-06",
+      "order": 6,
+      "family": "contract_validation",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "resultado dos validadores de contrato sobre este escopo",
+      "source": "validators/validate_registers.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-07",
+      "order": 7,
+      "family": "functional_implementation",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "evidência funcional da implementação no SHA auditado",
+      "source": "tools/efx/executors.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-08",
+      "order": 8,
+      "family": "positive_negative_tests",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "testes positivos e negativos do escopo, com resultado",
+      "source": "tools/efx/criterion_proposals.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-09",
+      "order": 9,
+      "family": "completed_ci_evidence",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "run, job e SHA de uma CI concluída com sucesso",
+      "source": "tools/efx/criterion_proposals.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-10",
+      "order": 10,
+      "family": "exception_review",
+      "mode": "HUMAN_ASSISTED",
+      "acceptance": "ressalvas e exceções registradas",
+      "source": null,
+      "slots": ["execution_id", "included", "excluded", "responsible", "decision"],
+      "human_slots": ["responsible", "decision"],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-11",
+      "order": 11,
+      "family": "register_reconciliation",
+      "mode": "AUTOMATED_CANDIDATE",
+      "acceptance": "Master, Ledger e Counter reconciliados",
+      "source": "tools/efx/counter.py",
+      "slots": ["execution_id", "mechanism_ref", "observed", "result"],
+      "human_slots": [],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    },
+    {
+      "id": "CHK-12",
+      "order": 12,
+      "family": "independent_approval",
+      "mode": "HUMAN_REQUIRED",
+      "acceptance": "parecer de revisão e homologação por pessoa autorizada",
+      "source": null,
+      "slots": ["execution_id", "dossier_ref", "reviewer", "decision"],
+      "human_slots": ["reviewer", "decision"],
+      "result_policy": "HOLD_UNTIL_BATCH"
+    }
+  ]
+}

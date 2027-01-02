@@ -383,6 +383,11 @@ def workflow_gate(scope=False):
     if subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != sha:
         raise SystemExit('CHECKOUT_MISMATCH')
     if not scope:
+        try:
+            from tools.efx.criterion_templates import check
+            check(Path.cwd())
+        except ValueError as exc:
+            raise SystemExit('CHK_TEMPLATE_INVALID:' + str(exc))
         subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)
         policy_preflight(sha)
         from validators.validate_registers import validate_activity_names_at_root
