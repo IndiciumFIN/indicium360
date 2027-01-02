@@ -353,3 +353,5 @@ governance/g.efx-delivery-standard-v3.contract.json;sim;ATRIBUICAO_TRILHA;;;0;EX
 governance/g.efx-delivery-standard-v3.schema.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
 tools/efx/efx_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
 tools/efx/test_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
+tools/efx/review_conditions.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000082
+tools/efx/test_review_conditions.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000082

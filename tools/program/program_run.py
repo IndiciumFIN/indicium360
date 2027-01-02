@@ -10,6 +10,7 @@ from dependency_extraction import extract
 from tree_inventory import inventory
 from format_validation import validate
 from m02_run import operational_pin
+from tools.efx.review_conditions import ACCEPTED_DRIFT, CANDIDATE_COMMIT
 
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 WORK = 'registers/work-status/r.w.artifact-work-status.register.json'
@@ -325,7 +326,7 @@ def module_trace(review, head, source, drift, population, files):
 
 
 def m10_bidirectional(mirror, branches, direct, planned, head, review=None):
-    source = 'f370583a225b0a305b173b7268484c767cb8e85d'
+    source = CANDIDATE_COMMIT
     historical, work = historical_baseline()
     if historical['truncated'] or historical['commit'] != work['source_commit']:
         raise ValueError('REGISTER_SNAPSHOT_MISMATCH')
@@ -352,13 +353,7 @@ def m10_bidirectional(mirror, branches, direct, planned, head, review=None):
     drift = sorted(p for p in set(tree) | set(aligned) if tree.get(p) != aligned.get(p))
     broken = baseline != registered or len(registered) != len(work['artifacts']) or set(tree) != set(aligned) or renames != expected_renames
     # Explicit candidate differences remain on HOLD. Any further change fails.
-    expected_drift = {
-        "00.Template/assets/js/components.min.js": "3017d192bbdcb1709a2805128ed71a80a1a95767",
-        "00.Template/assets/js/scripts.min.js": "d693353e33396b762db330b2a02d886e119c4028",
-        "div/assets/js/scripts.js": "c89b75e778557c53ba77fddb66576c8c712933d6",
-        "efx-audit-catalog/SHA256SUMS": "ee22abf9687d1ec78ca4a7318f17805326a50e95",
-        "teste/global-scripts.js": "9122efd5db1c6d6ab2e6b8ff468c3fd2c4e7e724"
-}
+    expected_drift = ACCEPTED_DRIFT
     if {p: tree.get(p) for p in drift} != expected_drift:
         broken = True
     population = sorted(set(direct) | set(planned))
@@ -1136,6 +1131,11 @@ def execute(m02, output):
     }
     print('EXEC-000082 isolation:', json.dumps(audit['checks'], sort_keys=True))
     save('isolation-audit.json', audit)
+    from tools.efx.review_conditions import build_conditions
+    conditions = build_conditions(ROOT, head)
+    save('review-conditions.json', conditions)
+    print('EXEC-000082 conditions:', json.dumps(
+        {'checks': conditions['checks'], 'blockers': conditions['blockers']}, sort_keys=True))
     if audit['status'] == 'FAIL':
         modules['M10']['status'] = 'FAIL'
     retirement, modules['M12'] = m12_retirement(mirror, branches, rows, backup)

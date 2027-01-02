@@ -2270,6 +2270,14 @@
       "reason": "Sincronização dos registers e contadores via transação candidata."
     },
     {
+      "activity_ref": "EXEC-000082",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000082",
+      "path": "tools/efx/review_conditions.py",
+      "reason": "Pacote não assinado para M10 e certificação transitiva. Não conclui nem certifica."
+    },
+    {
       "activity_ref": "M01-R33",
       "batch": "B",
       "consumer_execs": [
@@ -2436,6 +2444,14 @@
       "owner": "EXEC-000075",
       "path": "tools/efx/test_qualification.py",
       "reason": "Responsabilidade funcional do componente ou teste"
+    },
+    {
+      "activity_ref": "EXEC-000082",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000082",
+      "path": "tools/efx/test_review_conditions.py",
+      "reason": "Prova de que o pacote satisfaz M10 e o grafo transitivo sem aplicá-los."
     },
     {
       "activity_ref": "M01-R28",
