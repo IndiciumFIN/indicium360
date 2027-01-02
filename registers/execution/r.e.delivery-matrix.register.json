@@ -7172,11 +7172,11 @@
      "id": "EXEC-000056-A01-T01",
      "parent": "EXEC-000056-A01",
      "proposal": {
-      "decision": " reconfirmar a contagem histórica de 5.480 relações",
+      "decision": null,
       "delivery": "Registro vigente identificado e, para cada piloto, contrato, validador e teste ou lacuna explícita",
       "depends_on": "nenhuma",
       "fails_when": "Piloto duplicado, omitido ou vínculo inferido",
-      "open_question": "O 138º registro é o marcador PIL-UNASSIGNED (137 pilotos reais)",
+      "open_question": "O 138º registro é o marcador PIL-UNASSIGNED (137 pilotos reais), falta reconfirmar a contagem histórica de 5.480 relações",
       "passes_when": "Os pilotos do registro vigente aparecem uma vez cada e a diferença para o Master Plan está explicada"
      },
      "status": "PENDENTE"

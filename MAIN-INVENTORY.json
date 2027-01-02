@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "c55c6f5e3d5c930aac85919e79165bfb1f00f149",
-  "tree_sha": "5409e89a0bf26af7c0e0729f2adc36cee275a077",
+  "commit": "d12ee9ba11268f7bd74168846df8600a30e4f6d3",
+  "tree_sha": "f81203a4027cbe662a5a3be8c9acb57c90054f50",
   "truncated": false,
   "counts": {
     "total": 398,
@@ -198,14 +198,14 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "8a5d05284cd9bc49d6fcb2555bea62d6ff27a3a1",
+      "sha": "05eb29c2d269f11c0573890fa9b27d7b58de8358",
       "size": 75661
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "58875473448d7f38502d8ca10938bcc67f63fdbe"
+      "sha": "323d970e2a7f280c7947dec6d489f4cd8ca47074"
     },
     {
       "path": "audit/au.aprovacao-humana-evidencia.report.csv",
@@ -253,8 +253,8 @@
       "path": "audit/au.subatividades-detalhamento-proposto.report.csv",
       "type": "blob",
       "mode": "100644",
-      "sha": "af1bd9eeb44fdd60a36e7d34b617bde9368bb3af",
-      "size": 5386
+      "sha": "7209d6696d339a0c40a21f9ffb3bc76d1fcd7fca",
+      "size": 5392
     },
     {
       "path": "audit/executions",
@@ -1140,7 +1140,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "a61004fa8185ce5911c91280624940ba8c072a37"
+      "sha": "d5ec7a29432164980936c3cd0dc88c6f55308188"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1688,7 +1688,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "e279ff1b233b3226ef2cbcdabb06490ff15eaa0c",
+      "sha": "e427b5cdbf5d69fea826482237c486ecd3097062",
       "size": 32940
     },
     {
@@ -1702,14 +1702,14 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "542c4532d6efc28bb2b21ecc3374e1a3b54844c6"
+      "sha": "45034987bf9f374167e413c364dec45ac835091d"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "1e2ee282096f1c2c769752940975ef278f33dca0",
-      "size": 554658
+      "sha": "9629c56107661187d542ec71a3310ae52ebf43a0",
+      "size": 553395
     },
     {
       "path": "registers/work-status/version",
