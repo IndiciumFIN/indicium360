@@ -68,6 +68,8 @@ def reconcile(root):
         else:
             current = {'path': path, 'blob_sha': oid, 'semantic_candidate': 'UNASSIGNED',
                        'pilot_ref': UNASSIGNED, 'pilot_assignment': 'NO_HISTORICAL_IDENTITY'}
+            if previous and previous.get('aliases'):
+                current['aliases'] = previous['aliases']
         changed = previous and previous.get('blob_sha') != oid
         identity_changed = previous and (
             previous.get('pilot_ref') != current.get('pilot_ref')
