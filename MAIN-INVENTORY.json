@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "37341aaae9bc4e43a66c06f693251e985d765879",
-  "tree_sha": "630e0b0762ee0a3b45a6249701a87b81820eb1c6",
+  "commit": "3be594818964ccb607cb5cb6aa00c934a0ed5e46",
+  "tree_sha": "04bb1b4e7b418d7fbe70b07daf0435946a332617",
   "truncated": false,
   "counts": {
     "total": 457,
@@ -205,7 +205,7 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "818688186fbf51706238904875c36795dc3ec844",
+      "sha": "505e81acf84502a45d4868287c171281bed07017",
       "size": 86755
     },
     {
@@ -1368,7 +1368,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "c8e2563a1c08c6b5be2f6c06c6b03967dc67e308"
+      "sha": "ce354c69a5a8c1ed32b9a54b1983f6cf135b6611"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1717,14 +1717,14 @@
       "path": "registers/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "42e40d553f7959bd8feb529618e2350e586aa0d9"
+      "sha": "e33e5b3c39fefc628450c2bca9011beaa8ce5aa6"
     },
     {
       "path": "registers/execution/r.e.activity-linkage.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "294f52549b9856f8a7daa525970bf3614fa4b40a",
-      "size": 1288777
+      "sha": "37792a6c4e9cc2f262c48301355b0bade4e90321",
+      "size": 1288217
     },
     {
       "path": "registers/execution/r.e.delivery-matrix.register.json",
@@ -1916,7 +1916,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "d82be38bed989d5bc1071e1f1f5fc681b94a4169",
+      "sha": "f8c72772309888253bb4a80660040bd20810ea0a",
       "size": 32940
     },
     {
@@ -1930,7 +1930,7 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "342f6a2deff1ea71cfd393fd74804ce38d2d80e8"
+      "sha": "aa3bcd2b10dd986f32b554feaf0c8b2db52d7450"
     },
     {
       "path": "registers/work-status/r.w.approval-corrections.register.json",
@@ -1943,7 +1943,7 @@
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "6687e0f9f50f89c7d9a25515213cb78079edc173",
+      "sha": "f316a5df76951d469485342f8fb63b132d89e602",
       "size": 678562
     },
     {
