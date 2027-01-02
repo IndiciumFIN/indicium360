@@ -92,6 +92,11 @@ def run(root, out, store_dir):
     from tools.efx.criterion_proposals import project_evidence
     evidence = project_evidence(repo.ledger, repo.plan, head, results)
     save(out / 'all-criterion-evidence.json', evidence)
+    # EXEC-000074 / EXEC-000075: qualify the evidence before integrity certification.
+    from tools.efx.qualification import qualify
+    qualification = qualify(repo, head, results, evidence)
+    save(out / 'criterion-qualification.json', qualification)
+    print('SCOPED_EVIDENCE', json.dumps(qualification['qualified'], sort_keys=True))
     save(out / 'transaction.json', transaction)
     failed = sum(not c['ok'] for r in results.values() for c in r['checks'])
     summary = {'source_commit': head, 'open': len(results),
@@ -103,6 +108,8 @@ def run(root, out, store_dir):
                'transaction': transaction['status'], 'reused_checkpoints': len(reused),
                'formal_plan_population': len(formal_plan['items']),
                'criterion_evidence_population': evidence['criteria_count'],
+               'technical_qualification': qualification['counts'],
+               'executions_with_scoped_proof': len(qualification['qualified']),
                'criteria_with_new_observations': evidence['with_new_observations'],
                'formal_plan_pending': len(formal_plan['pending_formal_ids']),
                'formal_plan_lanes': formal_plan['counts'],
@@ -122,6 +129,13 @@ def verify(root, out):
         raise SystemExit('SOURCE_MISMATCH')
     if certificate['files'] != certify(out):
         raise SystemExit('EVIDENCE_MISMATCH')
+    from tools.efx.qualification import qualify
+    def read(name):
+        return json.loads((out / name).read_bytes())
+    replay = qualify(Repo(root), head, read('executions.json'), read('all-criterion-evidence.json'))
+    if replay != read('criterion-qualification.json'):
+        raise SystemExit('QUALIFICATION_REPLAY_MISMATCH')
+    print('QUALIFICATION_REPLAY_OK', replay['counts'])
     print('VERIFIED', len(certificate['files']), 'files for', head)
 
 

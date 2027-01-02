@@ -8255,6 +8255,7 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/qualification.py",
     "tools/efx/test_engine.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
@@ -8629,6 +8630,7 @@
     "tests/test_candidate_evidence_regression.py",
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/qualification.py",
     "tools/efx/test_engine.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
@@ -9171,6 +9173,7 @@
    "code": [
     "tests/test_candidate_evidence_regression.py",
     "tools/efx/executors.py",
+    "tools/efx/qualification.py",
     "tools/efx/test_p0.py",
     "tools/execution/orchestrator.py",
     "tools/program/hold_review.py"
@@ -9314,6 +9317,9 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/p0.py",
+    "tools/efx/qualification.py",
+    "tools/efx/test_qualification.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -9413,7 +9419,6 @@
     "EXEC-000073"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -9507,7 +9512,9 @@
    "priority": null,
    "reuse": [],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_qualification.py"
+   ]
   },
   {
    "activity": "Gate independente de completude",
@@ -9516,6 +9523,9 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/p0.py",
+    "tools/efx/qualification.py",
+    "tools/efx/test_qualification.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py"
    ],
@@ -9616,7 +9626,6 @@
     "EXEC-000074"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -9744,7 +9753,9 @@
    "priority": null,
    "reuse": [],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_qualification.py"
+   ]
   },
   {
    "activity": "Política de registro de novas atividades",
@@ -10524,6 +10535,7 @@
    ],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/qualification.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_program_run.py",
@@ -11558,6 +11570,7 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/qualification.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -11730,6 +11743,7 @@
    ],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/qualification.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/validate_workflows.rb"
@@ -12372,6 +12386,7 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/qualification.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [

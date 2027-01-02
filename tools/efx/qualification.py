@@ -1,0 +1,217 @@
+"""Per-criterion technical evidence. No votes, closure or canonical mutations.
+
+Scoped rules: EXEC-000067, EXEC-000069, EXEC-000073, EXEC-000074, EXEC-000075,
+EXEC-000082, EXEC-000090, EXEC-000091, EXEC-000095. Partial evidence only.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+from collections import Counter
+from tools.efx.delivery_matrix import CRITERIA, REGISTER, LEDGER, REQUIRED
+
+# The scope is deliberately narrower than an entire EXEC. Each case names a
+# specific assertion. A file mentioning an identifier is never sufficient.
+P = 'tools.efx.test_p0.'
+M = 'tools.efx.test_delivery_matrix.DeliveryMatrixTests.test_'
+A = 'tools.program.test_program_run.Tests.test_'
+RULES = {
+    67: ('Isolamento da execução de PR e detecção de referências',
+         'tools/efx/__main__.py', [],
+         P+'Controls.test_candidate_execution_scope_accepts_pr_merge_without_accepting_main',
+         'tools.efx.test_engine.EngineTests.test_dynamic_main_references'),
+    69: ('Referência operacional preservada e rejeição de tag divergente',
+         'tools/efx/stages.py', [],
+         'tools.efx.test_pilot_baseline.PilotBaselineTests.test_reads_preserved_tag',
+         'tools.efx.test_pilot_baseline.PilotBaselineTests.test_moved_tag'),
+    73: ('Reconciliação do contador e rejeição de população inválida',
+         'tools/efx/counter.py', [],
+         P+'Controls.test_counter_reconciliation_is_stable_after_patch',
+         P+'CounterValidation.test_invalid_active_population'),
+    74: ('Rastreabilidade da proposta e recusa de aprovação por menção',
+         'tools/program/pr_trace.py', ['traceability_computed'],
+         'tools.program.test_pr_trace.TraceTests.test_scope',
+         'tools.program.test_pr_trace.TraceTests.test_evidence_is_not_approval'),
+    75: ('Censo de critérios e recusa de aprovação sem prova',
+         'tools/efx/delivery_matrix.py', ['independent_git_population_matches','completeness_tracks_population'],
+         M+'each_execution_carries_the_thirteen_criteria',
+         M+'approval_without_verified_evidence_does_not_close'),
+    82: ('Conferência dos arquivos reais de isolamento e rejeição de provas incompletas',
+         'tools/program/program_run.py', [],
+         A+'exec082_bind_actual_inputs', A+'isolation_audit_never_promotes_incomplete_evidence'),
+    90: ('Inventário determinístico e controle da identidade do inventário',
+         'tools/execution/orchestrator.py', ['inventory_deterministic','inventory_covers_git_tree'],
+         P+'Controls.test_inventory_kernel_binding_is_fingerprinted_but_unqualified',
+         P+'Controls.test_inventory_kernel_binding_rejects_unpinned_inventory'),
+    91: ('Transação candidata idempotente e isolamento de falha',
+         'tools/efx/registers.py', ['candidate_transaction_idempotent','candidate_transaction_validates'],
+         P+'Transaction.test_empty_validated_transaction_exports_empty_patch',
+         P+'Transaction.test_no_file_written_when_one_proposal_fails'),
+    95: ('Invalidação transitiva do checkpoint e rejeição de ciclos',
+         'tools/efx/checkpoints.py', ['dependency_graph_acyclic_and_resolved'],
+         P+'Checkpoints.test_dependency_change_invalidates_transitively_only',
+         P+'Checkpoints.test_cycle_rejected'),
+}
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(',', ':')).encode()
+
+
+def check_source(repo, path):
+    file = repo.root / path
+    if file.is_symlink() or file.resolve() != repo.root.resolve() / path:
+        raise ValueError('UNSAFE_SOURCE:' + path)
+    raw = file.read_bytes()
+    if raw != repo.git('show', 'HEAD:' + path):
+        raise ValueError('UNCOMMITTED_SOURCE:' + path)
+    return digest(raw)
+
+
+def focused_cases(names):
+    """Run exact cases, rejecting no-op selection, skips and expected failures."""
+    import contextlib
+    import io
+    sys.path.insert(0, str(Path.cwd() / 'tools/program'))
+    records = {}
+    for name in names:
+        suite = unittest.defaultTestLoader.loadTestsFromName(name)
+        class Result(unittest.TestResult):
+            def addSuccess(self, test):
+                super().addSuccess(test)
+                successes.append(test.id())
+        successes = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            result = suite.run(Result())
+        if not result.wasSuccessful() or result.testsRun != 1 or successes != [name]:
+            raise ValueError('UNPROVEN_TEST:' + name + repr(result.errors + result.failures)[:500])
+        records[name] = 'PASS'
+    return records
+
+
+def index(rows, key):
+    data = {r[key]: r for r in rows}
+    if len(data) != len(rows):
+        raise ValueError('DUPLICATE_' + key)
+    return data
+
+
+def decision(criterion, required, checks, tests, passed):
+    if len(tests) != 2 or len(set(tests)) != 2 or not all(passed.get(t) == 'PASS' for t in tests):
+        return False
+    if criterion == 'CHK-08':
+        return True
+    if criterion != 'CHK-07' or not required:
+        return False
+    return all(k in checks and checks[k]['ok'] is True
+               and checks[k].get('observed') is not None for k in required)
+
+
+POINTERS = ('planning/p.m.master-plan.plan.json',
+            'registers/work-status/r.w.artifact-work-status.register.json',
+            'registers/r.r.register-reconciliation.register.json')
+
+
+def counters_match(pointers, version, counts, declared, opened):
+    return (len(pointers) == len(POINTERS) and declared == opened
+            and all(p.get('version', p.get('ledger_version')) == version
+                    and p.get('status_counts') == counts
+                    and p.get('declared_remaining') == declared
+                    and p.get('open_by_status') == opened for p in pointers))
+
+
+def qualify(repo, head, results, projection):
+    if repo.git('rev-parse', 'HEAD').decode().strip() != head or projection['source_commit'] != head:
+        raise ValueError('QUALIFICATION_COMMIT_MISMATCH')
+    if os.getenv('GITHUB_ACTIONS') == 'true' and os.environ['GITHUB_SHA'] != head:
+        raise ValueError('QUALIFICATION_RUN_MISMATCH')
+    from tools.efx.executors import OPEN
+    if set(results) != {r['id'] for r in repo.plan['items'] if r['status'] in OPEN}:
+        raise ValueError('MISSING_EXECUTOR_RESULTS')
+    matrix = index(repo.json(REGISTER)['executions'], 'id')
+    criteria = projection['criteria']
+    keyed = {(c['execution'], c['criterion']): c for c in criteria}
+    expected = {(eid, cid) for eid in matrix for cid in CRITERIA}
+    if len(criteria) != len(keyed) or set(keyed) != expected or not set(results) <= set(matrix):
+        raise ValueError('QUALIFICATION_POPULATION_MISMATCH')
+    rules = {'EXEC-%06d' % n: rule for n, rule in RULES.items() if 'EXEC-%06d' % n in results}
+    names = sorted({name for rule in rules.values() for name in rule[3:]})
+    sources = {LEDGER, REGISTER, 'tools/efx/executors.py', 'tools/efx/qualification.py',
+               'tools/efx/p0.py', 'tools/efx/criterion_proposals.py'}
+    sources.update(rule[1] for rule in rules.values())
+    sources.update(name.rsplit('.', 2)[0].replace('.', '/')+'.py' for name in names)
+    sources.update(POINTERS)
+    pointers = [repo.json(POINTERS[0])['active_execution_plan'],
+                repo.json(POINTERS[1])['checkpoint']['active_execution_plan'],
+                repo.json(POINTERS[2])['active_plan_reconciliation']]
+    counts = dict(Counter(r['status'] for r in repo.plan['items']))
+    reconciled = counters_match(pointers, repo.ledger['version'], counts,
+                                repo.plan['remaining'], len(results))
+    hashes = {p: check_source(repo, p) for p in sorted(sources)}
+    raw = subprocess.check_output([sys.executable, '-B', '-m', 'tools.efx.qualification'],
+                                  input=canonical(names), cwd=repo.root, timeout=240)
+    passed = json.loads(raw)
+    if passed != dict.fromkeys(names, 'PASS'):
+        raise ValueError('CASE_SET_MISMATCH')
+    if hashes != {p: check_source(repo, p) for p in hashes}:
+        raise ValueError('SOURCE_DRIFT')
+    observations, by_exec, outcomes = [], {}, Counter()
+    for eid, item in sorted(matrix.items()):
+        record = results.get(eid)
+        current = index(item['criteria'], 'id')
+        if record is not None and (record['id'] != eid or record['status'] in ('ERROR','HOLD_NO_EXECUTOR')):
+            raise ValueError('INVALID_EXECUTOR_RESULT:' + eid)
+        checks = index(record['checks'], 'name') if record else {}
+        rule = rules.get(eid)
+        qualified = []
+        for cid in CRITERIA:
+            c = keyed[eid, cid]
+            original = current[cid]
+            if c['recorded_status'] != original['status'] or (c['recorded_evidence'] or []) != original['evidence']:
+                raise ValueError('STALE_CRITERION:' + eid + '/' + cid)
+            refs = c['recorded_evidence']
+            status = ('FORMALLY_CLOSED' if original['closed'] else
+                      'REVIEW_REFERENCE' if refs else 'MISSING_EVIDENCE')
+            detail = dict(execution=eid, criterion=cid, recorded=original['status'],
+                          requirement=REQUIRED[cid], residual=c['residual'])
+            if not original['closed'] and cid == 'CHK-07' and checks:
+                detail['observations'] = list(checks.values())
+                status = 'DIAGNOSTIC_ONLY' if all(x['ok'] for x in checks.values()) else 'CHECKS_INCOMPLETE'
+            if not original['closed'] and rule and decision(cid, rule[2], checks, rule[3:], passed):
+                status = 'SCOPED_VERIFIED'
+                qualified.append(cid)
+                detail.update(scope=rule[0], implementation=rule[1], cases=list(rule[3:]),
+                              required_checks=rule[2] if cid == 'CHK-07' else [],
+                              residual=['Confirmar cobertura integral do critério e aceite autorizado.'])
+            if (not original['closed'] and cid == 'CHK-11' and rule and reconciled
+                    and int(eid.split('-')[-1]) in (73, 91)
+                    and all(eid in p.get('execution_ids', []) for p in pointers)
+                    and all(checks.get(k, {}).get('ok') is True for k in rule[2])):
+                status = 'SCOPED_VERIFIED'
+                qualified.append(cid)
+                detail.update(scope='Contagem e versão do plano ativo nos três registros',
+                              pointers=list(POINTERS), counts=counts, open=len(results),
+                              residual=['Verificar os demais campos e a publicação dos registros.'])
+            detail['qualification'] = status
+            detail['proposed_status'] = ('PARCIAL' if status == 'SCOPED_VERIFIED'
+                                         and original['status'] == 'PENDENTE' else original['status'])
+            outcomes[status] += 1
+            observations.append(detail)
+        if qualified:
+            by_exec[eid] = qualified
+    return {'source_commit':head, 'run':os.getenv('GITHUB_RUN_ID'), 'attempt':os.getenv('GITHUB_RUN_ATTEMPT'),
+            'source_sha256':hashes, 'results_sha256':digest(canonical(results)),
+            'projection_sha256':digest(canonical(projection)), 'cases':passed, 'qualified':by_exec,
+            'counts':dict(outcomes), 'criteria':observations, 'formal_closure':False,
+            'canonical_writeback':False, 'publication_authorized':False}
+
+
+if __name__ == '__main__':
+    print(json.dumps(focused_cases(json.load(sys.stdin))))
