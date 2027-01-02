@@ -1181,6 +1181,22 @@
       "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
     },
     {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/semantics/pendencias-077.proposta.csv",
+      "reason": "As 77 pendências enviadas completas para aprovação. Não conclui critério nem piloto."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/semantics/pendencias-077.proposta.json",
+      "reason": "As 77 pendências enviadas completas para aprovação. Não conclui critério nem piloto."
+    },
+    {
       "activity_ref": "M01-R36",
       "batch": "C",
       "consumer_execs": [],

@@ -32,3 +32,10 @@ class PendingGateTests(unittest.TestCase):
         self.assertGreater(integration['interfaces'], 0)
         self.assertFalse(document['formal_closure'] or document['certified']
                          or document['publication_authorized'])
+
+    def test_the_77_proposals_are_not_an_approval(self):
+        import json
+        packet = json.loads((ROOT / 'audit/semantics/pendencias-077.proposta.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(packet['rows']), 77)
+        self.assertFalse(packet['approved'] or packet['formal_closure'] or packet['writes_ledger'])
+        self.assertTrue(all(row['decisao_oficial'] is None and row['decisao_proposta'] for row in packet['rows']))
