@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "6653afc7eedb479f0d9c79a5c5d91c6051abe8fc",
-  "tree_sha": "c056337c24f5953cf4e77fd6551a464772834101",
+  "commit": "f870d7b1df55fa81cb43380eedb2ff5c80dd1fd2",
+  "tree_sha": "c620ad566005f70e4e595d4c5b97e51134dfc24b",
   "truncated": false,
   "counts": {
     "total": 396,
@@ -198,7 +198,7 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "66a81a2bae8e7c54878b2b447f5dbb6e8fce001f",
+      "sha": "546d8c4d0607331927b266a74d25934e8fcd2872",
       "size": 75254
     },
     {
@@ -1126,7 +1126,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "6e610ec46df1e52f0b3a09322adb912f0858cbca"
+      "sha": "0d0a49045cc5b291e910a065b1dd7fff3c423bf9"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1167,8 +1167,8 @@
       "path": "registers/artifact-classification.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "1e2fe4d070766043cb048b27094ed56c9e18752e",
-      "size": 147720
+      "sha": "a7fdafe181f93a21ed47800578dd4d1d47ec5af0",
+      "size": 97822
     },
     {
       "path": "registers/artifact-work-status.v0.1.0.json",
@@ -1674,7 +1674,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "c6a4ccfdc71d8ff4b2dac8dc408de0cefa980aa1",
+      "sha": "da56eaab280afa2c9bc97212c6e2acde86cf1a24",
       "size": 32940
     },
     {
@@ -1688,13 +1688,13 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "59c3a5dabb228ff6be01f5614d39922fc5f0d08f"
+      "sha": "122a76a195381c293377ce335df141c50644e837"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "0597b706537d82499a6d9a42133d8e2d79e6b517",
+      "sha": "261610f4f25f10e5967ffed95947283b9a98159c",
       "size": 522001
     },
     {
