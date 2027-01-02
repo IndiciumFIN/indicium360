@@ -74,6 +74,41 @@ RULES = {
 }
 
 
+# EXEC-000075: criterion-specific routing, not evidence of execution.
+# Reuse the existing qualification pipeline; missing scope-specific proof is HOLD.
+CRITERION_ROUTES = {
+    'CHK-01': ('scope_confirmation', 'HUMAN_ASSISTED'),
+    'CHK-02': ('activity_reconciliation', 'AUTOMATED_CANDIDATE'),
+    'CHK-03': ('artifact_identity', 'AUTOMATED_CANDIDATE'),
+    'CHK-04': ('dependency_satisfaction', 'AUTOMATED_CANDIDATE'),
+    'CHK-05': ('reuse_assessment', 'AUTOMATED_CANDIDATE'),
+    'CHK-06': ('contract_validation', 'AUTOMATED_CANDIDATE'),
+    'CHK-07': ('functional_implementation', 'AUTOMATED_CANDIDATE'),
+    'CHK-08': ('positive_negative_tests', 'AUTOMATED_CANDIDATE'),
+    'CHK-09': ('completed_ci_evidence', 'AUTOMATED_CANDIDATE'),
+    'CHK-10': ('exception_review', 'HUMAN_ASSISTED'),
+    'CHK-11': ('register_reconciliation', 'AUTOMATED_CANDIDATE'),
+    'CHK-12': ('independent_approval', 'HUMAN_REQUIRED'),
+    'CHK-13': ('specific_acceptance', 'AUTOMATED_CANDIDATE'),
+}
+
+
+def criterion_route(eid, cid, rule, qualification):
+    """Route each criterion without treating a route or file mention as proof."""
+    family, mode = CRITERION_ROUTES[cid]
+    scoped = bool(rule and (cid == 'CHK-08' or (cid == 'CHK-07' and rule[2])))
+    counters = bool(rule and cid == 'CHK-11' and eid in ('EXEC-000073', 'EXEC-000091'))
+    mechanism = ('decision' if scoped else 'counters_match' if counters else None)
+    return {
+        'family': family, 'mode': mode,
+        'mechanism': mechanism,
+        'binding_status': 'SCOPED_BINDING' if mechanism else 'HOLD_SPECIFIC_BINDING',
+        'execution_status': ('SCOPED_VERIFIED' if qualification == 'SCOPED_VERIFIED'
+                             else 'HOLD_NOT_VERIFIED'),
+        'formal_closure': False,
+    }
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -219,6 +254,7 @@ def qualify(repo, head, results, projection):
                 detail.update(scope='Contagem e versão do plano ativo nos três registros',
                               pointers=list(POINTERS), counts=counts, open=len(results),
                               residual=['Verificar os demais campos e a publicação dos registros.'])
+            detail['validation_route'] = criterion_route(eid, cid, rule, status)
             detail['qualification'] = status
             detail['proposed_status'] = ('PARCIAL' if status == 'SCOPED_VERIFIED'
                                          and original['status'] == 'PENDENTE' else original['status'])
