@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "status": "PENDING_TEMPLATE_APPROVAL",
+  "subject": "governance/criteria/chk-reusable.templates.json",
+  "template_version": "0.1.0",
+  "template_ids": [
+    "CHK-01", "CHK-02", "CHK-03", "CHK-04", "CHK-05", "CHK-06",
+    "CHK-07", "CHK-08", "CHK-09", "CHK-10", "CHK-11", "CHK-12"
+  ],
+  "excluded": {"CHK-13": "EXCEPTION_NOT_REUSABLE"},
+  "reviewer": null,
+  "decision": null,
+  "approved": false,
+  "formal_closure": false,
+  "writes_ledger": false,
+  "batch_execution_authorized": false
+}

@@ -386,6 +386,8 @@ def workflow_gate(scope=False):
         try:
             from tools.efx.criterion_templates import check
             check(Path.cwd())
+            from tools.efx.criterion_batch import summary
+            summary(Path.cwd())
         except ValueError as exc:
             raise SystemExit('CHK_TEMPLATE_INVALID:' + str(exc))
         subprocess.run(['ruby', 'tools/program/validate_workflows.rb'], check=True)

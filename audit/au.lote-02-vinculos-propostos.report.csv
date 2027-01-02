@@ -360,3 +360,7 @@ tools/efx/test_pending_gates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 governance/criteria/chk-reusable.templates.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/criterion_templates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/test_criterion_templates.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+governance/criteria/chk-instance.schema.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+governance/criteria/chk-template-approval.request.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+tools/efx/criterion_batch.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+tools/efx/test_criterion_batch.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075

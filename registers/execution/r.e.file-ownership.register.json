@@ -1179,8 +1179,24 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "governance/criteria/chk-instance.schema.json",
+      "reason": "Schema da instância reutilizável. Não grava status e não aprova critério."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "governance/criteria/chk-reusable.templates.json",
       "reason": "Doze templates reutilizáveis, CHK-01 a CHK-12. Não executa lote e não aprova critério."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "governance/criteria/chk-template-approval.request.json",
+      "reason": "Pedido de aprovação dos doze templates. A decisão continua vazia."
     },
     {
       "activity_ref": "EXEC-000071",
@@ -2120,6 +2136,14 @@
       "reason": "Dependências, checkpoints, reprocessamento e invalidação."
     },
     {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/criterion_batch.py",
+      "reason": "Executa os doze templates por EXEC e recusa aprovação."
+    },
+    {
       "activity_ref": "M01-R29",
       "batch": "F",
       "consumer_execs": [
@@ -2344,6 +2368,14 @@
       "owner": "EXEC-000095",
       "path": "tools/efx/test_checkpoint_concurrency.py",
       "reason": "Cenários negativos e de concorrência dos checkpoints"
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/test_criterion_batch.py",
+      "reason": "Trava a execução candidata e a recusa de PASS."
     },
     {
       "activity_ref": "M01-R48",
