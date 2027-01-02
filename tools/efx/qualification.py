@@ -429,6 +429,131 @@ def inspect_execution(inputs, eid, item, head, root, reconciled, verified=()):
     return gaps
 
 
+def automation_cycle(inputs, matrix, results, observations, pilots, master,
+                     linkage, reconciled, head):
+    """Execute read-only candidate controls across the exact criterion population.
+
+    Diagnostics, impact and suggested work are not evidence of implementation
+    or acceptance. The current run cannot authenticate its own completion.
+    """
+    population, closed, _links, files, work, reuse, tree = inputs
+    expected = {(eid, cid) for eid in population for cid in CRITERIA}
+    indexed = {(r['execution'], r['criterion']): r for r in observations}
+    if set(matrix) != set(population) or len(indexed) != len(observations) or set(indexed) != expected:
+        raise ValueError('AUTOMATION_POPULATION_MISMATCH')
+    owner_by_path = {}
+    for eid, paths in files.items():
+        for path in paths:
+            if eid not in population or path in owner_by_path:
+                raise ValueError('AUTOMATION_OWNERSHIP_CONFLICT:' + path)
+            owner_by_path[path] = eid
+    blob_groups = {}
+    for path, (_mode, blob) in tree.items():
+        blob_groups.setdefault(blob, []).append(path)
+    reuse_by_path = {}
+    for decision_row in reuse:
+        reuse_by_path.setdefault(decision_row.get('path'), []).append(decision_row)
+    artifacts = []
+    for path, owner in sorted(owner_by_path.items()):
+        blob = tree.get(path, (None, None))[1]
+        record = work.get(path, {})
+        valid = [r for r in reuse_by_path.get(path, [])
+                 if blob and r.get('reviewed_blob_sha') == blob and r.get('rationale')
+                 and r.get('decision') in ('REUSE', 'EXTEND', 'CREATE')]
+        peers = sorted(p for p in blob_groups.get(blob, []) if p != path)
+        artifacts.append({'path': path, 'owner': owner, 'blob': blob,
+                          'identity_matches': bool(blob and blob == record.get('blob_sha')),
+                          'reuse_decision': valid[0]['decision'] if len(valid) == 1 else None,
+                          'reuse_status': 'RECORDED_CANDIDATE' if len(valid) == 1 else 'HOLD_REUSE_REVIEW',
+                          'identical_blob_candidates': peers,
+                          'classification': record.get('stages', {}).get('classification'),
+                          'pilot': record.get('pilot_ref'),
+                          'contract_ref': record.get('contract_ref'),
+                          'formal_closure': False})
+    pilot_rows = []
+    for pilot in sorted(pilots, key=lambda row: row['id']):
+        if pilot.get('type') == 'UNASSIGNED':
+            continue
+        refs = {key: pilot.get(key) for key in ('contract_ref', 'validator_ref', 'tests_ref')}
+        present = {key: isinstance(ref, str) and ref in tree for key, ref in refs.items()}
+        pilot_rows.append({'id': pilot['id'], 'references': refs, 'tracked_references': present,
+                           'status': 'CANDIDATE_REVIEW' if all(present.values()) else 'HOLD_MISSING_REFERENCE',
+                           'formal_closure': False})
+    dependencies = []
+    for eid in sorted(population):
+        direct = population[eid].get('dependencies') or []
+        affected = set()
+        stack = [eid]
+        while stack:
+            current = stack.pop()
+            for consumer, row in population.items():
+                if current in (row.get('dependencies') or []) and consumer not in affected:
+                    affected.add(consumer)
+                    stack.append(consumer)
+        affected.discard(eid)
+        gaps = dependency_gaps(eid, population, closed)
+        if not direct:
+            gaps.append('CONFIRM_NO_DEPENDENCIES')
+        dependencies.append({'execution': eid, 'direct': sorted(direct),
+                             'dependent_executions': sorted(affected),
+                             'gaps': sorted(set(gaps)),
+                             'status': 'HOLD' if gaps else 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE'})
+    source_linkage = index(linkage['executions'], 'id')
+    register_gaps = []
+    if set(source_linkage) != set(population):
+        register_gaps.append('LINKAGE_POPULATION_MISMATCH')
+    for eid in sorted(population):
+        states = {c['id']: c['status'] for c in population[eid]['formal_closure_check']['criteria']}
+        if source_linkage.get(eid, {}).get('criterion_statuses') != states:
+            register_gaps.append('LINKAGE_CRITERION_MISMATCH:' + eid)
+    if not reconciled:
+        register_gaps.append('COUNTER_MISMATCH')
+    queue = []
+    for eid, cid in sorted(expected):
+        record = indexed[eid, cid]
+        gaps = sorted(set(record['preflight']['gaps']))
+        # Preserve the recorded criterion status. No route is an approval.
+        if cid == 'CHK-02' and record['recorded'] == 'APROVADO':
+            gaps.append('REVIEW_ACTIVITY_INDIVIDUALIZATION')
+        if record['recorded'] == 'APROVADO' and not gaps:
+            continue
+        route = record['validation_route']
+        queue.append({'execution': eid, 'criterion': cid, 'recorded': record['recorded'],
+                      'mode': route['mode'], 'validator_ref': route.get('validator_ref'),
+                      'candidate_refs': record.get('reconciliation_candidates', {}),
+                      'gaps': sorted(set(gaps)), 'status': 'HOLD' if gaps else 'REVIEW_CANDIDATE',
+                      'formal_closure': False})
+    groups = []
+    for kind, rows in sorted(master['identifier_reconciliation']['links'].items()):
+        for group in sorted(rows, key=lambda row: row['id']):
+            refs = sorted(set(group['execution_refs']))
+            if not set(refs) <= set(matrix):
+                raise ValueError('AUTOMATION_UNKNOWN_GROUP_EXEC:' + group['id'])
+            group_criteria = [c for eid in refs for c in matrix[eid]['criteria']]
+            groups.append({'kind': kind, 'id': group['id'], 'execution_refs': refs,
+                           'criteria': len(group_criteria),
+                           'recorded_approved': sum(c['status'] == 'APROVADO' for c in group_criteria),
+                           'closed_with_reference': sum(bool(c['closed']) for c in group_criteria),
+                           'certified': False})
+    run_candidates = [{'execution': eid, 'observed_result': results.get(eid, {}).get('status', 'NOT_RUN'),
+                       'ci_steps': matrix[eid].get('ci_steps') or [],
+                       'tests': matrix[eid].get('tests') or [],
+                       'status': 'HOLD_AUTHENTICATED_COMPLETED_RUN_REQUIRED'} for eid in sorted(matrix)]
+    return {'source_commit': head, 'criteria_population': len(expected),
+            'queue': queue, 'queue_by_criterion': dict(Counter(r['criterion'] for r in queue)),
+            'dependencies': dependencies, 'artifacts': artifacts, 'pilots': pilot_rows,
+            'groups': groups, 'ci_candidates': run_candidates,
+            'register_reconciliation': {'status': 'HOLD' if register_gaps else 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE',
+                                        'gaps': register_gaps},
+            'summary': {'executions': len(population), 'artifacts': len(artifacts),
+                        'pilots': len(pilot_rows), 'groups': len(groups),
+                        'criteria_queued': len(queue),
+                        'unowned_artifacts': sorted(set(tree) - set(owner_by_path)),
+                        'reuse_review': sum(r['reuse_status'] == 'HOLD_REUSE_REVIEW' for r in artifacts),
+                        'pilot_reference_holds': sum(r['status'] == 'HOLD_MISSING_REFERENCE' for r in pilot_rows)},
+            'formal_closure': False, 'canonical_writeback': False, 'publication_authorized': False}
+
+
 def qualify(repo, head, results, projection):
     if repo.git('rev-parse', 'HEAD').decode().strip() != head or projection['source_commit'] != head:
         raise ValueError('QUALIFICATION_COMMIT_MISMATCH')
@@ -454,6 +579,8 @@ def qualify(repo, head, results, projection):
     sources.update((OWNERSHIP, LINKAGE, REUSE_REPORT, 'tools/efx/official_linkage.py',
                     'tools/efx/delivery_matrix.py', 'validators/validate_registers.py'))
     sources.update(POINTERS)
+    pilot_register = 'registers/pilot-registry.v0.2.0.json'
+    sources.add(pilot_register)
     sources.update(('tools/efx/auditor.py', 'tools/efx/intelligence.py'))
     pointers = [repo.json(POINTERS[0])['active_execution_plan'],
                 repo.json(POINTERS[1])['checkpoint']['active_execution_plan'],
@@ -546,7 +673,11 @@ def qualify(repo, head, results, projection):
             by_exec[eid] = qualified
     route_counts = Counter(row['validation_route']['binding_status'] for row in observations)
     family_counts = Counter(row['validation_route']['family'] for row in observations)
-    return {'validation_coverage': {'population': len(observations),
+    cycle = automation_cycle(inputs, matrix, results, observations,
+                             repo.json(pilot_register)['pilots'],
+                             repo.json(POINTERS[0]), repo.json(LINKAGE), reconciled, head)
+    return {'automation_cycle': cycle,
+            'validation_coverage': {'population': len(observations),
                                     'preflight': dict(Counter(row['preflight']['status'] for row in observations)),
                                     'bindings': dict(route_counts), 'families': dict(family_counts),
                                     'reconciliation': dict(Counter(row['reconciliation_status'] for row in observations)),

@@ -195,3 +195,58 @@ class QualificationTests(unittest.TestCase):
         matrix.pop(next(iter(matrix)))
         with self.assertRaisesRegex(ValueError, 'INVALID_EXECUTION_POPULATION'):
             diagnostic_inputs(repo, matrix)
+
+
+class AutomationCycleTests(unittest.TestCase):
+    def fixture(self):
+        from tools.efx.qualification import CRITERIA, criterion_route
+        population = {'a': {'dependencies': []}, 'b': {'dependencies': ['a']}}
+        for row in population.values():
+            row['formal_closure_check'] = {'criteria': [
+                {'id': c, 'status': 'APROVADO' if c == 'CHK-02' else 'PENDENTE'}
+                for c in CRITERIA]}
+        matrix = {eid: {'criteria': [dict(c, closed=c['status'] == 'APROVADO')
+                                      for c in row['formal_closure_check']['criteria']]}
+                  for eid, row in population.items()}
+        observations = [{'execution': eid, 'criterion': c['id'], 'recorded': c['status'],
+                         'preflight': {'gaps': []}, 'validation_route': {'mode': 'AUTOMATED_CANDIDATE'}}
+                        for eid, row in matrix.items() for c in row['criteria']]
+        inputs = (population, set(), {}, {'a': ['p'], 'b': ['q']},
+                  {'p': {'blob_sha': 'blob'}, 'q': {'blob_sha': 'blob'}},
+                  [{'path': 'p', 'reviewed_blob_sha': 'blob', 'rationale': 'review', 'decision': 'REUSE'}],
+                  {'p': ('100644', 'blob'), 'q': ('100644', 'blob')})
+        linkage = {'executions': [{'id': eid, 'criterion_statuses': {c['id']: c['status'] for c in row['criteria']}}
+                                  for eid, row in matrix.items()]}
+        master = {'identifier_reconciliation': {'links': {'layer': [{'id': 'H', 'execution_refs': ['a', 'b']}]}}}
+        return inputs, matrix, {}, observations, [{'id': 'pilot'}], master, linkage, True, 'head'
+
+    def test_candidate_cycle_reconciles_and_never_promotes(self):
+        from tools.efx.qualification import automation_cycle
+        args = self.fixture()
+        report = automation_cycle(*args)
+        self.assertEqual(report, automation_cycle(*args))
+        self.assertEqual(report['criteria_population'], 26)
+        self.assertEqual(report['summary']['artifacts'], 2)
+        self.assertEqual(report['summary']['pilot_reference_holds'], 1)
+        self.assertEqual(report['dependencies'][0]['dependent_executions'], ['b'])
+        self.assertIn('OPEN:a', report['dependencies'][1]['gaps'])
+        self.assertEqual(report['artifacts'][0]['identical_blob_candidates'], ['q'])
+        self.assertEqual(report['artifacts'][0]['reuse_decision'], 'REUSE')
+        self.assertIsNone(report['artifacts'][1]['reuse_decision'])
+        self.assertEqual(report['groups'][0]['recorded_approved'], 2)
+        self.assertEqual(report['register_reconciliation']['status'], 'DIAGNOSTIC_PASS_NOT_ACCEPTANCE')
+        self.assertTrue(all(not r['formal_closure'] for r in report['queue']))
+        self.assertTrue(any('REVIEW_ACTIVITY_INDIVIDUALIZATION' in r['gaps'] for r in report['queue']))
+        self.assertFalse(report['canonical_writeback'])
+        self.assertFalse(report['publication_authorized'])
+
+    def test_candidate_cycle_detects_missing_and_stale_sources(self):
+        from tools.efx.qualification import automation_cycle
+        args = list(self.fixture())
+        args[6]['executions'][0]['criterion_statuses']['CHK-02'] = 'PENDENTE'
+        report = automation_cycle(*args)
+        self.assertEqual(report['register_reconciliation']['status'], 'HOLD')
+        self.assertIn('LINKAGE_CRITERION_MISMATCH:a', report['register_reconciliation']['gaps'])
+        args[3].pop()
+        with self.assertRaisesRegex(ValueError, 'AUTOMATION_POPULATION_MISMATCH'):
+            automation_cycle(*args)

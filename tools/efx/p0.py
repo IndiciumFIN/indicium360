@@ -103,6 +103,7 @@ def run(root, out, store_dir):
     from tools.efx.qualification import qualify
     qualification = qualify(repo, head, results, evidence)
     save(out / 'criterion-qualification.json', qualification)
+    print('AUTOMATION_CYCLE', json.dumps(qualification['automation_cycle']['summary'], sort_keys=True))
     print('VALIDATION_COVERAGE', json.dumps(qualification['validation_coverage'], sort_keys=True))
     print('SCOPED_EVIDENCE', json.dumps(qualification['qualified'], sort_keys=True))
     from tools.efx.intelligence import build
