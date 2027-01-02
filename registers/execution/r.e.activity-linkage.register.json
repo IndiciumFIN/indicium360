@@ -43436,7 +43436,7 @@
         "CHK-06": "PENDENTE",
         "CHK-07": "PENDENTE",
         "CHK-08": "PENDENTE",
-        "CHK-09": "PENDENTE",
+        "CHK-09": "APROVADO",
         "CHK-10": "PENDENTE",
         "CHK-11": "PENDENTE",
         "CHK-12": "PENDENTE",
@@ -43503,8 +43503,8 @@
           "id": "CHK-09",
           "source_criterion": "CHK-09",
           "classification": "STANDARD",
-          "status": "PENDENTE",
-          "evidence_recorded": false
+          "status": "APROVADO",
+          "evidence_recorded": true
         },
         {
           "id": "CHK-10",
@@ -43535,7 +43535,7 @@
           "evidence_recorded": false
         }
       ],
-      "open_criteria": 10,
+      "open_criteria": 9,
       "linked": 23,
       "retained": 0,
       "certified": false,
@@ -45009,7 +45009,7 @@
         "CHK-06": "PENDENTE",
         "CHK-07": "PENDENTE",
         "CHK-08": "PENDENTE",
-        "CHK-09": "PENDENTE",
+        "CHK-09": "APROVADO",
         "CHK-10": "PENDENTE",
         "CHK-11": "PENDENTE",
         "CHK-12": "PENDENTE",
@@ -45076,8 +45076,8 @@
           "id": "CHK-09",
           "source_criterion": "CHK-09",
           "classification": "STANDARD",
-          "status": "PENDENTE",
-          "evidence_recorded": false
+          "status": "APROVADO",
+          "evidence_recorded": true
         },
         {
           "id": "CHK-10",
@@ -45108,7 +45108,7 @@
           "evidence_recorded": false
         }
       ],
-      "open_criteria": 10,
+      "open_criteria": 9,
       "linked": 2,
       "retained": 0,
       "certified": false,
