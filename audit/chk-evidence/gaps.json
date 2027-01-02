@@ -6452,14 +6452,6 @@
     },
     {
       "execution": "EXEC-000075",
-      "criterion": "CHK-03",
-      "verdict": "SEMANTIC_GAP",
-      "gaps": [
-        "ARTIFACT_MISMATCH"
-      ]
-    },
-    {
-      "execution": "EXEC-000075",
       "criterion": "CHK-04",
       "verdict": "SEMANTIC_GAP",
       "gaps": [
