@@ -1,8 +1,8 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "db293db4e99d52d125888d3b3d32116c1551df07",
-  "tree_sha": "451ad8dc576a7fa9400dfef8d4f133756fad7729",
+  "commit": "6653afc7eedb479f0d9c79a5c5d91c6051abe8fc",
+  "tree_sha": "c056337c24f5953cf4e77fd6551a464772834101",
   "truncated": false,
   "counts": {
     "total": 396,
@@ -198,7 +198,7 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "99cd71af62aa6b9803f465b9745ad024130e21f2",
+      "sha": "66a81a2bae8e7c54878b2b447f5dbb6e8fce001f",
       "size": 75254
     },
     {
@@ -1126,7 +1126,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "af9884d1df5af2af11d6438648157577f7643d8c"
+      "sha": "6e610ec46df1e52f0b3a09322adb912f0858cbca"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1674,7 +1674,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "36dcbcc703bf5ae267ab3e32962ec08fbd9f8fbc",
+      "sha": "c6a4ccfdc71d8ff4b2dac8dc408de0cefa980aa1",
       "size": 32940
     },
     {
@@ -1688,13 +1688,13 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "691e27c60fe2cd67c952eb94112c1b0d838ad731"
+      "sha": "59c3a5dabb228ff6be01f5614d39922fc5f0d08f"
     },
     {
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "8c95116be3cf788d6b7ebe00b1d63a91e5dcc7e7",
+      "sha": "0597b706537d82499a6d9a42133d8e2d79e6b517",
       "size": 522001
     },
     {
