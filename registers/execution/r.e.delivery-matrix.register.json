@@ -4695,6 +4695,8 @@
    "certificate": "HOLD",
    "ci_steps": [],
    "code": [
+    "tools/efx/exec38_diagnostics.py",
+    "tools/efx/test_exec38_diagnostics.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -4794,7 +4796,6 @@
    ],
    "dependencies": [],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "NO_LINKED_ITEMS",
     "CRITERIA_OPEN"
@@ -4810,7 +4811,9 @@
    "reuse": [],
    "status": "CANDIDATE_PARTIAL",
    "subactivities": [],
-   "tests": []
+   "tests": [
+    "tools/efx/test_exec38_diagnostics.py"
+   ]
   },
   {
    "activity": "Ampliação das restrições contextuais candidatas e testes",
@@ -11422,7 +11425,9 @@
     ]
    },
    "owned_artifacts": [
-    "audit/executions/EXEC-000073.json"
+    "audit/executions/EXEC-000073.json",
+    "tools/efx/exec38_diagnostics.py",
+    "tools/efx/test_exec38_diagnostics.py"
    ],
    "priority": null,
    "requirements": [
@@ -14572,6 +14577,7 @@
    },
    "owned_artifacts": [
     "audit/au.aprovacao-humana-evidencia.report.csv",
+    "audit/au.exec38-situacao.report.csv",
     "audit/executions/EXEC-000090.json",
     "tools/efx/intelligence.py",
     "tools/efx/inventory_sync.py",
