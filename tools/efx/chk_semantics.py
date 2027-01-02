@@ -20,6 +20,7 @@ VOLATILE = {
     'registers/execution/r.e.delivery-matrix.register.json',
     'registers/execution/r.e.file-ownership.register.json',
     'audit/au.lote-02-vinculos-propostos.report.csv',
+    'audit/chk-evidence/gaps.json',
     'planning/p.m.master-plan.plan.json',
 }
 
