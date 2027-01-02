@@ -9176,6 +9176,7 @@
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
     "tools/efx/test_delivery_matrix.py",
+    "tools/efx/test_delivery_v3_validator.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -9651,7 +9652,8 @@
     }
    ],
    "tests": [
-    "tools/efx/test_delivery_matrix.py"
+    "tools/efx/test_delivery_matrix.py",
+    "tools/efx/test_delivery_v3_validator.py"
    ]
   },
   {
@@ -10759,6 +10761,7 @@
    },
    "owned_artifacts": [
     "MAIN-INVENTORY.json",
+    "audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md",
     "audit/executions/EXEC-000069.json",
     "docs/handoff/efx-motor-auditoria-20261226.md",
     "registers/lab-inventory.v0.1.0.json",
@@ -10983,6 +10986,7 @@
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
     "tools/efx/test_delivery_matrix.py",
+    "tools/efx/test_delivery_v3_validator.py",
     "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
@@ -11105,9 +11109,13 @@
     "audit/au.subatividades-detalhamento-proposto.report.csv",
     "audit/executions/EXEC-000071.json",
     "efx-lote2-vinculos-propostos.csv",
+    "governance/g.efx-delivery-standard-v3.contract.json",
+    "governance/g.efx-delivery-standard-v3.schema.json",
     "registers/artifact-classification.v0.1.0.json",
     "registers/artifact-classification.v0.2.0.json",
     "registers/execution/r.e.file-ownership.register.json",
+    "tools/efx/efx_delivery_v3_validator.py",
+    "tools/efx/test_delivery_v3_validator.py",
     "tools/efx/test_file_ownership.py",
     "tools/efx_layer_auditor.py",
     "tools/m02/artifact_classification.py",
@@ -11125,7 +11133,8 @@
    "status": "PLANEJADO",
    "subactivities": [],
    "tests": [
-    "tools/efx/test_delivery_matrix.py"
+    "tools/efx/test_delivery_matrix.py",
+    "tools/efx/test_delivery_v3_validator.py"
    ]
   },
   {

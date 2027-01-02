@@ -348,3 +348,8 @@ efx-lote2-vinculos-propostos.csv;sim;FONTE_UNICA;EXEC-000071;;1;EXEC-000071
 registers/work-status/r.w.approval-corrections.register.json;sim;FONTE_UNICA;EXEC-000075;;1;EXEC-000075
 registers/work-status/r.w.owner-decisions.register.json;sim;FONTE_UNICA;EXEC-000083;;1;EXEC-000083
 tools/efx/test_owner_decisions.py;sim;FONTE_UNICA;EXEC-000083;;1;EXEC-000083
+audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000069
+governance/g.efx-delivery-standard-v3.contract.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
+governance/g.efx-delivery-standard-v3.schema.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
+tools/efx/efx_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
+tools/efx/test_delivery_v3_validator.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000071
