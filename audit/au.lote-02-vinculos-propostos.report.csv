@@ -329,6 +329,8 @@ tools/program/test_program_run.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
 tools/program/test_remaining_automations.py;não;APROVADO_LOTE_F;;;0;EXEC-000094
 tools/program/test_zip_candidate_intake.py;não;APROVADO_LOTE_F;;;0;EXEC-000069
 tools/program/validate_workflows.rb;sim;APROVADO_LOTE_F;;;0;EXEC-000094
+tools/efx/global_completion.py;sim;HERDADO;;;0;EXEC-000073
+tools/efx/test_global_completion.py;sim;HERDADO;;;0;EXEC-000073
 tools/efx/graph.py;sim;HERDADO;;;0;EXEC-000067
 audit/au.dependencias-requisitos-propostas.report.csv;sim;HERDADO;;;0;EXEC-000071
 registers/execution/r.e.requirement-dependencies.register.json;sim;HERDADO;;;0;EXEC-000074

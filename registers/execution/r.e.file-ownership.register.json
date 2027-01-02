@@ -2338,6 +2338,22 @@
       "reason": "Contrato funcional executor/auditor e separação da avaliação."
     },
     {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/global_completion.py",
+      "reason": "Medição candidata da completude global. Pesos não aprovados e percentual não publicado."
+    },
+    {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/test_global_completion.py",
+      "reason": "Testes da medição candidata. Não aprovam a política nem publicam percentual."
+    },
+    {
       "activity_ref": "M01-R30",
       "batch": "HERDADO",
       "consumer_execs": [
