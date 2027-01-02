@@ -13002,7 +13002,9 @@
     ]
    },
    "owned_artifacts": [
-    "audit/executions/EXEC-000082.json"
+    "audit/executions/EXEC-000082.json",
+    "tools/efx/review_conditions.py",
+    "tools/efx/test_review_conditions.py"
    ],
    "priority": null,
    "requirements": [
