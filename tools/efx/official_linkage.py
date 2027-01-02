@@ -9,12 +9,12 @@ import subprocess
 from pathlib import Path
 
 from tools.efx.individualization import expand
+from validators.register_versions import latest
 
 REGISTER = 'registers/execution/r.e.activity-linkage.register.json'
 LEDGER = 'registers/execution/r.e.execution-ledger.register.json'
 MASTER = 'planning/p.m.master-plan.plan.json'
 ACTIVITIES = 'registers/activity-registry.v0.4.0.json'
-NORMS = 'registers/normative-matrix.v0.2.0.json'
 HANDOFF = 'docs/handoff/efx-handoff-integral-v1.0.0.md'
 PLAN = 'docs/planning/efx-global-completion-candidate-v0.1.0.md'
 EXECUTION = re.compile(r'EXEC-\d{6}')
@@ -61,7 +61,8 @@ def _binding(kind, identifier, owner, basis, known, population):
 def build(root):
     root = Path(root)
     ledger, master = _load(root, LEDGER), _load(root, MASTER)
-    registry, norms = _load(root, ACTIVITIES), _load(root, NORMS)
+    matrix_path = latest(root, 'normative-matrix').relative_to(root).as_posix()
+    registry, norms = _load(root, ACTIVITIES), _load(root, matrix_path)
     population = _population(ledger)
     known = set(population)
     tracked = _tracked(root)

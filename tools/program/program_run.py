@@ -829,13 +829,15 @@ def policy_inventory(root, ledger):
     """EXEC-000094. Measure the checked-out tree without running any discovered code."""
     from tools.efx.executors import EXECUTORS, OPEN
     from tools.execution.orchestrator import candidate_closure_criteria, dependency_diagnostics, reconciliation_diagnostics
+    from validators.register_versions import latest
     from validators.validate_registers import pilot_relationship_diagnostics, validate_execution_closure
     root = Path(root)
     def read(name):
         return json.loads((root/name).read_bytes())
     master, work = read(PLAN), read(WORK)
     rec = read('registers/r.r.register-reconciliation.register.json')
-    norms = read('registers/normative-matrix.v0.2.0.json')['pilots']
+    matrix_path = latest(root, 'normative-matrix').relative_to(root).as_posix()
+    norms = read(matrix_path)['pilots']
     direct, planned = rows_by_id(ledger)
     plan = [e['completion_plan'] for e in ledger['entries'] if e.get('completion_plan',{}).get('items')][-1]
     active = {k:v for k,v in planned.items() if v['status'] in OPEN}

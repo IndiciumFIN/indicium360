@@ -9,6 +9,7 @@ sys.path[:0] = [str(HERE), str(ROOT / 'tools' / 'm02')]
 from dependency_extraction import extract
 from disposition import files
 from program_run import ABSORPTION, LEDGER, exec_id, git, load, m08_dossiers, rows_by_id
+from validators.register_versions import latest
 
 TODO = 'TO_DEFINE'
 LAYERS = {'.github': 'ci', 'tests': 'test', 'validators': 'validation', 'tools': 'tooling', 'registers': 'registers',
@@ -78,7 +79,8 @@ def execute(m02, output):
     mirror, branches = m02 / 'mirror.git', report['branches']
     head = git(ROOT, 'rev-parse', 'HEAD')[1].strip()
     ledger, plan = load(LEDGER), load('planning/p.m.master-plan.plan.json')
-    matrix = load('registers/normative-matrix.v0.2.0.json')
+    matrix_path = latest(ROOT, 'normative-matrix').relative_to(ROOT).as_posix()
+    matrix = load(matrix_path)
     direct, planned = rows_by_id(ledger)
     tree = files(ROOT, head)
     tree = {p: r for p, r in tree.items() if not p.startswith('review/')}

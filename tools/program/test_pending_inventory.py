@@ -1,13 +1,28 @@
 """Regression for the pending census. Tests only; no operational action."""
 import copy
+import re
 import subprocess
 import unittest
 from pathlib import Path
 from pending_inventory import (ACTIVITIES, HANDOFF, LEDGER, MASTER, NORMS, PILOTS, PLAN,
                                RECONCILIATION, WORK, enumerate_pending, read_snapshot)
 from program_run import ABSORPTION, ROOT, rows_by_id
-from validators.register_versions import latest
 from validators.validate_registers import pilot_relationship_diagnostics
+
+
+def latest_register_at(root, sha, name):
+    paths = subprocess.check_output(
+        ['git', '-C', str(root), 'ls-tree', '-r', '--name-only', sha, 'registers'],
+        text=True).splitlines()
+    pattern = re.compile(rf'registers/{re.escape(name)}\.v(\d+)\.(\d+)\.(\d+)\.json')
+    candidates = []
+    for path in paths:
+        match = pattern.fullmatch(path)
+        if match:
+            candidates.append((tuple(map(int, match.groups())), path))
+    if not candidates:
+        raise ValueError('REGISTER_NOT_FOUND_AT_SNAPSHOT:' + name)
+    return max(candidates)[1]
 
 
 class PendingInventoryTests(unittest.TestCase):
@@ -17,7 +32,7 @@ class PendingInventoryTests(unittest.TestCase):
                                           text=True).strip()
         paths = {name: name for name in (LEDGER, MASTER, WORK, RECONCILIATION, HANDOFF, PLAN)}
         for logical, name in ((ACTIVITIES, 'activity-registry'), (PILOTS, 'pilot-registry'), (NORMS, 'normative-matrix')):
-            paths[logical] = latest(ROOT, name).relative_to(ROOT).as_posix()
+            paths[logical] = latest_register_at(ROOT, cls.sha, name)
         cls.data, cls.sources = read_snapshot(ROOT, cls.sha, paths)
 
     def census(self, data=None, rows=None, proof=None):
