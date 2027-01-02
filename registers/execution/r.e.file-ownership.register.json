@@ -2,7 +2,7 @@
   "approval_scope": {
     "accepted_in_chat": 318,
     "batches": {
-      "A": 41,
+      "A": 42,
       "B": 1,
       "C": 143,
       "D": 17,
@@ -2354,6 +2354,14 @@
       "owner": "EXEC-000087",
       "path": "tools/efx/test_normative_matrix.py",
       "reason": "Testes da implementação e dos contratos da matriz normativa EFX."
+    },
+    {
+      "path": "tools/efx/test_owner_decisions.py",
+      "owner": "EXEC-000083",
+      "activity_ref": "EXEC-000083",
+      "reason": "Testes do registro de decisões do mantenedor",
+      "consumer_execs": [],
+      "batch": "A"
     },
     {
       "activity_ref": "M01-R35",

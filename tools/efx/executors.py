@@ -152,7 +152,7 @@ def owner_decision(data, decision_type, target=None):
         did = decision.get('id')
         evidence = decision.get('evidence')
         valid = (isinstance(did, str) and bool(did.strip()) and did not in seen
-                 and decision.get('type') == decision_type
+                 and isinstance(decision.get('type'), str) and bool(decision['type'].strip())
                  and decision.get('approved') is True
                  and isinstance(decision.get('authorized_by'), str) and bool(decision['authorized_by'].strip())
                  and isinstance(decision.get('authorization_source'), str) and bool(decision['authorization_source'].strip())
@@ -163,7 +163,7 @@ def owner_decision(data, decision_type, target=None):
         if not valid:
             return None
         seen.add(did)
-        if selected is None and (target is None or evidence.get('target') == target):
+        if selected is None and decision['type'] == decision_type and (target is None or evidence.get('target') == target):
             selected = decision
     return selected
 
