@@ -174,6 +174,34 @@ def reconciliation_candidates(item, cid):
     return {key: item[key] for key in fields.get(cid, ()) if item.get(key)}
 
 
+# Historical review references are candidates, never executor results.
+# EXEC-000048 retains responsibility for review of EXEC-000001.
+HISTORICAL_REVIEW_REFS = {
+    'EXEC-000001': {
+        'CHK-01': ('tools/efx/qualification.py', 'inspect_execution'),
+        'CHK-02': ('validators/validate_registers.py', 'validate_execution_hierarchy'),
+        'CHK-03': ('tools/efx/qualification.py', 'diagnostic_inputs'),
+        'CHK-04': ('tools/efx/qualification.py', 'dependency_gaps'),
+        'CHK-05': ('tools/efx/qualification.py', 'reconciliation_candidates'),
+        'CHK-06': ('tools/efx/qualification.py', 'inspect_execution'),
+        'CHK-07': ('tools/execution/orchestrator.py', 'reconciliation_diagnostics'),
+        'CHK-08': ('tools/efx/qualification.py', 'focused_cases'),
+        'CHK-09': ('tools/efx/qualification.py', 'qualify'),
+        'CHK-10': ('tools/efx/qualification.py', 'inspect_execution'),
+    },
+}
+
+
+def historical_review_candidate(eid, cid):
+    ref = HISTORICAL_REVIEW_REFS.get(eid, {}).get(cid)
+    if ref is None:
+        return {}
+    return {'historical_review': {'review_owner': 'EXEC-000048',
+                                  'artifact': ref[0], 'symbol': ref[1],
+                                  'status': 'HOLD_CANDIDATE_REVIEW',
+                                  'formal_closure': False}}
+
+
 def reconciliation_status(route, candidates):
     if route['mechanism']:
         return 'SCOPED_BINDING'
@@ -497,6 +525,7 @@ def qualify(repo, head, results, projection):
                              register_refs=[OWNERSHIP, POINTERS[1]], binding_status='SCOPED_BINDING')
             detail['validation_route'] = route
             detail['reconciliation_candidates'] = reconciliation_candidates(item, cid)
+            detail['reconciliation_candidates'].update(historical_review_candidate(eid, cid))
             detail['reconciliation_status'] = reconciliation_status(detail['validation_route'], detail['reconciliation_candidates'])
             structural_refs = detail['validation_route']['structural_check_refs']
             if structural_refs:
