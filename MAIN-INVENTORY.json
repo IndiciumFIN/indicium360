@@ -1,12 +1,12 @@
 {
   "source": "IndiciumFIN/indicium360",
   "ref": "main",
-  "commit": "cead18cb1e76325277ad6aab706bc3ab4b604b0b",
-  "tree_sha": "7a729855baa8074c59094b8f6259cfdf00b84ef6",
+  "commit": "d01bc313e951113fbd7a9dc00f95ec4aaca9273e",
+  "tree_sha": "4639d66ee59e24c7e77c4054b16ed449b59bca48",
   "truncated": false,
   "counts": {
-    "total": 452,
-    "files": 395,
+    "total": 454,
+    "files": 397,
     "directories": 57,
     "gitlinks": 0
   },
@@ -205,14 +205,14 @@
       "path": "MAIN-INVENTORY.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "f59a0311692fa1179dbc8680d4b8a30b405078e9",
-      "size": 85630
+      "sha": "41306f96abf3eb53823ddcf4e52712e9394c3dad",
+      "size": 85814
     },
     {
       "path": "audit",
       "type": "tree",
       "mode": "040000",
-      "sha": "1a26c84e5dc51e7ce74c0f32fbeb2dca28b5579a"
+      "sha": "e87b2065e488e1602c87bef0091c2ce2683b5aa1"
     },
     {
       "path": "audit/au.absorcao-indiciumfin-patch-1-2027-01-02.decision.md",
@@ -246,8 +246,8 @@
       "path": "audit/au.lote-02-vinculos-propostos.report.csv",
       "type": "blob",
       "mode": "100644",
-      "sha": "1aea472ad6ae1d472425574725b04d4c58b72c1a",
-      "size": 31947
+      "sha": "0ae64e345ac4e94b80b4fd3c051973a852b6e95f",
+      "size": 32080
     },
     {
       "path": "audit/au.pendencias-globais.report.md",
@@ -281,7 +281,7 @@
       "path": "audit/chk-evidence",
       "type": "tree",
       "mode": "040000",
-      "sha": "71300c7e2a7e1c832b1d741fc6733a1f0372c99c"
+      "sha": "33565c190bf50e85ae0ba17444374b1e4954cf07"
     },
     {
       "path": "audit/chk-evidence/CHK-01.json",
@@ -289,6 +289,13 @@
       "mode": "100644",
       "sha": "d56e50674aaa3244b7812781008fa3883188ee92",
       "size": 33753
+    },
+    {
+      "path": "audit/chk-evidence/CHK-02-matrix.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "71f7330216b37cbe95190c1a8cc677697efeafae",
+      "size": 50581
     },
     {
       "path": "audit/chk-evidence/CHK-02.json",
@@ -317,6 +324,13 @@
       "mode": "100644",
       "sha": "2c53db6c3a06e32b4ea0fca0434511a41514bd31",
       "size": 171737
+    },
+    {
+      "path": "audit/chk-evidence/pending-matrix.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2a9dacacb626857feca93c7cf8e2f70f853c78a7",
+      "size": 464519
     },
     {
       "path": "audit/executions",
@@ -1347,7 +1361,7 @@
       "path": "registers",
       "type": "tree",
       "mode": "040000",
-      "sha": "6058545bd162f4709f8098e6d820af4c334e97d4"
+      "sha": "8a816f589df068fd398b4d62eff549c2903bcc5d"
     },
     {
       "path": "registers/activity-registry.v0.1.0.json",
@@ -1696,35 +1710,35 @@
       "path": "registers/execution",
       "type": "tree",
       "mode": "040000",
-      "sha": "3b09eb7a6136d8e0c157e595143f4b8554efd3d8"
+      "sha": "da0fc3c6b08f38ef9e052bad9e6f14509602d636"
     },
     {
       "path": "registers/execution/r.e.activity-linkage.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "767ed689bc006e476d97f8b8a19ddfc6f0efc09e",
-      "size": 1331124
+      "sha": "ddc8484a0baeeb98c08ba9e104f3dc2ddc8dab58",
+      "size": 1331123
     },
     {
       "path": "registers/execution/r.e.delivery-matrix.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "d399347df3b635ada0d9e9913dd2d986e14b261e",
-      "size": 645084
+      "sha": "6dc18cdde781f407c00217fde00bc4454674d9b5",
+      "size": 1842011
     },
     {
       "path": "registers/execution/r.e.execution-ledger.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "f89414f1d58b41f5202115498d445c982cf16d42",
-      "size": 772861
+      "sha": "a56c5e65b75a4340c08cf14539c5c374f73f4377",
+      "size": 1217088
     },
     {
       "path": "registers/execution/r.e.file-ownership.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "97f05ea37be9b9f511208594a1a8068a9a11b616",
-      "size": 107814
+      "sha": "96cf8ea929918ee2cce5e369079dd539fe8f05e6",
+      "size": 108362
     },
     {
       "path": "registers/execution/r.e.requirement-dependencies.register.json",
@@ -1895,7 +1909,7 @@
       "path": "registers/pilot-registry.v0.2.0.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "212672a2e16eda1a79cb14794828ce0a19a9a12f",
+      "sha": "1adcd975a7eec5b15af1c1167228150d65498513",
       "size": 32940
     },
     {
@@ -1909,7 +1923,7 @@
       "path": "registers/work-status",
       "type": "tree",
       "mode": "040000",
-      "sha": "f70950ba6008b2f7f6a38b32a0f40673318b48ae"
+      "sha": "ecf07d96fdd2031249e70d4cde1fba989373a05a"
     },
     {
       "path": "registers/work-status/r.w.approval-corrections.register.json",
@@ -1922,8 +1936,8 @@
       "path": "registers/work-status/r.w.artifact-work-status.register.json",
       "type": "blob",
       "mode": "100644",
-      "sha": "8cc30dc8b381a3db15a29775683d3d5a394dc1ce",
-      "size": 674575
+      "sha": "397a8dc8b527330ad304c829a4e1ebc614f4d83c",
+      "size": 675282
     },
     {
       "path": "registers/work-status/r.w.owner-decisions.register.json",
@@ -2135,13 +2149,13 @@
       "path": "tools",
       "type": "tree",
       "mode": "040000",
-      "sha": "fde96f64e4af31957fa4edac70f34c520ae5a108"
+      "sha": "813893255839016ffece5b62d11693422474b865"
     },
     {
       "path": "tools/efx",
       "type": "tree",
       "mode": "040000",
-      "sha": "05dae0ac2315525c4e650dc7419bfb3243c77c80"
+      "sha": "0034165d456064102c09ef71ccd64000004af271"
     },
     {
       "path": "tools/efx/__main__.py",
@@ -2196,8 +2210,8 @@
       "path": "tools/efx/chk_evidence.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "b62bbc70c0ab164279eff8bdea9037bbb61837e0",
-      "size": 8071
+      "sha": "8bdc0c34821851ec1a92ae5fa6acdcad0c4fda89",
+      "size": 15552
     },
     {
       "path": "tools/efx/chk_gates.py",
@@ -2413,8 +2427,8 @@
       "path": "tools/efx/test_chk_evidence.py",
       "type": "blob",
       "mode": "100644",
-      "sha": "56ac16861e4df76282036c8df90c26a551325449",
-      "size": 6746
+      "sha": "be9abf75104cc0d58d8769f699b745474b44db2f",
+      "size": 9075
     },
     {
       "path": "tools/efx/test_chk_gates.py",
