@@ -139,7 +139,7 @@ class DeliveryMatrixTests(unittest.TestCase):
         self.assertEqual(summary['expected'], 1261)
         self.assertEqual(summary['total_observed'], 1261)
         self.assertEqual(summary['executions_with_criteria'], 97)
-        self.assertEqual(summary['by_status'], {'PARCIAL': 72, 'PENDENTE': 1189})
+        self.assertEqual(summary['by_status'], {'APROVADO': 104, 'PARCIAL': 72, 'PENDENTE': 1085})
         self.assertEqual(len(self.layer_audit['criteria']), 1261)
 
     def test_layer_auditor_integrates_both_layer_matrices_and_ownership(self):

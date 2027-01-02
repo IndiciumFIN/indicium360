@@ -37,7 +37,7 @@ class ChkSemanticTests(unittest.TestCase):
             {'id': 'EXEC-000099-01', 'activity': 'Reconciliar o escopo', 'status': 'PENDENTE'}])
         row = next(item for item in evaluate(execution, {}, ROOT) if item['criterion'] == 'CHK-02')
         self.assertTrue(row['semantic_ok'])
-        self.assertEqual(row['verdict'], 'SEMANTIC_HOLD')
+        self.assertEqual(row['verdict'], 'SEMANTIC_OK')
         self.assertFalse(row['formal_closure'])
 
     def test_an_empty_activity_list_is_not_reconciled(self):
@@ -58,7 +58,7 @@ class ChkSemanticTests(unittest.TestCase):
                 _execution('EXEC-000099', owned_artifacts=['a.txt']), {}, root)
                 if item['criterion'] == 'CHK-03')
             self.assertTrue(matched['semantic_ok'])
-            self.assertEqual(matched['verdict'], 'SEMANTIC_HOLD')
+            self.assertEqual(matched['verdict'], 'SEMANTIC_OK')
             (root / 'a.txt').write_text('changed', encoding='utf-8')
             changed = next(item for item in evaluate(
                 _execution('EXEC-000099', owned_artifacts=['a.txt']), {}, root)
@@ -72,7 +72,8 @@ class ChkSemanticTests(unittest.TestCase):
         self.assertGreater(report['prose_refused'], 0)
         self.assertEqual(report['awaiting_person'], report['executions'] * len(('CHK-01', 'CHK-10', 'CHK-12', 'CHK-13')))
         self.assertFalse(report['formal_closure'] or report['writes_ledger'] or report['accepted'])
-        self.assertTrue(all(row['verdict'] in {'SEMANTIC_HOLD', 'AWAITING_PERSON'} for row in report['rows']))
+        self.assertTrue(all(row['verdict'] in {'SEMANTIC_OK', 'SEMANTIC_GAP', 'AWAITING_PERSON'} for row in report['rows']))
+        self.assertTrue(all(row['verdict'] == 'SEMANTIC_OK' for row in report['rows'] if row['semantic_ok']))
         self.assertTrue(all(not row['semantic_ok'] for row in report['rows'] if row['evidence_kind'] == 'PROSE'
                             and row['criterion'] not in {'CHK-02', 'CHK-03', 'CHK-04', 'CHK-05'}))
 

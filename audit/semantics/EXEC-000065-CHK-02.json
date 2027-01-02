@@ -1,0 +1,22 @@
+[
+  {
+    "id": "EXEC-000065-A01",
+    "status": "PARCIAL",
+    "activity": "Reconcile pilot universe and contract relationships"
+  },
+  {
+    "id": "EXEC-000065-A01-T01",
+    "status": "CONCLUIDO",
+    "activity": "Reconcile source counts and verify canonical pilot version"
+  },
+  {
+    "id": "EXEC-000065-A01-T02",
+    "status": "PENDENTE",
+    "activity": "Resolve planned universe and existing contract relationships"
+  },
+  {
+    "id": "EXEC-000065-A01-T03",
+    "status": "CONCLUIDO",
+    "activity": "Implement and verify automated pilot relationship coverage diagnostic"
+  }
+]

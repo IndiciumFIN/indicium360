@@ -1,0 +1,12 @@
+[
+  {
+    "id": "EXEC-000058-A01",
+    "status": "PARCIAL",
+    "activity": "Audit case-insensitive path identity"
+  },
+  {
+    "id": "EXEC-000058-A01-T01",
+    "status": "PENDENTE",
+    "activity": "Compare source blobs and references; resolve collision without data loss"
+  }
+]

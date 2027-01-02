@@ -1,0 +1,12 @@
+[
+  {
+    "id": "EXEC-000051-A01",
+    "status": "PARCIAL",
+    "activity": "Inventory existing contracts and metamodel"
+  },
+  {
+    "id": "EXEC-000051-A01-T01",
+    "status": "PENDENTE",
+    "activity": "Compare contract semantics, dictionary coverage and existing validators against pinned source"
+  }
+]

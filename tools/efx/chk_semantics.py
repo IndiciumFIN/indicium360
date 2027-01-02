@@ -95,10 +95,10 @@ def evaluate(execution, certificates, root):
             ok, gaps = _content(criterion, execution, certificates, root)
             if kind == 'PROSE':
                 gaps = gaps + ['PROSE_NOT_EVIDENCE']
-            verdict = 'SEMANTIC_HOLD'
+            verdict = 'SEMANTIC_OK' if ok else 'SEMANTIC_GAP'
         else:
             ok, gaps = _recorded(criterion, kind)
-            verdict = 'SEMANTIC_HOLD'
+            verdict = 'SEMANTIC_OK' if ok else 'SEMANTIC_GAP'
         rows.append({'execution_id': execution['id'], 'criterion': criterion, 'verdict': verdict,
                      'semantic_ok': ok, 'evidence_kind': kind, 'gaps': gaps,
                      'accepted': False, 'formal_closure': False, 'writes_ledger': False})

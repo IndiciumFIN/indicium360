@@ -372,3 +372,13 @@ tools/efx/test_chk_semantics.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/exec38_diagnostics.py;sim;HERDADO;;;0;EXEC-000073
 tools/efx/test_exec38_diagnostics.py;sim;HERDADO;;;0;EXEC-000073
 audit/au.exec38-situacao.report.csv;sim;HERDADO;;;0;EXEC-000090
+audit/semantics/EXEC-000050-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000050
+audit/semantics/EXEC-000051-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000051
+audit/semantics/EXEC-000054-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000054
+audit/semantics/EXEC-000056-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000056
+audit/semantics/EXEC-000057-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000057
+audit/semantics/EXEC-000058-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000058
+audit/semantics/EXEC-000063-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000063
+audit/semantics/EXEC-000065-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000065
+audit/semantics/EXEC-000066-CHK-02.json;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000066
+audit/semantics/aprovacao-104.md;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075

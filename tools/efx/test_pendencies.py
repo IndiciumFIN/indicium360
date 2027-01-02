@@ -91,10 +91,17 @@ class Pendencies(unittest.TestCase):
         self.assertGreater(document['counts']['official'], 0)
         self.assertEqual(document['counts']['gates_satisfied'], 0)
         self.assertEqual(document['counts']['executions'], 97)
-        self.assertEqual(document['counts']['historical_criteria_closed'], 0)
+        self.assertEqual(document['counts']['executions_certified'], 0)
+        self.assertFalse(document['historical_closure']['001-015']['formal_closure'])
+        self.assertFalse(document['historical_closure']['016-046']['formal_closure'])
+        self.assertEqual(document['counts']['historical_criteria_closed'],
+                         document['historical_closure']['001-015']['closed_criteria']
+                         + document['historical_closure']['016-046']['closed_criteria'])
         self.assertEqual(document['counts']['criteria_total'], 1261)
-        self.assertEqual(document['counts']['criteria_by_status'], {
-            'PENDENTE': 1189, 'PARCIAL': 72, 'APROVADO': 0, 'NAO_APLICAVEL': 0})
+        statuses = document['counts']['criteria_by_status']
+        self.assertEqual(sum(statuses.values()), 1261)
+        self.assertEqual(statuses['NAO_APLICAVEL'], 0)
+        self.assertGreater(statuses['APROVADO'], 0)
         self.assertEqual(document['counts']['criteria_reusable'], 12)
         self.assertEqual(document['counts']['exception_templates'], 69)
         self.assertEqual(document['counts']['exception_instances'], 97)

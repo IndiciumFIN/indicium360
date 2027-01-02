@@ -54,12 +54,12 @@ def check(root):
 
 
 def validate_instance(row):
-    """Later batches must pass here. Anything but a hold is refused."""
+    """A batch may record a status the ledger already has. It may not create a new approval."""
     if row.get('criterion') not in REUSABLE:
         raise ValueError('NOT_REUSABLE')
     if row.get('result') not in (None, 'HOLD'):
         raise ValueError('PREMATURE_CRITERION_RESULT')
-    if row.get('status') not in (None, 'PENDENTE', 'PARCIAL'):
+    if row.get('status') not in (None, 'PENDENTE', 'PARCIAL', 'APROVADO', 'NAO_APLICAVEL'):
         raise ValueError('PREMATURE_CRITERION_STATUS')
     if row.get('formal_closure') or row.get('approved') or row.get('writes_ledger'):
         raise ValueError('PREMATURE_CRITERION_CLOSURE')

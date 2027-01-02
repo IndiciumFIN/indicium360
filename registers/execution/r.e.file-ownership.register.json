@@ -277,6 +277,14 @@
       "reason": "Herdado do relatório de propostas do Lote 2, mesmo tipo de artefato; atribuído em 2027-01-02, fora dos lotes aprovados, sujeito a revisão."
     },
     {
+      "activity_ref": "EXEC-000090",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000090",
+      "path": "audit/au.exec38-situacao.report.csv",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
+    },
+    {
       "activity_ref": "M01-R07",
       "batch": "A",
       "consumer_execs": [],
@@ -1091,6 +1099,86 @@
       "owner": "EXEC-000097",
       "path": "audit/executions/EXEC-000097.json",
       "reason": "Dossiê individual da própria EXEC"
+    },
+    {
+      "activity_ref": "EXEC-000050",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000050",
+      "path": "audit/semantics/EXEC-000050-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000051",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000051",
+      "path": "audit/semantics/EXEC-000051-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000054",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000054",
+      "path": "audit/semantics/EXEC-000054-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000056",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000056",
+      "path": "audit/semantics/EXEC-000056-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000057",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000057",
+      "path": "audit/semantics/EXEC-000057-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000058",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000058",
+      "path": "audit/semantics/EXEC-000058-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000063",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000063",
+      "path": "audit/semantics/EXEC-000063-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000065",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000065",
+      "path": "audit/semantics/EXEC-000065-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000066",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000066",
+      "path": "audit/semantics/EXEC-000066-CHK-02.json",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/semantics/aprovacao-104.md",
+      "reason": "Evidência da aprovação semântica de 2027-01-02. Não certifica a EXEC."
     },
     {
       "activity_ref": "M01-R36",
@@ -2152,14 +2240,6 @@
       "reason": "Veredito semântico por CHK, sem fechar gate nem escrever o Ledger."
     },
     {
-      "activity_ref": "EXEC-000075",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000075",
-      "path": "tools/efx/criterion_batch.py",
-      "reason": "Executa os doze templates por EXEC e recusa aprovação."
-    },
-    {
       "activity_ref": "M01-R29",
       "batch": "F",
       "consumer_execs": [
@@ -2169,6 +2249,14 @@
       "owner": "EXEC-000091",
       "path": "tools/efx/counter.py",
       "reason": "Sincronização dos registers e contadores via transação candidata."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/criterion_batch.py",
+      "reason": "Executa os doze templates por EXEC e recusa aprovação."
     },
     {
       "activity_ref": "M01-R48",
@@ -2209,6 +2297,14 @@
       "owner": "EXEC-000071",
       "path": "tools/efx/efx_delivery_v3_validator.py",
       "reason": "Validador candidato v3, fora do workflow_gate. Não emite certificado."
+    },
+    {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/exec38_diagnostics.py",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
     },
     {
       "activity_ref": "EXEC-000096",
@@ -2452,6 +2548,14 @@
       "reason": "Regressões do motor de execução."
     },
     {
+      "activity_ref": "EXEC-000073",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000073",
+      "path": "tools/efx/test_exec38_diagnostics.py",
+      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
+    },
+    {
       "activity_ref": "M01-R47",
       "batch": "A",
       "consumer_execs": [],
@@ -2550,20 +2654,20 @@
       "reason": "Responsabilidade funcional do componente ou teste"
     },
     {
-      "activity_ref": "EXEC-000082",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000082",
-      "path": "tools/efx/test_review_conditions.py",
-      "reason": "Prova de que o pacote satisfaz M10 e o grafo transitivo sem aplicá-los."
-    },
-    {
       "activity_ref": "M01-R28",
       "batch": "A",
       "consumer_execs": [],
       "owner": "EXEC-000067",
       "path": "tools/efx/test_readiness_target.py",
       "reason": "Validação da base operacional da PR"
+    },
+    {
+      "activity_ref": "EXEC-000082",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000082",
+      "path": "tools/efx/test_review_conditions.py",
+      "reason": "Prova de que o pacote satisfaz M10 e o grafo transitivo sem aplicá-los."
     },
     {
       "activity_ref": "EXEC-000068",
@@ -3173,30 +3277,6 @@
       "owner": "EXEC-000093",
       "path": "validators/validate_registers.py",
       "reason": "Validação referencial dos registers e atividades de laboratório."
-    },
-    {
-      "activity_ref": "EXEC-000073",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000073",
-      "path": "tools/efx/exec38_diagnostics.py",
-      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
-    },
-    {
-      "activity_ref": "EXEC-000073",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000073",
-      "path": "tools/efx/test_exec38_diagnostics.py",
-      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
-    },
-    {
-      "activity_ref": "EXEC-000090",
-      "batch": "HERDADO",
-      "consumer_execs": [],
-      "owner": "EXEC-000090",
-      "path": "audit/au.exec38-situacao.report.csv",
-      "reason": "Pacote EXEC38 enviado pelo mantenedor em 2027-01-02; atribuição herdada, sujeita a revisão."
     }
   ],
   "groups": [
