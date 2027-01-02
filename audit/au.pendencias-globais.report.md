@@ -796,3 +796,6 @@ O executor da EXEC-000074 (`executors.py`, artefato da EXEC-000096) recebe seis 
 ### 4. Efeitos no WF central
 
 Com 97/97 EXECs destinadas e os 87 requisitos individualmente enumerados com binding único, o WF central passa a consumir a matriz de camadas diretamente do censo (`requirement_rows`) — cada requisito tem coordenador, executores e gap de teste explícito. A verificação executável por requisito (4.6–4.7) e a medição de progresso por camada (4.8) seguem como próximos microlotes sobre essa base.
+
+
+**Traço da PR:** a contagem autoritativa do `pr_trace` para esta candidata é de 163 caminhos alterados entre `695343b` e o head corrente (o master-plan já constava do diff do Lote 2); o corpo da PR #13 declara os valores computados pelo motor.
