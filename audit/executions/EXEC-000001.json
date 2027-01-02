@@ -103,7 +103,7 @@
     "run_id": null,
     "ci_status": "APROVADO_EM_CI_POSTERIOR",
     "closure": "NAO_INFERIDA",
-    "next_action": "Verificar cobertura posterior dos testes e validador M01.",
+    "next_action": "Reconciliar cobertura específica CHK-06/07/08/09 no SHA atual; CI posterior não encerra critérios.",
     "subsequent_ci": {
       "run_id": 51692904573,
       "job_id": 159795449231,
@@ -112,7 +112,25 @@
       "covers": [
         "EXEC-000001",
         "EXEC-000002"
-      ]
+      ],
+      "checkout_sha": "de87b7365099e1df3454604975a248a9104942d4",
+      "checkout_ref": "test/efx-pilots",
+      "job_conclusion": "success",
+      "approval": "NOT_INFERRED",
+      "test_cases": [
+        "test_registers.RegisterTests.test_approval",
+        "test_registers.RegisterTests.test_baseline",
+        "test_registers.RegisterTests.test_count",
+        "test_registers.RegisterTests.test_duplicate_path",
+        "test_registers.RegisterTests.test_duplicate_pilot",
+        "test_registers.RegisterTests.test_hash",
+        "test_registers.RegisterTests.test_missing_file",
+        "test_registers.RegisterTests.test_pilot",
+        "test_registers.RegisterTests.test_pilot_approval",
+        "test_registers.RegisterTests.test_source",
+        "test_registers.RegisterTests.test_stage"
+      ],
+      "logs_verified": true
     }
   },
   "publication_authorized": false,
