@@ -95,3 +95,19 @@ class QualificationTests(unittest.TestCase):
             del checks[names[0]]
             self.assertEqual(criterion_route(eid, cid, None, 'MISSING_EVIDENCE', checks)
                              ['structural_status'], 'HOLD_MISSING_OBSERVATION')
+
+
+    def test_register_scope_requires_nonempty_observed_checks(self):
+        from tools.efx.qualification import register_scope_verified, REGISTER_CHECKS
+        for number, required in REGISTER_CHECKS.items():
+            eid = 'EXEC-%06d' % number
+            pointers = [{'execution_ids': [eid]} for _ in range(3)]
+            checks = {name: {'ok': True, 'observed': 0} for name in required}
+            self.assertTrue(register_scope_verified(eid, checks, pointers, True))
+            self.assertFalse(register_scope_verified(eid, {}, pointers, True))
+            self.assertFalse(register_scope_verified(eid, checks, pointers[:2], True))
+            self.assertFalse(register_scope_verified(eid, checks, pointers, False))
+            checks[required[0]]['observed'] = None
+            self.assertFalse(register_scope_verified(eid, checks, pointers, True))
+            checks[required[0]].update(observed=0, ok=False)
+            self.assertFalse(register_scope_verified(eid, checks, pointers, True))
