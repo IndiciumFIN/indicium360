@@ -1013,9 +1013,20 @@ def execute(m02, output):
     from tools.efx.capability_inventory import branch_only_sources, census as capability_census
     save('capability-catalog.json', {'source_commit': head, **capability_census(ROOT),
                                      'branch_only_sources': branch_only_sources(ROOT)})
+    from tools.efx.artifact_ownership import build as build_ownership
+    ownership = build_ownership(ROOT)
+    save('artifact-execution-ownership.json', ownership)
+    from tools.efx.inventory_sync import apply as export_inventory
+    inventory_export = export_inventory(ROOT, output, ownership)
+    save('artifact-execution-reconciliation.json', inventory_export)
+    if not inventory_export['applied']:
+        raise ValueError('HOLD_INVENTORY_RECONCILIATION')
     from tools.efx.runtime_coverage import measure
     if not os.environ.get('EFX_TRACE_DIR'):  # never measure from inside a measured run
-        save('runtime-coverage.json', {'source_commit': head, **measure(ROOT)})
+        coverage = measure(ROOT)
+        save('runtime-coverage.json', {'source_commit': head, **coverage})
+        if not coverage['runtime_gate_passed']:
+            raise ValueError('HOLD_RUNTIME_COVERAGE — see runtime-coverage.json')
     from zip_candidate_intake import generate as generate_zip_candidates
     zip_summary = generate_zip_candidates(ROOT, head, pending_inventory, save)
     gap_report['zip_candidate_intake'] = zip_summary

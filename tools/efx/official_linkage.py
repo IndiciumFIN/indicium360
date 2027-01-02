@@ -175,9 +175,9 @@ def build(root):
             if not row['artifacts']:
                 row['artifact_gap'] = 'NO_DECLARED_ARTIFACT'
     executions = []
-    for number in range(1, 98):
-        identifier = 'EXEC-%06d' % number
-        source = population.get(identifier, {})
+    for identifier in sorted(population):
+        number = int(identifier.split('-')[-1])
+        source = population[identifier]
         criteria = ((source.get('formal_closure_check') or {}).get('criteria') or [])
         open_criteria = [item['id'] for item in criteria if item.get('status') not in {'APROVADO', 'NAO_APLICAVEL'} or not item.get('evidence')]
         if number <= 15:

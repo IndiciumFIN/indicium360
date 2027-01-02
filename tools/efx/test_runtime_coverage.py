@@ -19,9 +19,33 @@ class RuntimeCoverageTest(unittest.TestCase):
                 '    def test_used(self):\n        self.assertEqual(used(), 1)\n', encoding='utf-8')
             result = measure(root, suites=('tests',))
         self.assertEqual(result['suite_returncodes'], {'tests': 0})
+        self.assertTrue(result['runtime_gate_passed'])
         self.assertIn('lib.py:used', result['executed_functions'])
         self.assertIn('lib.py:idle', result['not_observed_functions'])
         self.assertFalse(result['certified'])
+
+
+    def test_missing_and_empty_suites_not_pass(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'tests').mkdir()
+            result = measure(root, suites=('tests','absent'))
+            self.assertFalse(result['runtime_gate_passed'])
+            self.assertEqual(result['suite_details']['absent']['status'], 'HOLD_MISSING_SUITE')
+            self.assertEqual(result['suite_details']['tests']['status'], 'FAIL_SUITE')
+
+    def test_failing_suite_blocks_and_cli_returns_nonzero(self):
+        from tools.efx.runtime_coverage import main
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / 'tests').mkdir()
+            (root / 'tests/test_failure.py').write_text(
+                'import unittest\nclass T(unittest.TestCase):\n    def test_fail(self): self.fail("intentional")\n')
+            result = measure(root, suites=('tests',))
+            self.assertFalse(result['runtime_gate_passed'])
+            self.assertNotEqual(result['suite_returncodes']['tests'], 0)
+            with mock.patch('tools.efx.runtime_coverage.measure', return_value=result):
+                self.assertEqual(main(['--root', str(root), '--output', str(root / 'coverage.json')]), 1)
 
 
 class TransactionalWriteTest(unittest.TestCase):
