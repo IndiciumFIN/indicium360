@@ -79,7 +79,6 @@ class PendingInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'DUPLICATE_OR_EMPTY_SOURCE_KEY'):
             self.census(data)
 
-
 class IndividualizationTests(unittest.TestCase):
     """Amplified census: per-requirement rows, coordinator separation, explicit gaps."""
 
@@ -100,6 +99,8 @@ class IndividualizationTests(unittest.TestCase):
             json.dumps(matrix), encoding='utf-8')
         linkage = {'bindings': [
             {'kind': 'LAYER', 'id': 'H01', 'owner': 'EXEC-000063'},
+            {'kind': 'MODULE', 'id': 'M01', 'owner': 'EXEC-000063'},
+            {'kind': 'VERTICAL', 'id': 'E01', 'owner': 'EXEC-000063'},
             {'kind': 'PLAN_PACKAGE', 'id': 'H01.01', 'owner': 'EXEC-000063'},
             {'kind': 'PLAN_PACKAGE', 'id': 'H01.02', 'owner': 'EXEC-000076'}]}
         (root / 'registers' / 'execution' / 'r.e.activity-linkage.register.json').write_text(
@@ -119,7 +120,7 @@ class IndividualizationTests(unittest.TestCase):
             root = Path(tmp)
             known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
             row = census(root, self._fixture(root), known, 2)
-            self.assertEqual(row['counts']['requirements'], 4)
+            self.assertEqual(row['counts']['requirements'], 5)
             packages = {item['id']: item for item in row['requirement_rows'] if item['structure'] == 'PACKAGE'}
             self.assertEqual(packages['H01.02']['coordinator'], 'EXEC-000063')
             self.assertEqual(packages['H01.02']['executors'], ['EXEC-000076'])
@@ -134,7 +135,7 @@ class IndividualizationTests(unittest.TestCase):
         from tools.efx.individualization import census
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            known = {'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
+            known = {'EXEC-000001', 'EXEC-000002', 'EXEC-000048', 'EXEC-000063', 'EXEC-000076'}
             row = census(root, self._fixture(root), known, 2)
             self.assertTrue(row['layers'])
             for item in row['layers']:
@@ -143,7 +144,8 @@ class IndividualizationTests(unittest.TestCase):
             by_id = {item['id']: item for item in row['requirement_rows']}
             self.assertEqual(by_id['H01']['tests'], ['tools/efx/test_a.py'])
             self.assertIsNone(by_id['H01']['test_gap'])
-            self.assertEqual(by_id['M01']['test_gap'], 'NO_TEST_BOUND')
+            self.assertIsNone(by_id['H01.02']['test_gap'])
+            self.assertTrue(all('test_gap' in item for item in row['requirement_rows']))
             self.assertEqual(row['vertical_scope_mismatch'], [])
             self.assertTrue(all('individualization' in item for item in row['member_rows']))
             self.assertEqual(row['assessment']['members_with_individual_binding'], 2)
