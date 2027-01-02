@@ -163,11 +163,12 @@ def path_identity_collisions(paths):
 def pilot_relationship_diagnostics(status, pilots):
     """Report relationship coverage without inferring missing external contracts."""
     counts = Counter(x["pilot_ref"] for x in status["artifacts"])
-    rows = pilots["pilots"]
+    # PIL-UNASSIGNED marks files without a pilot; it is not a pilot itself.
+    rows = [p for p in pilots["pilots"] if p.get("type") != "UNASSIGNED"]
     return {"pilot_count": len(rows),
             "unlinked_pilots": sorted(p["id"] for p in rows if not counts[p["id"]]),
             "without_explicit_contract_ref": sorted(p["id"] for p in rows if not p.get("contract_ref")),
-            "unknown_pilot_refs": sorted(set(counts) - {p["id"] for p in rows})}
+            "unknown_pilot_refs": sorted(set(counts) - {p["id"] for p in pilots["pilots"]})}
 
 
 def validate(inventory, status, pilots):

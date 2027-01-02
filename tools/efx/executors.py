@@ -268,11 +268,22 @@ def exec_067(r):
         check('write_permission_inventory', len(writers) <= 1, writers)]
 
 
+def verifiable_review(artifact, root):
+    """A review counts only when it points to a versioned document whose hash matches.
+
+    A quoted chat message is a note about a review, not evidence that someone can check.
+    """
+    from validators.validate_registers import validate_evidence_reference
+    record = artifact.get('human_review')
+    return bool(isinstance(record, dict) and str(record.get('by') or '').strip()
+                and validate_evidence_reference(record.get('evidence'), root))
+
+
 def exec_068(r):
     from tools.program.program_run import evidence_fingerprint_audit
     counts = evidence_fingerprint_audit(r.root)['counts']
     artifacts = r.json(WORK)['artifacts']
-    reviewed = sum(bool(a.get('human_review') or a.get('approved_by')) for a in artifacts)
+    reviewed = sum(verifiable_review(a, r.root) for a in artifacts)
     return [check('evidence_audit_runs', counts, counts),
             check('human_review_recorded', reviewed == len(artifacts), {'reviewed': reviewed, 'artifacts': len(artifacts)})]
 

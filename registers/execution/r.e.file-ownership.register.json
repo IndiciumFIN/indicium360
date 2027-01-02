@@ -232,12 +232,12 @@
       "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados."
     },
     {
-      "path": "EFX_Matriz_122_Pareceres.xlsx",
-      "owner": "EXEC-000068",
       "activity_ref": "EXEC-000068",
-      "reason": "Matriz de 122 pareceres de apoio à revisão humana (material de entrada)",
+      "batch": "A",
       "consumer_execs": [],
-      "batch": "A"
+      "owner": "EXEC-000068",
+      "path": "EFX_Matriz_122_Pareceres.xlsx",
+      "reason": "Matriz de 122 pareceres de apoio à revisão humana (material de entrada)"
     },
     {
       "activity_ref": "M01-R01",
@@ -1167,12 +1167,12 @@
       "reason": "Governança: regras e política aplicável; revisão do mantenedor."
     },
     {
-      "path": "efx-lote2-vinculos-propostos.csv",
-      "owner": "EXEC-000071",
       "activity_ref": "EXEC-000071",
-      "reason": "Vinculações propostas do lote 2 (material de entrada da vinculação de arquivos)",
+      "batch": "A",
       "consumer_execs": [],
-      "batch": "A"
+      "owner": "EXEC-000071",
+      "path": "efx-lote2-vinculos-propostos.csv",
+      "reason": "Vinculações propostas do lote 2 (material de entrada da vinculação de arquivos)"
     },
     {
       "activity_ref": "EXEC-000075",
@@ -1893,12 +1893,12 @@
       "reason": "Register operacional e versões preservadas; atualização e reconciliação."
     },
     {
-      "path": "registers/work-status/r.w.approval-corrections.register.json",
-      "owner": "EXEC-000075",
       "activity_ref": "EXEC-000075",
-      "reason": "Registro de correções autorizadas de transições (regularização da CI #417)",
+      "batch": "A",
       "consumer_execs": [],
-      "batch": "A"
+      "owner": "EXEC-000075",
+      "path": "registers/work-status/r.w.approval-corrections.register.json",
+      "reason": "Registro de correções autorizadas de transições (regularização da CI #417)"
     },
     {
       "activity_ref": "EXEC-000091",
@@ -1910,16 +1910,16 @@
       "reason": "Decisão prévia preservada"
     },
     {
-      "path": "registers/work-status/r.w.owner-decisions.register.json",
-      "owner": "EXEC-000083",
       "activity_ref": "EXEC-000083",
-      "reason": "Registro de decisões do mantenedor com proveniência (homologação, reconciliação histórica, aplicabilidade, metamodelo)",
+      "batch": "A",
       "consumer_execs": [
         "EXEC-000069",
         "EXEC-000086",
         "EXEC-000087"
       ],
-      "batch": "A"
+      "owner": "EXEC-000083",
+      "path": "registers/work-status/r.w.owner-decisions.register.json",
+      "reason": "Registro de decisões do mantenedor com proveniência (homologação, reconciliação histórica, aplicabilidade, metamodelo)"
     },
     {
       "activity_ref": "M01-R47",
@@ -2134,6 +2134,14 @@
       "owner": "EXEC-000095",
       "path": "tools/efx/checkpoints.py",
       "reason": "Dependências, checkpoints, reprocessamento e invalidação."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/chk_gates.py",
+      "reason": "Fecha o gate de um CHK e só certifica quando os treze estão escritos."
     },
     {
       "activity_ref": "EXEC-000075",
@@ -2374,6 +2382,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "tools/efx/test_chk_gates.py",
+      "reason": "Prova a escrita de um gate e a certificação só aos treze."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "tools/efx/test_criterion_batch.py",
       "reason": "Trava a execução candidata e a recusa de PASS."
     },
@@ -2468,12 +2484,12 @@
       "reason": "Testes da implementação e dos contratos da matriz normativa EFX."
     },
     {
-      "path": "tools/efx/test_owner_decisions.py",
-      "owner": "EXEC-000083",
       "activity_ref": "EXEC-000083",
-      "reason": "Testes do registro de decisões do mantenedor",
+      "batch": "A",
       "consumer_execs": [],
-      "batch": "A"
+      "owner": "EXEC-000083",
+      "path": "tools/efx/test_owner_decisions.py",
+      "reason": "Testes do registro de decisões do mantenedor"
     },
     {
       "activity_ref": "M01-R35",
@@ -2532,6 +2548,14 @@
       "owner": "EXEC-000067",
       "path": "tools/efx/test_readiness_target.py",
       "reason": "Validação da base operacional da PR"
+    },
+    {
+      "activity_ref": "EXEC-000068",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000068",
+      "path": "tools/efx/test_review_evidence.py",
+      "reason": "Teste do código candidato de 2027-01-02, atribuição herdada e sujeita a revisão."
     },
     {
       "activity_ref": "M01-R33",

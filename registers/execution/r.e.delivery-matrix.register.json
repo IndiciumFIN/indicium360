@@ -10531,7 +10531,8 @@
    },
    "owned_artifacts": [
     "EFX_Matriz_122_Pareceres.xlsx",
-    "audit/executions/EXEC-000068.json"
+    "audit/executions/EXEC-000068.json",
+    "tools/efx/test_review_evidence.py"
    ],
    "priority": null,
    "requirements": [
@@ -11995,12 +11996,14 @@
     "registers/work-status/r.w.approval-corrections.register.json",
     "tests/test_approval_localization.py",
     "tests/test_execution_closure.py",
+    "tools/efx/chk_gates.py",
     "tools/efx/criterion_batch.py",
     "tools/efx/criterion_proposals.py",
     "tools/efx/criterion_templates.py",
     "tools/efx/delivery_matrix.py",
     "tools/efx/pending_gates.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_chk_gates.py",
     "tools/efx/test_criterion_batch.py",
     "tools/efx/test_criterion_proposals.py",
     "tools/efx/test_criterion_templates.py",

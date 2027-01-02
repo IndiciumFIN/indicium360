@@ -18,6 +18,8 @@ class PendingGateTests(unittest.TestCase):
         self.assertEqual(criteria['open_by_route_mode'],
                          {'AUTOMATED_CANDIDATE': 970, 'HUMAN_ASSISTED': 194, 'HUMAN_REQUIRED': 97})
         self.assertTrue(criteria['stagnant'])
+        self.assertEqual(criteria['chk_gates'],
+                         {'gates': 1261, 'closed': 0, 'certified_executions': 0, 'ledger_writes_due': 0})
         self.assertEqual(len(modules['modules']), 12)
         self.assertEqual(modules['certified_count'], 0)
         self.assertEqual(modules['pending_count'], 12)

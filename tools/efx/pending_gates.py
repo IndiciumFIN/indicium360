@@ -3,6 +3,7 @@ import subprocess
 from collections import Counter
 from pathlib import Path
 
+from tools.efx.chk_gates import measure
 from tools.efx.delivery_matrix import _closed, build
 from tools.efx.qualification import CRITERION_ROUTES
 from validators.dependency_fingerprints import fingerprint_file
@@ -16,7 +17,8 @@ def criterion_closure(root):
     """A criterion closes only through the existing rule. None do on this tree."""
     by_status, by_mode, by_criterion = Counter(), Counter(), Counter()
     closable = 0
-    for execution in build(root)['executions']:
+    executions = build(root)['executions']
+    for execution in executions:
         for criterion in execution['criteria']:
             status = criterion.get('status') or 'ABSENT'
             by_status[status] += 1
@@ -31,6 +33,7 @@ def criterion_closure(root):
         'by_status': dict(sorted(by_status.items())),
         'open_by_route_mode': dict(sorted(by_mode.items())),
         'open_by_criterion': dict(sorted(by_criterion.items())),
+        'chk_gates': measure(executions),
         'stagnant': closable == 0 and by_status.get('APROVADO', 0) == 0,
         'formal_closure': False,
     }
