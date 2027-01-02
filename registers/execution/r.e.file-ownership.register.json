@@ -1,13 +1,13 @@
 {
   "approval_scope": {
-    "accepted_in_chat": 312,
+    "accepted_in_chat": 313,
     "batches": {
       "A": 33,
       "B": 1,
       "C": 143,
       "D": 17,
       "E": 97,
-      "F": 38
+      "F": 39
     },
     "formal_closure": false,
     "previous": 17,
@@ -208,7 +208,9 @@
     {
       "activity_ref": "M01-R27",
       "batch": "F",
-      "consumer_execs": [],
+      "consumer_execs": [
+        "EXEC-000069"
+      ],
       "owner": "EXEC-000094",
       "path": ".github/workflows/efx-m02.yml",
       "reason": "Definição e verificação do fluxo CI central e dos auxiliares congelados."
@@ -2220,7 +2222,9 @@
     {
       "activity_ref": "EXEC-000075",
       "batch": "F",
-      "consumer_execs": [],
+      "consumer_execs": [
+        "EXEC-000074"
+      ],
       "owner": "EXEC-000075",
       "path": "tools/efx/test_delivery_matrix.py",
       "reason": "Responsabilidade funcional do componente ou teste"
@@ -2328,6 +2332,23 @@
       "owner": "EXEC-000094",
       "path": "tools/efx/trace/sitecustomize.py",
       "reason": "Instrumentação da execução observada, sem equivaler a aceitação."
+    },
+    {
+      "activity_ref": "EXEC-000071",
+      "batch": "F",
+      "consumer_execs": [
+        "EXEC-000064",
+        "EXEC-000069",
+        "EXEC-000073",
+        "EXEC-000074",
+        "EXEC-000075",
+        "EXEC-000090",
+        "EXEC-000091",
+        "EXEC-000094"
+      ],
+      "owner": "EXEC-000071",
+      "path": "tools/efx_layer_auditor.py",
+      "reason": "Vínculo aprovado pelo mantenedor; auditoria dos critérios e matrizes H/E, sob responsabilidade da EXEC-000071 e consumida pelas EXECs relacionadas."
     },
     {
       "activity_ref": "M01-R35",

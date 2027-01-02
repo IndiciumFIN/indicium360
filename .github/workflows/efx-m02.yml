@@ -141,7 +141,12 @@ jobs:
           python3 -B -m tools.efx --all
           python3 -B -m tools.efx --all --resume
       - id: JOB_006_exec_000069_act_090
-        name: JOB_006_exec_000069_act_090 - Publish execution metrics and control summary
+        name: JOB_006_exec_000069_act_090 - Audit all EFX criteria and layer matrices
+        run: |
+          mkdir -p "$RUNNER_TEMP/program-metrics"
+          python3 -B -m tools.efx_layer_auditor --full-report --output "$RUNNER_TEMP/program-metrics/efx-layer-audit.json"
+      - id: JOB_006_exec_000069_act_100
+        name: JOB_006_exec_000069_act_100 - Publish execution metrics and control summary
         if: always()
         run: |
           if test -d "$RUNNER_TEMP/program-metrics"; then
@@ -153,8 +158,8 @@ jobs:
           for f in "$RUNNER_TEMP/m02/summary.md" "$RUNNER_TEMP/program/summary.md"; do
             test ! -f "$f" || cat "$f" >> "$GITHUB_STEP_SUMMARY"
           done
-      - id: JOB_006_exec_000069_act_100
-        name: JOB_006_exec_000069_act_100 - Evidence manifest
+      - id: JOB_006_exec_000069_act_110
+        name: JOB_006_exec_000069_act_110 - Evidence manifest
         if: always()
         run: |
           python3 - <<'PY'
@@ -189,8 +194,8 @@ jobs:
                       'scope': 'UPLOAD_EVIDENCE_AND_DOSSIERS', 'formal_approval': False}
           (root / 'efx-evidence-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
           PY
-      - id: JOB_006_exec_000069_act_110
-        name: JOB_006_exec_000069_act_110 - Verify evidence manifest
+      - id: JOB_006_exec_000069_act_120
+        name: JOB_006_exec_000069_act_120 - Verify evidence manifest
         if: always()
         run: |
           python3 - <<'PY'
@@ -220,8 +225,8 @@ jobs:
               raise SystemExit('EMPTY_EVIDENCE_MANIFEST')
           print('Verified evidence files:', len(seen))
           PY
-      - id: JOB_006_exec_000069_act_120
-        name: JOB_006_exec_000069_act_120 - Preserve evidence and backup
+      - id: JOB_006_exec_000069_act_130
+        name: JOB_006_exec_000069_act_130 - Preserve evidence and backup
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

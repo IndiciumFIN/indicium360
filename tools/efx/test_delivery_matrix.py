@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.efx import delivery_matrix as dm
+from tools.efx_layer_auditor import LayerAuditor, _criteria_population
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -11,6 +12,7 @@ class DeliveryMatrixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.matrix = dm.build(ROOT)
+        cls.layer_audit = LayerAuditor(repo_root=ROOT).compute_coverage()
 
     def test_every_execution_of_the_active_plan_is_listed_once(self):
         ids = [r['id'] for r in self.matrix['executions']]
@@ -51,6 +53,41 @@ class DeliveryMatrixTests(unittest.TestCase):
         text = dm.body(row, 'abc')
         self.assertIn('não emitido', text)
         self.assertIn('a/b', text)
+
+    def test_layer_auditor_reads_all_1261_criteria(self):
+        summary = self.layer_audit['criteria_summary']
+        self.assertEqual(summary['expected'], 1261)
+        self.assertEqual(summary['total_observed'], 1261)
+        self.assertEqual(summary['executions_with_criteria'], 97)
+        self.assertEqual(summary['by_status'], {'PARCIAL': 72, 'PENDENTE': 1189})
+        self.assertEqual(len(self.layer_audit['criteria']), 1261)
+
+    def test_layer_auditor_integrates_both_layer_matrices_and_ownership(self):
+        self.assertEqual(self.layer_audit['horizontal_completed'], 16)
+        self.assertEqual(self.layer_audit['vertical_completed'], 12)
+        self.assertEqual(self.layer_audit['horizontal_certified'], 0)
+        self.assertEqual(self.layer_audit['vertical_certified'], 0)
+        self.assertEqual(
+            self.layer_audit['horizontal']['H01']['execs'],
+            ['EXEC-000063', 'EXEC-000075', 'EXEC-000076'],
+        )
+        self.assertEqual(
+            self.layer_audit['vertical']['E01']['execs'],
+            ['EXEC-000047', 'EXEC-000064', 'EXEC-000065',
+             'EXEC-000071', 'EXEC-000074', 'EXEC-000093'],
+        )
+        self.assertEqual(
+            self.layer_audit['auditor_ownership']['execution_refs'],
+            ['EXEC-000064', 'EXEC-000069', 'EXEC-000071', 'EXEC-000073',
+             'EXEC-000074', 'EXEC-000075', 'EXEC-000090', 'EXEC-000091',
+             'EXEC-000094'],
+        )
+
+    def test_layer_auditor_rejects_incomplete_criterion_population(self):
+        matrix = copy.deepcopy(self.matrix)
+        matrix['executions'][0]['criteria'].pop()
+        with self.assertRaisesRegex(ValueError, 'INVALID_CRITERION_POPULATION'):
+            _criteria_population(matrix)
 
 
 if __name__ == '__main__':

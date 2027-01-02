@@ -318,6 +318,7 @@ tools/efx/test_mutual_registers.py;sim;APROVADO_LOTE_A;;;0;EXEC-000091
 tools/efx/test_p0.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
 tools/efx/test_pilot_baseline.py;sim;APROVADO_LOTE_F;;;0;EXEC-000069
 tools/efx/test_qualification.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
+tools/efx_layer_auditor.py;sim;APROVADO_LOTE_F;;;0;EXEC-000071
 tools/execution/orchestrator.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
 tools/program/hold_review.py;não;APROVADO_LOTE_F;;;0;EXEC-000075
 tools/program/pr_trace.py;sim;APROVADO_LOTE_F;;;0;EXEC-000074

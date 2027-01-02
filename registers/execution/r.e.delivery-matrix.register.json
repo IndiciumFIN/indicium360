@@ -5513,6 +5513,7 @@
    "code": [
     "tests/test_execution_closure.py",
     "tools/efx/executors.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py",
     "tools/program/validate_workflows.rb"
    ],
@@ -5637,7 +5638,8 @@
    "reuse": [],
    "status": "PARCIAL",
    "tests": [
-    "tests/test_execution_closure.py"
+    "tests/test_execution_closure.py",
+    "tools/efx/test_delivery_matrix.py"
    ]
   },
   {
@@ -7462,6 +7464,7 @@
     "tests/test_execution_closure.py",
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_pending_inventory.py",
@@ -7614,6 +7617,7 @@
    "status": "PARCIAL",
    "tests": [
     "tests/test_execution_closure.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py"
    ]
@@ -7625,7 +7629,9 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_graph.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -7765,6 +7771,7 @@
    "reuse": [],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_graph.py"
    ]
   },
@@ -7775,6 +7782,7 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -7875,7 +7883,6 @@
    ],
    "dependencies": [],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -8042,7 +8049,9 @@
    "priority": null,
    "reuse": [],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/efx/test_delivery_matrix.py"
+   ]
   },
   {
    "activity": "Integridade arquitetural",
@@ -8269,6 +8278,7 @@
     "tools/efx/official_linkage.py",
     "tools/efx/qualification.py",
     "tools/efx/test_engine.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_program_run.py",
@@ -8636,6 +8646,10 @@
     {
      "step": "JOB_006_exec_000069_act_120",
      "workflow": ".github/workflows/efx-m02.yml"
+    },
+    {
+     "step": "JOB_006_exec_000069_act_130",
+     "workflow": ".github/workflows/efx-m02.yml"
     }
    ],
    "code": [
@@ -8643,7 +8657,9 @@
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_engine.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_program_run.py",
@@ -8794,6 +8810,7 @@
    "status": "PLANEJADO",
    "tests": [
     "tests/test_candidate_evidence_regression.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_engine.py",
     "tools/program/test_program_run.py"
    ]
@@ -8935,6 +8952,8 @@
    "code": [
     "tools/efx/executors.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -9034,7 +9053,6 @@
     "EXEC-000070"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -9054,7 +9072,9 @@
    "priority": null,
    "reuse": [],
    "status": "PLANEJADO",
-   "tests": []
+   "tests": [
+    "tools/efx/test_delivery_matrix.py"
+   ]
   },
   {
    "activity": "Artefatos desnecessários e obsoletos",
@@ -9186,9 +9206,11 @@
     "tests/test_candidate_evidence_regression.py",
     "tools/efx/executors.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_mutual_registers.py",
     "tools/efx/test_p0.py",
     "tools/efx/test_qualification.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/hold_review.py"
    ],
@@ -9336,6 +9358,7 @@
    "status": "PLANEJADO",
    "tests": [
     "tests/test_candidate_evidence_regression.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_mutual_registers.py",
     "tools/efx/test_p0.py",
     "tools/efx/test_qualification.py"
@@ -9349,7 +9372,9 @@
     "tools/efx/executors.py",
     "tools/efx/p0.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -9558,6 +9583,7 @@
    "reuse": [],
    "status": "PLANEJADO",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py"
    ]
   },
@@ -9570,7 +9596,9 @@
     "tools/efx/official_linkage.py",
     "tools/efx/p0.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py"
    ],
@@ -9799,6 +9827,7 @@
    "reuse": [],
    "status": "PLANEJADO",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_qualification.py"
    ]
   },
@@ -9808,6 +9837,7 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/test_pending_inventory.py"
@@ -9930,6 +9960,7 @@
    "reuse": [],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/program/test_pending_inventory.py"
    ]
   },
@@ -11623,8 +11654,10 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_file_ownership.py",
     "tools/efx/test_intelligence.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -11748,6 +11781,7 @@
    ],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_file_ownership.py",
     "tools/efx/test_intelligence.py"
    ]
@@ -11801,7 +11835,9 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/validate_workflows.rb"
@@ -11951,6 +11987,7 @@
    ],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py"
    ]
   },
@@ -12099,7 +12136,9 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -12225,6 +12264,7 @@
    ],
    "status": "PLANEJADO",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_intelligence.py"
    ]
   },
@@ -12278,8 +12318,10 @@
     "tools/efx/executors.py",
     "tools/efx/intelligence.py",
     "tools/efx/official_linkage.py",
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_engine.py",
     "tools/efx/test_intelligence.py",
+    "tools/efx_layer_auditor.py",
     "tools/execution/orchestrator.py",
     "tools/program/program_run.py",
     "tools/program/validate_workflows.rb"
@@ -12443,6 +12485,7 @@
    ],
    "status": "PARCIAL",
    "tests": [
+    "tools/efx/test_delivery_matrix.py",
     "tools/efx/test_engine.py",
     "tools/efx/test_intelligence.py"
    ]
