@@ -5740,7 +5740,6 @@
    ],
    "dependencies": [],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -5803,7 +5802,9 @@
    "priority": null,
    "reuse": [],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/program/test_pending_inventory.py"
+   ]
   },
   {
    "activity": "Reconciliar estados históricos EXEC 016–045 e evidências",
@@ -7605,6 +7606,7 @@
    "status": "PARCIAL",
    "tests": [
     "tests/test_execution_closure.py",
+    "tools/program/test_pending_inventory.py",
     "tools/program/test_program_run.py"
    ]
   },
@@ -9892,7 +9894,6 @@
     "EXEC-000075"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -9913,7 +9914,9 @@
    "priority": null,
    "reuse": [],
    "status": "PARCIAL",
-   "tests": []
+   "tests": [
+    "tools/program/test_pending_inventory.py"
+   ]
   },
   {
    "activity": "Auditoria consolidada e homologação",

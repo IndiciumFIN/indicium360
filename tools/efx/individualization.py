@@ -137,10 +137,9 @@ def census(root, master, known, legacy_declared=None):
             if row.get('owner') not in known:
                 unknown_owners.append(row['id'])
             unknown_refs.extend(ref for ref in refs if ref not in known)
-            tests = tests_for(refs)
             found.append({'id': row['id'], 'owner': row.get('owner'), 'execution_refs': refs,
                           'associated_executions': refs, 'association_basis': 'ENUMERATED_ASSOCIATION',
-                          'tests': tests, 'test_gap': None if tests else 'NO_TEST_BOUND',
+                          'tests': [],
                           'status': 'ENUMERATED_NOT_ASSESSED',
                           'certified': False, 'formal_closure': False, 'creates_execution': False})
         return found
