@@ -13018,6 +13018,7 @@
     "tools/efx/official_linkage.py",
     "tools/efx/test_checkpoint_concurrency.py",
     "tools/efx/test_graph.py",
+    "tools/efx/test_owner_decisions.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -13163,7 +13164,8 @@
    "subactivities": [],
    "tests": [
     "tools/efx/test_checkpoint_concurrency.py",
-    "tools/efx/test_graph.py"
+    "tools/efx/test_graph.py",
+    "tools/efx/test_owner_decisions.py"
    ]
   },
   {
@@ -13999,6 +14001,7 @@
    "ci_steps": [],
    "code": [
     "tools/efx/executors.py",
+    "tools/efx/test_owner_decisions.py",
     "tools/execution/orchestrator.py"
    ],
    "criteria": [
@@ -14098,7 +14101,6 @@
     "EXEC-000086"
    ],
    "gaps": [
-    "NO_TEST_NAMES_EXEC",
     "NO_CI_STEP",
     "CRITERIA_OPEN"
    ],
@@ -14125,7 +14127,9 @@
    "reuse": [],
    "status": "PLANEJADO",
    "subactivities": [],
-   "tests": []
+   "tests": [
+    "tools/efx/test_owner_decisions.py"
+   ]
   },
   {
    "activity": "Verificar SHA-256 dos bytes do catálogo Python e reconciliar expectativas de proveniência",
