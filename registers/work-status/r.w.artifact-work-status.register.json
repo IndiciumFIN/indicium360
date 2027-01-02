@@ -181,7 +181,10 @@
       },
       "stage_fingerprints": {
         "inventory": "de7f07cd059458c01b94040664cb0819ab1d9aa1b0e9fbb4935071265e25716f"
-      }
+      },
+      "aliases": [
+        ".github/rulesets/EFX-RS-005-OPERATIONAL-PROTECTION.json"
+      ]
     },
     {
       "path": ".github/rulesets/history/2026-12-31/EFX-RS-001-BRANCH-FREEZE.live.json",
