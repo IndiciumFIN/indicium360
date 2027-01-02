@@ -299,6 +299,11 @@ tests/test_execution_reconciliation.py;não;APROVADO_LOTE_F;;;0;EXEC-000091
 tests/test_registers.py;não;APROVADO_LOTE_F;;;0;EXEC-000064
 tools/efx/__main__.py;sim;APROVADO_LOTE_F;;;0;EXEC-000067
 tools/efx/checkpoints.py;não;APROVADO_LOTE_F;;;0;EXEC-000095
+tools/efx/chk_evidence.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
+audit/chk-evidence/EXEC-000075-CHK-03.json;sim;HERDADO;;;0;EXEC-000075
+audit/chk-evidence/EXEC-000091-CHK-03.json;sim;HERDADO;;;0;EXEC-000091
+audit/chk-evidence/gaps.json;sim;HERDADO;;;0;EXEC-000075
+tools/efx/test_chk_evidence.py;sim;ATRIBUICAO_TRILHA;;;0;EXEC-000075
 tools/efx/counter.py;não;APROVADO_LOTE_F;;;0;EXEC-000091
 tools/efx/delivery_matrix.py;sim;APROVADO_LOTE_F;;;0;EXEC-000075
 tools/efx/executors.py;não;APROVADO_LOTE_F;;;0;EXEC-000096

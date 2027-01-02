@@ -325,6 +325,30 @@
       "reason": "Atribuição herdada em 2027-01-02 para relatório de controle, fora dos lotes aprovados, sujeita a revisão."
     },
     {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/EXEC-000075-CHK-03.json",
+      "reason": "Manifesto dos artefatos estáveis. Fecha só o CHK-03 desta EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000091",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000091",
+      "path": "audit/chk-evidence/EXEC-000091-CHK-03.json",
+      "reason": "Manifesto dos artefatos estáveis. Fecha só o CHK-03 desta EXEC."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "audit/chk-evidence/gaps.json",
+      "reason": "Catálogo das checagens sem evidência suficiente. Não aprova critério."
+    },
+    {
       "activity_ref": "EXEC-000001",
       "batch": "E",
       "consumer_execs": [],
@@ -2252,6 +2276,14 @@
       "batch": "HERDADO",
       "consumer_execs": [],
       "owner": "EXEC-000075",
+      "path": "tools/efx/chk_evidence.py",
+      "reason": "Gera evidência de CHK a partir da árvore. Lacuna não vira aprovação."
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
       "path": "tools/efx/chk_gates.py",
       "reason": "Fecha o gate de um CHK e só certifica quando os treze estão escritos."
     },
@@ -2520,6 +2552,14 @@
       "owner": "EXEC-000095",
       "path": "tools/efx/test_checkpoint_concurrency.py",
       "reason": "Cenários negativos e de concorrência dos checkpoints"
+    },
+    {
+      "activity_ref": "EXEC-000075",
+      "batch": "HERDADO",
+      "consumer_execs": [],
+      "owner": "EXEC-000075",
+      "path": "tools/efx/test_chk_evidence.py",
+      "reason": "Prova que lacuna não aprova e que o CHK-03 cita o próprio manifesto."
     },
     {
       "activity_ref": "EXEC-000075",

@@ -14316,8 +14316,17 @@
                 {
                   "id": "CHK-03",
                   "description": "Entregáveis identificados e versionados",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/EXEC-000075-CHK-03.json#sha256:d2ffcc76b10624a5eeed5c8d37cdf78d38d6260618633ab56ee7975c3b6bf761"
+                  ],
+                  "gate": {
+                    "id": "CHK-03",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-04",
@@ -16173,8 +16182,17 @@
                 {
                   "id": "CHK-03",
                   "description": "Entregáveis identificados e versionados",
-                  "status": "PENDENTE",
-                  "evidence": []
+                  "status": "APROVADO",
+                  "evidence": [
+                    "file:audit/chk-evidence/EXEC-000091-CHK-03.json#sha256:30eacda28137abc49ce3075b0bd021ea98e9e1e48f4ec330c1be8b74973bc1a4"
+                  ],
+                  "gate": {
+                    "id": "CHK-03",
+                    "closed": true,
+                    "formal_closure": true,
+                    "evidence_scope": "INTEGRITY_ONLY",
+                    "reviewer_authenticated": false
+                  }
                 },
                 {
                   "id": "CHK-04",

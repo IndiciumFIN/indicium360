@@ -1,0 +1,272 @@
+{
+  "version": "1.0.0",
+  "execution": "EXEC-000091",
+  "criterion": "CHK-03",
+  "result": "PASS",
+  "rule": "STABLE_ARTIFACT_BLOBS",
+  "artifacts": [
+    {
+      "path": "audit/executions/EXEC-000091.json",
+      "blob": "9d4ac6b53187c1229d6f9579b762d8c5c7b9afba"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.1.0.json",
+      "blob": "9d248d392e9d3dad08189a6565648e986f07d7d7"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.10.0.json",
+      "blob": "282b17aa077460f7216bed51419f8413d8dd325a"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.11.0.json",
+      "blob": "e1c8d77c353357c06b46787027872f3a356f2846"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.12.0.json",
+      "blob": "c15620029ab231b442ebd47a0f42dc4ce6514b7b"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.13.0.json",
+      "blob": "9a4c907ebdb5a7392ec965b6c197df8d2f9e7cea"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.14.0.json",
+      "blob": "033208f0d9874074aca8b2b52fc658025ca86958"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.15.0.json",
+      "blob": "037ae42727f32d2c1005c79593b5dd75bf03ced8"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.16.0.json",
+      "blob": "6d6746f895d7da4af2f921c0041725de4a45ada2"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.17.0.json",
+      "blob": "9e16d665017708d0b1ac14d485f34faab62d147d"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.18.0.json",
+      "blob": "1676784936452e53b1e54bb2843f4eed01340efb"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.19.0.json",
+      "blob": "66d8d2c66d1d3beb5be59ec44190d9cb47679843"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.2.0.json",
+      "blob": "ed76ed944a412be81f6d56ba75c2f0e1a63ea97d"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.20.0.json",
+      "blob": "6ffb96d8cb09fdd929580d18a329eaa6ec10b150"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.21.0.json",
+      "blob": "3d2a5f57c6604ccee959874af7cbbb84cc5437fd"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.22.0.json",
+      "blob": "d01917de353d9063d9cffb3f074cf831a8738926"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.3.0.json",
+      "blob": "b09664da7e468ec3dc4a29b17bc3c287f71fc129"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.4.0.json",
+      "blob": "6ed9853258ef083a354ef09d65cf28425e47838f"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.5.0.json",
+      "blob": "b215c4a489494ce000c4d4479dd28f31741921ed"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.6.0.json",
+      "blob": "649a1d688e759d74940408cd095c466009e86160"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.7.0.json",
+      "blob": "1b7d59541726533a407e9358112337ba05696d55"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.8.0.json",
+      "blob": "9f6e01909b7401227bb774ffe6180d0b9e199867"
+    },
+    {
+      "path": "registers/artifact-work-status.v0.9.0.json",
+      "blob": "8d59732076c2da4ff1ac9ac0629b69c4f059aaae"
+    },
+    {
+      "path": "registers/execution-ledger.v0.1.0.json",
+      "blob": "ca44709ec60fff4297c2430f878e6affd56d2b93"
+    },
+    {
+      "path": "registers/execution-ledger.v0.10.0.json",
+      "blob": "d5ba0266d7235bf1010c9a512d199d7045c9611d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.11.0.json",
+      "blob": "868ea304e10e6f97331b409cf6bde1a621bc7e35"
+    },
+    {
+      "path": "registers/execution-ledger.v0.12.0.json",
+      "blob": "e90963c02969f0eeeeb48b98b6c8023c5151194a"
+    },
+    {
+      "path": "registers/execution-ledger.v0.13.0.json",
+      "blob": "d87c362727557c15a68763014c1a9b994715fb4a"
+    },
+    {
+      "path": "registers/execution-ledger.v0.14.0.json",
+      "blob": "83c882d4b36a01315096d76b34cdb8632a7c94c8"
+    },
+    {
+      "path": "registers/execution-ledger.v0.15.0.json",
+      "blob": "a734a8c39f8844fca70ae2a775d62aeb26989287"
+    },
+    {
+      "path": "registers/execution-ledger.v0.16.0.json",
+      "blob": "8afedaa56e1fb61cf5bbb1b187a2eef2a264ec16"
+    },
+    {
+      "path": "registers/execution-ledger.v0.17.0.json",
+      "blob": "d772657bdeb458478e7c5cf3e3c67ec40ec36829"
+    },
+    {
+      "path": "registers/execution-ledger.v0.18.0.json",
+      "blob": "c72cf396488d13a76594f2a0a045ea9ea4430cba"
+    },
+    {
+      "path": "registers/execution-ledger.v0.19.0.json",
+      "blob": "b0a54c5fd99b047687c6df9caf3fbce96ebef1e4"
+    },
+    {
+      "path": "registers/execution-ledger.v0.2.0.json",
+      "blob": "00294517372d55f6fc475b6732cbd210a636549d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.20.0.json",
+      "blob": "9facbf10552da458ff5461e726f5b191711aae6b"
+    },
+    {
+      "path": "registers/execution-ledger.v0.3.0.json",
+      "blob": "2e970d907a3e5a8a2566a3f732beff8a42230b7d"
+    },
+    {
+      "path": "registers/execution-ledger.v0.4.0.json",
+      "blob": "abaa25cc8ea0a4797b2ae9dac52e51599bca796f"
+    },
+    {
+      "path": "registers/execution-ledger.v0.5.0.json",
+      "blob": "7d6d863001536914573f331bd21c7f835defa17e"
+    },
+    {
+      "path": "registers/execution-ledger.v0.6.0.json",
+      "blob": "1609027a5019a6e72d99e28ac1de8b50a9cc7527"
+    },
+    {
+      "path": "registers/execution-ledger.v0.7.0.json",
+      "blob": "0026ee7923ca203662a863d0443bf69371f0e7f8"
+    },
+    {
+      "path": "registers/execution-ledger.v0.8.0.json",
+      "blob": "07f3f6d8911c9764b0f7bd8f1704d9098ef3cce0"
+    },
+    {
+      "path": "registers/execution-ledger.v0.9.0.json",
+      "blob": "9b284bfe74b57660bcfc49030e5066bbc5f982ca"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.21.0/r.e.execution-ledger.register.json",
+      "blob": "fa1db410ec873889d36e63cb56a37e850bb2ebac"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.22.0/r.e.execution-ledger.register.json",
+      "blob": "4b338c8e1b3f51cb445625b53a8b431962371c2a"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.23.0/r.e.execution-ledger.register.json",
+      "blob": "ac9e53d05114a6c363816f916fcbd2fe35fd7443"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.24.0/r.e.execution-ledger.register.json",
+      "blob": "1f3392d3cc19f8192f71319e40f2e473b0ee195c"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.25.0/r.e.execution-ledger.register.json",
+      "blob": "c82610e63a47d8521588c8ab729ed66a9f337f7d"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.26.0/r.e.execution-ledger.register.json",
+      "blob": "6a6803fcef16bc71425d5bec10b6bfa78683630f"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.27.0/r.e.execution-ledger.register.json",
+      "blob": "f7049561e4c25b71f1ca2b7ce16f9763ad2333aa"
+    },
+    {
+      "path": "registers/execution/version/execution-ledger/0.28.0/r.e.execution-ledger.register.json",
+      "blob": "7e8be2774304c705e1627116535d8dc1189463fb"
+    },
+    {
+      "path": "registers/r.r.register-reconciliation.register.json",
+      "blob": "6b8671b09fdf6fb8321cca4ef6e76128baa7e4c0"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.23.0/r.w.artifact-work-status.register.json",
+      "blob": "665a0110708718f8c52ace1ef1d1896324f4d009"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.24.0/r.w.artifact-work-status.register.json",
+      "blob": "1ad47394a86e0dc53fb9ff4763499b9054f529f1"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.25.0/r.w.artifact-work-status.register.json",
+      "blob": "135548fbf1c6b4c8fcefc338ebdc2ec977b359a7"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.26.0/r.w.artifact-work-status.register.json",
+      "blob": "4c2a96bb79325c6d70e4e0d5fe9b0eb0bf62dd62"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.27.0/r.w.artifact-work-status.register.json",
+      "blob": "a9a540fe60e6bfb0b08935165172dbc96f22de05"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.28.0/r.w.artifact-work-status.register.json",
+      "blob": "0b43351472a02d3205011dedb2d87162509d9f0e"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.29.0/r.w.artifact-work-status.register.json",
+      "blob": "c5251f6a98197f2be59cd4643c2d10606436cfe2"
+    },
+    {
+      "path": "registers/work-status/version/artifact-work-status/0.30.0/r.w.artifact-work-status.register.json",
+      "blob": "2b23e9f8080e5cdc3ab6e54a73816d8751efddf7"
+    },
+    {
+      "path": "tests/test_execution_reconciliation.py",
+      "blob": "c40d1c89ce931ab6b3c901fbe66f5966de6b02d7"
+    },
+    {
+      "path": "tools/efx/counter.py",
+      "blob": "d77739c81855f835b318bbc09ac6fe1f14d1b047"
+    },
+    {
+      "path": "tools/efx/registers.py",
+      "blob": "e00f11aee7f150a8fe43ba71398c1c4a1a2d68ca"
+    },
+    {
+      "path": "tools/efx/test_execution_id_pointers.py",
+      "blob": "522183140f24ef391ab7a861cf64543c0d1f186c"
+    },
+    {
+      "path": "tools/efx/test_mutual_registers.py",
+      "blob": "ca277bb8935495ae07e3cf399cbbeddd5019d5dc"
+    }
+  ],
+  "formal_closure": false,
+  "reviewer_authenticated": false,
+  "writes_ledger": false
+}

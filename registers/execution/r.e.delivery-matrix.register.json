@@ -12069,11 +12069,13 @@
      "status": "PENDENTE"
     },
     {
-     "closed": false,
+     "closed": true,
      "description": "Entregáveis identificados e versionados",
-     "evidence": [],
+     "evidence": [
+      "file:audit/chk-evidence/EXEC-000075-CHK-03.json#sha256:d2ffcc76b10624a5eeed5c8d37cdf78d38d6260618633ab56ee7975c3b6bf761"
+     ],
      "id": "CHK-03",
-     "status": "PENDENTE"
+     "status": "APROVADO"
     },
     {
      "closed": false,
@@ -12277,6 +12279,8 @@
    "owned_artifacts": [
     "audit/au.r.control-reuse-assessment.report.json",
     "audit/au.r.reconciliation-audit.report.json",
+    "audit/chk-evidence/EXEC-000075-CHK-03.json",
+    "audit/chk-evidence/gaps.json",
     "audit/executions/EXEC-000075.json",
     "audit/semantics/aprovacao-104.md",
     "audit/semantics/pendencias-077.proposta.csv",
@@ -12293,6 +12297,7 @@
     "registers/work-status/r.w.approval-corrections.register.json",
     "tests/test_approval_localization.py",
     "tests/test_execution_closure.py",
+    "tools/efx/chk_evidence.py",
     "tools/efx/chk_gates.py",
     "tools/efx/chk_semantics.py",
     "tools/efx/criterion_batch.py",
@@ -12301,6 +12306,7 @@
     "tools/efx/delivery_matrix.py",
     "tools/efx/pending_gates.py",
     "tools/efx/qualification.py",
+    "tools/efx/test_chk_evidence.py",
     "tools/efx/test_chk_gates.py",
     "tools/efx/test_chk_semantics.py",
     "tools/efx/test_criterion_batch.py",
@@ -15023,11 +15029,13 @@
      "status": "PENDENTE"
     },
     {
-     "closed": false,
+     "closed": true,
      "description": "Entregáveis identificados e versionados",
-     "evidence": [],
+     "evidence": [
+      "file:audit/chk-evidence/EXEC-000091-CHK-03.json#sha256:30eacda28137abc49ce3075b0bd021ea98e9e1e48f4ec330c1be8b74973bc1a4"
+     ],
      "id": "CHK-03",
-     "status": "PENDENTE"
+     "status": "APROVADO"
     },
     {
      "closed": false,
@@ -15146,6 +15154,7 @@
     ]
    },
    "owned_artifacts": [
+    "audit/chk-evidence/EXEC-000091-CHK-03.json",
     "audit/executions/EXEC-000091.json",
     "registers/artifact-work-status.v0.1.0.json",
     "registers/artifact-work-status.v0.10.0.json",
@@ -17339,7 +17348,7 @@
       "id": "CHK-03",
       "mapping_status": "PROPOSED_REVIEW",
       "official": false,
-      "owner_criterion_status": "PENDENTE",
+      "owner_criterion_status": "APROVADO",
       "reason": "Correspondência lexical com: evidence."
      }
     ],
@@ -17668,7 +17677,7 @@
       "id": "CHK-03",
       "mapping_status": "PROPOSED_REVIEW",
       "official": false,
-      "owner_criterion_status": "PENDENTE",
+      "owner_criterion_status": "APROVADO",
       "reason": "Correspondência lexical com: artifact."
      }
     ],
@@ -19324,7 +19333,7 @@
       "id": "CHK-03",
       "mapping_status": "PROPOSED_REVIEW",
       "official": false,
-      "owner_criterion_status": "PENDENTE",
+      "owner_criterion_status": "APROVADO",
       "reason": "Correspondência lexical com: branches."
      }
     ],
@@ -19537,7 +19546,7 @@
       "id": "CHK-03",
       "mapping_status": "PROPOSED_REVIEW",
       "official": false,
-      "owner_criterion_status": "PENDENTE",
+      "owner_criterion_status": "APROVADO",
       "reason": "Correspondência lexical com: branches."
      }
     ],
